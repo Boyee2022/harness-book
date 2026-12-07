@@ -1,0 +1,18 @@
+import { defineConfig } from 'vitepress'
+import nav from '../nav.json'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: '从许愿到插件',
+  description: '一个人怎么带一支工程队',
+  base: '/harness-book/',
+  srcDir: 'book',
+  outDir: '.vitepress/dist',
+  themeConfig: {
+    nav: nav.nav,
+    sidebar: nav.sidebar,
+    outline: { level: [2, 3], label: '本页' },
+    docFooter: { prev: '上一章', next: '下一章' },
+    search: { provider: 'local' }
+  }
+})

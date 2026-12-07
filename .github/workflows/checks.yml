@@ -1,0 +1,24 @@
+name: checks
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 检查器自测
+        run: node --test "tests/**/*.test.mjs"
+      - name: 章节格式
+        run: node scripts/check-chapters.mjs book/
+      - name: 术语双写
+        run: node scripts/check-terms.mjs book/
+      - name: 引证登记
+        run: node scripts/check-evidence.mjs
+      - name: 站内链接
+        run: node scripts/check-links.mjs
+      - name: 导航与清单一致
+        run: node scripts/gen-nav.mjs --check
