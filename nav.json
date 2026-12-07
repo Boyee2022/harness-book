@@ -5,7 +5,8 @@
       "text": "序",
       "items": [
         {
-          "text": "为什么你说了它不听（未发布）"
+          "text": "为什么你说了它不听",
+          "link": "/00-preface"
         }
       ]
     },
@@ -13,7 +14,8 @@
       "text": "第1部 许愿",
       "items": [
         {
-          "text": "1. 许愿的三分钟（未发布）"
+          "text": "1. 许愿的三分钟",
+          "link": "/01-wishful-three-minutes"
         },
         {
           "text": "2. 上下文是一笔预算（未发布）"
@@ -130,7 +132,8 @@
           "link": "/appendix-a-glossary"
         },
         {
-          "text": "附录 B 引用源清单（未发布）"
+          "text": "附录 B 引用源清单",
+          "link": "/appendix-b-sources"
         },
         {
           "text": "附录 C 蓝本对照表（未发布）"
@@ -148,6 +151,14 @@
     {
       "text": "首页",
       "link": "/"
+    },
+    {
+      "text": "序",
+      "link": "/00-preface"
+    },
+    {
+      "text": "第1部 许愿",
+      "link": "/01-wishful-three-minutes"
     },
     {
       "text": "附录",

@@ -7,7 +7,7 @@
       "kind": "preface",
       "part": "序",
       "title": "为什么你说了它不听",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 1,
@@ -15,7 +15,7 @@
       "kind": "chapter",
       "part": "第1部 许愿",
       "title": "许愿的三分钟",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 2,
@@ -231,7 +231,7 @@
       "kind": "appendix",
       "part": "附录",
       "title": "引用源清单",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 103,
