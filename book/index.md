@@ -17,7 +17,7 @@ title: 首页
 
 ## 现在有什么
 
-计划二十七篇正文加工篇附录。已经发布的篇目在仓库首页 README 的状态块里，那份清单由 `book/manifest.json` 生成，不会和正文对不上。
+计划二十七篇正文加五篇附录。已经发布的篇目在仓库首页 README 的状态块里，那份清单由 `book/manifest.json` 生成，不会和正文对不上。
 
 先读这两篇：[为什么你说了它不听](00-preface.md)、[许愿的三分钟](01-wishful-three-minutes.md)。
 
