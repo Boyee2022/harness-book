@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-1-title">
+  <title id="fig1-1-title">三分钟里的三次错位</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+
+  <text class="label" x="44" y="42">第一版</text>
+  <rect class="box" x="40" y="58" width="240" height="92" rx="8"/>
+  <text class="body" x="60" y="94">四十来行代码，跑得通</text>
+  <text class="body" x="60" y="120">样式不太对</text>
+  <text class="said" x="44" y="180">你说「帮我加个通知」</text>
+
+  <path class="arrow" d="M286 104 L312 104 M306 98 L313 104 L306 110"/>
+
+  <text class="label" x="324" y="42">第二版</text>
+  <rect class="box" x="320" y="58" width="240" height="92" rx="8"/>
+  <text class="body" x="340" y="94">顺手重构了提交函数</text>
+  <text class="body" x="340" y="120">两个测试挂了</text>
+  <text class="said" x="324" y="180">你说「样式不对」</text>
+
+  <path class="arrow" d="M566 104 L592 104 M586 98 L593 104 L586 110"/>
+
+  <text class="label" x="604" y="42">第三版</text>
+  <rect class="box" x="600" y="58" width="240" height="92" rx="8"/>
+  <text class="body" x="620" y="94">改动全退回去</text>
+  <text class="body" x="620" y="120">那条通知也没了</text>
+  <text class="said" x="604" y="180">你说「别动别的」</text>
+
+  <text class="note" x="40" y="238">工具没换，模型没换，从第一句到最后一句不到三分钟</text>
+</svg>
