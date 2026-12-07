@@ -13,6 +13,10 @@ test('合格章节没有问题', () => {
   assert.deepEqual(checkChapter(fx('ok.md'), 'ok.md', { minCjk: 50 }), [])
 })
 
+test('默认不设字数下限，结构合格就通过', () => {
+  assert.deepEqual(checkChapter(fx('ok.md'), 'ok.md'), [])
+})
+
 test('缺一段会被指出', () => {
   const problems = checkChapter(fx('missing-section.md'), 'missing-section.md', { minCjk: 50 })
   assert.ok(problems.some((p) => p.includes('你的最小版本')))

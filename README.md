@@ -67,7 +67,7 @@
 
 本仓库的格式与引证由四个零依赖的 Node 脚本守着，`npm run check` 一次跑完：
 
-- `scripts/check-chapters.mjs`：五段结构、字数、代码块长度、标点
+- `scripts/check-chapters.mjs`：五段结构、字数上限、代码块长度、标点
 - `scripts/check-terms.mjs`：术语双写，只查术语表里标「是」的那十条
 - `scripts/check-evidence.mjs`：引证格式、白名单、四十行上限、区间登记
 - `scripts/check-links.mjs` 与 `scripts/gen-nav.mjs --check`：站内链接可达，导航与清单一致

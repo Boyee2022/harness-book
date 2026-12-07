@@ -27,7 +27,7 @@
 - **引证格式**：`<repo>@<7位commit> · <path>:<起>-<止>`；单条 ≤40 行；每条必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
 - **七个蓝本之外不引**：`obra/superpowers`、`anthropics/claude-code`、`github/spec-kit`、`bmad-code-org/BMAD-METHOD`、`agentsmd/agents.md`、`humanlayer/humanlayer`、`deepseek-ai/deepseek-harness`。
 - **不使用 `bettercallzaal/ZAOOS`**，任何形式都不引。
-- **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；每篇 2500–4000 字。
+- **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；每篇上限 4000 字，不设下限，写够就停。
 - **每篇五个二级标题**，顺序固定：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`。
 - **DSH 不是必需品**：动手轨需要它的地方，必须另给一条"无 harness 替代轨"。
 - **不承诺提效倍数**；可以批评蓝本，但只写可复现的现象。

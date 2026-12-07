@@ -49,11 +49,11 @@ export function checkChapter(text, file, opts = {}) {
   }
 
   const isAppendix = kind === 'preface' || kind === 'appendix'
-  const min = opts.minCjk ?? (isAppendix ? 800 : 2500)
   const max = opts.maxCjk ?? (isAppendix ? 6000 : 4000)
+  const min = opts.minCjk ?? 0
   if (!isIndex) {
     const n = countCjk(plain)
-    if (n < min) push(`正文 ${n} 个中文字，少于 ${min}`)
+    if (min > 0 && n < min) push(`正文 ${n} 个中文字，少于 ${min}`)
     if (n > max) push(`正文 ${n} 个中文字，多于 ${max}`)
   }
 
