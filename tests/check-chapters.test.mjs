@@ -51,3 +51,31 @@ test('stripInline 把行内代码换成等长空格', () => {
   assert.equal(stripInline(s).length, s.length)
   assert.ok(!stripInline(s).includes(':'))
 })
+
+const base = (body) =>
+  ['---', 'kind: chapter', 'order: 1', 'part: 第1部 许愿', '---', '', ...body].join('\n')
+
+const sections = (extra = '') => [
+  '## 卡点', '', '一段话。', '',
+  '## 蓝本怎么解', '', '一段话。', '',
+  '## 落到你的仓库', '', '一段话。', '',
+  '## 你的最小版本', '', '一段话。', '',
+  '## 自检清单', '', '- [ ] 一', '- [ ] 二', '- [ ] 三', '- [ ] 四', '- [ ] 五', '',
+  '## 思考题', '', '1. ★ 一道题。', extra
+]
+
+test('缺少配图会被指出', () => {
+  const problems = checkChapter(base(sections()), 'no-image.md')
+  assert.ok(problems.some((p) => p.includes('配图')))
+})
+
+test('缺少思考题会被指出', () => {
+  const text = base(sections()).replace(/## 思考题[\s\S]*$/, '')
+  const problems = checkChapter(text, 'no-question.md')
+  assert.ok(problems.some((p) => p.includes('思考题')))
+})
+
+test('有图有思考题、六段齐的章节通过', () => {
+  const text = base(['![图1-1 示例](fig.svg)', '', ...sections()])
+  assert.deepEqual(checkChapter(text, 'full.md'), [])
+})

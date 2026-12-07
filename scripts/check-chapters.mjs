@@ -10,7 +10,7 @@ import {
   stripInline
 } from './lib/md.mjs'
 
-export const SECTIONS = ['卡点', '蓝本怎么解', '落到你的仓库', '你的最小版本', '自检清单']
+export const SECTIONS = ['卡点', '蓝本怎么解', '落到你的仓库', '你的最小版本', '自检清单', '思考题']
 export const MAX_BLOCK_LINES = 30
 export const MIN_CHECKLIST_ITEMS = 5
 const HALFWIDTH = /[\u4e00-\u9fff][,.:;!?]|[,.:;!?][\u4e00-\u9fff]/g
@@ -22,7 +22,7 @@ export function checkChapter(text, file, opts = {}) {
 
   const { kind, body } = parseFrontMatter(text)
   const { outside, blocks } = splitFences(body)
-  const plain = stripInline(outside)
+  const plain = stripInline(outside.replace(/!\[[^\]]*\]\([^)\s]+\)/g, (m) => ' '.repeat(m.length)))
   const isChapter = kind === 'chapter'
   const isIndex = kind === 'index'
 
@@ -46,6 +46,10 @@ export function checkChapter(text, file, opts = {}) {
     if (block.lines.length > MAX_BLOCK_LINES) {
       push(`第 ${i + 1} 个代码块 ${block.lines.length} 行，超过 ${MAX_BLOCK_LINES} 行`)
     }
+  }
+
+  if (isChapter && !/!\[[^\]]*\]\([^)\s]+\)/.test(outside)) {
+    push('缺少配图（每章至少一张，写成 ![图N-M 说明](路径)）')
   }
 
   const isAppendix = kind === 'preface' || kind === 'appendix'
