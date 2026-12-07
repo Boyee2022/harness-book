@@ -1,0 +1,10 @@
+{
+  "name": "harness-book",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --test \"tests/**/*.test.mjs\" && node scripts/check-chapters.mjs book/ && node scripts/check-terms.mjs book/ && node scripts/check-evidence.mjs && node scripts/check-links.mjs && node scripts/gen-nav.mjs --check",
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build"
+  }
+}

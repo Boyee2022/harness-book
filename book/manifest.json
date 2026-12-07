@@ -1,0 +1,261 @@
+{
+  "title": "从许愿到插件",
+  "entries": [
+    {
+      "order": 0,
+      "file": "00-preface.md",
+      "kind": "preface",
+      "part": "序",
+      "title": "为什么你说了它不听",
+      "status": "planned"
+    },
+    {
+      "order": 1,
+      "file": "01-wishful-three-minutes.md",
+      "kind": "chapter",
+      "part": "第1部 许愿",
+      "title": "许愿的三分钟",
+      "status": "planned"
+    },
+    {
+      "order": 2,
+      "file": "02-context-is-a-budget.md",
+      "kind": "chapter",
+      "part": "第1部 许愿",
+      "title": "上下文是一笔预算",
+      "status": "planned"
+    },
+    {
+      "order": 3,
+      "file": "03-make-done-judgeable.md",
+      "kind": "chapter",
+      "part": "第1部 许愿",
+      "title": "把「做好」说成一句能判断的话",
+      "status": "planned"
+    },
+    {
+      "order": 4,
+      "file": "04-what-you-installed.md",
+      "kind": "chapter",
+      "part": "第1部 许愿",
+      "title": "你每天在用的那个东西是什么",
+      "status": "planned"
+    },
+    {
+      "order": 5,
+      "file": "05-soft-fence-agents-md.md",
+      "kind": "chapter",
+      "part": "第2部 围栏",
+      "title": "软围栏：AGENTS.md 到底该写什么",
+      "status": "planned"
+    },
+    {
+      "order": 6,
+      "file": "06-hard-fence-hooks.md",
+      "kind": "chapter",
+      "part": "第2部 围栏",
+      "title": "硬围栏：hooks 与拒绝",
+      "status": "planned"
+    },
+    {
+      "order": 7,
+      "file": "07-readonly-least-privilege.md",
+      "kind": "chapter",
+      "part": "第2部 围栏",
+      "title": "只读与最小权限：让「不能」替代「别」",
+      "status": "planned"
+    },
+    {
+      "order": 8,
+      "file": "08-cost-of-fences.md",
+      "kind": "chapter",
+      "part": "第2部 围栏",
+      "title": "围栏的代价：拦太死也会坏事",
+      "status": "planned"
+    },
+    {
+      "order": 9,
+      "file": "09-skill-on-demand.md",
+      "kind": "chapter",
+      "part": "第3部 技能",
+      "title": "一段按需加载的指令",
+      "status": "planned"
+    },
+    {
+      "order": 10,
+      "file": "10-freeze-a-success-into-skill.md",
+      "kind": "chapter",
+      "part": "第3部 技能",
+      "title": "把一次成功冻成技能",
+      "status": "planned"
+    },
+    {
+      "order": 11,
+      "file": "11-distill-from-logs.md",
+      "kind": "chapter",
+      "part": "第3部 技能",
+      "title": "蒸馏：从会话日志里长出规则",
+      "status": "planned"
+    },
+    {
+      "order": 12,
+      "file": "12-skill-quality-gate.md",
+      "kind": "chapter",
+      "part": "第3部 技能",
+      "title": "技能的质检：触发、误触发、失效",
+      "status": "planned"
+    },
+    {
+      "order": 13,
+      "file": "13-connect-mcp.md",
+      "kind": "chapter",
+      "part": "第4部 工具",
+      "title": "接一个：MCP 不改代码就扩能力",
+      "status": "planned"
+    },
+    {
+      "order": 14,
+      "file": "14-override-tool-description.md",
+      "kind": "chapter",
+      "part": "第4部 工具",
+      "title": "改一个：覆盖工具的描述与默认行为",
+      "status": "planned"
+    },
+    {
+      "order": 15,
+      "file": "15-build-your-own-tool.md",
+      "kind": "chapter",
+      "part": "第4部 工具",
+      "title": "造一个：给 harness 加自己的工具",
+      "status": "planned"
+    },
+    {
+      "order": 16,
+      "file": "16-ask-before-writing.md",
+      "kind": "chapter",
+      "part": "第5部 工作流",
+      "title": "先问再写：五道闸",
+      "status": "planned"
+    },
+    {
+      "order": 17,
+      "file": "17-spec-driven.md",
+      "kind": "chapter",
+      "part": "第5部 工作流",
+      "title": "规格驱动：从一句话到可执行的任务",
+      "status": "planned"
+    },
+    {
+      "order": 18,
+      "file": "18-acceptance-gate.md",
+      "kind": "chapter",
+      "part": "第5部 工作流",
+      "title": "验收门：声称完成前必须跑的那一遍",
+      "status": "planned"
+    },
+    {
+      "order": 19,
+      "file": "19-rewrite-superpowers-backwards.md",
+      "kind": "chapter",
+      "part": "第5部 工作流",
+      "title": "如果让你重写一遍",
+      "status": "planned"
+    },
+    {
+      "order": 20,
+      "file": "20-subagent-isolated-context.md",
+      "kind": "chapter",
+      "part": "第6部 编排",
+      "title": "子代理：隔离的上下文",
+      "status": "planned"
+    },
+    {
+      "order": 21,
+      "file": "21-readonly-grader-default-fail.md",
+      "kind": "chapter",
+      "part": "第6部 编排",
+      "title": "只读评分器：默认 FAIL",
+      "status": "planned"
+    },
+    {
+      "order": 22,
+      "file": "22-price-and-role-division.md",
+      "kind": "chapter",
+      "part": "第6部 编排",
+      "title": "按价格与角色分工",
+      "status": "planned"
+    },
+    {
+      "order": 23,
+      "file": "23-fanout-parallel-merge.md",
+      "kind": "chapter",
+      "part": "第6部 编排",
+      "title": "扇出、并行与合并顺序",
+      "status": "planned"
+    },
+    {
+      "order": 24,
+      "file": "24-what-is-a-bundle.md",
+      "kind": "chapter",
+      "part": "第7部 插件",
+      "title": "什么是 bundle：装的那一层，拆开长什么样",
+      "status": "planned"
+    },
+    {
+      "order": 25,
+      "file": "25-your-first-bundle.md",
+      "kind": "chapter",
+      "part": "第7部 插件",
+      "title": "做你自己的第一个 bundle",
+      "status": "planned"
+    },
+    {
+      "order": 26,
+      "file": "26-publish-version-broken-install.md",
+      "kind": "chapter",
+      "part": "第7部 插件",
+      "title": "发布、版本、别人装坏了怎么办",
+      "status": "planned"
+    },
+    {
+      "order": 101,
+      "file": "appendix-a-glossary.md",
+      "kind": "appendix",
+      "part": "附录",
+      "title": "术语表",
+      "status": "published"
+    },
+    {
+      "order": 102,
+      "file": "appendix-b-sources.md",
+      "kind": "appendix",
+      "part": "附录",
+      "title": "引用源清单",
+      "status": "planned"
+    },
+    {
+      "order": 103,
+      "file": "appendix-c-comparison.md",
+      "kind": "appendix",
+      "part": "附录",
+      "title": "蓝本对照表",
+      "status": "planned"
+    },
+    {
+      "order": 104,
+      "file": "appendix-d-mentor-8-weeks.md",
+      "kind": "appendix",
+      "part": "附录",
+      "title": "给导师的 8 周计划",
+      "status": "planned"
+    },
+    {
+      "order": 105,
+      "file": "appendix-e-checklists.md",
+      "kind": "appendix",
+      "part": "附录",
+      "title": "自查表总汇",
+      "status": "planned"
+    }
+  ]
+}
