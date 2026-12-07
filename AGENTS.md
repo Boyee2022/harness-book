@@ -1,0 +1,45 @@
+# AGENTS.md — 本项目的工作约定
+
+> 这份文件是本仓库的 agent 入口。它以后会变成书里第 5 篇的活例子，所以它自己得先守规矩。
+
+## 这是什么
+
+一本中文开源书：《从许愿到插件——一个人怎么带一支工程队》。
+讲新人怎么从"许愿式编程"走到"围栏、技能、工具、工作流、编排、插件"，以七个公开仓库为蓝本（含 DSH），DSH 同时是执行环境（非必需）。
+
+## 现在在哪一步
+
+- 设计：**已定稿 v4**（七部二十七篇）。见 `docs/superpowers/specs/2026-12-07-harness-workflow-book-design.md`。
+- 计划：**已写**。见 `docs/superpowers/plans/2026-12-07-harness-book-skeleton-and-pilot.md`（9 个任务）。
+- 骨架与检查器：**已完成**（Task 1–4、7、8）。五个脚本（`check-chapters`、`check-terms`、`check-evidence`、`check-links`、`gen-nav`）、34 个测试、站点配置、两套 CI 都在，`npm run check` 全绿。
+- 正文：**已发布序、第 1 篇、附录 A、附录 B**。第 2–26 篇与附录 C–E 仍是 `planned`；进度只看 `book/manifest.json`，不看记忆。
+- 发布：**未做**（Task 9）。本机没有 `gh` CLI 与 token，建远端要人贴一次凭据。
+
+## 必读顺序
+
+1. `docs/CONTEXT.md` — 为什么做这本书、放弃了什么、决定怎么来的。
+2. `docs/superpowers/specs/` 的设计文档 — 结构与约束的唯一权威。
+3. `docs/superpowers/plans/` 的实施计划 — 当前要执行的那份。
+
+## 硬规则
+
+- **Markdown 是唯一内容源。** 站点只是渲染层；断网 clone 后不装任何东西也要能读全。
+- **引证格式**：`<repo>@<7位commit> · <path>:<起>-<止>`；单条 ≤40 行；每条必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
+- **七个蓝本之外不引**：`obra/superpowers`、`anthropics/claude-code`、`github/spec-kit`、`bmad-code-org/BMAD-METHOD`、`agentsmd/agents.md`、`humanlayer/humanlayer`、`deepseek-ai/deepseek-harness`。
+- **不使用 `bettercallzaal/ZAOOS`**，任何形式都不引。
+- **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；每篇 2500–4000 字。
+- **每篇五个二级标题**，顺序固定：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`。
+- **DSH 不是必需品**：动手轨需要它的地方，必须另给一条"无 harness 替代轨"。
+- **不承诺提效倍数**；可以批评蓝本，但只写可复现的现象。
+
+## 工作方式
+
+- 检查器脚本一律用 `node --test` + fixture 驱动，不引入测试框架；除 VitePress 外不加依赖。
+- 目录与侧边栏只能由 `scripts/gen-nav.mjs` 从 `book/manifest.json` 生成，禁止手改生成块；CI 用 `node scripts/gen-nav.mjs --check` 守住。
+- 提交前缀：`chore:` 骨架与配置、`feat:` 检查器、`ci:` 流水线、`docs:` 正文。
+- **改设计要先改 spec，再改计划**。不按记忆写章节。
+
+## 两个已知坑
+
+- 本地目录叫 `harness_book`（下划线），GitHub 仓库名计划叫 `harness-book`（连字符）。VitePress 的 `base` 跟仓库名走，不跟目录名走。
+- 本机没有 `gh` CLI 与 token。首次创建远端仓库需要人贴一次凭据，或手动在网页建仓。
