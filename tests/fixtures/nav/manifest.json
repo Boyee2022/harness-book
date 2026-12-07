@@ -1,0 +1,8 @@
+{
+  "entries": [
+    { "order": 1, "file": "01-a.md", "kind": "chapter", "part": "第1部 许愿", "title": "许愿的三分钟", "status": "published" },
+    { "order": 2, "file": "02-b.md", "kind": "chapter", "part": "第1部 许愿", "title": "上下文是一笔预算", "status": "planned" },
+    { "order": 101, "file": "appendix-a.md", "kind": "appendix", "part": "附录", "title": "术语表", "status": "published" },
+    { "file": "orphan.md", "kind": "chapter", "part": "第1部 许愿", "title": "没有 order 的条目", "status": "planned" }
+  ]
+}
