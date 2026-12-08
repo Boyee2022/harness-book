@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做你自己的第一个包（bundle） · 从许愿到插件</title>
+<meta name="description" content="每周重打的那六行交代，可以装成一层配置。这一篇讲怎么把它做成你的第一个包：一条声明、一份清单、一份技能，三样就够。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 7 部 · 插件 · 第 25 篇</div>
+<h1>做你自己的第一个包（bundle）</h1>
+<p class="sub">每周重打的那六行交代，可以装成一层配置。这一篇讲怎么把它做成你的第一个包：一条声明、一份清单、一份技能，三样就够。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：一个能装上的最小包、一份可复制的目录结构，和一条没有 harness 也能照做的替代做法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>周一早上九点，zoey 在群里说，这周的行业跟踪表还没更新。</p>
+<p>我开一个新会话，开始打那段打过十几遍的话。表在 data/ 下，列名照 templates/header.csv，本周指上周五收盘，日本和印度那两列先别动，输出写到 out/，跑完检查再交。</p>
+<p>六行。每周六行。</p>
+<p>有一个周一，我漏了第四行。</p>
+<p>周四评审，dk 指着日本那行问，这个数和上月差这么多，对吗。三个国家的财年折算，全按自然年算了。</p>
+<p>那天下午我在补数。补的时候想明白一件事：我不是不会写那六行，我是每周都在从零重写它。</p>
+<div class="timeline"><div class="step"><div class="n">第一周</div><div>六行交代，一次过<div class="pin">钉死了：这一次的口径</div></div></div><div class="step"><div class="n">第五周</div><div>六行里顺手改了两行，没改回来<div class="pin">钉死了：哪一版才算数</div></div></div><div class="step"><div class="n">第九周</div><div>漏了财年那行，三个国家算错，周四才发现<div class="pin">钉死了：交代不能靠记性</div></div></div></div>
+<p>发生第三次之后，我把那六行存进了笔记。没用。下周一开新会话，它还是不知道我的笔记在哪。</p>
+<p>第 24 篇拆开看过一个包里有什么。这一篇反过来：先挑一段你每周都在重说的话，把它装成你自己的第一个包。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">重打六行，看起来只花两分钟。真正贵的是另外三件事。</p>
+<div class="grid three"><div class="card"><h3>新会话不继承</h3>
+<p>｜你的笔记在另一个窗口。它从零开始，你也从零开始。</p></div><div class="card"><h3>每一版都会漂</h3>
+<p>｜六行里总有一行被顺手改写。改对改错，都没留下记录。</p></div><div class="card"><h3>只交代了步骤</h3>
+<p>｜没说这项活带哪些工具、用什么角色。每次都得你再选一遍。</p></div></div>
+<p>三条漏在同一处：那六行只活在一次会话里。</p>
+<div class="compare"><div class="side"><h4>每周一段话</h4>写在聊天框里。下一个会话看不到，换一个人也看不到。
+改没改，只有你记得。想回滚，没有旧版本。</div><div class="divider"></div><div class="side"><h4>一层配置</h4>写在仓库里。开一次带一次，谁用都一样。
+三样东西都能 diff。改坏了，退回去就是。</div></div>
+<div class="pull">你要的不是一段更长的提示词，是一个装一次就带着走的东西。</div>
+<p>这一层，书里叫包（bundle）。第一个包该多大？我的答案是：只装你上周真打过的那段话，一行不多。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig25-1-title">
+  <title id="fig25-1-title">一个最小包的三样东西</title>
+  <defs>
+    <marker id="fig25-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B9B3A6"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #FAF9F5; }
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .card { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .layer { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.6; }
+    .base { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 5 4; }
+    .session { fill: #F3F0E8; stroke: #E8E6DC; stroke-width: 1; }
+    .link { stroke: #B9B3A6; stroke-width: 1.2; fill: none; marker-end: url(#fig25-1-arrow); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="880" height="560"/>
+
+  <text class="label" x="40" y="28">三样东西，装成一层</text>
+  <text class="note" x="840" y="28" text-anchor="end">第一个包的全部内容</text>
+
+  <rect class="card" x="40" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="58" y="82">声明</text>
+  <text class="body" x="58" y="108">package.json</text>
+  <text class="said" x="58" y="132">一句 dsh.bundle.patch</text>
+  <text class="said" x="58" y="152">告诉启动器去哪找清单</text>
+
+  <rect class="card" x="315" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="333" y="82">清单</text>
+  <text class="body" x="333" y="108">cordis.patch.yml</text>
+  <text class="said" x="333" y="132">一条 insert，一条预设</text>
+  <text class="said" x="333" y="152">这项活带哪些工具</text>
+
+  <rect class="card" x="590" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="608" y="82">技能</text>
+  <text class="body" x="608" y="108">SKILL.md</text>
+  <text class="said" x="608" y="132">什么时候用</text>
+  <text class="said" x="608" y="152">怎么做，别做什么</text>
+
+  <line class="link" x1="165" y1="164" x2="165" y2="202"/>
+  <line class="link" x1="440" y1="164" x2="440" y2="202"/>
+  <line class="link" x1="715" y1="164" x2="715" y2="202"/>
+
+  <text class="label" x="40" y="196">装进 profile weekly</text>
+
+  <rect class="layer" x="40" y="206" width="800" height="56" rx="6"/>
+  <text class="body" x="60" y="230">你的包：一层 patch</text>
+  <text class="said" x="60" y="250">按 id 覆盖在 base 之上</text>
+
+  <rect class="base" x="40" y="278" width="800" height="56" rx="6"/>
+  <text class="body" x="60" y="302">dsh-base：共享底座</text>
+  <text class="said" x="60" y="322">模型、工具、会话、权限默认值都已经在里面</text>
+
+  <line class="link" x1="440" y1="338" x2="440" y2="370"/>
+  <text class="said" x="452" y="360">启动时组合</text>
+
+  <rect class="session" x="240" y="374" width="400" height="96" rx="6"/>
+  <text class="label" x="258" y="398">新会话</text>
+  <text class="body" x="258" y="426">按 weekly 做这周的跟踪表</text>
+  <text class="said" x="258" y="450">那六行不用再打</text>
+
+  <text class="note" x="440" y="516" text-anchor="middle">第一版只有三样。base 已经有的，一样都不重装。</text>
+</svg><figcaption>图25-1 一个最小包的三样东西</figcaption></figure>
+<p>上面三张卡是这个包的全部内容。中间那层是你的包，压在 base 上。下面那个会话，是装完之后的用法：一句话，不用再打六行。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本是 DSH。它把这件事做得很直白：包不是程序，是一层配置。</p>
+<h3>你的包得先有个地方装。</h3>
+<p>profile 就是一个目录，位置在 <code>$DSH_HOME/profiles/&lt;name&gt;</code>，里面是包，加一份你自己的 <code>cordis.patch.yml</code>。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<p>第 24 篇数过清单里的三类行。这一篇只问一句：你的第一份清单，最少写几行。</p>
+<h3>最小 profile 长什么样。</h3>
+<p>base 的说明书给了一份，<code>package.json</code> 里只有一个 <code>bundles</code> 列表。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;weekly-profile&quot;,
+  &quot;private&quot;: true,
+  &quot;dsh&quot;: {
+    &quot;profile&quot;: {
+      &quot;bundles&quot;: [&quot;@deepseek-ai/dsh-base&quot;, &quot;weekly-bundle&quot;]
+    }
+  }
+}</code></pre>
+<p>第二项是我加的。base 放在第一位，你的包跟在后面。这个文件里没有别的配置。</p>
+<h3>这里有一句要划掉半页纸的提醒。</h3>
+<p>base 已经把模型连接、完整工具集、会话历史、权限默认值都装好了。它的说明书明说，这个包不是给你 import 的库。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>所以第一个包最该省掉的，是把 base 已有的东西再装一遍。</p>
+<div class="banner"><div class="en">A bundle is a layer, not an app.</div><div class="zh">包是一层配置，不是一个应用。</div></div>
+<h3>有一类重复会直接让 profile 起不来。</h3>
+<p>base 用沙箱化的文件系统提供方做唯一的写入路径。你在它上面再挂一个普通文件系统提供方，两边注册同一个服务，加载就失败。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<p>这不是配置写错，是两套东西抢同一个位置。</p>
+<h3>改默认值的位置在 patch，不在包里重装。</h3>
+<p>你自己的 <code>cordis.patch.yml</code> 应用在所有包层之后，优先级更高。它替换目标条目的整个配置，不是合并进去。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>同一个地方还有一个坑：空文件或只有注释的 patch 会让启动失败。想禁用这一层，写 <code>[]</code>。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<h3>技能（skill）是什么形状。</h3>
+<p>一个目录加一份 <code>SKILL.md</code>，或者一个平的 <code>&lt;name&gt;.md</code>。头部必填两行：<code>name</code> 与 <code>description</code>。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>它放在哪，决定它跟谁走。项目根下的 <code>.dsh/skills</code> 排在最前，用户目录下的 <code>~/.dsh/skills</code> 排在后面。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>所以技能可以跟仓库走。你改数据的那天顺手改技能，不用重新装包。</p>
+<blockquote class="bigquote">Loading it grants no permission to change files or the profile.<span class="who">dsh-doc · SKILL.md</span></blockquote>
+<p>这句来自 DSH 自带的一个真实技能。它的头部只有 <code>name</code> 和 <code>description</code> 两行，正文按需加载。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<h3>装一个技能，不等于给它权限。</h3>
+<p>这句话我建议你抄进自己包的说明里。</p>
+<h3>预设（preset）不是另一个包，是包里的一组行。</h3>
+<p>第 24 篇数过它的结构。这里补一句你能用上的：预设里可以挂 <code>skill-filesystem</code>，让这项活看见你的技能。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<h3>装法只有一条命令。</h3>
+<p>树外的包，用 <code>dsh plugin --profile &lt;name&gt; add &lt;package&gt;</code> 装进 profile。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<p>装完，再开一个会话：<code>dsh --profile weekly &quot;按 weekly 做这周的跟踪表&quot;</code>。</p>
+<h2 id="p3">落到你的仓库</h2>
+<h3>一、先挑那句话。</h3>
+<p>判据很硬：过去四周你说过三次以上，每次只改文件名和日期。</p>
+<p class="lead">只留最常做的那一段。一次交代里有三件事，就先装最常做的那件。</p>
+<div class="pull">二、三样东西，分别放在该放的位置。</div>
+<div class="chain"><span class="node">那段话</span><span class="arrow">→</span><span class="node">技能：怎么做</span><span class="arrow">→</span><span class="node">清单：带什么工具</span><span class="arrow">→</span><span class="node">声明：清单在哪</span><span class="arrow">→</span><span class="node">profile</span></div>
+<p>技能放项目里，声明和清单放包里。第一版故意不把技能塞进包，原因在下面。</p>
+<details class="reveal"><summary>技能要不要跟包一起发</summary><div class="reveal-body"><p>要发给别人时，把 <code>skills/</code> 放进包，在预设的 <code>skill-filesystem</code> 行用 <code>customSkillDirs</code> 指向它。</p>
+<p>这个字段按 <code>path.resolve</code> 解析，写相对路径会跟着你从哪个目录启动走。所以多人共用时写绝对路径，或者干脆让技能留在项目里。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<p>第一版先不折腾。技能跟数据在同一个仓库里，改起来更快。</p></div></details>
+<h3>三、写技能。</h3>
+<p>一份 <code>SKILL.md</code>，两行头部，正文三段。放在项目的 <code>.dsh/skills/weekly/SKILL.md</code>。</p>
+<pre><code class="language-markdown">---
+name: weekly
+description: Use when refreshing the weekly industry tracking table from data/ into out/.
+---
+
+# 周跟踪表
+
+## 什么时候用
+zoey 说这周的跟踪表要更新时。
+
+## 步骤
+1. 读 data/ 下本周的文件，列名照 templates/header.csv
+2. 本周指上周五收盘
+3. 日本、印度两列的财年折算先留空，等人确认
+4. 输出到 out/，文件名 weekly-YYYY-MM-DD.csv
+5. 跑 node scripts/check-tables.mjs，零错误才算完
+
+## 不要做
+不要改 data/ 里的原文件。不要自己猜财年。</code></pre>
+<pre><code class="language-`description` 写「什么时候用」，不写「这是什么」。它决定这个技能会不会在对的时候被想起来。">
+正文里的「不要做」比「步骤」更值钱。步骤漏了，它会问你；边界漏了，它会替你做主。
+
+**四、写清单。** 一个 patch 文件，一条 insert，里面装一条预设。工具只列这项活要用的。
+</code></pre>
+<ul><li>insert:</li><li>id: preset-weekly</li></ul>
+<p>      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: weekly
+        name: 周跟踪表
+        plugins:</p>
+<ul><li>id: persona</li></ul>
+<p>            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 你在维护投研部的周度行业跟踪表。</p>
+<ul><li>id: skill-filesystem</li></ul>
+<p>            name: '@deepseek-ai/dsh-skill-filesystem'</p>
+<ul><li>id: tool-skill</li></ul>
+<p>            name: '@deepseek-ai/dsh-tool-skill'</p>
+<ul><li>id: tool-fs</li></ul>
+<p>            name: '@deepseek-ai/dsh-tool-fs'</p>
+<ul><li>id: tool-bash</li></ul>
+<p>            name: '@deepseek-ai/dsh-tool-bash'
+```</p>
+<p>五项：一句角色、一个技能来源、三个工具。这就是一项活的全部装备。</p>
+<p>不要从 base 的清单里往下抄。抄得越多，你越说不清哪一行在起作用。</p>
+<h3>五、写声明。</h3>
+<p>一个 <code>package.json</code>，一句话：清单在哪。</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;weekly-bundle&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;dsh&quot;: {
+    &quot;bundle&quot;: {
+      &quot;patch&quot;: &quot;./cordis.patch.yml&quot;
+    }
+  }
+}</code></pre>
+<p>目录长这样。</p>
+<div class="grid three"><div class="card"><h3>声明</h3>
+<p>｜<code>package.json</code>，一句 <code>dsh.bundle.patch</code>，指向清单。</p></div><div class="card"><h3>清单</h3>
+<p>｜<code>cordis.patch.yml</code>，一条 insert，里面一条预设。</p></div><div class="card"><h3>技能</h3>
+<p>｜<code>skills/weekly/SKILL.md</code>，要跟包一起发出去时才放进来。</p></div></div>
+<div class="note"><p>先验证，再打包。只想看这段预设值不值得留下，先把它贴进 profile 自己的 <code>cordis.patch.yml</code>，跑一周。值得，再抽成包。省掉的是半小时打包，不是判断。</p></div>
+<h3>六、装和验。</h3>
+<p>先把包放在一个固定的绝对路径上。</p>
+<pre><code class="language-bash">dsh plugin --profile weekly add /Users/you/work/weekly-bundle
+dsh --profile weekly &quot;按 weekly 做这周的跟踪表&quot;</code></pre>
+<p>验证只看三件事：它有没有主动读技能；它有没有问你没写进技能的事；它有没有碰财年那两列。</p>
+<p>三件事都对，这个包就成立了。</p>
+<div class="quote"><b>反例</b>：我第一次做的包，把整个 <code>.agents/skills</code> 拷了进去，又照 base 的样子挂了一个普通文件系统提供方，想着多一层更稳。启动直接失败。删到只剩一条预设和一份技能，才起来。包该装的是差异，不是全部。你把整个仓库塞进去，等于把「哪一行在起作用」这个问题也塞进去了。</div>
+<div class="numbers"><div class="number"><div class="number-v">三样东西</div><div class="number-l">3</div><div class="number-d">声明、清单、技能各一份</div></div><div class="number"><div class="number-v">预设里的行</div><div class="number-l">5</div><div class="number-d">一句角色、一个技能来源、三个工具</div></div><div class="number"><div class="number-v">运行时代码</div><div class="number-l">0</div><div class="number-d">第一版一行都不用写</div></div></div>
+<h3>没有 harness 时的替代做法。</h3>
+<p>你手上只有普通仓库，没有 DSH，也能做出等价的一层。</p>
+<ol class="steps"><li class="step"><span class="step-t">建一个目录</span><span class="step-d">叫 weekly，放在你常做这项活的项目里</span></li><li class="step"><span class="step-t">写 instructions.md</span><span class="step-d">就是上面那份 SKILL.md 的正文，去掉头部两行</span></li><li class="step"><span class="step-t">写 preset.md</span><span class="step-d">三行：它是谁、它带哪些工具、它不许做什么</span></li><li class="step"><span class="step-t">写 install.md</span><span class="step-d">拷到哪、在哪个项目里用、第一句说什么</span></li><li class="step"><span class="step-t">用一个新会话试</span><span class="step-d">第一句只说「读 weekly/instructions.md，然后按它做」</span></li><li class="step"><span class="step-t">改一轮</span><span class="step-d">把它问你的问题补进 instructions，把多做的事补进 preset 的禁令</span></li></ol>
+<p>这套东西不会自动加载，靠你第一句话把它叫起来。它挡不住模型不读文件，但它把那六行变成了一个有版本、能改、能交给别人的东西。</p>
+<p>判断它成不成立，有个笨办法：把 install.md 给一个没做过这活的人，看他能不能照做装上。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 25-1 ★★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出是一个能装上的包，和三个数。</p><ol class="steps"><li class="step"><span class="step-t">翻聊天记录</span><span class="step-d">找你重复最多的一段交代，复制原文</span></li><li class="step"><span class="step-t">数它有几件事</span><span class="step-d">超过三件就切一刀，只留最常做的那段</span></li><li class="step"><span class="step-t">写技能</span><span class="step-d">一份 SKILL.md，两行头部，三段正文，边界单独一段</span></li><li class="step"><span class="step-t">写清单</span><span class="step-d">一条 insert，里面一条预设，工具只列这项活要用的</span></li><li class="step"><span class="step-t">写声明</span><span class="step-d">一个 package.json，一句指向清单的话</span></li><li class="step"><span class="step-t">装上</span><span class="step-d">用绝对路径装进一个新 profile</span></li><li class="step"><span class="step-t">开新会话</span><span class="step-d">只给一句「按 weekly 做」，看它怎么办</span></li></ol>
+<p>收尾那一步要数三个数。它们比「感觉好用」可靠。</p>
+<div class="numbers"><div class="number"><div class="number-v">你事后还得口头补的句子数</div><div class="number-l">补了几句话</div><div class="number-d">目标是零</div></div><div class="number"><div class="number-v">你没要求它做的动作</div><div class="number-l">多做了几件事</div><div class="number-d">每一件都要写进「不要做」</div></div><div class="number"><div class="number-v">它动过但不该动的列</div><div class="number-l">碰错了几列</div><div class="number-d">有一列就算没装上</div></div></div>
+<p>第一个数不为零，说明技能里少写了一段。第二个数不为零，说明边界太软。第三个数不为零，先把工具收窄，再谈别的。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">要让一个包生效，得改 DSH 的源码。</span><span class="why">错。包装进 profile 就行，DSH 的源码一行不动。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">一个包声明 patch 时，只能写一个文件。</span><span class="why">错。<code>dsh.bundle.patch</code> 可以是一个文件，也可以是有序的一串；web 应用包的清单就是五个文件。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">profile 自己的 <code>cordis.patch.yml</code> 应用在所有包层之后，优先级更高。</span><span class="why">对。你自己的 patch 层排在所有包层之后，所以改默认值该写在这里。它替换目标条目的整个配置，不合并。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">技能的头部必填 <code>name</code> 与 <code>description</code>，正文按需加载。</span><span class="why">对。<code>name</code> 与 <code>description</code> 必填，正文在加载时才进上下文。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">base 已经装了文件系统，你的包再挂一个同样的提供方，只是重复一点，不影响启动。</span><span class="why">错。两个提供方注册同一个文件系统服务，profile 直接加载失败，不是稍微重复。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">预设不能放进包里，必须单独成一个包。</span><span class="why">错。一个包里可以有几条预设声明，各占一个 patch 文件，按清单顺序应用。</span></button></div>
+<p>答案是（a）、（b）、（e）、（f）错，（c）、（d）对。</p>
+<p>（a）错。包装进 profile 就行，DSH 的源码一行不动。</p>
+<p>（b）错。<code>dsh.bundle.patch</code> 可以是一个文件，也可以是有序的一串。web 应用包就是五个。</p>
+<p>（c）对。你自己的 patch 层排在所有包层之后，这也是改默认值该去的地方。</p>
+<p>（d）对。两个字段必填，正文在加载时才进上下文。</p>
+<p>（e）错。两个提供方注册同一个服务，profile 直接加载失败。</p>
+<p>（f）错。一个包里可以有几条预设声明，各占一个 patch 文件。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能指出那段我重复过三次以上的交代，原文还在</span></label><label><input type="checkbox"><span>我的技能有 name 和 description，description 写的是什么时候用</span></label><label><input type="checkbox"><span>我的技能里有一段「不要做」，不是只写了步骤</span></label><label><input type="checkbox"><span>我的预设只列了这项活要用的工具，没有从 base 往下抄</span></label><label><input type="checkbox"><span>三样东西都在：声明、清单、技能，各自放在哪我能说清</span></label><label><input type="checkbox"><span>我没有在包里重装 base 已经提供的服务</span></label><label><input type="checkbox"><span>我开过新会话，只给一句话，数过那三个数</span></label><label><input type="checkbox"><span>我知道这个包该放在哪，别人拿走时怎么装</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你每周重打的那段话，有几件事？如果只能先装一件，你装哪件。</div><div class="q-item"><span class="stars">★★</span>你的技能里，「不要做」那一段现在能写几条？写不出来，说明哪件事你还没想清楚。</div><div class="q-item"><span class="stars">★★★</span>一个月后你换了一批数据源，这个包要怎么改？改技能、改预设、还是改声明，各自的代价是什么。</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:52-52</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:30-46</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:12-12</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:76-76</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:65-65</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/README.zh.md:36-36</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/README.zh.md:50-53</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/preset/agent-preset/skills/dsh-doc/SKILL.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/skills/dsh-doc/SKILL.md:1-4</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/web-app/presets/standard.patch.yml" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/web-app/presets/standard.patch.yml:37-41</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/src/index.ts:182-182</a> <a class="fnback" href="#fnref-11">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 7 部 · 插件 · 第 25 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="24-what-is-a-bundle.html">上一篇：什么是包（bundle）：装的那一层，拆开长什么样</a>
+<a href="26-publish-version-broken-install.html">下一篇：发布、版本、别人装坏了怎么办</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"25-your-first-bundle","quiz":{"a":{"ok":false,"why":"错。包装进 profile 就行，DSH 的源码一行不动。"},"b":{"ok":false,"why":"错。`dsh.bundle.patch` 可以是一个文件，也可以是有序的一串；web 应用包的清单就是五个文件。"},"c":{"ok":true,"why":"对。你自己的 patch 层排在所有包层之后，所以改默认值该写在这里。它替换目标条目的整个配置，不合并。"},"d":{"ok":true,"why":"对。`name` 与 `description` 必填，正文在加载时才进上下文。"},"e":{"ok":false,"why":"错。两个提供方注册同一个文件系统服务，profile 直接加载失败，不是稍微重复。"},"f":{"ok":false,"why":"错。一个包里可以有几条预设声明，各占一个 patch 文件，按清单顺序应用。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

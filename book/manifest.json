@@ -192,23 +192,23 @@
       "kind": "chapter",
       "part": "第6部 编排",
       "title": "扇出、并行与合并顺序",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 24,
       "file": "24-what-is-a-bundle.md",
       "kind": "chapter",
       "part": "第7部 插件",
-      "title": "什么是 bundle：装的那一层，拆开长什么样",
-      "status": "planned"
+      "title": "什么是包（bundle）：装的那一层，拆开长什么样",
+      "status": "published"
     },
     {
       "order": 25,
       "file": "25-your-first-bundle.md",
       "kind": "chapter",
       "part": "第7部 插件",
-      "title": "做你自己的第一个 bundle",
-      "status": "planned"
+      "title": "做你自己的第一个包（bundle）",
+      "status": "published"
     },
     {
       "order": 26,
@@ -216,7 +216,7 @@
       "kind": "chapter",
       "part": "第7部 插件",
       "title": "发布、版本、别人装坏了怎么办",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 101,

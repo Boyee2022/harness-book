@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自查表总汇 · 从许愿到插件</title>
+<meta name="description" content="自查表总汇">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">许愿的三分钟</a>
+<a href="#p2">上下文是一笔预算</a>
+<a href="#p3">把「做好」说成一句能判断的话</a>
+<a href="#p4">你每天在用的那个东西是什么</a>
+</span>
+<a class="cta" href="#p26">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">附录 E</div>
+<h1>自查表总汇</h1>
+<div class="pills">
+<a class="pill" href="#p1">许愿的三分钟</a>
+<a class="pill" href="#p2">上下文是一笔预算</a>
+<a class="pill" href="#p3">把「做好」说成一句能判断的话</a>
+</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">许愿的三分钟</a>
+<a href="#p2">上下文是一笔预算</a>
+<a href="#p3">把「做好」说成一句能判断的话</a>
+<a href="#p4">你每天在用的那个东西是什么</a>
+<a href="#p5">软围栏：AGENTS.md 到底该写什么</a>
+<a href="#p6">硬围栏：hooks 与拒绝</a>
+<a href="#p7">只读与最小权限：让「不能」替代「别」</a>
+<a href="#p8">围栏的代价：拦太死也会坏事</a>
+<a href="#p9">一段按需加载的指令</a>
+<a href="#p10">把一次成功冻成技能</a>
+<a href="#p11">蒸馏：从会话日志里长出规则</a>
+<a href="#p12">技能的质检：触发、误触发、失效</a>
+<a href="#p13">接一个：MCP 不改代码就扩能力</a>
+<a href="#p14">改一个：覆盖工具的描述与默认行为</a>
+<a href="#p15">造一个：给 harness 加自己的工具</a>
+<a href="#p16">先问再写：五道闸</a>
+<a href="#p17">规格驱动：从一句话到可执行的任务</a>
+<a href="#p18">验收门：声称完成前必须跑的那一遍</a>
+<a href="#p19">如果让你重写一遍</a>
+<a href="#p20">子代理：隔离的上下文</a>
+<a href="#p21">只读评分器：默认 FAIL</a>
+<a href="#p22">按价格与角色分工</a>
+<a href="#p23">扇出、并行与合并顺序</a>
+<a href="#p24">什么是包（bundle）：装的那一层，拆开长什么样</a>
+<a href="#p25">做你自己的第一个包（bundle）</a>
+<a href="#p26">发布、版本、别人装坏了怎么办</a>
+</nav>
+<main class="wrap">
+<p>这张表由脚本从各章的自检清单小节汇总而成，不要手改。各章的清单才是源，这里是合订本。</p>
+<h2 id="p1">许愿的三分钟</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「许愿」和「提要求」的差别</span></label><label><input type="checkbox"><span>我知道自己上一次返工，欠的是对象、上下文还是尺子</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我的下一次请求里有一句能判真假的完成标准</span></label><label><input type="checkbox"><span>我试过让它先问五个问题再动手</span></label><label><input type="checkbox"><span>我知道第 1 部修不了「说清了它也不照做」这件事</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
+<h2 id="p2">上下文是一笔预算</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「上下文是预算不是硬盘」在我自己身上具体是什么后果</span></label><label><input type="checkbox"><span>我下一次请求只带三行必要上下文，不带整段历史</span></label><label><input type="checkbox"><span>我有一个地方专门存事实，上下文里只放地址</span></label><label><input type="checkbox"><span>我知道会话该在什么时候收线，信号是什么</span></label><label><input type="checkbox"><span>我在 AGENTS.md 里写了「不知道就问」</span></label><label><input type="checkbox"><span>我分得清哪一段是能被验证的事实，哪一段是过程与闲聊</span></label><label><input type="checkbox"><span>我知道我上一次贴进上下文的东西里，有多少是过程</span></label></div>
+<h2 id="p3">把「做好」说成一句能判断的话</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「做好」和「能判断」差在哪</span></label><label><input type="checkbox"><span>我最近一次返工，欠的是尺子还是别的</span></label><label><input type="checkbox"><span>我手上有一个要求，能改写成带对象、条件、阈值、证据的一句话</span></label><label><input type="checkbox"><span>我的尺子里没有「专业」「干净」「优化」「快一点」这类词</span></label><label><input type="checkbox"><span>我知道写不出尺子的时候该去问谁</span></label><label><input type="checkbox"><span>我能说出一条别人跑得出来的检查</span></label><label><input type="checkbox"><span>我知道尺子写在动手之前和写在验收之后，代价不一样</span></label></div>
+<h2 id="p4">你每天在用的那个东西是什么</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出 harness、插件、包、预设各自替我省掉了哪一步</span></label><label><input type="checkbox"><span>我知道自己装的东西，一件一件属于哪一层</span></label><label><input type="checkbox"><span>我知道 MCP 是接口不是层，它给我省掉了哪一步</span></label><label><input type="checkbox"><span>我能说出「工具不见了」和「工具行为不对」分别先查哪一层</span></label><label><input type="checkbox"><span>我能解释配置为什么是整条覆盖，不是合并</span></label><label><input type="checkbox"><span>我能说出 profile 和预设的区别：一个是叠完的成品，一个是从成品里挑的一套</span></label></div>
+<h2 id="p5">软围栏：AGENTS.md 到底该写什么</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出 AGENTS.md 是什么（一个被读进上下文的 Markdown 文件），也能说出它不是什么（一个会拒绝的拦截器）</span></label><label><input type="checkbox"><span>我知道软围栏的三个失效面：被忽略、被绕过、被遗忘</span></label><label><input type="checkbox"><span>我仓库里每条规则都含一个具体路径或一条具体命令</span></label><label><input type="checkbox"><span>我已经删掉或改写了至少一条「请认真测试」式的空话</span></label><label><input type="checkbox"><span>我知道规则会过时，也知道谁负责在结构变了之后改它</span></label><label><input type="checkbox"><span>我的 AGENTS.md 在三十行以内</span></label><label><input type="checkbox"><span>我知道再往下一层要靠机制，第 6 篇开始讲</span></label></div>
+<h2 id="p6">硬围栏：hooks 与拒绝</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出软围栏和硬围栏的差别：能不能拒绝，还是只能被理解</span></label><label><input type="checkbox"><span>我知道退出码 0、1、2 分别是什么意思</span></label><label><input type="checkbox"><span>我的仓库里至少有一条约束会在动作发生前被拒绝</span></label><label><input type="checkbox"><span>我知道钩子挡不住的三件事</span></label><label><input type="checkbox"><span>我知道硬围栏比软围栏多花的那点时间花在哪</span></label><label><input type="checkbox"><span>我知道下一层（第 7 篇）把「不能」做得更细</span></label></div>
+<h2 id="p7">只读与最小权限：让「不能」替代「别」</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「别」和「不能」的区别：一个是请求，一个是机制</span></label><label><input type="checkbox"><span>我知道「只读」至少要分成读、写、动作三件事分别配</span></label><label><input type="checkbox"><span>我给过的最大范围是工作目录还是整个家目录</span></label><label><input type="checkbox"><span>我的凭据路径既拒读也拒写</span></label><label><input type="checkbox"><span>我知道沙箱只管 Bash 工具，Read 和 Write 它管不到</span></label><label><input type="checkbox"><span>我知道命令规则只匹配字面形式</span></label><label><input type="checkbox"><span>我能说出三种粒度，并说出我为什么选了这一档</span></label><label><input type="checkbox"><span>我知道 denyWrite 要配一条 Edit 规则才不留口子</span></label></div>
+<h2 id="p8">围栏的代价：拦太死也会坏事</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出围栏的两种误伤：挡住正当的活，和挡住字面却放过真风险</span></label><label><input type="checkbox"><span>我仓库里每条会拒绝人的规则，都写过一句退路</span></label><label><input type="checkbox"><span>我分得清一条禁令是「挡越权」还是「管表达」</span></label><label><input type="checkbox"><span>我知道自己的围栏有几档，我今天在哪一档</span></label><label><input type="checkbox"><span>我有一张围栏账本，第三列记着我被挡过几次</span></label><label><input type="checkbox"><span>我至少改过一条按命令词写的规则，改成按目录或按数据</span></label><label><input type="checkbox"><span>我能说出绕过我自己的那条规则是两步还是三步</span></label></div>
+<h2 id="p9">一段按需加载的指令</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出技能的三段：什么时候加载、加载之后怎么做、什么时候别用</span></label><label><input type="checkbox"><span>我知道技能和 AGENTS.md 的分工：前者按需加载，后者常驻</span></label><label><input type="checkbox"><span>我手头有一件讲过三次以上、漏一步就出问题的流程</span></label><label><input type="checkbox"><span>我那条技能的触发只写症状，不写步骤</span></label><label><input type="checkbox"><span>我那条技能有「什么时候别用」这一段</span></label><label><input type="checkbox"><span>我知道技能文件放在磁盘上还不够，得有东西在每个会话开始时告诉模型去查</span></label><label><input type="checkbox"><span>我能说出描述里写流程会造成什么后果</span></label></div>
+<h2 id="p10">把一次成功冻成技能</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出为什么「照上次那样做」它听不懂</span></label><label><input type="checkbox"><span>我知道一条技能该从一次失败还是一次做对里冻</span></label><label><input type="checkbox"><span>我手头有一段真实发生过的对话可以反推</span></label><label><input type="checkbox"><span>我那条技能里没有这次专有的日期、文件名和数字</span></label><label><input type="checkbox"><span>我先写了正文，再回头写触发</span></label><label><input type="checkbox"><span>我能说出复盘要捞的三样东西：反复交代的、当场做的决定、纠正的那句</span></label><label><input type="checkbox"><span>我知道把聊天记录整段贴成技能为什么必然失败</span></label></div>
+<h2 id="p11">蒸馏：从会话日志里长出规则</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我知道日志能证明什么、证明不了什么</span></label><label><input type="checkbox"><span>我能分清线索和候选规则：只在一个会话里出现过的重复，只是线索</span></label><label><input type="checkbox"><span>我知道一条候选规则要带三样东西：规则、场景、证据</span></label><label><input type="checkbox"><span>我给重复做过归因，而不是把「读了三次」直接当成三次返工</span></label><label><input type="checkbox"><span>我知道「日志里没有」不等于「没发生」</span></label><label><input type="checkbox"><span>我手头有一条候选规则，它能被检查</span></label><label><input type="checkbox"><span>我会先验证再落进仓库，不把候选直接当规矩</span></label><label><input type="checkbox"><span>我知道第 12 篇会讲给规则上质检：触发、误触发、失效</span></label></div>
+<h2 id="p12">技能的质检：触发、误触发、失效</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出技能质检的三道关：触发、误触发、结果</span></label><label><input type="checkbox"><span>我手头每条在用的技能，都有一条「该触发时触发」的用例</span></label><label><input type="checkbox"><span>我手头每条在用的技能，都有一条「不该触发时触发」的近邻用例</span></label><label><input type="checkbox"><span>我知道蓝本仓库里那套脚本测的是布局、体量和命名，测行为的那套在另一个仓库</span></label><label><input type="checkbox"><span>我知道判断「做对没有」要落在产出上，不是落在它自己的说法上</span></label><label><input type="checkbox"><span>我有一条能当场核对的产出判据，不是一句「它做对了」</span></label><label><input type="checkbox"><span>我知道一条技能要删之前，得先有用例证明它没被触发过</span></label><label><input type="checkbox"><span>我知道三条检查里没有一条需要 DSH</span></label></div>
+<h2 id="p13">接一个：MCP 不改代码就扩能力</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出 MCP 是什么、不是什么</span></label><label><input type="checkbox"><span>我知道自己接进来的那台服务器归谁维护</span></label><label><input type="checkbox"><span>我为它写了「挂了怎么办」那一行</span></label><label><input type="checkbox"><span>我知道它连不上的时候会发生什么，而不是只看到「工具不见了」</span></label><label><input type="checkbox"><span>我知道默认的启动失败策略是宽容的，以及严格的那个开关叫什么</span></label><label><input type="checkbox"><span>我知道密钥应该放在哪里，不放在哪里</span></label><label><input type="checkbox"><span>我能说出工具列表为什么会占掉上下文，以及按需加载是哪个开关</span></label><label><input type="checkbox"><span>我至少有一条能力是没有用 MCP 也能做的</span></label></div>
+<h2 id="p14">改一个：覆盖工具的描述与默认行为</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出工具的描述是给谁看的</span></label><label><input type="checkbox"><span>我知道模型什么时候读它，每次请求都读还是只读第一行</span></label><label><input type="checkbox"><span>我手上有至少一个工具，它的第一句说的是「什么时候用」</span></label><label><input type="checkbox"><span>我把最容易传错的那个参数的取值和省略后的行为写清楚了</span></label><label><input type="checkbox"><span>我知道写在 schema 里的默认值不会被系统替我填</span></label><label><input type="checkbox"><span>我分得清「改描述」和「遮蔽一个同名工具」不是一回事</span></label><label><input type="checkbox"><span>我有一条工具是模型从来不调的，我现在知道为什么</span></label></div>
+<h2 id="p15">造一个：给 harness 加自己的工具</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出手上这个工具的五样东西，一样不缺</span></label><label><input type="checkbox"><span>我的工具在「输入看着正常其实不对」的时候会停下来</span></label><label><input type="checkbox"><span>我的失败信息里带着行号或者原值，不只是「出错了」</span></label><label><input type="checkbox"><span>我知道我抛的错误有没有名字，宿主能不能按它分流</span></label><label><input type="checkbox"><span>我分得清哪些不顺利该报成值，哪些该报成失败</span></label><label><input type="checkbox"><span>我知道多加一个工具要付的固定成本是什么</span></label><label><input type="checkbox"><span>我有一条不用 harness 也能做完的路</span></label></div>
+<h2 id="p16">先问再写：五道闸</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出五道闸分别是什么，以及为什么顺序不能换</span></label><label><input type="checkbox"><span>我的第三道闸有一个真人批，不是我自己</span></label><label><input type="checkbox"><span>我知道闸一只问会改变做法的问题，不是把所有问题都问一遍</span></label><label><input type="checkbox"><span>我有一份落到文件的计划，每一步都写了怎么验</span></label><label><input type="checkbox"><span>我的第五道闸是一条命令，不是一句「看起来对了」</span></label><label><input type="checkbox"><span>我知道执行中只有四种情况该停下来问</span></label><label><input type="checkbox"><span>我至少做过一次没有 harness 的五道闸</span></label></div>
+<h2 id="p17">规格驱动：从一句话到可执行的任务</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出一条规格和一份文档的差别</span></label><label><input type="checkbox"><span>我的规格里至少有一条验收场景，写成「给定、当、那么」</span></label><label><input type="checkbox"><span>我的每条需求都用一句话说清了必须做到什么</span></label><label><input type="checkbox"><span>我写下了「不知道的」，而且不超过三条</span></label><label><input type="checkbox"><span>我的任务单里每条任务都带确切的文件路径</span></label><label><input type="checkbox"><span>我能指出哪一条任务可以和别人同时做</span></label><label><input type="checkbox"><span>我把规格交给过另一个会话，看过它生成的任务单</span></label></div>
+<h2 id="p18">验收门：声称完成前必须跑的那一遍</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「完成」这句话需要哪条命令来支撑</span></label><label><input type="checkbox"><span>那条命令我跑的是完整的一遍，不是上一次的残留</span></label><label><input type="checkbox"><span>我读了完整输出，看的是失败条数，不是最后一行</span></label><label><input type="checkbox"><span>我知道自己有没有把输出接过 <code>tail</code> 或者 <code>grep</code></span></label><label><input type="checkbox"><span>我有一句「不通过时说什么」，里面带命令名和数字</span></label><label><input type="checkbox"><span>我知道这道门看不见哪一部分，那部分我打算怎么补</span></label><label><input type="checkbox"><span>别人说完成的时候，我会先看差异，再自己验一遍</span></label></div>
+<h2 id="p19">如果让你重写一遍</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出这周最贵的一次返工，以及它属于哪一类</span></label><label><input type="checkbox"><span>我把候选按代价和能不能写成命令分了家，没有直接开始写技能</span></label><label><input type="checkbox"><span>我写的第一个技能，触发行里有一句具体的「当……的时候」</span></label><label><input type="checkbox"><span>我的技能不超过十五行，含一个反例</span></label><label><input type="checkbox"><span>我在没有加载它的会话里跑过同一句话，并记下了第一个动作</span></label><label><input type="checkbox"><span>我能列出三个月内不打算写的技能，并说出理由</span></label><label><input type="checkbox"><span>我知道我的加载器是什么：钩子、AGENTS.md，还是我自己贴</span></label></div>
+<h2 id="p20">子代理：隔离的上下文</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出子代理和「另一个我」的差别</span></label><label><input type="checkbox"><span>我最近一次派单里，没有「我猜」「大概是」这类词</span></label><label><input type="checkbox"><span>我知道这次它该读哪几个文件，而不是把整份计划丢过去</span></label><label><input type="checkbox"><span>我要求它交回结论、改动和验证，而不是一段总结</span></label><label><input type="checkbox"><span>它回来以后，我先看差异，再决定信不信</span></label><label><input type="checkbox"><span>我知道哪些活不该派出去，因为它需要看我全部的上下文</span></label><label><input type="checkbox"><span>我有一条不装任何东西也能走的路：新开一个窗口</span></label></div>
+<h2 id="p21">只读评分器：默认 FAIL</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能指出手上哪一次「评审」其实是做事的人自己签的字</span></label><label><input type="checkbox"><span>我的评分器只拿到要求、产物、证据、边界这四样</span></label><label><input type="checkbox"><span>我的评分器是只读的，改不了工作树</span></label><label><input type="checkbox"><span>我的提示第一句写了默认 FAIL</span></label><label><input type="checkbox"><span>我的判词有三个出口，无法判定不被当成通过</span></label><label><input type="checkbox"><span>我的评分器会列出它放下的每一条</span></label><label><input type="checkbox"><span>我知道这套东西贵在哪，也知道哪些活不必用它</span></label></div>
+<h2 id="p22">按价格与角色分工</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出这批活里哪几条是机械活，判据是「错了会当场报错」</span></label><label><input type="checkbox"><span>我给判断活单独留了一档模型，没有让它跟着机械活一起跑</span></label><label><input type="checkbox"><span>我派活时写了具体模型，没有留空让它继承会话默认</span></label><label><input type="checkbox"><span>我的角色说明书里写了「它不管什么」</span></label><label><input type="checkbox"><span>我知道便宜档在我这里的地板在哪，试过一次返工条数</span></label><label><input type="checkbox"><span>我能指出哪件活根本不该派出去</span></label><label><input type="checkbox"><span>我算过总价，不只看单价</span></label></div>
+<h2 id="p23">扇出、并行与合并顺序</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出这批活里哪两路会改到同一处，因此没有并行</span></label><label><input type="checkbox"><span>我派出去的每一路都交了同一张四行卡，口径那一行没有空着</span></label><label><input type="checkbox"><span>我是等齐了才合的，没有拿第一个回来的当主干</span></label><label><input type="checkbox"><span>我的合并顺序是对齐口径、排事实、处理冲突、写判断，四步没跳</span></label><label><input type="checkbox"><span>我写下的每条冲突都说明了取哪个口径、为什么</span></label><label><input type="checkbox"><span>我知道这次为什么停在这个路数，不是拍脑袋定的</span></label><label><input type="checkbox"><span>我留了至少一条开放问题，没有把没查到的写成「无异常」</span></label></div>
+<h2 id="p24">什么是包（bundle）：装的那一层，拆开长什么样</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能指出手上哪个是包，哪个是插件</span></label><label><input type="checkbox"><span>我读过它的 manifest，知道清单指向几个文件</span></label><label><input type="checkbox"><span>我数过它的插入行、覆盖行、禁用行</span></label><label><input type="checkbox"><span>我知道它带了几个预设，默认是哪一个</span></label><label><input type="checkbox"><span>我装完看过一次实际生效的组合，不只看安装成功的提示</span></label><label><input type="checkbox"><span>我能说出它替我做的三个决定</span></label><label><input type="checkbox"><span>我知道卸载时按清单反着删，不靠记忆</span></label></div>
+<h2 id="p25">做你自己的第一个包（bundle）</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能指出那段我重复过三次以上的交代，原文还在</span></label><label><input type="checkbox"><span>我的技能有 name 和 description，description 写的是什么时候用</span></label><label><input type="checkbox"><span>我的技能里有一段「不要做」，不是只写了步骤</span></label><label><input type="checkbox"><span>我的预设只列了这项活要用的工具，没有从 base 往下抄</span></label><label><input type="checkbox"><span>三样东西都在：声明、清单、技能，各自放在哪我能说清</span></label><label><input type="checkbox"><span>我没有在包里重装 base 已经提供的服务</span></label><label><input type="checkbox"><span>我开过新会话，只给一句话，数过那三个数</span></label><label><input type="checkbox"><span>我知道这个包该放在哪，别人拿走时怎么装</span></label></div>
+<h2 id="p26">发布、版本、别人装坏了怎么办</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我的包清单里有版本号，也写清了能配的宿主范围</span></label><label><input type="checkbox"><span>我的 README 第一屏写了装哪一版，不是「最新版」</span></label><label><input type="checkbox"><span>我有一条卸载命令，并且自己完整跑过一次</span></label><label><input type="checkbox"><span>我的变更说明写了旧版本会看到什么报错</span></label><label><input type="checkbox"><span>别人报错时，我先要版本和报错原文，不先说重装</span></label><label><input type="checkbox"><span>我留了一个能回去的 tag，知道上一个版本是哪一版</span></label><label><input type="checkbox"><span>我让别人照 README 装过一次，中间没有开口补充</span></label></div>
+
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 附录 E · Boyee</div>
+<div class="foot-nav">
+<a href="appendix-d-mentor-8-weeks.html">上一篇：给导师的 8 周计划</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"appendix-e-checklists","quiz":null,"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

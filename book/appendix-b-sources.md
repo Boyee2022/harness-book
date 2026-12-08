@@ -40,7 +40,7 @@ generated: true
 | github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 322-343 | 3 把「做好」说成一句能判断的话 | 成功标准指南把「API 响应时间低于 200 毫秒」列为反面例子 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 109-146 | 3 把「做好」说成一句能判断的话 | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 38-48 | 3 把「做好」说成一句能判断的话 | 常见失败表最后一行：需求被满足需要逐行对清单，光测试通过不够 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 一切皆插件：插件贡献服务与副作用，没有需要打补丁的特权内核，用于解释「插件」的字面含义 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | ToolDefinition 是一条注册进去的工具定义，注册表持有这些定义，用于说明工具从哪来 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 17-21 | 4 你每天在用的那个东西是什么 | profile 是具名组装，组合包是配置项与挂载代码的分发格式，两者用 package.json 的 dsh 字段声明 | 2026-12-07 |
@@ -49,11 +49,11 @@ generated: true
 | deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/cordis.patch.yml` | 15-25 | 4 你每天在用的那个东西是什么 | 组合包实体的真实配置样例：一行一个插件 id 与名字 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 88-90 | 4 你每天在用的那个东西是什么 | 组合机制：patch 替换目标行整个 config，后面的层按 id 覆盖行，最后一次写入生效 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么 | 最小自定义 profile：一个 package.json，在 dsh.profile.bundles 里列出组合包 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么 | 树外组合包通过 dsh plugin --profile &lt;name&gt; add &lt;package&gt; 装进 profile | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么、25 做你自己的第一个包（bundle） | 树外组合包通过 dsh plugin --profile &lt;name&gt; add &lt;package&gt; 装进 profile | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/preset/agent-preset/README.zh.md` | 29-37 | 4 你每天在用的那个东西是什么 | 预设的声明方式：在 Cordis YAML 里写死 Agent 的子插件列表，可同时声明多个由会话选 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | MCP 最小配置：每台服务器一条配置项，工具随即进入模型工具列表 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 86-86 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | 工具名带服务器前缀 mcp__&lt;serverName&gt;__&lt;tool&gt;，名称稳定所以会话历史与权限规则重启后仍有效 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 31-37 | 4 你每天在用的那个东西是什么 | dsh --profile web --dump-config 打印本机真正启动的配置树，任何一条都可用自己的 patch 替换 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 31-37 | 4 你每天在用的那个东西是什么、24 什么是包（bundle）：装的那一层，拆开长什么样 | dsh --profile web --dump-config 打印本机真正启动的配置树，任何一条都可用自己的 patch 替换 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 13-15 | 5 软围栏：AGENTS.md 到底该写什么 | AGENTS.md 没有必填字段，标题随你写，agent 只是解析文本：软围栏「不被强制」的第一手依据 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/WhySection.tsx` | 18-26 | 5 软围栏：AGENTS.md 到底该写什么 | README 给人看，AGENTS.md 装 agent 需要但会弄脏 README 的构建步骤、测试与约定：解释为什么放在仓库里 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 23-25 | 5 软围栏：AGENTS.md 到底该写什么 | FAQ 答「会尝试执行相关的程序化检查」：软围栏会被忽略的原文 | 2026-12-07 |
@@ -372,7 +372,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 8-15 | 19 如果让你重写一遍 | 你以为他要的东西比你以为的薄：先问再写的理由 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/systematic-debugging/SKILL.md` | 10-18 | 19 如果让你重写一遍 | 没有查清原因不许改：调试那条铁律 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/finishing-a-development-branch/SKILL.md` | 10-10 | 19 如果让你重写一遍 | 收尾的核心原则：先验测试，再给合并与开 PR 的选项 | 2026-12-08 |
-| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 3-3 | 19 如果让你重写一遍 | 触发行自带门槛：两件以上互不依赖的活才轮到并行派发 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 3-3 | 19 如果让你重写一遍、23 扇出、并行与合并顺序 | 触发行自带门槛：两件以上互不依赖的活才轮到并行派发 | 2026-12-08 |
 | agentsmd/agents.md | d001185 | `README.md` | 7-8 | 19 如果让你重写一遍 | AGENTS.md 是给 agent 看的 README：只属于这个仓库的约定写在这里 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 10-10 | 20 子代理：隔离的上下文 | 为什么要派子代理：带隔离上下文的专门代理，永远不继承会话历史，需要的东西由你构造 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 10-10 | 20 子代理：隔离的上下文 | 同一句话在并行派发技能里重复出现，说明它是两个技能共同的地基 | 2026-12-08 |
@@ -382,7 +382,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 183-185 | 20 子代理：隔离的上下文 | 粘进派单的和子代理打回来的都留在你的上下文里，产物用文件交接 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 261-267 | 20 子代理：隔离的上下文 | 评审包打成文件、输出不经过你的上下文，评审看的是差异而不是会话 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 271-274 | 20 子代理：隔离的上下文 | 任务评审拿到三条路径：任务书、报告、评审包，外加约束 | 2026-12-08 |
-| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 235-235 | 20 子代理：隔离的上下文 | 永远不要并行派多个实现子代理，会冲突 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 235-235 | 20 子代理：隔离的上下文、23 扇出、并行与合并顺序 | 永远不要并行派多个实现子代理，会冲突 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 131-134 | 20 子代理：隔离的上下文 | 四种不该并行的情况：失败相关、需要看整个系统、还在探路、共享状态 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `mods/sec-default/tests/fixtures/agent-spawned.ts` | 12-19 | 20 子代理：隔离的上下文 | 派子代理的真实输入形状：提示词、描述、子代理类型、父级模型、权限模式、后台与否、是否 fork | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 95-95 | 20 子代理：隔离的上下文 | fork 共享父级提示词前缀、已交付的文件复制过去；没有工具调用起的 fork 从空集开始 | 2026-12-08 |
@@ -419,3 +419,58 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效、19 如果让你重写一遍 | 写技能就是把测试驱动搬到流程文档上：先写压力场景、先看基线失败 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能、19 如果让你重写一遍 | 没亲眼看它红过，就不知道它测的是不是那个东西 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务、19 如果让你重写一遍 | 计划写给没见过这个仓库的人：写计划的前提是有别人接手 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 36-45 | 23 扇出、并行与合并顺序 | 独立性的四条判据，以及「不要用」的三行：相关、要全系统状态、会互相干扰 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 68-77 | 23 扇出、并行与合并顺序 | 几条派活写进同一条回复才算并行，一条回复派一个是串行 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 79-85 | 23 扇出、并行与合并顺序 | 回来后的四步：读小结、查冲突、跑全量、合起来 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 161-166 | 23 扇出、并行与合并顺序 | 验证一节把冲突检查写成了问句：是不是改到了同一处代码 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 187-191 | 23 扇出、并行与合并顺序 | 等子代理的规矩：不要短超时轮询，手上有活就先做，结果自己回来 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md` | 8-8 | 23 扇出、并行与合并顺序 | 研究技能开头把两半并列：派并行子代理，然后合成它们的发现 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md` | 65-70 | 23 扇出、并行与合并顺序 | 拆的三条规矩：相关问题合一路、二到六路、先定位再分析 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md` | 74-82 | 23 扇出、并行与合并顺序 | 合成前等全部子代理完成，再摊开、以现行代码为准、跨组件连线 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md` | 102-105 | 23 扇出、并行与合并顺序 | 更新进原文档不要追加；最多补一轮，答不上的留成开放问题 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/subagent-orchestrator/SKILL.md` | 14-14 | 23 扇出、并行与合并顺序 | 独立判据的短版：可以并行，但不要把很可能重叠的活拆给两个子代理 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 7789-7789 | 23 扇出、并行与合并顺序 | 并发子代理默认封顶二十个，免得一条消息扇出没有上限的后台代理 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 6281-6281 | 23 扇出、并行与合并顺序 | 工作流每次运行的并发代理上限可调，一到二百五十六 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `.agents/notes/implemented/architecture/2026-08-05-profile-plugin-bundles.zh.md` | 13-13 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 包的定义：声明 dsh.bundle.patch 的 npm 包；dsh.profile 与 dsh.bundle 分居两个键，profile 按序叠包 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `.agents/notes/implemented/architecture/2026-08-05-profile-plugin-bundles.zh.md` | 23-23 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 在 profile 里直接 pnpm add 只装进一个库，不激活任何 patch：装与启用是两件事 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 52-52 | 24 什么是包（bundle）：装的那一层，拆开长什么样、25 做你自己的第一个包（bundle） | dsh.bundle.patch 可以是一个文件或一组有序文件；坏包被跳过并列入 skippedBundles | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/package.json` | 49-59 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | web-app 的清单是五个文件：一个主 patch 加四份预设 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.md` | 86-86 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 包的实体是一份静态 patch 文档，不挂服务、不发事件、不持有状态（英文原文，篇中大字引述） | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/cordis.patch.yml` | 15-30 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 主清单开头的覆盖行：system-prompt 加 persona 前缀，会话索引换成内存 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/cordis.patch.yml` | 40-56 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 插入段的形状：一条 id 加一个包名，一行指向一个插件 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/cordis.patch.yml` | 577-586 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 把 base 的 agent 平面行逐条禁用，以及「只禁用不删除」的理由 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/cordis.patch.yml` | 595-616 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 禁用行的真实样例：tool-plugin-manager、tool-bash、tool-fs | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/cordis.patch.yml` | 693-699 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 预设登记表默认选 standard | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/presets/standard.patch.yml` | 4-19 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 预设是一条 agent-preset 插入行，config.plugins 里再列一串子行 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 23-32 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 这一组六个包的职责表，以及树外包的安装命令 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/sdk-minimal/README.zh.md` | 12-12 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | sdk-minimal 一个包给完整配置树，不叠 base，并整块排除 Web、设置、遥测 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 56-56 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | 组合包本身不是配置树里的一行 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 30-46 | 25 做你自己的第一个包（bundle） | 最小自定义 profile 的 package.json 与运行命令；添加包用 dsh plugin | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 12-12 | 25 做你自己的第一个包（bundle） | base 已经装好模型连接、工具、会话与安全默认值；它不是供导入的库 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 76-76 | 25 做你自己的第一个包（bundle） | 改默认值改自己的 patch；在沙箱化文件系统提供方之上再挂普通提供方会让 profile 加载失败 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 65-65 | 25 做你自己的第一个包（bundle） | 用户 patch 层在包层之后应用；patch 替换整行 config；空 patch 文件会让启动失败，禁用要写 [] | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/README.zh.md` | 36-36 | 25 做你自己的第一个包（bundle） | 技能的形状：&lt;name&gt;/SKILL.md 或 &lt;name&gt;.md，frontmatter 必填 name 与 description | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/README.zh.md` | 50-53 | 25 做你自己的第一个包（bundle） | 四个扫描根与优先级：项目 .dsh/skills 排在最前，用户 ~/.dsh/skills 排在后面 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/preset/agent-preset/skills/dsh-doc/SKILL.md` | 1-4 | 25 做你自己的第一个包（bundle） | 真实技能的全部头部只有 name 与 description；描述里明说加载它不授予改文件或 profile 的权限 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/web-app/presets/standard.patch.yml` | 37-41 | 25 做你自己的第一个包（bundle） | 真实预设内部挂载 skill-filesystem，说明技能行可以写进预设 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/src/index.ts` | 182-182 | 25 做你自己的第一个包（bundle） | customSkillDirs 用 path.resolve 解析，相对路径跟着启动目录走 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/develop/basic/publish.zh.md` | 66-66 | 26 发布、版本、别人装坏了怎么办 | 组合包用 engines.dsh 的 SemVer 范围声明支持的宿主版本；安装与启动会拒绝不满足范围的包 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 54-56 | 26 发布、版本、别人装坏了怎么办 | 版本检查发生在导入之前；不声明范围就不施加约束；不兼容的包被跳过后列入 skippedBundles，拒绝会报包名、版本与风险 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `apps/cli/reference/README.zh.md` | 75-77 | 26 发布、版本、别人装坏了怎么办 | 启动诊断的输出：失败插件与原始堆栈、等待中的插件与缺失服务、日志路径、退出码 1 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md` | 10-45 | 26 发布、版本、别人装坏了怎么办 | 一份完整迁移指南的结构：变更、旧版会看到的报错原文、迁移步骤、迁移后的验证；并声明持久化数据不变 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 58-58 | 26 发布、版本、别人装坏了怎么办 | 版本豁免是精确的包名@版本，插件升级和宿主升级都不继承，放行一次不等于永久放行 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/develop/basic/publish.zh.md` | 122-134 | 26 发布、版本、别人装坏了怎么办 | 层按顺序应用，后应用的层按行胜出，patch 替换整行 config 而不做深度合并；两个包用同一个 id 会互相覆盖 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/develop/basic/publish.zh.md` | 113-118 | 26 发布、版本、别人装坏了怎么办 | 先用 --dump-config 看这一层有没有进来，再启动；remove 同时移除依赖和对应的层 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `package.json` | 2-10 | 26 发布、版本、别人装坏了怎么办 | 仓库根清单里的当前版本 0.2.3-alpha.4，用来给数字卡一个可核对的具体版本 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `RELEASE-NOTES.md` | 720-732 | 26 发布、版本、别人装坏了怎么办 | v5.0.0 把破坏性变更单独成节，写明改了什么，并给出一行迁移说明：把旧文件挪到新位置 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `RELEASE-NOTES.md` | 1548-1573 | 26 发布、版本、别人装坏了怎么办 | 升级说明把全新安装与从 v1.x 升级分开，升级前先备份个人技能，再更新插件，再迁移 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/installation.md` | 20-31 | 26 发布、版本、别人装坏了怎么办 | 推荐的源码安装方式钉在一个发布标签上，命令里写 vX.Y.Z | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/installation.md` | 155-161 | 26 发布、版本、别人装坏了怎么办 | specify version 只确认命令可用并报出版本，不证明可执行文件来自 PyPI 还是 GitHub | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/upgrade.md` | 9-21 | 26 发布、版本、别人装坏了怎么办 | 升级分两层：命令行工具与项目文件；CLI 可以钉一个发布标签，项目文件要单独刷新 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/upgrade.md` | 25-33 | 26 发布、版本、别人装坏了怎么办 | CLI 与项目文件是分开的；重复跑一次安装命令不会升级已有的安装 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/installation.md` | 55-57 | 26 发布、版本、别人装坏了怎么办 | 旧版 CLI 的具体失败症状：No such option: --integration 与 No matching release asset found，文档把报错原文写出来供人搜索 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 3-3 | 19 如果让你重写一遍、23 扇出、并行与合并顺序 | 触发条件：两件以上互相独立、不共享状态、无先后依赖的活才并行 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 235-235 | 20 子代理：隔离的上下文、23 扇出、并行与合并顺序 | 同一仓库明写永远不要并行派多个实现子代理，会冲突 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 52-52 | 24 什么是包（bundle）：装的那一层，拆开长什么样、25 做你自己的第一个包（bundle） | profile 是 $DSH_HOME/profiles/&lt;name&gt; 目录，由可安装的包加自己的 patch 组成 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么、25 做你自己的第一个包（bundle） | 树外包的安装命令：dsh plugin --profile &lt;name&gt; add &lt;package&gt; | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览阶段的明文：未来会出现破坏兼容性的变更 | 2026-12-08 |

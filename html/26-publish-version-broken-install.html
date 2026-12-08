@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布、版本、别人装坏了怎么办 · 从许愿到插件</title>
+<meta name="description" content="东西发出去以后，别人的机器就不归你管了。这一篇讲怎么把版本、退路和坏消息一起交出去。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 7 部 · 插件 · 第 26 篇</div>
+<h1>发布、版本、别人装坏了怎么办</h1>
+<p class="sub">东西发出去以后，别人的机器就不归你管了。这一篇讲怎么把版本、退路和坏消息一起交出去。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：一份五行的发布清单、一段能照着写的变更说明，和两句别人装坏时先问的话。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>zoey 把包（bundle）装上，重启，屏幕上什么都没有。</p>
+<p>她发来一句：是不是我装错了。</p>
+<p>我远程连过去，先看她的宿主版本，再看启动日志。错不在她。我的 README 只写了一行「装最新版」，清单里没有写这个包能配哪个版本，也没写怎么卸。</p>
+<p>她在我的半成品上花了四十分钟。</p>
+<p>比这四十分钟更贵的是，她后来两个月没用过这个包。一个装上却没反应的包，坏掉的不是那一次安装，是她对下一个包的耐心。</p>
+<p>那天之后我才承认一件事：她的机器不归我管了。</p>
+<p>部署和发布是两件事。部署是你还能登上去改；发布是你改不了，只能把判断依据留在对方手上。</p>
+<p>宿主就是读这份包清单的那一层。版本一换，读法就可能变。</p>
+<h2 id="p1">卡点</h2>
+<div class="timeline"><div class="step"><div class="n">第一版</div><div>在我的机器上装完就能跑，技能（skill）、预设（preset）、命令都在<div class="pin">钉死了：我这台机器</div></div></div><div class="step"><div class="n">第二版</div><div>在她机器上装完，启动没报错，功能一个都没出现<div class="pin">钉死了：她的环境</div></div></div><div class="step"><div class="n">第三版</div><div>补上宿主范围、变更说明和卸载，她按范围换回旧宿主，五分钟装完，卸完回到原样<div class="pin">钉死了：发布要交的东西</div></div></div></div>
+<p class="lead">第二版最难受。它没有崩，也没有红字。我的层没进来，启动照常完成。</p>
+<p>她看到的是一片安静。安静最像自己做错了。</p>
+<div class="compare"><div class="side"><h4>我的机器</h4>宿主是仓库根清单里的 <code>0.2.3-alpha.4</code>，profile 里只装过基础包。我的清单没写范围，它不检查，照样加载；我在这一版上测过，就以为没问题。
+同一条安装命令，我跑过七遍，每次都对。</div><div class="divider"></div><div class="side"><h4>她的机器</h4>她按 README 装了最新版，宿主已经比我测试的那一版往前走了两个小版本。我的清单还是没写范围，宿主没有依据拒绝我。
+它启动了，我的层没提供出她期待的东西。</div></div>
+<p>我的机器不是基准，是样本。样本量是 1 的兼容性测试，只能得出一个结论：至少有一种环境能跑。</p>
+<details class="reveal"><summary>为什么「在我这能跑」不算证据</summary><div class="reveal-body"><p>我这台机器上，版本、Node、已经装过的包、目录权限，四样恰好都对我的包有利。它们没有一样是我设计的，是我一次次调出来的。</p>
+<p>别人的机器不会复制这四样。你也没有权限登进去，把第四样改成一样。</p></div></details>
+<p>装坏不止一种。至少三种。第一种问题最好答，第三种最难。</p>
+<div class="grid three"><div class="card"><h3>装不上</h3>
+<p>｜安装命令直接报错，或者包被拒绝。先对版本范围，对不上就换版本，不要硬装。</p></div><div class="card"><h3>装上了，没生效</h3>
+<p>｜启动正常，功能没出现。先看启动时有没有跳过某个包，再看对应的行是不是被标成了 <code>disabled</code>。</p></div><div class="card"><h3>装上了，把别的弄坏</h3>
+<p>｜原来能用的功能坏了。先看层顺序，后应用的层按行覆盖，两个包用了同一个 <code>id</code> 就会互相盖住。</p></div></div>
+<p>第三种最容易被说成「你的包有 bug」。多数时候不是 bug，是两层的行撞了同一个 <code>id</code>。</p>
+<p>我交出去的是三样：一个 git 地址、一行 README、一句「装最新版」。我欠着的是另外三样：版本范围、变更说明、退路。</p>
+<div class="quote"><b>反例</b>：用「最新版」当版本。我写这四个字，是因为它省事，也因为我不想每发一次就改一次 README。可「最新版」不是一个点，是一个会动的指针。zoey 装的那天，指针已经走过了我测试的位置。</div>
+<div class="pull">发布不是把包推出去，是把「装不上怎么办」一起交出去。</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig26-1-title">
+  <title id="fig26-1-title">发布之后谁承担什么</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .head { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .body { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .accent { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .pill { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1; }
+    .arrow { stroke: #B9B3A6; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="head" x="40" y="32">发布之后，谁承担什么</text>
+  <text class="label" x="840" y="32" text-anchor="end">交出去的是判断依据，不是环境</text>
+
+  <text class="accent" x="40" y="64">你交出去的</text>
+
+  <rect class="box" x="110" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="128" y="108">版本与范围</text>
+  <text class="said" x="128" y="134">配 0.2.x，不配 0.3</text>
+  <text class="said" x="128" y="154">不写，等于不检查</text>
+
+  <rect class="box" x="360" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="378" y="108">变更说明</text>
+  <text class="said" x="378" y="134">旧版会看到哪句报错</text>
+  <text class="said" x="378" y="154">怎么迁，迁完怎么验</text>
+
+  <rect class="hot" x="610" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="628" y="108">退路</text>
+  <text class="said" x="628" y="134">一条卸载命令</text>
+  <text class="said" x="628" y="154">上一个能回去的 tag</text>
+
+  <path class="arrow" d="M220 172 L220 194 M214 188 L220 195 L226 188"/>
+  <path class="arrow" d="M470 172 L470 194 M464 188 L470 195 L476 188"/>
+  <path class="arrow" d="M720 172 L720 194 M714 188 L720 195 L726 188"/>
+
+  <rect class="pill" x="170" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="220" y="217" text-anchor="middle">对得上吗</text>
+
+  <rect class="pill" x="420" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="470" y="217" text-anchor="middle">会不会撞</text>
+
+  <rect class="pill" x="670" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="720" y="217" text-anchor="middle">退得回去吗</text>
+
+  <path class="arrow" d="M220 228 L220 288 M214 282 L220 289 L226 282"/>
+  <path class="arrow" d="M470 228 L470 288 M464 282 L470 289 L476 282"/>
+  <path class="arrow" d="M720 228 L720 288 M714 282 L720 289 L726 282"/>
+
+  <text class="accent" x="40" y="274">他那边发生的</text>
+
+  <rect class="box" x="110" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="128" y="318">他的宿主版本</text>
+  <text class="said" x="128" y="344">可能比你旧，也可能更新</text>
+
+  <rect class="box" x="360" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="378" y="318">他已经装的包</text>
+  <text class="said" x="378" y="344">层顺序和你不一样</text>
+
+  <rect class="box" x="610" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="628" y="318">他的目录</text>
+  <text class="said" x="628" y="344">装坏了要能回到原样</text>
+
+  <line class="rule" x1="40" y1="408" x2="840" y2="408"/>
+  <text class="said" x="40" y="430">你能控制清单、说明和卸载；你控制不了他的版本、他的层、他的目录</text>
+</svg><figcaption>图26-1 发布之后谁承担什么</figcaption></figure>
+<p>上面那排是我能控制的，下面那排是我控制不了的。中间那三个问题，就是发布要一起交的东西。</p>
+<p>别人报错的时候，第一反应很要紧。重装是最顺手的动作，也是最坏的第一句。</p>
+<h3>先要版本和报错原文。</h3>
+<p>不是「你重启了吗」，是宿主版本号和那一段红字。没有红字，就问他启动时有没有一行说跳过了某个包。</p>
+<h3>先给退路。</h3>
+<p>让他能回到装之前，再谈为什么坏。退不回去的人，没有心思陪你查。</p>
+<h3>再复现。</h3>
+<p>用他的宿主版本开一个干净的环境，只装你的包。复现不了，就要日志，不要猜。</p>
+<p>这三句的顺序不能反。重装会把报错原文和当时的版本清掉，层顺序也可能跟着变，你等于让他把现场扫了。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">DSH 的 README 第一屏没有把预览当成免责声明。</p>
+<blockquote class="bigquote">未来将出现破坏兼容性的变更。<span class="who">deepseek-harness · README.zh.md</span></blockquote>
+<p>它把这句话放在最显眼的位置，等于告诉每一个要装它的人：你要按版本对待它。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<p>这句话反过来也要求作者。既然你知道会破坏，你就得给一条迁移路径。</p>
+<p>包清单里有一个字段，专门回答「我能配哪个宿主」。DSH 的写法是一个 SemVer 范围，例如 <code>&gt;=0.2.0 &lt;0.3.0</code>。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>装的时候查一次，启动的时候再查一次。不满足就拒绝，不试。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>不写范围，不是宽容，是放弃检查。没有 <code>engines.dsh</code> 时，它改查 <code>@deepseek-ai/dsh*</code> 的 peer 依赖范围；两个都没写，就不施加任何版本约束。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>这个字段像药盒上的适用人群。不写，等于把药发给所有人。</p>
+<p>拒绝发生在导入之前。被拒绝的插件（plugin）永远不会被导入，不兼容的包会被跳过，并列进 <code>skippedBundles</code>。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>这一个动作，把「装上了没生效」变成了「装不上，并且告诉你为什么」。</p>
+<p>如果它还是坏了，输出也不是一句「启动失败」。CLI 会先打印失败的插件和原始堆栈，再列出还在等待的插件和缺失的服务，末尾给出日志路径，然后以退出码 1 结束。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<p>每次拒绝还会报告包名、版本与风险。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>别人把这段贴给你，你不需要猜。</p>
+<p>破坏性变更也不是一句「有变更」。我翻到的那一份迁移指南，按四块内容写：变更是什么，旧版本会看到什么，怎么迁，迁完怎么验。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>它把报错原文写进指南，例如 <code>invalid plugin, expect function or object with an &quot;apply&quot; method, received object</code>。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>我猜它这么写，是因为用户搜的是报错，不是版本号。</p>
+<p>指南还专门写了一句：持久化的会话数据不变。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>这一句很值钱。改结构的人最怕的不是改，是改完数据没了。</p>
+<p>它甚至给「我知道不兼容，但我要试」留了一个口子。豁免写在 profile 的 <code>compatibility.json</code> 里，键是精确的 <code>包名@版本</code>，插件升级或宿主升级都不继承。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>放行一次，不是放行一辈子。</p>
+<p>两个包撞车也有明文。层按顺序应用，后应用的层按行胜出，patch 替换整行的 <code>config</code>，不做深度合并。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>所以两个包用同一个 <code>id</code>，后一个会把前一个的配置整段盖掉。不是合并，是覆盖。</p>
+<p>这也解释了她那边为什么可能「装上了，别的东西坏了」。</p>
+<p>卸载在 DSH 里是一条命令。<code>remove</code> 同时移除依赖和对应的层。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<p>依赖不是装的时候有就行，卸的时候能一起走才算数。</p>
+<p>它还有一个先看后启动的习惯。<code>--dump-config</code> 先看这一层有没有进来，再启动。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<p>先看，再启动。能卸，才算装过。</p>
+<div class="numbers"><div class="number"><div class="number-v">0.2.3-alpha.4</div><div class="number-l">版本</div><div class="number-d">仓库根清单里，我写这一篇时的版本<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></div></div><div class="number"><div class="number-v">0.2.x</div><div class="number-l">范围</div><div class="number-d">包声明 <code>&gt;=0.2.0 &lt;0.3.0</code> 这样的宿主范围<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></div></div><div class="number"><div class="number-v">1</div><div class="number-l">退出码</div><div class="number-d">启动失败时明确返回<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></div></div></div>
+<p>superpowers 的发布说明里，破坏性变更单独成节，不混在功能列表里。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<p>v5.0.0 那一节的第一处变更，是把规格和计划的目录挪了位置，后面跟一行迁移说明：把旧文件挪到新位置。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<p>一行也是交代。比不写强。</p>
+<p>它的升级说明更实在。全新安装有一段说明，从 v1.x 升级有另一段；升级前先备份个人技能，再更新插件，再迁移。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<p>先备份，再更新。顺序反了，备份的是坏掉的东西。</p>
+<p>spec-kit 把「装哪一版」写进了安装命令。它推荐从源码装，命令里带一个发布标签，<code>vX.Y.Z</code>，不是 <code>latest</code>。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
+<p>它还提醒：<code>specify version</code> 只证明命令在、版本报得出来，不证明这个可执行文件从哪来。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>所以「我装的是最新版」这句话，既不是版本，也不是来源。</p>
+<p>zoey 的问题在这里有了答案：她不需要知道「最新」是哪一版，她需要知道自己的命令里写的是哪一版。</p>
+<p>升级的时候，它把两层分开：命令行工具一层，项目里已经装进去的文件另一层。工具升了，项目文件不会自动跟着变。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>重复跑一次安装命令，也不会升级已有的安装。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup></p>
+<p>升级也能钉版本。<code>--tag</code> 指定一个发布标签，而不是跟着最新走。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<div class="banner"><div class="en">No matching release asset found</div><div class="zh">旧版命令行工具找不到对应的发布文件，安装停在这一句。</div></div>
+<p>这句报错它写进了安装文档，因为旧版本真的会这样失败。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
+<p>文档里还写了另一句：<code>No such option: --integration</code>。</p>
+<p>这两句英文不是给人读的，是给人搜的。</p>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">发布要一起交三样东西。</p>
+<div class="grid three"><div class="card"><h3>版本范围</h3>
+<p>｜你的包能配哪个宿主，写成一个窄范围。写宽了，等于所有版本都算兼容，那是一句谎。</p></div><div class="card"><h3>变更说明</h3>
+<p>｜改了什么，旧版会看到什么，怎么迁，迁完怎么验。四行就够。</p></div><div class="card"><h3>退路</h3>
+<p>｜一条卸载命令，一个能回去的 tag，外加一句「坏了把哪两行贴给我」。</p></div></div>
+<p>发布前照这五步走一遍。</p>
+<ol class="steps"><li class="step"><span class="step-t">写版本和范围</span><span class="step-d"><code>package.json</code> 里写 <code>version</code>，再写 <code>engines</code>，范围宁窄勿宽</span></li><li class="step"><span class="step-t">写四行变更</span><span class="step-d">改了什么、旧版会看到什么、怎么迁、迁完怎么验</span></li><li class="step"><span class="step-t">自己卸一次</span><span class="step-d">装、启动、卸、再启动，看有没有残留</span></li><li class="step"><span class="step-t">README 第一屏写三行</span><span class="step-d">装哪一版、配哪个宿主、坏了贴哪两行</span></li><li class="step"><span class="step-t">打 tag</span><span class="step-d">用版本号打 tag，不用 <code>latest</code></span></li></ol>
+<p>清单长这样，四个字段，能照着填。</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;dsh-tracking-bundle&quot;,
+  &quot;version&quot;: &quot;0.2.1&quot;,
+  &quot;dsh&quot;: { &quot;bundle&quot;: { &quot;patch&quot;: &quot;./cordis.patch.yml&quot; } },
+  &quot;engines&quot;: { &quot;dsh&quot;: &quot;&gt;=0.2.3 &lt;0.3.0&quot; }
+}</code></pre>
+<p>这里的 <code>0.2.1</code> 是包的版本，<code>&gt;=0.2.3 &lt;0.3.0</code> 是它能配的宿主。两个数字不是一回事。</p>
+<p>变更说明照这四行写，别写「优化了体验」。</p>
+<pre><code class="language-md">## 0.2.1
+改了什么：把周报的命令从 `weekly` 改成 `tracking weekly`。
+旧版会看到：`unknown command: weekly`。
+怎么迁：把脚本里的 `weekly` 换成 `tracking weekly`。
+怎么验：跑一次 `tracking weekly --dry-run`，输出五条结论。</code></pre>
+<p>README 第一屏只留三行。</p>
+<pre><code class="language-md">装这一版：v0.2.1
+配这个宿主：dsh &gt;=0.2.3 &lt;0.3.0
+坏了贴这两行：`dsh --version` 的输出，和报错原文</code></pre>
+<h3>没有 harness 时的替代做法。</h3>
+<p>没有包管理器，就用目录和脚本，把同样的三样交出去。</p>
+<ol class="steps"><li class="step"><span class="step-t">建一个带日期的目录</span><span class="step-d">例如 <code>tracking-bundle-2026-12-08/</code></span></li><li class="step"><span class="step-t">目录里放四个文件</span><span class="step-d"><code>VERSION</code>、<code>install.sh</code>、<code>uninstall.sh</code>、<code>README.md</code></span></li><li class="step"><span class="step-t">装之前先备份</span><span class="step-d"><code>install.sh</code> 把旧目录复制成 <code>.bak-2026-12-08</code></span></li><li class="step"><span class="step-t">卸的时候恢复</span><span class="step-d"><code>uninstall.sh</code> 删新目录，把备份复制回去</span></li><li class="step"><span class="step-t">README 只写三行</span><span class="step-d">装哪个 tag、装到哪、坏了贴什么</span></li></ol>
+<p>没有包管理器，版本就靠目录名和 git tag，退路就靠那个 <code>.bak</code> 目录。原理一样，只是自动检查换成了你自己检查。</p>
+<div class="note"><p>卸载脚本要自己跑一次。没跑过的卸载，等于没有。</p></div>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 26-1 ★★</div><h3 style="margin-top:10px">让一个没装过的人，照你的 README 装一遍</h3><p>40 分钟，产出是一份安装记录和三行 README 补丁。</p><ol class="steps"><li class="step"><span class="step-t">挑一个人</span><span class="step-d">rain 或 burce，没装过你这个包</span></li><li class="step"><span class="step-t">只给 README</span><span class="step-d">不加口头补充，不替她点下一步</span></li><li class="step"><span class="step-t">记第一句提问</span><span class="step-d">她问的第一句，就是文档缺的第一行</span></li><li class="step"><span class="step-t">装完再卸</span><span class="step-d">看目录和配置有没有回到装之前</span></li><li class="step"><span class="step-t">换人再来</span><span class="step-d">改完 README 前三行，换另一个人重跑</span></li><li class="step"><span class="step-t">交三个数</span><span class="step-d">第一次卡住的位置、问了几次、卸完是否干净</span></li></ol>
+<p>她问的第一句，往往不是「怎么装」，是「装哪个」。那一句就是 README 缺的第一行。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">包在清单里声明了宿主版本范围，宿主不满足时，安装或启动会拒绝它，而不是带着错继续跑。</span><span class="why">对。DSH 在导入插件之前比较版本范围，不满足就拒绝，并把不兼容的包列进 skippedBundles。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">README 里写「装最新版」就够了，具体版本号可以交给时间。</span><span class="why">错。「最新版」是一个会动的指针，不是你测试过的那个点；出问题时无法复现。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">别人装坏了，第一反应应该是让他重装一遍，重装能排除大部分问题。</span><span class="why">错。重装会清掉报错原文和当时的版本，层顺序也可能跟着变，先要版本和报错再动手。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">破坏性变更的说明要写清旧版本会看到什么报错、怎么迁移、迁移完怎么验证。</span><span class="why">对。迁移指南按变更、旧版本会看到什么、怎么迁、迁完怎么验四块内容写，连报错原文都写进去。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">卸载只是礼貌，发布的核心仍然是把功能装上。</span><span class="why">错。remove 同时移除依赖和对应的层；退不回去的包，别人不敢装第二次。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">命令行工具升级之后，项目里已经装进去的文件会自动跟着更新。</span><span class="why">错。spec-kit 把命令行工具和项目文件分开升级，工具升了，项目文件还要单独更新。</span></button></div>
+<p>答案是 (a)、(d) 对，(b)、(c)、(e)、(f) 错。</p>
+<p>（a）对。DSH 在导入插件之前比较版本范围，不满足就拒绝，并把不兼容的包列进 <code>skippedBundles</code>。</p>
+<p>（b）错。「最新版」是一个会动的指针，不是你测试过的那个点；出问题时无法复现。</p>
+<p>（c）错。重装会清掉报错原文、版本和层顺序三样证据，先要版本和报错原文，再动手。</p>
+<p>（d）对。DSH 的迁移指南按变更、症状、迁移、验证四块内容写，连报错原文都写进去。</p>
+<p>（e）错。DSH 的 <code>remove</code> 同时移除依赖和层；退不回去的包，别人不敢装第二次。</p>
+<p>（f）错。spec-kit 把命令行工具和项目文件分开升级，工具升了，项目文件还要单独更新。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我的包清单里有版本号，也写清了能配的宿主范围</span></label><label><input type="checkbox"><span>我的 README 第一屏写了装哪一版，不是「最新版」</span></label><label><input type="checkbox"><span>我有一条卸载命令，并且自己完整跑过一次</span></label><label><input type="checkbox"><span>我的变更说明写了旧版本会看到什么报错</span></label><label><input type="checkbox"><span>别人报错时，我先要版本和报错原文，不先说重装</span></label><label><input type="checkbox"><span>我留了一个能回去的 tag，知道上一个版本是哪一版</span></label><label><input type="checkbox"><span>我让别人照 README 装过一次，中间没有开口补充</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你上一次交给别人的东西，如果对方明天把宿主升了一个小版本，它还能跑吗？你手上有什么证据。</div><div class="q-item"><span class="stars">★★</span>你的 README 里，哪一句告诉别人「装不上时该怎么办」？如果找不到，补一句要写什么。</div><div class="q-item"><span class="stars">★★★</span>发布之后，谁负责接住别人的环境问题？如果团队里没有这个人，问题会压到谁头上。</div></div>
+<p class="lead">第 1 篇那三分钟，我改的是说法。三句话，三次钉死，才让一台机器跑对。</p>
+<p>写到这一篇我才看清，那三分钟只解决了一半。另一半在别人那里：他拿到的东西，能不能自己判断，能不能自己退回去。</p>
+<p>七部走下来，我做的其实是一件事：把「我知道」变成「东西里写着」。写到发布这一篇，验收的人换成了别人。</p>
+<p>zoey 后来装了第三版。她没夸我，只说了一句：这次坏了我知道怎么退回去。</p>
+<p>我把这句话记了很久。它比「好用」值钱。</p>
+<p>发布走到这一步，交出去的不是一个不会坏的东西，是一个坏了也能回去的东西。</p>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:66-66</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:54-56</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/apps/cli/reference/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · apps/cli/reference/README.zh.md:75-77</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md:10-45</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:58-58</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:122-134</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:113-118</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/package.json" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · package.json:2-10</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/RELEASE-NOTES.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · RELEASE-NOTES.md:720-732</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/RELEASE-NOTES.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · RELEASE-NOTES.md:1548-1573</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:20-31</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:155-161</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/upgrade.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/upgrade.md:9-21</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/upgrade.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/upgrade.md:25-33</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:55-57</a> <a class="fnback" href="#fnref-16">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 7 部 · 插件 · 第 26 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="25-your-first-bundle.html">上一篇：做你自己的第一个包（bundle）</a>
+<a href="appendix-a-glossary.html">下一篇：术语表</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"26-publish-version-broken-install","quiz":{"a":{"ok":true,"why":"对。DSH 在导入插件之前比较版本范围，不满足就拒绝，并把不兼容的包列进 skippedBundles。"},"b":{"ok":false,"why":"错。「最新版」是一个会动的指针，不是你测试过的那个点；出问题时无法复现。"},"c":{"ok":false,"why":"错。重装会清掉报错原文和当时的版本，层顺序也可能跟着变，先要版本和报错再动手。"},"d":{"ok":true,"why":"对。迁移指南按变更、旧版本会看到什么、怎么迁、迁完怎么验四块内容写，连报错原文都写进去。"},"e":{"ok":false,"why":"错。remove 同时移除依赖和对应的层；退不回去的包，别人不敢装第二次。"},"f":{"ok":false,"why":"错。spec-kit 把命令行工具和项目文件分开升级，工具升了，项目文件还要单独更新。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

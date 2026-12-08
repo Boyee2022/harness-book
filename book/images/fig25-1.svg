@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig25-1-title">
+  <title id="fig25-1-title">一个最小包的三样东西</title>
+  <defs>
+    <marker id="fig25-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B9B3A6"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #FAF9F5; }
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .card { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .layer { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.6; }
+    .base { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 5 4; }
+    .session { fill: #F3F0E8; stroke: #E8E6DC; stroke-width: 1; }
+    .link { stroke: #B9B3A6; stroke-width: 1.2; fill: none; marker-end: url(#fig25-1-arrow); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="880" height="560"/>
+
+  <text class="label" x="40" y="28">三样东西，装成一层</text>
+  <text class="note" x="840" y="28" text-anchor="end">第一个包的全部内容</text>
+
+  <rect class="card" x="40" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="58" y="82">声明</text>
+  <text class="body" x="58" y="108">package.json</text>
+  <text class="said" x="58" y="132">一句 dsh.bundle.patch</text>
+  <text class="said" x="58" y="152">告诉启动器去哪找清单</text>
+
+  <rect class="card" x="315" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="333" y="82">清单</text>
+  <text class="body" x="333" y="108">cordis.patch.yml</text>
+  <text class="said" x="333" y="132">一条 insert，一条预设</text>
+  <text class="said" x="333" y="152">这项活带哪些工具</text>
+
+  <rect class="card" x="590" y="56" width="250" height="104" rx="6"/>
+  <text class="label" x="608" y="82">技能</text>
+  <text class="body" x="608" y="108">SKILL.md</text>
+  <text class="said" x="608" y="132">什么时候用</text>
+  <text class="said" x="608" y="152">怎么做，别做什么</text>
+
+  <line class="link" x1="165" y1="164" x2="165" y2="202"/>
+  <line class="link" x1="440" y1="164" x2="440" y2="202"/>
+  <line class="link" x1="715" y1="164" x2="715" y2="202"/>
+
+  <text class="label" x="40" y="196">装进 profile weekly</text>
+
+  <rect class="layer" x="40" y="206" width="800" height="56" rx="6"/>
+  <text class="body" x="60" y="230">你的包：一层 patch</text>
+  <text class="said" x="60" y="250">按 id 覆盖在 base 之上</text>
+
+  <rect class="base" x="40" y="278" width="800" height="56" rx="6"/>
+  <text class="body" x="60" y="302">dsh-base：共享底座</text>
+  <text class="said" x="60" y="322">模型、工具、会话、权限默认值都已经在里面</text>
+
+  <line class="link" x1="440" y1="338" x2="440" y2="370"/>
+  <text class="said" x="452" y="360">启动时组合</text>
+
+  <rect class="session" x="240" y="374" width="400" height="96" rx="6"/>
+  <text class="label" x="258" y="398">新会话</text>
+  <text class="body" x="258" y="426">按 weekly 做这周的跟踪表</text>
+  <text class="said" x="258" y="450">那六行不用再打</text>
+
+  <text class="note" x="440" y="516" text-anchor="middle">第一版只有三样。base 已经有的，一样都不重装。</text>
+</svg>

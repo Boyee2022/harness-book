@@ -127,7 +127,8 @@
           "link": "/22-price-and-role-division"
         },
         {
-          "text": "23. 扇出、并行与合并顺序（未发布）"
+          "text": "23. 扇出、并行与合并顺序",
+          "link": "/23-fanout-parallel-merge"
         }
       ]
     },
@@ -135,13 +136,16 @@
       "text": "第7部 插件",
       "items": [
         {
-          "text": "24. 什么是 bundle：装的那一层，拆开长什么样（未发布）"
+          "text": "24. 什么是包（bundle）：装的那一层，拆开长什么样",
+          "link": "/24-what-is-a-bundle"
         },
         {
-          "text": "25. 做你自己的第一个 bundle（未发布）"
+          "text": "25. 做你自己的第一个包（bundle）",
+          "link": "/25-your-first-bundle"
         },
         {
-          "text": "26. 发布、版本、别人装坏了怎么办（未发布）"
+          "text": "26. 发布、版本、别人装坏了怎么办",
+          "link": "/26-publish-version-broken-install"
         }
       ]
     },
@@ -201,6 +205,10 @@
     {
       "text": "第6部 编排",
       "link": "/20-subagent-isolated-context"
+    },
+    {
+      "text": "第7部 插件",
+      "link": "/24-what-is-a-bundle"
     },
     {
       "text": "附录",

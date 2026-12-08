@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig26-1-title">
+  <title id="fig26-1-title">发布之后谁承担什么</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .head { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .body { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .accent { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .pill { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1; }
+    .arrow { stroke: #B9B3A6; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="head" x="40" y="32">发布之后，谁承担什么</text>
+  <text class="label" x="840" y="32" text-anchor="end">交出去的是判断依据，不是环境</text>
+
+  <text class="accent" x="40" y="64">你交出去的</text>
+
+  <rect class="box" x="110" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="128" y="108">版本与范围</text>
+  <text class="said" x="128" y="134">配 0.2.x，不配 0.3</text>
+  <text class="said" x="128" y="154">不写，等于不检查</text>
+
+  <rect class="box" x="360" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="378" y="108">变更说明</text>
+  <text class="said" x="378" y="134">旧版会看到哪句报错</text>
+  <text class="said" x="378" y="154">怎么迁，迁完怎么验</text>
+
+  <rect class="hot" x="610" y="80" width="220" height="92" rx="8"/>
+  <text class="body" x="628" y="108">退路</text>
+  <text class="said" x="628" y="134">一条卸载命令</text>
+  <text class="said" x="628" y="154">上一个能回去的 tag</text>
+
+  <path class="arrow" d="M220 172 L220 194 M214 188 L220 195 L226 188"/>
+  <path class="arrow" d="M470 172 L470 194 M464 188 L470 195 L476 188"/>
+  <path class="arrow" d="M720 172 L720 194 M714 188 L720 195 L726 188"/>
+
+  <rect class="pill" x="170" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="220" y="217" text-anchor="middle">对得上吗</text>
+
+  <rect class="pill" x="420" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="470" y="217" text-anchor="middle">会不会撞</text>
+
+  <rect class="pill" x="670" y="196" width="100" height="32" rx="16"/>
+  <text class="accent" x="720" y="217" text-anchor="middle">退得回去吗</text>
+
+  <path class="arrow" d="M220 228 L220 288 M214 282 L220 289 L226 282"/>
+  <path class="arrow" d="M470 228 L470 288 M464 282 L470 289 L476 282"/>
+  <path class="arrow" d="M720 228 L720 288 M714 282 L720 289 L726 282"/>
+
+  <text class="accent" x="40" y="274">他那边发生的</text>
+
+  <rect class="box" x="110" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="128" y="318">他的宿主版本</text>
+  <text class="said" x="128" y="344">可能比你旧，也可能更新</text>
+
+  <rect class="box" x="360" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="378" y="318">他已经装的包</text>
+  <text class="said" x="378" y="344">层顺序和你不一样</text>
+
+  <rect class="box" x="610" y="290" width="220" height="92" rx="8"/>
+  <text class="body" x="628" y="318">他的目录</text>
+  <text class="said" x="628" y="344">装坏了要能回到原样</text>
+
+  <line class="rule" x1="40" y1="408" x2="840" y2="408"/>
+  <text class="said" x="40" y="430">你能控制清单、说明和卸载；你控制不了他的版本、他的层、他的目录</text>
+</svg>

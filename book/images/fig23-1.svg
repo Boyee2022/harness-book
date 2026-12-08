@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig23-1-title">
+  <title id="fig23-1-title">扇出与合并顺序</title>
+  <defs>
+    <marker id="arrow23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#CC785C"/>
+    </marker>
+  </defs>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .num { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .card { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .gate { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .fan { stroke: #B9B3A6; stroke-width: 1; fill: none; }
+    .split { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+    .flow { stroke: #CC785C; stroke-width: 1.3; fill: none; }
+    .chev { stroke: #B9B3A6; stroke-width: 1.2; fill: none; }
+  </style>
+
+  <text class="label" x="40" y="26">扇出：一个问题切成五路</text>
+  <text class="note" x="840" y="26" text-anchor="end">回来的顺序，不是派出去的顺序</text>
+
+  <path class="fan" d="M186,138 L248,65"/>
+  <path class="fan" d="M186,138 L248,121"/>
+  <path class="fan" d="M186,138 L248,177"/>
+  <path class="fan" d="M186,138 L248,233"/>
+  <path class="fan" d="M186,138 L248,289"/>
+
+  <rect class="hot" x="36" y="96" width="150" height="84" rx="6"/>
+  <text class="body" x="54" y="128">一个问题</text>
+  <text class="said" x="54" y="152">出口到底</text>
+  <text class="said" x="54" y="172">怎么样</text>
+
+  <rect class="card" x="248" y="44" width="400" height="42" rx="6"/>
+  <text class="body" x="266" y="70">海关月报 · 台数</text>
+  <circle cx="626" cy="65" r="11" fill="#FAF9F5" stroke="#CC785C" stroke-width="1"/>
+  <text class="num" x="626" y="69" text-anchor="middle">③</text>
+
+  <rect class="card" x="248" y="100" width="400" height="42" rx="6"/>
+  <text class="body" x="266" y="126">券商纪要 · 金额</text>
+  <circle cx="626" cy="121" r="11" fill="#FAF9F5" stroke="#CC785C" stroke-width="1"/>
+  <text class="num" x="626" y="125" text-anchor="middle">①</text>
+
+  <rect class="card" x="248" y="156" width="400" height="42" rx="6"/>
+  <text class="body" x="266" y="182">年报 · 金额</text>
+  <circle cx="626" cy="177" r="11" fill="#FAF9F5" stroke="#CC785C" stroke-width="1"/>
+  <text class="num" x="626" y="181" text-anchor="middle">②</text>
+
+  <rect class="card" x="248" y="212" width="400" height="42" rx="6"/>
+  <text class="body" x="266" y="238">招股书 · 产能</text>
+  <circle cx="626" cy="233" r="11" fill="#FAF9F5" stroke="#CC785C" stroke-width="1"/>
+  <text class="num" x="626" y="237" text-anchor="middle">⑤</text>
+
+  <rect class="card" x="248" y="268" width="400" height="42" rx="6"/>
+  <text class="body" x="266" y="294">招聘信息 · 扩产</text>
+  <circle cx="626" cy="289" r="11" fill="#FAF9F5" stroke="#CC785C" stroke-width="1"/>
+  <text class="num" x="626" y="293" text-anchor="middle">④</text>
+
+  <text class="note" x="248" y="322">圈里是到达顺序。③ 先回来，① 最后。</text>
+
+  <line class="split" x1="40" y1="340" x2="840" y2="340"/>
+
+  <text class="label" x="40" y="366">扇入：五张卡等齐，再过四道关口</text>
+
+  <rect class="card" x="40" y="380" width="340" height="152" rx="6"/>
+  <text class="label" x="58" y="404">回来的五张卡</text>
+  <text class="said" x="58" y="430">③ 海关月报 · 台数 · 跌一成</text>
+  <text class="said" x="58" y="454">① 券商纪要 · 金额 · 涨两成</text>
+  <text class="said" x="58" y="478">② 年报 · 金额 · 涨两成</text>
+  <text class="said" x="58" y="502">⑤ 招股书 · 产能 · 扩产</text>
+  <text class="said" x="58" y="526">④ 招聘信息 · 扩产 · 加线</text>
+
+  <path class="flow" d="M380,452 C424,452 428,400 470,400" marker-end="url(#arrow23)"/>
+  <text class="note" x="386" y="472">等齐再合</text>
+
+  <text class="label" x="470" y="366">合并顺序</text>
+
+  <rect class="gate" x="470" y="380" width="370" height="34" rx="5"/>
+  <text class="num" x="490" y="402">①</text>
+  <text class="body" x="510" y="402">对齐口径 · 这一列量的是什么</text>
+
+  <path class="chev" d="M650,414 L655,418 L660,414"/>
+
+  <rect class="gate" x="470" y="418" width="370" height="34" rx="5"/>
+  <text class="num" x="490" y="440">②</text>
+  <text class="body" x="510" y="440">排事实 · 留更新、更全的那份</text>
+
+  <path class="chev" d="M650,452 L655,456 L660,452"/>
+
+  <rect class="gate" x="470" y="456" width="370" height="34" rx="5"/>
+  <text class="num" x="490" y="478">③</text>
+  <text class="body" x="510" y="478">处理冲突 · 先怀疑口径，再怀疑时间窗</text>
+
+  <path class="chev" d="M650,490 L655,494 L660,490"/>
+
+  <rect class="hot" x="470" y="494" width="370" height="34" rx="5"/>
+  <text class="num" x="490" y="516">④</text>
+  <text class="body" x="510" y="516">写判断 · 后面跟一句失效条件</text>
+
+  <text class="note" x="40" y="552">左边按到达顺序摞着，右边按口径顺序过。第一个回来的不排在第一位。</text>
+</svg>

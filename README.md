@@ -46,6 +46,10 @@
 - [20. 子代理：隔离的上下文](book/20-subagent-isolated-context.md)
 - [21. 只读评分器：默认 FAIL](book/21-readonly-grader-default-fail.md)
 - [22. 按价格与角色分工](book/22-price-and-role-division.md)
+- [23. 扇出、并行与合并顺序](book/23-fanout-parallel-merge.md)
+- [24. 什么是包（bundle）：装的那一层，拆开长什么样](book/24-what-is-a-bundle.md)
+- [25. 做你自己的第一个包（bundle）](book/25-your-first-bundle.md)
+- [26. 发布、版本、别人装坏了怎么办](book/26-publish-version-broken-install.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
@@ -54,7 +58,7 @@
 ## 进度
 
 <!-- status:start -->
-已发布（26 / 32）
+已发布（30 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -79,16 +83,16 @@
 - [20. 子代理：隔离的上下文](book/20-subagent-isolated-context.md)
 - [21. 只读评分器：默认 FAIL](book/21-readonly-grader-default-fail.md)
 - [22. 按价格与角色分工](book/22-price-and-role-division.md)
+- [23. 扇出、并行与合并顺序](book/23-fanout-parallel-merge.md)
+- [24. 什么是包（bundle）：装的那一层，拆开长什么样](book/24-what-is-a-bundle.md)
+- [25. 做你自己的第一个包（bundle）](book/25-your-first-bundle.md)
+- [26. 发布、版本、别人装坏了怎么办](book/26-publish-version-broken-install.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 
-未发布（6）
+未发布（2）
 
-- 23. 扇出、并行与合并顺序
-- 24. 什么是 bundle：装的那一层，拆开长什么样
-- 25. 做你自己的第一个 bundle
-- 26. 发布、版本、别人装坏了怎么办
 - 附录 C 蓝本对照表
 - 附录 E 自查表总汇
 <!-- status:end -->

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig24-1-title">
+  <title id="fig24-1-title">一个包拆开之后</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .tag { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .panel { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .row { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .row-off { fill: #F4F1E9; stroke: #E8E6DC; stroke-width: 1; }
+    .flow { stroke: #B9B3A6; stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+    .head { fill: #B9B3A6; }
+    .strike { stroke: #8a8378; stroke-width: 1; }
+  </style>
+
+  <text class="label" x="40" y="26">一个包，拆开之后</text>
+  <text class="note" x="840" y="26" text-anchor="end">装的时候只落纸，启动时才挂行</text>
+
+  <rect class="panel" x="36" y="52" width="252" height="330" rx="8"/>
+  <text class="label" x="52" y="76">包（bundle）</text>
+
+  <rect class="hot" x="52" y="88" width="220" height="50" rx="6"/>
+  <text class="body" x="66" y="110">package.json</text>
+  <text class="said" x="66" y="128">声明清单在哪</text>
+
+  <rect class="box" x="52" y="150" width="220" height="118" rx="6"/>
+  <text class="body" x="66" y="172">主清单</text>
+  <text class="said" x="66" y="196">插入　一条 id，一个包名</text>
+  <text class="said" x="66" y="216">覆盖　只写 id 和要改的字段</text>
+  <text class="said" x="66" y="236">禁用　不删行，只关掉</text>
+
+  <rect class="box" x="52" y="280" width="220" height="84" rx="6"/>
+  <text class="body" x="66" y="302">预设清单 × 4</text>
+  <text class="said" x="66" y="324">standard　ptc</text>
+  <text class="said" x="66" y="344">minimal　cordis</text>
+
+  <line class="flow" x1="292" y1="217" x2="388" y2="217"/>
+  <polygon class="head" points="388,217 378,212 378,222"/>
+  <text class="said" x="336" y="190" text-anchor="middle">启动时叠进</text>
+  <text class="said" x="336" y="207" text-anchor="middle">profile</text>
+  <text class="note" x="336" y="246" text-anchor="middle">安装时什么都不跑</text>
+
+  <rect class="panel" x="396" y="52" width="448" height="330" rx="8"/>
+  <text class="label" x="412" y="76">组合后的配置树</text>
+
+  <rect class="row" x="412" y="90" width="416" height="38" rx="5"/>
+  <text class="said" x="428" y="114">system-prompt</text>
+  <text class="tag" x="812" y="114" text-anchor="end">插入</text>
+
+  <rect class="row" x="412" y="134" width="416" height="38" rx="5"/>
+  <text class="said" x="428" y="158">webserver</text>
+  <text class="tag" x="812" y="158" text-anchor="end">插入</text>
+
+  <rect class="row-off" x="412" y="178" width="416" height="38" rx="5"/>
+  <text class="said" x="428" y="202">tool-bash</text>
+  <line class="strike" x1="428" y1="198" x2="492" y2="198"/>
+  <text class="tag" x="812" y="202" text-anchor="end">禁用</text>
+
+  <rect class="row" x="412" y="222" width="416" height="38" rx="5"/>
+  <text class="said" x="428" y="246">preset-standard</text>
+  <text class="tag" x="812" y="246" text-anchor="end">预设</text>
+
+  <rect class="row" x="412" y="266" width="416" height="38" rx="5"/>
+  <text class="said" x="428" y="290">其余行略</text>
+
+  <text class="note" x="412" y="332">每一行都指向一个插件包，行为归那个包。</text>
+  <text class="note" x="412" y="354">树里没有「包」这个节点，只有它留下的行。</text>
+</svg>
