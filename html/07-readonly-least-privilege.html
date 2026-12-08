@@ -341,7 +341,7 @@ Happy Coding
 <p>看这张表就明白，三档不是三个强度，是三种做法。问、拒、关。</p>
 <h3>路径规则：读和写是两条规则</h3>
 <p>上面两档还停在「哪个工具」这一层。真到「这个目录别动」，靠的是另一层写法。</p>
-<p>严格档那份文件的 deny 列表里，同一个路径出现了两次：<code>Read(~/.ssh/<strong>) 和 Edit(~/.ssh/</strong>)，一路排到 ~/.netrc</code><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
+<p>严格档那份文件的 deny 列表里，同一个路径出现了两次。<code>Read(~/.ssh/<strong>) 和 Edit(~/.ssh/</strong>)，一路排到 ~/.netrc</code><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <p>为什么读和写要分开写：读和写是两种能力，一个管看不看得到，一个管动不动得了。</p>
 <p>凭据尤其要分开。只禁写不禁读，凭据照样会进它的上下文，然后跟着对话往外走。你以为在防泄露，其实只是把文件弄脏了。</p>
 <h3>沙箱不管 Read 和 Write</h3>
@@ -360,12 +360,12 @@ Happy Coding
 <p>这不是缺陷，是机制本身的边界。围栏挡的是说得出口的形状，不是想得到的全部办法。想兜住所有情况，规则就得写得很长，写长了就没人维护。</p>
 <p>好消息是同一条规则覆盖面比想象中宽。一条 Read 规则罩住的目录，Grep 和 Glob 也在里面，整个算不可读<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
 <h3>两种命令白名单的写法</h3>
-<p>仓库自己的斜杠命令给了两种写法。第一种列具体子命令：<code>Bash(git checkout --branch:<em>)、Bash(git add:</em>)、Bash(git status:<em>)、Bash(git push:</em>)、Bash(git commit:<em>)、Bash(gh pr create:</em>)</code><sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
+<p>仓库自己的斜杠命令给了两种写法。第一种列具体子命令。<code>Bash(git checkout --branch:<em>)、Bash(git add:</em>)、Bash(git status:<em>)、Bash(git push:</em>)、Bash(git commit:<em>)、Bash(gh pr create:</em>)</code><sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
 <p>第二种只准一个脚本：<code>Bash(./scripts/gh.sh:*)</code><sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。</p>
 <p>前者粗一点，后者细得多。第二种适合你有一堆现成脚本的情况：脚本里的逻辑你审过，命令本身就不用逐条列。</p>
 <p>蓝本还给自己写了条规矩：只给这次活需要的工具，保留 <code>--disallowedTools</code> 列表<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <h3>另一套 harness 怎么做</h3>
-<p>DSH 那边把同一件事做成了三个模式：<code>read-only、workspace-write、danger-full-access</code>，前两个能交给执行方，第三个直接放行<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
+<p>DSH 那边把同一件事做成了三个模式：<code>read-only、workspace-write、danger-full-access</code>。前两个能交给执行方，第三个直接放行<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
 <p>它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
 <p>这句话治的是另一个毛病：只写「已开启沙箱」不算数，得说清楚管住了多少。</p>
 <h2 id="p3">落到你的仓库</h2>

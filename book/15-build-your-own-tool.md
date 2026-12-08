@@ -117,7 +117,7 @@ export function apply(ctx: Context) {
 }
 ```
 
-教程末尾把分工写死了一句话：defineTool 从 parameters 推导并校验 args，execute 返回 output.schema 声明的值，output.render 把这个值变成模型看见的内容。[^2]
+教程末尾把分工写死了一句话。defineTool 从 parameters 推导并校验 args。execute 返回 output.schema 声明的值。output.render 把这个值变成模型看见的内容。[^2]
 
 一个工具正文只做三件事：拿到校验过的参数，算出一个值，交出去。剩下的事注册表管。
 

@@ -366,7 +366,7 @@ description: Use when starting any conversation - establishes how to find and us
 <p>什么不该写成技能，指南有一节专门讲「什么时候不要建技能」。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
 <ol class="steps"><li class="step"><span class="step-t">一次性的解法</span><span class="step-d">只做过一次</span></li><li class="step"><span class="step-t">别处已经写清楚的标准做法</span><span class="step-d">再抄一份只会过时</span></li><li class="step"><span class="step-t">项目自己的约定</span><span class="step-d">写进指令文件就行</span></li><li class="step"><span class="step-t">机械约束</span><span class="step-d">能用正则或者校验挡住的，就自动化</span></li></ol>
 <p>还有一种要单独拎出来：叙事型。反例第一行是「在 2025 年 10 月 3 日那次会话里，我们发现项目目录为空会导致……」，理由写在后面：太具体，不能复用。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
-<p>没有引导件，技能就是死文件。跨 harness 的部分写得最直白：每个会话开始时，整份入门技能的全文被注入上下文，包在标记里，后面附上工具映射；注入的那段东西负责教会模型「技能存在，而且动手之前要先查有没有对应的技能」。引导件就是整个集成。没有它，技能文件是死的：在磁盘上，从来不被调用。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>没有引导件，技能就是死文件。跨 harness 的部分写得最直白。每个会话开始时，整份入门技能的全文被注入上下文，包在标记里，后面附上工具映射。注入的那段东西负责教会模型「技能存在，而且动手之前要先查有没有对应的技能」。引导件就是整个集成。没有它，技能文件是死的：在磁盘上，从来不被调用。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
 <p>别的 harness 怎么做。deepseek-harness 那边把同一件事拆成两个接口。注册表对外露的是技能摘要：名字、一句路由用的描述，外加一个可选的「额外路由指引」；完整的正文要另走一个接口才拿得到。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup><sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
 <p>翻译成这一篇的话：先是每个会话都要读的一行摘要，后是对上了才读的正文。摘要和正文分开，就是「按需」这两个字在代码里的样子。</p>
 <p>一个写坏了的技能。humanlayer 那个仓库里也有一套技能，grill-me 是其中一条。它的描述是这样的。</p>

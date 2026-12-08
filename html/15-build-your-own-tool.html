@@ -392,7 +392,7 @@ export function apply(ctx: Context) {
     },
   }))
 }</code></pre>
-<p>教程末尾把分工写死了一句话：defineTool 从 parameters 推导并校验 args，execute 返回 output.schema 声明的值，output.render 把这个值变成模型看见的内容。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>教程末尾把分工写死了一句话。defineTool 从 parameters 推导并校验 args。execute 返回 output.schema 声明的值。output.render 把这个值变成模型看见的内容。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
 <p>一个工具正文只做三件事：拿到校验过的参数，算出一个值，交出去。剩下的事注册表管。</p>
 <h3>注册本身就是有副作用的。</h3>
 <p>注册一个工具就足以让它对模型可见，宿主会把它直接声明给模型。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup> 注册完，它的 schema 会流进系统提示词的组装过程；把承载它的插件（plugin）释放掉，工具跟着注销。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>

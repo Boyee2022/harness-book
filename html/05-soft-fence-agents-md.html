@@ -354,10 +354,12 @@ Happy Coding
 <p>项目概览、构建与测试命令、代码风格、测试说明、安全注意事项。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup> 你把它当体检表用，不要当模板填。这五样有个共同点：缺了它就会瞎猜的东西。</p>
 <blockquote class="bigquote">The agent will attempt to execute relevant programmatic checks and fix failures before finishing the task.<span class="who">agentsmd/agents.md 的 FAQ 一节</span></blockquote>
 <h3>对照 claude-code。</h3>
-<p>那边读 AGENTS.md 的方式值得看一眼：它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选，默认那档是「项目自己没有指令文件时才读 AGENTS.md」。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> 更要紧的是它交代了文件怎么进到模型眼前：引擎把这些文件渲染进 <code>claudeMd</code>，加上自己的前言和框架，按名字报出来；对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>那边读 AGENTS.md 的方式值得看一眼。它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选。默认那档是「项目自己没有指令文件时才读 AGENTS.md」。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
+<p>更要紧的是它交代了文件怎么进到模型眼前。引擎把这些文件渲染进 <code>claudeMd</code>，加上自己的前言和框架，按名字报出来。对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
 <p>这一句是这一篇的机制底牌：你跟它说的话，和 AGENTS.md 里那句话，在它眼里是同一类东西。</p>
 <h3>软围栏想变硬，方向写在那儿。</h3>
-<p>claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup> 让这句话不塌的不是这句话，是 <code>.github/workflows/workflow-hardening.yml</code> 这个会在 CI 里失败的检查。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup> 一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。</p>
+<p>claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>让这句话不塌的不是这句话，是 <code>.github/workflows/workflow-hardening.yml</code> 这个会在 CI 里失败的检查。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup> 一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。</p>
 <h2 id="p3">落到你的仓库</h2>
 <h3>位置一：仓库根目录那一份。</h3>
 <p>三段，每段两行，三十行以内。</p>

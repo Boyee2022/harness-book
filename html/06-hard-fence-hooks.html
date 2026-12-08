@@ -339,10 +339,10 @@ Happy Coding
 <p>机制的关键在文件末尾。脚本从标准输入读一段 JSON，取出 <code>tool_name</code>，不是 <code>Bash</code> 就退出 0 放行；取出 <code>tool_input</code> 里的 <code>command</code>，逐条正则比对，有命中就把理由打到标准错误，然后退出码 2。文件里那行注释写得很直白：</p>
 <div class="banner"><div class="en">Exit code 2 blocks tool call and shows stderr to Claude</div><div class="zh">退出码 2 挡住这次工具调用，理由回到模型那里。</div></div>
 <p>这就是硬围栏的判据的原文。退出码 2 把这次工具调用挡住，理由回到模型，模型可以换个做法再试<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
-<p>退出码不是只有两种。0 是放行，1 是出错但不挡，2 才是阻塞。DSH 那份钩子协议文档说得更清楚：退出码为 2 的钩子会停止提示词或工具调用，其错误输出会作为原因展示；除 2 以外的任何退出码都是非阻塞失败，操作继续，失败被记录<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<p>退出码不是只有两种。0 是放行，1 是出错但不挡，2 才是阻塞。DSH 那份钩子协议文档说得更清楚。退出码为 2 的钩子会停止提示词或工具调用，它的错误输出会作为原因展示出来。除 2 以外的任何退出码都是非阻塞失败：操作继续，失败被记录<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
 <div class="chain"><span class="node">模型要调用 Bash</span><span class="arrow">→</span><span class="node">钩子读参数</span><span class="arrow">→</span><span class="node">命中规则</span><span class="arrow">→</span><span class="node">退出码 2</span><span class="arrow">→</span><span class="node">这次调用没有发生</span></div>
 <h3>权限规则是另一条路。</h3>
-<p>它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 <code>permissions</code> 里只有一条，把绕过权限的模式关掉<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。严格那档多了四件事：<code>ask</code> 里放 <code>Bash</code>，每次跑命令都要人点头；<code>deny</code> 里放 <code>WebSearch</code> 和 <code>WebFetch</code>，这两个工具整个不许用；再加上 <code>allowManagedPermissionRulesOnly</code> 和 <code>allowManagedHooksOnly</code>，把项目自己写的权限规则和钩子挡在门外<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<p>它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 <code>permissions</code> 里只有一条，把绕过权限的模式关掉<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。严格那档多了四件事。<code>ask</code> 里放 <code>Bash</code>，每次跑命令都要人点头。<code>deny</code> 里放 <code>WebSearch</code> 和 <code>WebFetch</code>，这两个工具整个不许用。再加上 <code>allowManagedPermissionRulesOnly</code> 和 <code>allowManagedHooksOnly</code>，把项目自己写的权限规则和钩子挡在门外<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
 <p>两档的差别，蓝本自己列了一张对照表。这一篇用到的四行是：挡掉用户和项目自己写的权限规则，挡掉用户和项目自己写的钩子，禁掉联网搜索与抓取，命令必须先批准<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
 <p>分工到这里就清楚了。权限规则粗，一刀切一整个工具；钩子细，一条命令一条命令地看。两者叠起来用。</p>
 <h3>同一件事，机制能做，文字也能做。</h3>
@@ -353,7 +353,7 @@ Happy Coding
 <p>一个 harness 可能有一套 <code>hooks.json</code> 机制，二进制里甚至有 <code>SessionStart</code> 这个字符串，却没有「会话开始时能注入上下文」这个事件。作者的提醒是，先确认你要的那个事件真的存在，别看见「hooks」两个字就以为拦得住<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
 <h3>硬围栏的强度，取决于它坐在哪一层。</h3>
 <p>claude-code 有一个叫 <code>sec-default</code> 的内置模组。mod 是住在钩子模块里的 Claude Code 插件（plugin），一个 <code>register</code> 入口，把引擎的事件挂成函数<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。<code>sec-default</code> 坐在最外层，它做的事之一，是不让别人装的插件抢在权限检查之前把模型的调用跑掉<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。</p>
-<p>它最硬的一条写在专门的一节里，标题就叫 <code>Deny rules hold</code>：任何钩子都可以对一次 <code>tool.check</code> 给出任何判决，但在这一层坐着的时候，别人装的插件只能收紧，不能放松<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
+<p>它最硬的一条写在专门的一节里，标题就叫 <code>Deny rules hold</code>。在 <code>tool.check</code> 上，任何钩子都可以给出任何判决。但这一层坐着的时候，别人装的插件只能收紧，不能放松<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <p>这是第三件事。拒绝本身也可以被拒绝。你在自己机器上写的 deny 规则，别人装的插件能给你放宽；组织层写的，就不能。</p>
 <h3>钩子能挂在哪些时刻。</h3>
 <p>DSH 那份桥接文档列了一张表，七个事件，每个事件能做什么写得很清楚<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。三个最常用的分三类：</p>
@@ -374,7 +374,7 @@ Happy Coding
     &quot;deny&quot;: [&quot;WebSearch&quot;, &quot;WebFetch&quot;]
   }
 }</code></pre>
-<p>命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 <code><em></code>，例子是 <code>Bash(npm </em>)</code>、<code>Bash(<em> install)</code>、<code>Bash(git </em> main)</code><sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。所以 <code>Bash(git push*)</code> 这种前缀写法能把强推一起圈进去。</p>
+<p>命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 <code><em></code>。例子是 <code>Bash(npm </em>)</code>、<code>Bash(<em> install)</code>、<code>Bash(git </em> main)</code><sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。所以 <code>Bash(git push*)</code> 这种前缀写法能把强推一起圈进去。</p>
 <p>这一条我建议你实测一遍再信。蓝本自己的记录里有好几条在修权限规则的匹配问题，比如 deny 规则遇到管道命令、命令里混了 <code>cd</code> 的时候会被降级成一次询问<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
 <div class="note"><p>规则是有 bug 的，而且版本之间行为会变。抄一段配置之前，先在本地跑一遍你要挡的那条命令。</p></div>
 <h3>位置二：钩子的注册位置。</h3>
@@ -411,7 +411,7 @@ sys.exit(0)</code></pre>
 <p>第二，它管不到 harness 之外，而且覆盖是按工具算的，不是按动作算的。你在终端里手敲的 <code>rm -rf</code>、同事在你机器上跑的脚本，它都看不见；就算在 harness 里，它也不是所有工具都管得到。蓝本关于沙箱的那段文档说的正是同一个道理：<code>sandbox</code> 那个属性只作用于 <code>Bash</code> 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、钩子和内部命令<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup>。拦一类工具，就只拦得住那一类。</p>
 <p>第三，它只挡住这一次。被拒之后，模型拿到理由，可能换个写法再试。蓝本的变更记录里连着三条这样的修补：macOS 上 <code>/private/{etc,var,tmp,home}</code> 被列为危险删除目标；deny 规则开始匹配套了 <code>env</code>、<code>sudo</code>、<code>watch</code> 这些外壳的命令；<code>Bash(find:*)</code> 不再自动放行 <code>find -exec</code> 和 <code>find -delete</code><sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup>。</p></div></details>
 <p>围栏和模型是长跑。你圈住 <code>rm</code>，它试 <code>find -delete</code>；你圈住 <code>find</code>，它试 <code>unlink</code>。这条线没有终点，能做的是把最贵的几类堵住，然后接受剩下的。第 8 篇讲这个代价。</p>
-<p>还有两个方向相反的补丁值得知道。往松的一边：<code>--dangerously-skip-permissions</code> 现在绕过对 <code>.claude/</code>、<code>.git/</code>、<code>.vscode/</code> 和 shell 配置的写入提示，逃生舱的边界在往回收<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。往紧的一边：bypass 模式下的有些工具调用改成先请求批准，问不到人就直接拒<sup class="fnref"><a href="#fn-21" id="fnref-21">21</a></sup>。</p>
+<p>还有两个方向相反的补丁值得知道。往松的一边：<code>--dangerously-skip-permissions</code> 现在绕过对 <code>.claude/</code>、<code>.git/</code>、<code>.vscode/</code> 和 shell 配置的写入提示。逃生舱的边界在往回收<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。往紧的一边：bypass 模式下的有些工具调用改成先请求批准，问不到人就直接拒<sup class="fnref"><a href="#fn-21" id="fnref-21">21</a></sup>。</p>
 <div class="quote"><b>反例</b>：用提示词（prompt）代替机制。「删除前请先问我」「请不要修改 <code>data/raw/</code>」——这类句子听着像围栏，其实是许愿的另一种说法。区别只有一处：提示词里的「请先问我」，模型可以答应也可以不答应；而一条 <code>ask</code> 规则或者一次被拒绝的工具调用，是机器替你问的，模型绕不过去。把一句请求变成一个通道，才算从文字跨到了机制。</div>
 <div class="pull">替代做法：把围栏放进 git，不装 Claude Code 也能做。</div>
 <p>git 自带一套钩子，<code>pre-push</code> 在推送之前跑，它退出非零，推送就取消。放在 <code>.git/hooks/pre-push</code>：</p>
@@ -424,7 +424,7 @@ if ! git merge-base --is-ancestor &quot;$remote_ref&quot; &quot;$local_ref&quot;
   exit 1
 fi
 exit 0</code></pre>
-<p>这一段我本地建了个裸仓库当远端验过：快进推送放行，退出码 0；<code>git push --force</code> 被拦下，git 报 <code>failed to push some refs</code>。</p>
+<p>这一段我本地建了个裸仓库当远端验过。快进推送放行，退出码 0。<code>git push --force</code> 被拦下，git 报 <code>failed to push some refs</code>。</p>
 <p><code>.git/hooks/</code> 不跟着 clone 走。要让这条规则跟着仓库走，用 git 的 <code>core.hooksPath</code> 指到一个进版本控制的目录：</p>
 <pre><code class="language-sh">git config core.hooksPath .githooks</code></pre>
 <p>然后把脚本放进 <code>.githooks/pre-push</code> 提交上去。同事 clone 下来跑一次这条命令，围栏就在了。我本地也验过：设完 <code>core.hooksPath</code> 之后，强推照样被拦。</p>

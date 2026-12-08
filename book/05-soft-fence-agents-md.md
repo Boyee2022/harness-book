@@ -75,11 +75,15 @@ agentsmd/agents.md 的 FAQ 一节
 
 <!-- /bigquote -->
 
-**对照 claude-code。** 那边读 AGENTS.md 的方式值得看一眼：它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选，默认那档是「项目自己没有指令文件时才读 AGENTS.md」。[^12] 更要紧的是它交代了文件怎么进到模型眼前：引擎把这些文件渲染进 `claudeMd`，加上自己的前言和框架，按名字报出来；对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别。[^13]
+**对照 claude-code。** 那边读 AGENTS.md 的方式值得看一眼。它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选。默认那档是「项目自己没有指令文件时才读 AGENTS.md」。[^12]
+
+更要紧的是它交代了文件怎么进到模型眼前。引擎把这些文件渲染进 `claudeMd`，加上自己的前言和框架，按名字报出来。对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别。[^13]
 
 这一句是这一篇的机制底牌：你跟它说的话，和 AGENTS.md 里那句话，在它眼里是同一类东西。
 
-**软围栏想变硬，方向写在那儿。** claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」。[^14] 让这句话不塌的不是这句话，是 `.github/workflows/workflow-hardening.yml` 这个会在 CI 里失败的检查。[^15] 一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。
+**软围栏想变硬，方向写在那儿。** claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」。[^14]
+
+让这句话不塌的不是这句话，是 `.github/workflows/workflow-hardening.yml` 这个会在 CI 里失败的检查。[^15] 一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。
 
 ## 落到你的仓库
 

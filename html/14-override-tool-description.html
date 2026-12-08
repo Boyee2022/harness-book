@@ -340,7 +340,7 @@ Happy Coding
 <h3>再说模型什么时候读它。</h3>
 <p>这里有两种模式，差别很大。</p>
 <p>第一种，全部工具随请求带上。工具描述和输入结构会进入每一次请求<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。工具一多，这一段字就变成硬成本。</p>
-<p>第二种，按需加载。第 13 篇那个开关 <code>toolLoading: on-demand</code> 就是它：服务器的工具不进工具列表，系统提示词只列每个工具的名字和描述的第一行，模型看中了，再用加载器把它装进来<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<p>第二种，按需加载。第 13 篇那个开关 <code>toolLoading: on-demand</code> 就是它。服务器的工具不进工具列表，系统提示词只列每个工具的名字和描述的第一行。模型看中了，再用加载器把它装进来<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
 <div class="banner"><div class="en">First line decides whether the model opens it.</div><div class="zh">第一行决定模型会不会点开这个工具。</div></div>
 <p>这是那段代码的字面意思。目录里的每一条摘要只取描述的第一行，把空白压成一个空格，超过上限就截断<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。上限默认 160 个字符<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <details class="reveal"><summary>为什么第一行这么要紧</summary><div class="reveal-body"><p>在按需加载模式下，模型看到的是一张目录，不是工具说明书。它只有一行字可以判断「这个工具管不管我要的事」。目录里那一行写得含糊，它不会点开；点开了，后面那几行写得再好也已经来不及。</p>
@@ -348,7 +348,7 @@ Happy Coding
 <h3>第三件事，覆盖有哪几种做法。</h3>
 <p>DSH 给了三种，一层比一层重。</p>
 <ol class="steps"><li class="step"><span class="step-t">改源头</span><span class="step-d">改 defineTool 里的描述和参数描述。文档里写得很直白：用工具的描述与参数描述向模型说明该工具<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></span></li><li class="step"><span class="step-t">本地遮蔽</span><span class="step-d">在更近的作用域注册一个同名的工具，近的注册遮住远的<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。注意这是整个换一个定义，不是给原工具补一句话</span></li><li class="step"><span class="step-t">别用 guidance</span><span class="step-d">guidance 是系统提示词里的一段，跟工具一起注册，工具不可用时它也不渲染，更近的同名定义会把它一起藏掉<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。新增使用指引不被鼓励，工具在自己的 schema 里描述自己<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></span></li></ol>
-<div class="note"><p>遮蔽有两条硬规矩。同一作用域里同名给出两个不同定义会直接失败，错误码是 INVALID_TOOL_COMPOSITION<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>；遮蔽是整个定义换掉，所以你想改的那句描述，得连同参数结构一起重写一份。</p></div>
+<div class="note"><p>遮蔽有两条硬规矩。同一作用域里同名给出两个不同定义会直接失败，错误码是 INVALID_TOOL_COMPOSITION<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。遮蔽是整个定义换掉，所以你想改的那句描述，得连同参数结构一起重写一份。</p></div>
 <h3>MCP 工具的描述不是你的。</h3>
 <p>服务器报什么描述，客户端就用什么描述，一字不改<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。这一条对第 13 篇那批接进来的服务器尤其要紧：描述是别人的服务器写的，你改不了。你只有两条路，让服务器改，或者本地同名遮蔽一份。</p>
 <h3>改描述还是改默认参数。</h3>

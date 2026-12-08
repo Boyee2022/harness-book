@@ -281,16 +281,17 @@ Happy Coding
 上下文压缩之后再读一遍，算压缩的账。
 只在一个会话里出现过的重复，是一条线索。</div><div class="divider"></div><div class="side"><h4>算重复</h4>中间什么都没发生就读了第二遍，这一条本身就是一条发现<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。
 助手在记录里重新得出了前面已经说过的结论，两处都要引出来<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</div></div>
-<details class="reveal"><summary>能看出的行为，蓝本列了一张清单</summary><div class="reveal-body"><p>工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头（它举的词是 actually、let me instead、that was wrong）、人的纠正、权限被拒、上下文溢出<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<details class="reveal"><summary>能看出的行为，蓝本列了一张清单</summary><div class="reveal-body"><p>工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头、人的纠正、权限被拒、上下文溢出<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>它给「回头」举的词是 actually、let me instead、that was wrong，还有 I misread。</p>
 <p>这张清单说明，日志能看出的是一串动作和它们的顺序，看不出的是动作背后的判断。</p>
 <p>它还有两条自我约束。一条是只读：会话文件永远不许修改、移动、删除<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。另一条是操作顺序：先量再读，一行记录可能有一兆字节，先数行数、字节数和最长行，再去取具体那几行，不要整份倒出来<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p></div></details>
-<p>还有一条针对「我以为我认识这个会话」。它要求先确认身份：会话 id、工作目录、时间戳、内容要对得上；最近不等于确认<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。同一份文件还写了另一条：不要拿别的工具的格式套过来，也不要把一个缺失的字段当成零<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。它自己的设计文档把这条规矩说成了通则：有字段级细节的参考资料，只覆盖那些在磁盘上核对过的格式；其余的走一套发现流程，并且要明说哪些读到了、哪些没读到，不许编格式<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
+<p>还有一条针对「我以为我认识这个会话」。它要求先确认身份：会话 id、工作目录、时间戳、内容要对得上；最近不等于确认<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。同一份文件还写了另一条：不要拿别的工具的格式套过来，也不要把一个缺失的字段当成零<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。它自己的设计文档把这条规矩说成了通则。有字段级细节的参考资料，只覆盖那些在磁盘上核对过的格式。其余的走一套发现流程，并且要明说哪些读到了、哪些没读到，不许编格式<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
 <p>DSH 那边给出的是日志本身长什么样。</p>
-<details class="reveal"><summary>日志在磁盘上，一个会话一个目录</summary><div class="reveal-body"><p>配置里要写一个根目录，所有会话文件都在它下面；同一个工作目录的会话归到一个可读的项目目录里，再按会话 id 归到一个会话自己的目录，目录里是 session.v3.jsonl 这类文件<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。根目录是必填项，没有默认值，免得会话文件随着进程工作目录的变化散开<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
+<details class="reveal"><summary>日志在磁盘上，一个会话一个目录</summary><div class="reveal-body"><p>配置里要写一个根目录，所有会话文件都在它下面。同一个工作目录的会话归到一个可读的项目目录里，再按会话 id 归到一个会话自己的目录，目录里是 session.v3.jsonl 这类文件<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。根目录是必填项，没有默认值，免得会话文件随着进程工作目录的变化散开<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <p>默认是压缩的，想一行一行读得自己换一种存法：物理编码默认是带校验和的压缩帧，也可以设成换行分隔的纯文本。这一条对读者有用，默认那一档直接 cat 是看不到东西的。</p>
 <h3>日志只增不删。</h3>
 <p>会话文件不会被删除，日志在根目录下一直累积，直到外部自己移除，这个接口没有删除动作<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
-<p>导出成人能读的样子时，有几样东西被省掉了。复制会话为 Markdown 之后，人的提示词按时间顺序变成引用块，最后一条助手回复留在外面，工具活动折进折叠区；推理块、system 与 developer 消息、被注入的上下文、请求头，这些一律不出现在记录里<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
+<p>导出成人能读的样子时，有几样东西被省掉了。复制会话为 Markdown 之后，人的提示词按时间顺序变成引用块，最后一条助手回复留在外面，工具活动折进折叠区。推理块、system 与 developer 消息、被注入的上下文、请求头，这些一律不出现在记录里<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
 <p>这不是 bug，这是设计。推理不该出现在给人看的记录里。但对这一篇有直接后果：你能读到的记录里，没有「它当时为什么那么想」。</p>
 <p>还有一条容易忽略的：导出的 ZIP 里有会话本身、它的子会话和附件，但侧栏对话和普通 fork 是独立的对话，不在里面<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。所以「日志里没有」和「没发生过」是两件事。</p></div></details>
 <h3>查历史的接口是现成的。</h3>

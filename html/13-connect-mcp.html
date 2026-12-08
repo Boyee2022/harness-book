@@ -360,16 +360,17 @@ Happy Coding
 <h3>它什么时候会失败，失败了是什么样子。</h3>
 <p>这一段值得逐条记住，因为「多一个会失败的地方」不是修辞，是有形状的。</p>
 <div class="timeline"><div class="step"><div class="n">连不上</div><div>harness 仍然启动，但该服务器的工具不会出现，并记录一条错误<div class="pin">不是你的代码坏了<sup class="fnref"><a href="#fn-8" id="fnref-8">7</a></sup></div></div></div><div class="step"><div class="n">连上了但慢</div><div>每次调用的默认超时是 60 秒，可以取消<div class="pin">工具还在列表里，调用在等<sup class="fnref"><a href="#fn-9" id="fnref-9">8</a></sup></div></div></div><div class="step"><div class="n">服务器报错误</div><div>调用明确失败，模型看到的是失败，不是虚假的成功<div class="pin">失败是可见的<sup class="fnref"><a href="#fn-10" id="fnref-10">9</a></sup></div></div></div><div class="step"><div class="n">连接断了</div><div>从 500 毫秒起翻倍重连，上限 30 秒<div class="pin">工具还列着，调用失败<sup class="fnref"><a href="#fn-11" id="fnref-11">10</a></sup></div></div></div><div class="step"><div class="n">重连十次还不行</div><div>该服务器的工具被移除，重连停止<div class="pin">直到你重载配置或重启</div></div></div></div>
-<p>错误本身也有结构：服务器报错和请求失败会抛出同一种错误对象，错误码（code）告诉调用方这次请求的结果到底知不知道，比如 <code>MCP_TOOL_ERROR、MCP_CONNECTION_CLOSED、MCP_TIMEOUT</code>。<sup class="fnref"><a href="#fn-7" id="fnref-7">11</a></sup>。</p>
+<p>错误本身也有结构。服务器报错和请求失败会抛出同一种错误对象，错误码（code）告诉调用方这次请求的结果到底知不知道。比如 <code>MCP_TOOL_ERROR、MCP_CONNECTION_CLOSED、MCP_TIMEOUT</code>。<sup class="fnref"><a href="#fn-7" id="fnref-7">11</a></sup></p>
 <h3>默认是宽容的，这是你要知道的第一件事。</h3>
 <p>初始连接或工具同步失败时，默认不拒绝插件激活，harness 照样起来，工具就是不在。想让它当场失败，得自己把 <code>failOnStartupError</code> 打开。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。我的经验是：内部系统接进来，先把这个开关打开跑一次，看它到底连不连得上，再决定要不要宽容。</p>
 <h3>密钥不进你的仓库。</h3>
-<p>stdio 的子进程在启动之前，环境里名字像凭据的变量和所有 <code>DSH_* 变量会被主动删掉，然后才把你在配置里写的 env 合并上去。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。同一份指南里还有一句更实用的：某个可选功能还需要别的密钥，就把那个变量加进配置项的 config.env</code>，不要把密钥直接写进 YAML。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
+<p>stdio 的子进程在启动之前，环境里名字像凭据的变量和所有 `DSH_* 变量会被主动删掉，然后才把你在配置里写的 env 合并上去。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>同一份指南里还有一句更实用的：某个可选功能还需要别的密钥，就把那个变量加进配置项的 config.env`，不要把密钥直接写进 YAML。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
 <h3>工具列表会撑大你的上下文。</h3>
 <p>工具注册期间，工具描述和输入结构（schema）会进入每一次请求。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。lina那次会话变慢，账就在这里。缓解办法是按需加载：把 <code>toolLoading 设成 on-demand，这个服务器的工具不进任何工具列表，系统提示词只列每个工具的名字和描述的第一行，模型要用的时候再调 mcp__&lt;serverName&gt;__load_tools</code> 加载。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
 <h3>一台坏了会不会拖垮别的。</h3>
 <p>这里有一个反直觉的地方，值得单独讲。把服务器写成各自独立的配置行时，有问题的那行——少写了 <code>command</code>、字段串了传输方式、模板写错、或者名字被占了——只让自己失败，宿主给一条警告，其他服务器照常启动。<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup>。</p>
-<p>但如果几台服务器被塞进同一个 <code>servers</code> 字典，结论反过来：那个字典是作为一个值整体校验的，一个条目不合法，管理器这一行就起不来，它名下的服务器行都在等它。<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup>。</p>
+<p>但如果几台服务器被塞进同一个 <code>servers</code> 字典，结论反过来。那个字典是作为一个值整体校验的。一个条目不合法，管理器这一行就起不来，它名下的服务器行都在等它。<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup></p>
 <p>我的判断是：一台一台分开写，比把八台写进一个字典更值得。分开的坏处是配置长一点，好处是坏的那台只坏自己。</p>
 <h3>再说一遍版本这件事。</h3>
 <p>DSH 自己把状态写在 README 最前面：开发者预览阶段，正在快速迭代，未来将出现破坏兼容性的变更。<sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup>。同一份 MCP 客户端文档的末尾还写着，它依赖的 SDK 仍在演化，上游的破坏性变更需要更新桥接。<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。</p>

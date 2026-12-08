@@ -329,7 +329,8 @@ Happy Coding
 <p>蓝本的 CHANGELOG 里记着一次次加严，也记着加严之后卡住了人。bypass 模式下也要问，或者在没人能问的时候直接拒绝。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>人在场是「问一下」，人不在场是「不许做」。</p>
 <p>最有意思的一条是给危险 <code>rm</code> 兜底：等两分钟再答，然后拒绝这条命令并给一个改写提示，让无人值守的会话接着走。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>他们没有取消这个拒绝，是给它加了退路。</p>
 <p>还有一条是工作树（worktree）相关的：删掉可能还存着未保存改动的工作树之前先问，问不到人就拒。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
-<p>另一条是往松的方向走的：<code>--dangerously-skip-permissions 现在绕过对 .claude/、.git/、.vscode/</code>、shell 配置文件的写入提示。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>逃生舱的边界在往回收，总有人需要在那几个目录里写东西。</p>
+<p>另一条是往松的方向走的：<code>--dangerously-skip-permissions 现在绕过对 .claude/、.git/、.vscode/</code>、shell 配置文件的写入提示。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>逃生舱的边界在往回收，总有人需要在那几个目录里写东西。</p>
 <p>第二类误伤，仓库里有个能跑的例子。例子目录里有个 hook，把 <code>grep 换成 rg、把 find -name 换成 rg --files</code>。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>它用两条正则匹配命令字符串，命中就以退出码 2 拒绝这次调用。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
 <div class="chain"><span class="node">命令字符串 → 匹配正则 → 退出码 2 → 这次工具调用被挡</span></div>
 <p>我把这两条正则抄到本地，跑了六条命令。</p>
@@ -350,8 +351,8 @@ allowed | rg -n foo .</code></pre>
 <blockquote class="bigquote">Never fight the harness.<span class="who">superpowers 的工作树技能，核心原则那一行</span></blockquote>
 <p>怎么落到纸上？沙箱挡了 <code>git worktree add</code> 怎么办？它写了一条 fallback：如果是权限错误，告诉用户沙箱挡住了工作树创建，在当前目录里干活，接着跑初始化和基线测试。<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>速查表里也有这一行，「创建时权限错误 → 沙箱退路，就在原地干」。<sup class="fnref"><a href="#fn-21" id="fnref-21">21</a></sup></p>
 <p>这就是「什么时候该放宽」的答案的一半：<strong>不是先想该不该放宽，是先写好被挡之后怎么办。</strong></p>
-<p>另一半是「改调用形式，不改权限」。他们的移植文档写：有些打包方会丢掉 Unix 文件模式，裸的 <code>scripts/foo.sh 就会报 Permission denied，尽管仓库记着 100755；所以每处脚本调用都写成走解释器，比如 bash scripts/foo.sh</code>；「权限是在消费端丢的，只有调用形式能活下来」。<sup class="fnref"><a href="#fn-22" id="fnref-22">22</a></sup></p>
-<p>还有一种代价，最安静的一种。他们的移植文档写：很多 harness 会卡在首次启动引导、「你信任这个文件夹吗」、沙箱模式或权限门上，一个 detached 的 tmux 会话就「坐在那里，不报任何错」。<sup class="fnref"><a href="#fn-23" id="fnref-23">23</a></sup></p>
+<p>另一半是「改调用形式，不改权限」。他们的移植文档写：有些打包方会丢掉 Unix 文件模式。裸的 <code>scripts/foo.sh 就会报 Permission denied，尽管仓库记着 100755。所以每处脚本调用都写成走解释器，比如 bash scripts/foo.sh</code>。「权限是在消费端丢的，只有调用形式能活下来」。<sup class="fnref"><a href="#fn-22" id="fnref-22">22</a></sup></p>
+<p>还有一种代价，最安静的一种。他们的移植文档写：很多 harness 会卡在首次启动引导、「你信任这个文件夹吗」、沙箱模式或权限门上。一个 detached 的 tmux 会话就「坐在那里，不报任何错」。<sup class="fnref"><a href="#fn-23" id="fnref-23">23</a></sup></p>
 <p>围栏的第三种代价不是误伤，是静默。屏幕上看到的是「它不动了」，不是「它被拒了」。</p>
 <details class="reveal"><summary>为什么绕法总是能想出来</summary><div class="reveal-body"><p>因为围栏读的是你写下来的那点东西，而活有无数种写法。你堵了命令词，它还能换工具、换顺序、换身份、换时间点。</p>
 <p>superpowers 测过一次最贵的疑点。他们本来打算改一条「不许留占位符」的清单，理由是禁止式指令会反噬。测完的结论是不动它：「当前这一代模型即使在刻意压力下也不会在计划里产出占位符，有或没有那份禁用模式清单都一样。处置：把那一节原样留着（它代价很小，而反事实不可测）；不要开后续 PR。」<sup class="fnref"><a href="#fn-24" id="fnref-24">24</a></sup></p>

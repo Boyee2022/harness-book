@@ -91,7 +91,7 @@ claude-code 把权限做成了三份现成的设置文件，可以直接抄。
 
 上面两档还停在「哪个工具」这一层。真到「这个目录别动」，靠的是另一层写法。
 
-严格档那份文件的 deny 列表里，同一个路径出现了两次：`Read(~/.ssh/**) 和 Edit(~/.ssh/**)，一路排到 ~/.netrc`[^5]。
+严格档那份文件的 deny 列表里，同一个路径出现了两次。`Read(~/.ssh/**) 和 Edit(~/.ssh/**)，一路排到 ~/.netrc`[^5]。
 
 为什么读和写要分开写：读和写是两种能力，一个管看不看得到，一个管动不动得了。
 
@@ -132,7 +132,7 @@ The `sandbox property only applies to the Bash` tool; it does not apply to other
 
 ### 两种命令白名单的写法
 
-仓库自己的斜杠命令给了两种写法。第一种列具体子命令：`Bash(git checkout --branch:*)、Bash(git add:*)、Bash(git status:*)、Bash(git push:*)、Bash(git commit:*)、Bash(gh pr create:*)`[^11]。
+仓库自己的斜杠命令给了两种写法。第一种列具体子命令。`Bash(git checkout --branch:*)、Bash(git add:*)、Bash(git status:*)、Bash(git push:*)、Bash(git commit:*)、Bash(gh pr create:*)`[^11]。
 
 第二种只准一个脚本：`Bash(./scripts/gh.sh:*)`[^12]。
 
@@ -142,7 +142,7 @@ The `sandbox property only applies to the Bash` tool; it does not apply to other
 
 ### 另一套 harness 怎么做
 
-DSH 那边把同一件事做成了三个模式：`read-only、workspace-write、danger-full-access`，前两个能交给执行方，第三个直接放行[^14]。
+DSH 那边把同一件事做成了三个模式：`read-only、workspace-write、danger-full-access`。前两个能交给执行方，第三个直接放行[^14]。
 
 它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来[^15]。
 
