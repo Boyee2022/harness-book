@@ -19,3 +19,6 @@
 | github/spec-kit | be0c8d6 | templates/commands/specify.md | 322 | 343 | 成功标准指南把「API 响应时间低于 200 毫秒」列为反面例子 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | spec-driven.md | 109 | 146 | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 38 | 48 | 常见失败表最后一行：需求被满足需要逐行对清单，光测试通过不够 | 2026-12-07 |
+
+| github/spec-kit | be0c8d6 | templates/commands/clarify.md | 129 | 135 | 澄清问题最多五个、必须短选项或短词作答、只问会实质影响架构与合规的问题 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | templates/commands/specify.md | 303 | 306 | 待澄清标记最多三个，只给真正关键、有多种合理解释、没有合理默认值的决定 | 2026-12-07 |

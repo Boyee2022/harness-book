@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一段按需加载的指令 · 从许愿到插件</title>
-<meta name="description" content="围栏能挡住它做错，可一套流程还是每次都要重讲一遍。这一篇讲把流程写成技能：一段等它该出现时才被读进来的指令。">
+<meta name="description" content="围栏管得住它别越界，可一套流程还是每周要重讲一遍。这一篇讲技能：一段等它该出现时才被读进来的指令。">
 <style>
 :root{
   /* 纸与墨：实测 Anthropic 首页 */
@@ -225,13 +225,13 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="wrap">
 <div class="eyebrow">第 3 部 · 技能 · 第 9 篇</div>
 <h1>一段按需加载的指令</h1>
-<p class="sub">围栏能挡住它做错，可一套流程还是每次都要重讲一遍。这一篇讲把流程写成技能：一段等它该出现时才被读进来的指令。</p>
+<p class="sub">围栏管得住它别越界，可一套流程还是每周要重讲一遍。这一篇讲技能：一段等它该出现时才被读进来的指令。</p>
 <div class="pills">
 <a class="pill" href="#p1">卡点</a>
 <a class="pill" href="#p2">蓝本怎么解</a>
 <a class="pill" href="#p3">落到你的仓库</a>
 </div>
-<div class="meta">读完你会带走：技能的三段结构，一句能自己判断该不该加载的触发写法，和三条判断该不该写成技能的标准。</div>
+<div class="meta">读完你会带走：技能的三段结构，一句能自己判断该不该加载的触发写法，和一条防乱触发的边界。</div>
 </div>
 </header>
 <nav class="toc" id="toc">
@@ -245,131 +245,131 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「规则都写进仓库了，可那套流程每次开工还是得重讲一遍」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey的行业跟踪表，每周一份，五条结论，每条配出处，给组长在周会上念。这套流程她已经讲过三次。</p>
-<p>第三次讲完，她把那段话抄在便签上贴到屏幕边。四句话：查哪几个来源、每个赛道写一条、结论要能直接念、存到 <code>reports/</code> 带日期。</p>
-<p>第 5 篇之后她往 AGENTS.md 里加了两条规则：「原始数据目录只读」「改完跑 pytest，全绿」。这两条不用再讲了，文件跟着仓库走，每次会话都读得到。</p>
-<p>那套流程还是每次都要重讲。为什么？</p>
-<h3>因为围栏和流程是两种东西。</h3>
-<p>围栏管边界，边界是「不许做什么」：不许改这个目录，不许跳过测试。这种句子短、判断明确、写在 AGENTS.md 里正合适。一套流程有顺序、有中间产物、有交付格式，它是程序，不是边界。</p>
-<h3>也因为 AGENTS.md 是常驻的，技能是按需的。</h3>
-<p>AGENTS.md 每次会话都整个躺在上下文里，不管这件事跟它有没有关系。你往里面塞十段流程，就得每段都付一次上下文的账，还得赌它不会把不相干的段落照做一遍。</p>
-<p>技能不一样。技能（skill）平时只占一行摘要，什么时候该把正文读进来，由一句触发（trigger）决定：对上了才整段读进来。</p>
+<p class="lead">zoey 每周交一份行业跟踪表。查哪几个来源、每个赛道写一条结论、结论要能直接念、存到 <code>reports/</code> 下带日期的文件。</p>
+<p>这套流程她讲过三次。</p>
+<div class="timeline"><div class="step"><div class="n">第一次讲</div><div>她讲完就去开会，周五交表时格式还是不对。<div class="pin">口径没落到字上</div></div></div><div class="step"><div class="n">第二次讲</div><div>同事问「出处写哪」，她又补两句。<div class="pin">只补了出处那一处</div></div></div><div class="step"><div class="n">第三次讲</div><div>她把那段话抄在便签上贴到屏幕边。<div class="pin">流程不在她身上，在便签上</div></div></div></div>
+<p>问题不在她记性差。她讲得清清楚楚。</p>
+<p>问题在于，这段流程只活在她的会话里。会话一关就没了，下次开工，她得原样再讲一遍。</p>
+<p>AGENTS.md 帮不上太多忙。第 5 篇之后她往 AGENTS.md 加了两条：「原始数据目录只读」「改完跑 pytest，全绿」。这两条不用再讲，文件跟着仓库走。</p>
+<p>可流程不是规则。规则是「不许做什么」，短，判断明确；流程是「先做什么后做什么，中间出什么，最后交什么」，它是一段程序。</p>
+<p>还有一层：AGENTS.md 是常驻的，技能是按需的。</p>
+<p>AGENTS.md 每次会话都整个躺在上下文里，不管这件事跟它有没有关系。往里面塞十段流程，就得每段都付一次上下文的账，还得赌它不会把不相干的段落照做一遍。</p>
+<p>技能不一样。技能（skill）平时只占一行摘要，什么时候把正文读进来，由一句触发（trigger）决定：对上了才整段读进来。</p>
 <div class="pull">技能（skill）就是一段按需加载的指令。三段，没有第四段。</div>
 <div class="grid three"><div class="card"><h3>触发</h3>
 <p>什么时候该把这段指令读进来。一句话写在文件头，说症状、说场景，不说流程。</p></div><div class="card"><h3>正文</h3>
 <p>读进来之后怎么做。步骤、命令、要引用的文件。</p></div><div class="card"><h3>边界</h3>
-<p>什么时候别用。这一段最常被省掉，省掉之后它就会到处乱触发。</p></div></div>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig9-1-title">
+<p>什么时候别用。这一段最常被省，省掉之后它就会到处乱触发。</p></div></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig9-1-title">
   <title id="fig9-1-title">一条技能从触发到边界</title>
   <style>
-    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
-    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
-    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+    .label { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5E5D59; }
+    .accent { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5E5D59; }
+    .box { fill: #FFFFFF; stroke: #E8E6DC; stroke-width: 1; }
+    .gate { fill: #FFFFFF; stroke: #CC785C; stroke-width: 1.5; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bracket { stroke: #E8E6DC; stroke-width: 1; fill: none; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
   </style>
 
-  <line class="rule" x1="30" y1="212" x2="850" y2="212"/>
+  <rect x="0" y="0" width="880" height="300" fill="#FAF9F5"/>
 
-  <text class="label" x="30" y="42">触发</text>
-  <rect class="box" x="30" y="58" width="175" height="96" rx="8"/>
-  <text class="body" x="48" y="92">一行摘要常驻</text>
-  <text class="body" x="48" y="118">说症状，不说流程</text>
+  <text class="label" x="40" y="50">触发</text>
+  <rect class="gate" x="40" y="66" width="170" height="100" rx="8"/>
+  <text class="accent" x="60" y="100">一行摘要</text>
+  <text class="body" x="60" y="128">说症状</text>
+  <text class="body" x="60" y="150">不说流程</text>
 
-  <path class="arrow" d="M211 106 L239 106 M233 100 L240 106 L233 112"/>
+  <path class="arrow" d="M214 116 L236 116 M230 110 L237 116 L230 122"/>
 
-  <text class="label" x="245" y="42">加载</text>
-  <rect class="box" x="245" y="58" width="175" height="96" rx="8"/>
-  <text class="body" x="263" y="92">整段正文读进来</text>
-  <text class="body" x="263" y="118">对不上就不占位置</text>
+  <text class="label" x="240" y="50">加载</text>
+  <rect class="box" x="240" y="66" width="170" height="100" rx="8"/>
+  <text class="body" x="260" y="100">整段正文</text>
+  <text class="body" x="260" y="128">读进来</text>
+  <text class="body" x="260" y="150">对不上就不占</text>
 
-  <path class="arrow" d="M426 106 L454 106 M448 100 L455 106 L448 112"/>
+  <path class="arrow" d="M414 116 L436 116 M430 110 L437 116 L430 122"/>
 
-  <text class="label" x="460" y="42">执行</text>
-  <rect class="box" x="460" y="58" width="175" height="96" rx="8"/>
-  <text class="body" x="478" y="92">按步骤做</text>
-  <text class="body" x="478" y="118">引用仓库里的文件</text>
+  <text class="label" x="440" y="50">执行</text>
+  <rect class="box" x="440" y="66" width="170" height="100" rx="8"/>
+  <text class="body" x="460" y="100">按步骤做</text>
+  <text class="body" x="460" y="128">引用仓库里</text>
+  <text class="body" x="460" y="150">已有的文件</text>
 
-  <path class="arrow" d="M641 106 L669 106 M663 100 L670 106 L663 112"/>
+  <path class="arrow" d="M614 116 L636 116 M630 110 L637 116 L630 122"/>
 
-  <text class="label" x="675" y="42">边界</text>
-  <rect class="box" x="675" y="58" width="175" height="96" rx="8"/>
-  <text class="body" x="693" y="92">什么时候别用</text>
-  <text class="body" x="693" y="118">少了它就乱触发</text>
+  <text class="label" x="640" y="50">边界</text>
+  <rect class="box" x="640" y="66" width="170" height="100" rx="8"/>
+  <text class="body" x="660" y="100">什么时候</text>
+  <text class="body" x="660" y="128">别用</text>
+  <text class="body" x="660" y="150">少了就乱触发</text>
 
-  <text class="said" x="30" y="186">平时只占第 1 格：对上了，第 2 格整段才读进来</text>
+  <path class="bracket" d="M240 182 L240 192 L810 192 L810 182"/>
+  <text class="said" x="525" y="212" text-anchor="middle">正文：整段读进来才占位置</text>
 
-  <text class="note" x="30" y="238">缺触发，它永远不加载；缺边界，它到处乱加载</text>
+  <text class="said" x="40" y="212">摘要：每次会话只读这一行</text>
+
+  <line class="rule" x1="40" y1="234" x2="840" y2="234"/>
+
+  <text class="note" x="40" y="262">缺触发，它永远不加载；缺边界，它到处乱加载</text>
 </svg><figcaption>图9-1 一条技能从触发到边界</figcaption></figure>
-<p>三段缺一不可。缺触发，它永远不加载；缺正文，加载了也不知道干什么；缺边界，它在该加载的时候加载，在不该加载的时候也加载。</p>
-<div class="pull">技能只有三段：什么时候加载、加载之后怎么做、什么时候别用。</div>
+<p>缺一段就坏一处。缺触发，它永远不加载；缺正文，加载了也不知道干什么；缺边界，它该加载时加载，不该加载时也加载。</p>
+<div class="pull">一条会自己加载的流程，长什么样。</div>
 <h2 id="p2">蓝本怎么解</h2>
-<p class="lead">superpowers 是这一篇的主蓝本。它把技能做成了一套能跑的机制，三部分：技能文件本身、引导件、工具映射。工具映射是每个 harness 各自翻译工具名的事，这一篇不关心。引导件是关键。</p>
-<h3>引导件先说，因为它是最容易被忽略的一层。</h3>
-<p>每次会话开始的时候，它把一份「技能系统入门」的技能全文注入上下文，包在标记里，注入的那段正文写着：下面是你的技能入门，其余技能用技能工具去调<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
-<p>那份入门技能的头部长这样。</p>
+<p class="lead">superpowers 把技能做成了一套能跑的机制，三部分：技能文件本身、引导件、工具映射。工具映射是各家 harness 翻译工具名的事，这一篇不关心。引导件是关键。</p>
+<p>引导件先说。每个会话开始的时候，它把一份「技能系统入门」的技能全文注入上下文，包在标记里。注入的那段正文写着：下面是你的技能入门，其余技能用技能工具去调。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<div class="banner"><div class="en">Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using <code>skills. For all other skills</code>, use the 'Skill' tool:</div><div class="zh">下面是你的技能入门，其余技能用技能工具去调。</div></div>
+<p>注入的那份技能，头部长这样。</p>
 <pre><code class="language-md">---
 name: using-superpowers
-description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+description: Use when starting any conversation - establishes how to find and use `skills`, requiring skill invocation before ANY response including clarifying questions
 ---</code></pre>
-<p><sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>
-看描述那一行：它说的全是「什么时候用」，一个字没说「怎么用」。</p>
-<p>它的正文第一条规矩是：在任何回应、任何动作之前，先调用相关技能，哪怕你只是想问一句<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。后面跟着一条格式要求：调用之后要宣布「Using [skill] to [purpose]」。</p>
-<h3>然后是一张红旗表。</h3>
-<p>它把「这次不用技能」的十种自我说服逐条列了出来：「这只是个简单问题」「我先看看代码」「技能太重了」「我知道这个技能」「等我想起来再说」。每一条后面写着一句现实<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<p>描述那一行说的全是「什么时候用」，一个字没说「怎么用」。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>它的正文第一条规矩是：在任何回应、任何动作之前，先调用相关技能，哪怕你只是想问一句。后面还跟了一条格式要求，调用之后要宣布「Using [skill] to [purpose]」。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>然后是一张红旗表。它把「这次不用技能」的自我说服逐条列了出来：「这只是个简单问题」「我先看看代码」「技能太重了」「我记得这个技能」。每一条后面写着一句现实。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
 <p>这张表值得看的地方不在内容，在形式。它没写「你必须使用技能」，它写的是「你正在这样给自己找借口」。不加载技能的理由，几乎从来不是忘了，是找了个理由。</p>
 <h3>触发怎么写：描述只说什么时候用。</h3>
-<p>蓝本在两个地方说了同一件事。一处是技能写作指南：描述只写触发条件和症状，以「Use when...」开头，它绝不概括技能的流程，因为读了流程概括的 agent 会照那个概括做，而不是去读技能本身<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。另一处是发现优化那篇参考，把规矩列成条目：第三人称、只写什么时候用、尽量不超过五百字符<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<p>写作指南里有一句：描述只写触发条件和症状，以「Use when...」开头，它绝不概括技能的流程，因为读了流程概括的 agent 会照那个概括做，而不是去读技能本身。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> 发现优化那篇参考把规矩列成条目：第三人称、只写什么时候用、尽量不超过五百字符。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
 <h3>为什么这条这么要紧，他们自己测过。</h3>
-<p>有一回技能的描述写的是「在任务之间做代码评审」，agent 就只做了一次评审，尽管技能正文里的流程图清楚地画着两轮：先查是否符合规格，再查代码质量。把描述改成只写「当执行有独立任务的实现计划时用」，agent 就老老实实去读流程图，按两轮走了。</p>
-<p>这段原文在 <sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。他们给这种写法起了个名字，叫捷径：描述里概括了流程，agent 就拿描述当流程用，技能正文成了它跳过去的那份文档。</p>
-<h3>触发要写症状，不写步骤。</h3>
-<p>同一篇参考里有一组好坏的对照：写「异步测试」的，太抽象，对不上；写「我能在你问起异步测试时帮忙」的，第一人称，不对；写「测试用 setTimeout 会出现竞态」的，提了技术但这条技能本身不是技术专属的，不对；写「当测试出现竞态、时序依赖、或者时过时不过」的，对<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
-<p>四种写法的差别不在文笔，在能不能被一句具体的话对上。</p>
-<div class="card"><div class="kicker">触发句</div><p style="margin-top:8px">这六句都想当一条技能的描述。抽一句，判断它会不会被对上。</p><div class="deck" id="deck"><div class="card-slot">Use when reviewing code before merging</div><div class="card-slot">Use when executing implementation plans - dispatches subagent per task with code review between tasks</div><div class="card-slot">当用户要出「行业跟踪表」时用</div><div class="card-slot">这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论</div><div class="card-slot">Use when tests have race conditions, timing dependencies, or pass/fail inconsistently</div><div class="card-slot">每周五之前交的行业跟踪表</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">写得越像流程，越不会被加载。描述只回答「现在该用哪一条」。</span></div></div>
-<p>下面六句都想当技能描述。抽一句，判断它会不会被对上。</p>
-<h3>正文是步骤，不是百科。</h3>
-<p>写作指南第一句定义就划了线：技能是已经被验证过的技术、模式或工具的参考手册；它不是「你当年是怎么解决某个问题的」的叙述<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。</p>
-<h3>按需加载省的是上下文，账算在这里。</h3>
-<p>蓝本给每个技能定了词数预算：入门流程类的每条不到一百五十词，经常被引用的技能总共不到二百词，其他技能不到五百词。理由写得很直白：入门和经常被引用的技能会被加载进每一次对话，每一个 token 都要算<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
-<h3>写法要跟失败类型对上。</h3>
-<p>指南里有一张四行的表：基线失败是什么，就该用哪种写法<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
+<p>有一回描述写的是「在任务之间做代码评审」，agent 就只做了一次评审，尽管技能正文里的流程图清楚地画着两轮：先查是否符合规格，再查代码质量。把描述改成只写「当执行有独立任务的实现计划时用」，agent 就老老实实去读流程图，按两轮走了。</p>
+<p>他们给这种写法起了个名字，叫捷径：描述里概括了流程，agent 就拿描述当流程用，技能正文成了它跳过去的那份文档。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>触发句写得好不好，差别不在文笔，在能不能被一句具体的话对上。蓝本给了四组对照。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<ol class="steps"><li class="step"><span class="step-t">太抽象</span><span class="step-d">「异步测试」。什么事都像，什么事都不像。</span></li><li class="step"><span class="step-t">第一人称</span><span class="step-d">「我能帮你处理异步测试」。写的人是我，用的人也是我，可这句话进系统提示的时候没有主语。</span></li><li class="step"><span class="step-t">报了技术，技能却不技术专属</span><span class="step-d">「测试用 setTimeout 会出现竞态」。听上去准，可这条技能本身不是技术专属的。</span></li><li class="step"><span class="step-t">说症状</span><span class="step-d">「当测试出现竞态、时序依赖、或者时过时不过」。</span></li></ol>
+<p>下面六句都想当一条技能的描述。抽一句，判断它会不会被对上。</p>
+<div class="card"><div class="kicker">触发句</div><p style="margin-top:8px">抽到的这六句，第 1、2、5 张是蓝本里的原句，第 3 张是本篇那条真技能，第 4、6 张按蓝本写的形状推出来。</p><div class="deck" id="deck"><div class="card-slot">Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes</div><div class="card-slot">Use when executing plans - dispatches subagent per task with code review between tasks</div><div class="card-slot">当用户要出「行业跟踪表」、要整理本周行业动态，或提到某份跟踪表文件时用</div><div class="card-slot">这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论</div><div class="card-slot">Use when tests have race conditions, timing dependencies, or pass/fail inconsistently</div><div class="card-slot">每周五之前交的行业跟踪表</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">写得越像流程，越不会被加载。描述只回答「现在该用哪一条」。</span></div></div>
+<p>正文是步骤，不是百科。写作指南第一句定义就划了线：技能是已经被验证过的技术、模式或工具的参考手册；它不是「你当年是怎么解决某个问题的」的叙述。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<p>按需加载省的是上下文，账算在这里。蓝本给每类技能定了词数预算。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<div class="numbers"><div class="number"><div class="number-v">150 词以内</div><div class="number-l">入门流程类</div><div class="number-d">每次会话都读进来</div></div><div class="number"><div class="number-v">200 词以内</div><div class="number-l">经常被引用的</div><div class="number-d">加起来算</div></div><div class="number"><div class="number-v">500 词以内</div><div class="number-l">其他技能</div><div class="number-d">能省则省</div></div></div>
+<p>写法要跟失败类型对上。指南里有一张四行的表：基线失败是什么，就该用哪种写法。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
 <div class="grid two"><div class="card"><h3>知道有规矩，却在压力下跳过</h3>
 <p>→ 写成禁令，加一张自我说服对照表。</p></div><div class="card"><h3>做出来了，但形状不对</h3>
 <p>→ 写成正向配方：先说结果长什么样、哪几块、按什么顺序。</p></div></div>
-<p>表下面那句话很实在：禁令在「塑形」问题上会反着来。在一个互相拉扯的目标下，agent 会跟「不要 X」讨价还价；他们做过一组对照，禁令那组产出的多余内容明显比配方那组多，甚至比完全不给指令的那组还差。配方不留缝：输出要么是那个形状，要么不是。</p>
+<p>表下面那句话很实在：禁令在「塑形」问题上会反着来。他们做过一组对照，禁令那组产出的多余内容明显比配方那组多，甚至比完全不给指令的那组还差。配方不留缝：输出要么是那个形状，要么不是。</p>
 <p>同一张表里还有一行专门讲边界该挂在哪：行为取决于某个条件，就把规则挂在一个能观察到的判据上（「如果简报存在，就引用它」），而不是写一条无条件的规则再附一堆例外。</p>
-<h3>什么不该写成技能。</h3>
-<p>指南有一节专门讲「什么时候不要建技能」<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。四个不要：一次性的解法；别处已经写清楚的标准做法；项目自己的约定，写进指令文件就行；能用正则或者校验挡住的机械约束，那就自动化，把文档留给需要判断的地方。</p>
-<p>还有一种要单独拎出来：叙事型。指南列的反例第一行是「在 2025 年 10 月 3 日那次会话里，我们发现项目目录为空会导致……」，理由写在后面：太具体，不能复用<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
-<h3>没有引导件，技能就是死文件。</h3>
-<p>跨 harness 的部分写得最直白。每个会话开始时，整份入门技能的全文被注入上下文，包在标记里，后面附上工具映射；注入的那段东西负责教会模型「技能存在，而且动手之前要先查有没有对应的技能」。引导件就是整个集成。没有它，技能文件是死的：在磁盘上，从来不被调用<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
-<p>这一句是这一篇的机制底牌。你写完技能、放对目录、描述写得再准，如果没有一个东西在每个会话开始时告诉模型「有技能这种东西，动手前先查」，它就永远不会被加载。</p>
-<h3>别的 harness 怎么做。</h3>
-<p>deepseek-harness 那边把同一件事拆成两个接口。注册表对外露的是技能摘要：名字、一句路由用的描述，外加一个可选的「额外路由指引」；完整的正文要另走一个接口才拿得到<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup><sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
+<p>什么不该写成技能，指南有一节专门讲「什么时候不要建技能」。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
+<ol class="steps"><li class="step"><span class="step-t">一次性的解法</span><span class="step-d">只做过一次</span></li><li class="step"><span class="step-t">别处已经写清楚的标准做法</span><span class="step-d">再抄一份只会过时</span></li><li class="step"><span class="step-t">项目自己的约定</span><span class="step-d">写进指令文件就行</span></li><li class="step"><span class="step-t">机械约束</span><span class="step-d">能用正则或者校验挡住的，就自动化</span></li></ol>
+<p>还有一种要单独拎出来：叙事型。反例第一行是「在 2025 年 10 月 3 日那次会话里，我们发现项目目录为空会导致……」，理由写在后面：太具体，不能复用。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>没有引导件，技能就是死文件。跨 harness 的部分写得最直白：每个会话开始时，整份入门技能的全文被注入上下文，包在标记里，后面附上工具映射；注入的那段东西负责教会模型「技能存在，而且动手之前要先查有没有对应的技能」。引导件就是整个集成。没有它，技能文件是死的：在磁盘上，从来不被调用。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>别的 harness 怎么做。deepseek-harness 那边把同一件事拆成两个接口。注册表对外露的是技能摘要：名字、一句路由用的描述，外加一个可选的「额外路由指引」；完整的正文要另走一个接口才拿得到。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup><sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
 <p>翻译成这一篇的话：先是每个会话都要读的一行摘要，后是对上了才读的正文。摘要和正文分开，就是「按需」这两个字在代码里的样子。</p>
-<h3>一个写坏了的技能。</h3>
-<p>humanlayer 那个仓库里也有一套技能，<code>grill-me</code> 是其中一条。它的描述是这样的。</p>
+<p>一个写坏了的技能。humanlayer 那个仓库里也有一套技能，grill-me 是其中一条。它的描述是这样的。</p>
 <pre><code class="language-md">---
 name: 'grill-me'
 description: 'Interview the user relentlessly about a plan or design to establish a shared understanding. use this any time the user says &quot;grill me&quot;'
 ---</code></pre>
-<p><sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup>
-这条技能的正文第 1 篇引过，这次看它的描述，两处问题正好是这一篇的两个要点。</p>
-<p>第一，它把流程写进了描述：「盘问到底，建立共同理解」。按前面那段可复现的现象，这种描述会造出捷径——agent 读完这句概述就开问，跳过正文里那三条规矩：一次只问一个、能查代码就别问人、每题带一个推荐答案。</p>
-<p>第二，触发条件写成了「用户说了 grill me 才用」。这不是自动触发，是点名触发。没人说那句话，这条技能永远不加载。</p>
-<p>对照着看，superpowers 那条 brainstorming 的描述写的是「任何创作性工作之前必须用，包括软件之外的：一次分享、一份商业方案、一次装修」<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup>。它把场景写进去了，把动作留在正文里。</p>
+<p>这条技能的正文第 1 篇引过，这次看它的描述，两处问题正好是这一篇的两个要点。</p>
+<p>第一，它把流程写进了描述：「盘问到底，建立共同理解」。按前面那段现象，这种描述会造出捷径，agent 读完这句概述就开问，跳过正文里那三条规矩。</p>
+<p>第二，触发条件写成了「用户说了 grill me 才用」。这不是自动触发，是点名触发。没人说那句话，这条技能永远不加载。<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></p>
+<p>对照着看，superpowers 那条 brainstorming 的描述写的是「任何创作性工作之前必须用，包括软件之外的：一次分享、一份商业方案、一次装修」。它把场景写进去了，把动作留在正文里。<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup></p>
 <h2 id="p3">落到你的仓库</h2>
-<p class="lead">第 1 篇末尾说，同一段话你不想说第三遍，第 3 部用技能解决。前两部给的是怎么把话说清、怎么让规矩挡在动作前面。现在第三件事：怎么让流程不用你再说一遍。</p>
-<h3>位置一：挑一件你每次都要重讲的事。</h3>
-<p>判据有三个，满足两个就值得写成技能。</p>
-<p>第一，你讲过三次以上。第二，漏了任何一步的后果看得见：数据没出处、格式不对、查的来源不够。第三，步骤是稳定的：每次都一样，不随这次的具体情况变。</p>
-<p>三条都不满足就别写。一件事只做过一次，那是一次性解法，写成技能就是叙事。</p>
-<h3>位置二：写成三段。</h3>
-<p>zoey那条行业跟踪表，落在文件里是这样。</p>
-<pre><code class="language-md">---
+<p class="lead">位置一：挑一件你每次都要重讲的事。判据有三个，满足两个就值得写成技能。</p>
+<p>第一，你讲过三次以上。第二，漏了任何一步的后果看得见。第三，步骤是稳定的，每次都一样。</p>
+<p>三条都不满足就别写。一件事只做过一次，那是一次性解法。</p>
+<p>位置二：写成三段。zoey 那条行业跟踪表，落在文件里是这样。</p>
+<details class="reveal"><summary>一条真实的技能文件</summary><div class="reveal-body"><pre><code class="language-md">---
 name: weekly-industry-tracker
 description: 当用户要出「行业跟踪表」、要整理本周行业动态，或提到某份跟踪表文件时用。
 ---
@@ -384,44 +384,39 @@ description: 当用户要出「行业跟踪表」、要整理本周行业动态�
 5. 写到 `reports/&lt;年&gt;-W&lt;周&gt;-跟踪表.md`。
 
 ## 边界
-- 只写 `reports/` 下的文件，`notes/赛道清单.md` 只读。
+- 只写 `reports/ 下的文件，notes/赛道清单.md` 只读。
 - 查不到出处的那条不写。宁可少写一条，也不要写没有出处的结论。
-- 用户只是要改已有文件里的一处措辞时，不用这条。</code></pre>
+- 用户只是要改已有文件里的一处措辞时，不用这条。</code></pre></div></details>
 <p>三段各有各的写法。</p>
 <h3>触发那一行，只放症状。</h3>
 <p>上面那句写的是「要出行业跟踪表、要整理本周行业动态、提到某份跟踪表文件」。这三样都是用户会说出口的话。蓝本那边要求以「Use when...」开头，中文写成「当……时用」是同一个位置，不必照抄那个英文开头。</p>
-<p>写完自己验一遍：拿这句话遮住正文，只看触发，你能不能判断眼前这件事该不该走这条技能？不能，就是触发写得太抽象。</p>
+<p>写完自己验一遍：拿这句话遮住正文，只看触发，你能不能判断眼前这件事该不该走这条技能。不能，就是触发写得太抽象。</p>
 <h3>正文是步骤，一行一个动作。</h3>
-<p>五步里每步都能当场判断做没做完。步骤里引用的文件写路径，不把内容抄一遍——抄一遍就会过时，过时了正文就不可信。</p>
+<p>五步里每步都能当场判断做没做完。步骤里引用的文件写路径，不把内容抄一遍。抄一遍就会过时，过时了正文就不可信。</p>
 <h3>边界是最容易省的一段。</h3>
 <p>上面写了三条：只写 reports，赛道清单只读；没出处就不写；改措辞不用这条。第三条看着像废话，其实是防误触发的那一条。没有它，用户说「帮我改一下报告里的错别字」，这条技能也照样加载，然后你得到一份重写的跟踪表。</p>
-<div class="quote"><b>反例</b>：把技能写成百科。zoey第一版把「行业跟踪表」写成了三十行，从什么是行业跟踪表、怎么选赛道、什么叫市占率一路讲起，触发那一行写的是「当用户需要行业研究时」。这条技能后来一次也没加载过：触发太泛，什么都像；正文太长，加载一次要花掉半页上下文，而里面真正要执行的可能只有三步。百科不是技能，是一篇没人要求读的文章。</div>
-<h3>位置三：放哪。</h3>
-<p>个人的技能放在 harness 的技能目录里，蓝本那边是 <code>~/.claude/skills/</code><sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup>。仓库里共用的那条，放在仓库自己的 <code>.claude/skills/&lt;名字&gt;/SKILL.md</code>，跟着仓库走，别人 clone 下来就有。</p>
-<h3>位置四：没有技能机制的环境怎么办。</h3>
-<p>DSH 不是必需品，第 13 篇还会再提一次这件事。没有技能目录的环境，退一步：把流程写成 <code>notes/&lt;流程&gt;.md</code>，然后在 AGENTS.md 里加一行「做 X 之前先读 <code>notes/X.md</code>」。效果差两处——那行文字每次都要读，占位置；而且模型可能读了不照做。但它比每周重讲一遍强。</p>
+<p>那什么时候它该加载，什么时候不该。</p>
+<div class="compare"><div class="side"><h4>该走这条技能</h4>这周的行业跟踪表还没出，帮我做一份。</div><div class="divider"></div><div class="side"><h4>不该走这条技能</h4>把上周那份跟踪表里的错别字改一下。</div></div>
+<p>左边那句对上触发，整段正文读进来。右边那句只沾了一个「跟踪表」，触发要是写得太宽，它照样加载，然后你得到一份重写的表。所以边界那一段不能省。</p>
+<div class="quote"><b>反例</b>：把技能写成百科。zoey 第一版把「行业跟踪表」写成了三十行，从什么是行业跟踪表、怎么选赛道、什么叫市占率一路讲起，触发那一行写的是「当用户需要行业研究时」。这条技能后来一次也没加载过：触发太泛，什么都像；正文太长，加载一次要花掉半页上下文，而里面真正要执行的可能只有三步。百科不是技能，是一篇没人要求读的文章。</div>
+<p>位置三：放哪。个人的技能放在 harness 的技能目录里，蓝本那边是 <code>~/.claude/skills/。<sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup> 仓库里共用的那条，放在仓库自己的 .claude/skills/&lt;名字&gt;/SKILL.md</code>，跟着仓库走，别人 clone 下来就有。</p>
+<p>位置四：没有技能机制的环境怎么办。DSH 不是必需品，第 13 篇还会再提一次这件事。没有技能目录的环境，退一步：把流程写成 <code>notes/&lt;流程&gt;.md，然后在 AGENTS.md 里加一行「做 X 之前先读 notes/X.md</code>」。效果差两处，那行文字每次都要读，占位置；而且模型可能读了不照做。但它比每周重讲一遍强。</p>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 9-1 ★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出是一条技能文件，加三行记录。</p><ol><li>找出你「每次都要重讲」的那件事。候选：周报格式、尽调清单、数据清洗口径、投研底稿模板。先数一数，你讲过几次。</li><li>写触发：一句话，只说「什么时候该用」。写完把正文挡住，只看这句，判断眼前这件事该不该走这条技能。</li><li>写正文：三到八步，每步一个动作，引用仓库里已有的文件，不抄内容。</li><li>写边界：什么时候别用，三条以内，至少一条是「用户只是要小改一下时不用」。</li><li>放进 <code>~/.claude/skills/&lt;名字&gt;/SKILL.md</code>，名字只用小写字母、数字和连字符。</li><li>开一个新会话，只说你要做的事，不要提技能的名字，也不要念触发那句话。记录：它加载了吗；加载了有没有照做；没加载的话，是触发写得太抽象，还是你根本没提它。</li><li>产出：技能文件一份，加上三行记录——加载了没有、照做了没有、触发该怎么改。</li></ol>
+<div class="card white"><div class="kicker">实验 9-1 ★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出是一条技能文件，加三行记录。</p><ol class="steps"><li class="step"><span class="step-t">挑一件事</span><span class="step-d">你每次都要重讲的那件，先数一数讲过几次</span></li><li class="step"><span class="step-t">写触发</span><span class="step-d">一句话，只说什么时候该用。写完把正文挡住，只看这句，判断眼前这件事该不该走这条技能</span></li><li class="step"><span class="step-t">写正文</span><span class="step-d">三到八步，每步一个动作，引用仓库里已有的文件，不抄内容</span></li><li class="step"><span class="step-t">写边界</span><span class="step-d">什么时候别用，三条以内，至少一条是「用户只是要小改一下时不用」</span></li><li class="step"><span class="step-t">放好</span><span class="step-d">个人技能放 <code>~/.claude/skills/&lt;名字&gt;/SKILL.md</code>，名字只用小写字母、数字和连字符</span></li><li class="step"><span class="step-t">开一个新会话试一次</span><span class="step-d">只说你要做的事，不提技能的名字，也不念触发那句话</span></li><li class="step"><span class="step-t">记三行</span><span class="step-d">加载了没有、照做了没有、触发该怎么改</span></li></ol>
 <h3>只读部分（10 分钟）</h3>
 <p>下面六件事，哪些适合写成一条技能？</p>
 <div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">每周交行业跟踪表有一套固定流程：查哪几个来源、每个赛道写一条结论、每条配出处、写到哪个文件</span><span class="why">是。它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">这个仓库里的原始数据目录不许直接改</span><span class="why">不是。它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">改完代码要跑一遍 pytest，全绿才算完</span><span class="why">不是。一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">2024 年 3 月我把季报里两个数字抄错了，因为那个表有两行表头</span><span class="why">不是。这是一次性的经历，写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">调整后 EBITDA 的算法和行业分类的标准代码表在哪，两样都要能随时查到</span><span class="why">是。参考型的技能，正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">这个项目用 uv，不用 npm</span><span class="why">不是。项目自己的约定，蓝本写得很直白：项目专属的约定放进指令文件，不是技能。</span></button></div>
 <p>答案是 (a) 和 (e)。</p>
-<h3>(a) 是。</h3>
-<p>它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。</p>
-<h3>(b) 不是。</h3>
-<p>它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。</p>
-<h3>(c) 不是。</h3>
-<p>一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。</p>
-<h3>(d) 不是。</h3>
-<p>这是一次性的经历。写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。</p>
-<h3>(e) 是。</h3>
-<p>它是参考型的技能——蓝本把技能分成技术、模式、参考三类，参考型专门放 API 文档、语法指南这类东西<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。它的正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。</p>
-<h3>(f) 不是。</h3>
-<p>项目自己的约定。蓝本写得很直白：项目专属的约定放进指令文件，不是技能。</p></div>
+<p>（a）是。它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。</p>
+<p>（b）不是。它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。</p>
+<p>（c）不是。一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。</p>
+<p>（d）不是。这是一次性的经历。写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。</p>
+<p>（e）是。它是参考型的技能。蓝本把技能分成技术、模式、参考三类，参考型专门放 API 文档、语法指南这类东西。<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup> 它的正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。</p>
+<p>（f）不是。项目自己的约定。蓝本写得很直白：项目专属的约定放进指令文件，不是技能。</p></div>
 <h2 id="p5">自检清单</h2>
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出技能的三段：什么时候加载、加载之后怎么做、什么时候别用</span></label><label><input type="checkbox"><span>我知道技能和 AGENTS.md 的分工：前者按需加载，后者常驻</span></label><label><input type="checkbox"><span>我手头有一件讲过三次以上、漏一步就出问题的流程</span></label><label><input type="checkbox"><span>我那条技能的触发只写症状，不写步骤</span></label><label><input type="checkbox"><span>我那条技能有「什么时候别用」这一段</span></label><label><input type="checkbox"><span>我知道技能文件放在磁盘上还不够，得有东西在每个会话开始时告诉模型去查</span></label><label><input type="checkbox"><span>我能说出描述里写流程会造成什么后果</span></label></div>
 <h2 id="p6">思考题</h2>
-<div class="q-list"><div class="q-item"><span class="stars">★★</span>你现在每周都要重讲的那套流程，哪些步骤其实该留在 AGENTS.md 里当规则，哪些该做成技能？判据是什么？</div><div class="q-item"><span class="stars">★★★</span>一条技能从来不加载，你会先怀疑触发、正文还是引导件？三者的排查顺序是什么？</div><div class="q-item"><span class="stars">★★</span>你写过的提示词里，哪一条最像一条技能，只是还没写下来？</div></div>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你现在每周都要重讲的那套流程，哪些步骤其实该留在 AGENTS.md 里当规则，哪些该做成技能？判据是什么？</div><div class="q-item"><span class="stars">★★★</span>一条技能从来不加载，你会先怀疑触发、正文还是引导件？排查顺序是什么？</div><div class="q-item"><span class="stars">★★</span>你写过的提示词（prompt）里，哪一条最像一条技能，只是还没写下来？</div></div>
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/session-start" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/session-start:48-49</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:1-4</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:18-24</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:33-50</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:93-98</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:12-16</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:63-71</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:95-110</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:22-28</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:126-134</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:248-263</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:47-59</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:313-320</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/docs/porting-to-a-new-harness.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:49-55</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill/src/index.ts:60-78</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill/src/index.ts:90-96</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:1-4</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-4</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:12-12</a> <a class="fnback" href="#fnref-19">↩</a></li><li id="fn-20"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:61-70</a> <a class="fnback" href="#fnref-20">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
@@ -433,7 +428,7 @@ description: 当用户要出「行业跟踪表」、要整理本周行业动态�
 <span>正文 CC BY-SA 4.0 · 代码 MIT</span>
 </div>
 </footer>
-<script>window.__BOOK__ = {"id":"09-skill-on-demand","quiz":{"a":{"ok":true,"why":"是。它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。"},"b":{"ok":false,"why":"不是。它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。"},"c":{"ok":false,"why":"不是。一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。"},"d":{"ok":false,"why":"不是。这是一次性的经历，写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。"},"e":{"ok":true,"why":"是。参考型的技能，正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。"},"f":{"ok":false,"why":"不是。项目自己的约定，蓝本写得很直白：项目专属的约定放进指令文件，不是技能。"}},"deck":{"kicker":"触发句","intro":"这六句都想当一条技能的描述。抽一句，判断它会不会被对上。","items":["Use when reviewing code before merging","Use when executing implementation plans - dispatches subagent per task with code review between tasks","当用户要出「行业跟踪表」时用","这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论","Use when tests have race conditions, timing dependencies, or pass/fail inconsistently","每周五之前交的行业跟踪表"],"note":"写得越像流程，越不会被加载。描述只回答「现在该用哪一条」。"}};</script>
+<script>window.__BOOK__ = {"id":"09-skill-on-demand","quiz":{"a":{"ok":true,"why":"是。它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。"},"b":{"ok":false,"why":"不是。它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。"},"c":{"ok":false,"why":"不是。一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。"},"d":{"ok":false,"why":"不是。这是一次性的经历，写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。"},"e":{"ok":true,"why":"是。参考型的技能，正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。"},"f":{"ok":false,"why":"不是。项目自己的约定，蓝本写得很直白：项目专属的约定放进指令文件，不是技能。"}},"deck":{"kicker":"触发句","intro":"抽到的这六句，第 1、2、5 张是蓝本里的原句，第 3 张是本篇那条真技能，第 4、6 张按蓝本写的形状推出来。","items":["Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes","Use when executing plans - dispatches subagent per task with code review between tasks","当用户要出「行业跟踪表」、要整理本周行业动态，或提到某份跟踪表文件时用","这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论","Use when tests have race conditions, timing dependencies, or pass/fail inconsistently","每周五之前交的行业跟踪表"],"note":"写得越像流程，越不会被加载。描述只回答「现在该用哪一条」。"}};</script>
 <script>
 (function () {
   var B = window.__BOOK__ || {};

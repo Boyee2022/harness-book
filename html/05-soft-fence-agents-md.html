@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>zoey把她的行业跟踪表做成一个 Python 项目，在根目录放了一份 AGENTS.md。十条规则，是 AI 替她写的，她一条条读过，都觉得在理。</p>
 <p>一周后她发现，十条里没有一条真约束住了什么。</p>
-<p>不是 agent 不听话。是其中三条说的东西已经不存在了：她把原始数据目录从 <code>data/</code> 改成 <code>inputs/</code>，规则里还写着「原始数据放在 <code>data/</code>」；项目里根本没有测试，「改完跑 <code>pytest</code>」是句空话；剩下一条要求「提交前更新 CHANGELOG」，这个仓库从来没有 CHANGELOG。</p>
+<p>不是 agent 不听话。是其中三条说的东西已经不存在了：她把原始数据目录从 <code>data/ 改成 inputs/，规则里还写着「原始数据放在 data/」；项目里根本没有测试，「改完跑 pytest</code>」是句空话；剩下一条要求「提交前更新 CHANGELOG」，这个仓库从来没有 CHANGELOG。</p>
 <p>真正咬人的是最后一条：她要求「动手前先说明打算怎么改」。它确实改了，改之前一声没吭。规则在那儿，它就是一句话。</p>
 <h2 id="p1">卡点</h2>
 <p class="lead">zoey那份 AGENTS.md 没写坏，它按推荐的样子写的：仓库根目录一个 Markdown 文件。序章说过，第二级叫围栏，指的是在它伸手之前把它拦下来的那些东西，权限规则、hook、只读目录都算。那是硬围栏，是第 6、7 篇的事。这一篇讲围栏的第一层，也是最弱的一层：文字。</p>
@@ -318,7 +318,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <h3>位置定死了。</h3>
 <p>根目录一份；仓库大到分不清谁是谁，就在每个子包里各放一份，agent 自动读目录树上最近的那份，最近的优先<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <h3>它自己那份 AGENTS.md 是一份范本。</h3>
-<p>四十三行，四节。写法上值得抄的是两点。一是每条规则带一个具体命令和一个理由：用 <code>npm run dev</code>，不要在 agent 会话里跑 <code>npm run build</code>，理由是生产构建会把 <code>.next</code> 换成生产产物、关掉热重载，还可能让 dev server 处在不一致的状态<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。二是最后那张命令表，两列，命令、用途，不解释每个命令为什么，只保证你不用猜<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
+<p>四十三行，四节。写法上值得抄的是两点。一是每条规则带一个具体命令和一个理由：用 <code>npm run dev，不要在 agent 会话里跑 npm run build，理由是生产构建会把 .next</code> 换成生产产物、关掉热重载，还可能让 dev server 处在不一致的状态<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。二是最后那张命令表，两列，命令、用途，不解释每个命令为什么，只保证你不用猜<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
 <h3>它推荐写什么，也说清了不推荐写什么。</h3>
 <p>那份清单是：项目概览、构建与测试命令、代码风格、测试说明、安全注意事项<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。你把它当体检表用，不要当模板填。这五样有个共同点：缺了它就会瞎猜的东西。</p>
 <h3>对照 claude-code。</h3>
@@ -341,8 +341,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 - 交付时贴出测试输出，不贴不算完成。
 
 ## 边界
-- 只改 `src/` 下的文件；`data/raw/` 里的原始数据只读，不许改。
-- 报告写到 `reports/`，文件名带 `YYYY-MM-DD`。</code></pre>
+- 只改 `src/ 下的文件；data/raw/` 里的原始数据只读，不许改。
+- 报告写到 `reports/，文件名带 YYYY-MM-DD`。</code></pre>
 <p>第一段和第三段，第 1 篇给过雏形；这里补上边界，并把验收那条改成能被验证的样子。</p>
 <div class="quote"><b>反例</b>：把 AGENTS.md 写成愿望清单。「请认真测试」「保持代码整洁」「不要引入不必要的依赖」——十条里有八条是这种句子。写的时候很安心，因为读起来像在管事；用的时候一条也拦不住，而且它会挤占真正的规则在上下文里的位置。</div>
 <p>然后是分寸。四条判断标准。</p>
@@ -360,7 +360,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>这是软围栏唯一能自己长出硬骨头的地方，也是第 6 篇的接口。</p>
 <p>最后是维护。规则会随仓库一起过时。谁改目录谁改规则，这条最好写进贡献流程里，别指望 agent 顺手照顾。</p>
 <h3>这本书自己的 AGENTS.md。</h3>
-<p>本书仓库的根目录就有一份，前言里说过第 5 篇会拿它当活例子拆开。它讲的东西大致是：硬规则（Markdown 是唯一内容源、引证格式、术语双写、每篇至少一图一实验）、工作方式（检查器用 <code>node --test</code> 驱动，不加依赖；目录和侧边栏只能由 <code>gen-nav</code> 生成；HTML 只能由 <code>build-html</code> 生成）、提交前缀、以及两个已知坑。</p>
+<p>本书仓库的根目录就有一份，前言里说过第 5 篇会拿它当活例子拆开。它讲的东西大致是：硬规则（Markdown 是唯一内容源、引证格式、术语双写、每篇至少一图一实验）、工作方式（检查器用 <code>node --test 驱动，不加依赖；目录和侧边栏只能由 gen-nav 生成；HTML 只能由 build-html</code> 生成）、提交前缀、以及两个已知坑。</p>
 <p>对着这一篇的判据看它，能看出三件事。</p>
 <p>一条可验证的：「正文里不出现感叹号」，这一条由 <code>check-chapters</code> 查，机器能判。</p>
 <p>一条不可验证的：「不承诺提效倍数」「写够就停」。这是给作者的价值取向，机器判不了，只能靠人读。</p>
@@ -370,7 +370,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="card white"><div class="kicker">实验 5-1 ★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出是一份三十行以内的 AGENTS.md，加一张三行的验证记录。</p><ol><li>找一件你这周真吃过亏的事。「当时你没发现，后来才发现」的那种：改错目录、漏跑一步、覆盖了原始文件。</li><li>把它写成一条能被动作验证的规则，含一个具体路径或一条具体命令，带上理由。</li><li>放进 AGENTS.md 的对应那一段。动手之前、验收、边界，三选一。还没有这份文件就现在建，只写这一条。</li><li>开一个新会话，别接着刚才那个。让它做一件跟这条规则有关的小事：规则是「原始数据只读」，就让它改一个读原始数据的脚本。</li><li>记三件事：它照做了吗；它有没有提到你文件里的路径或命令；规则本身有没有写错，比如路径拼错、命令根本不存在。</li><li>产出：AGENTS.md 一份，加上三行记录，哪条规则、结果（照做 / 没照做 / 规则写错）、原因。</li></ol>
 <h3>只读部分（10 分钟）</h3>
 <p>下面六件事，写进 AGENTS.md 能解决的是哪几件？</p>
-<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">新同事 clone 下来不知道先跑哪个命令</span><span class="why">能。文件跟着仓库走，clone 下来就有，这是 AGENTS.md 最实在的一类用途。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">agent 声称测试通过了，你没看到输出</span><span class="why">部分解决，但不算答案：写「交付时贴出测试输出」能提高它贴的概率，可输出是不是真的、是不是刚跑的，文字管不了，那要靠一个会失败的检查，第 6 篇和第 18 篇讲。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">你在对话里临时说「这次先别管那条规则」</span><span class="why">不能。聊天里明确说的话压过文件，蓝本 FAQ 自己写明了这条。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">agent 改了 <code>data/raw/</code> 里的原始数据</span><span class="why">部分解决，但不算答案：写进去能降低概率，降低不到零。真要挡住是权限的事，第 7 篇讲。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">半年后你改了目录，AGENTS.md 里还写着旧路径</span><span class="why">不能靠文件解决，只能靠人改。这就是「活文档」的意思。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">agent 拿 <code>npm install</code> 装依赖，你的项目用 <code>uv</code></span><span class="why">能，而且最划算：一条具体命令 uv sync 就够，agent 没有理由不用。</span></button></div>
+<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">新同事 clone 下来不知道先跑哪个命令</span><span class="why">能。文件跟着仓库走，clone 下来就有，这是 AGENTS.md 最实在的一类用途。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">agent 声称测试通过了，你没看到输出</span><span class="why">部分解决，但不算答案：写「交付时贴出测试输出」能提高它贴的概率，可输出是不是真的、是不是刚跑的，文字管不了，那要靠一个会失败的检查，第 6 篇和第 18 篇讲。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">你在对话里临时说「这次先别管那条规则」</span><span class="why">不能。聊天里明确说的话压过文件，蓝本 FAQ 自己写明了这条。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">agent 改了 <code>data/raw/</code> 里的原始数据</span><span class="why">部分解决，但不算答案：写进去能降低概率，降低不到零。真要挡住是权限的事，第 7 篇讲。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">半年后你改了目录，AGENTS.md 里还写着旧路径</span><span class="why">不能靠文件解决，只能靠人改。这就是「活文档」的意思。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">agent 拿 <code>npm install 装依赖，你的项目用 uv</code></span><span class="why">能，而且最划算：一条具体命令 uv sync 就够，agent 没有理由不用。</span></button></div>
 <p>答案是 (a) 和 (f)。</p>
 <p>（a）能。文件跟着仓库走，clone 下来就有，这是 AGENTS.md 最实在的一类用途。</p>
 <p>（b）部分。写「交付时贴出测试输出」能提高它贴的概率，但输出是不是真的、是不是刚跑的，文字管不了，那要靠一个会失败的检查，第 6 篇和第 18 篇讲。</p>

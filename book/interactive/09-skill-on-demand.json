@@ -1,11 +1,11 @@
 {
   "deck": {
     "kicker": "触发句",
-    "intro": "这六句都想当一条技能的描述。抽一句，判断它会不会被对上。",
+    "intro": "抽到的这六句，第 1、2、5 张是蓝本里的原句，第 3 张是本篇那条真技能，第 4、6 张按蓝本写的形状推出来。",
     "items": [
-      "Use when reviewing code before merging",
-      "Use when executing implementation plans - dispatches subagent per task with code review between tasks",
-      "当用户要出「行业跟踪表」时用",
+      "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "Use when executing plans - dispatches subagent per task with code review between tasks",
+      "当用户要出「行业跟踪表」、要整理本周行业动态，或提到某份跟踪表文件时用",
       "这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论",
       "Use when tests have race conditions, timing dependencies, or pass/fail inconsistently",
       "每周五之前交的行业跟踪表"

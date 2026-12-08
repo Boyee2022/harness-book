@@ -231,3 +231,50 @@ generated: true
 | anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 43-45 | 13 接一个：MCP 不改代码就扩能力 | 把审过的 MCP 服务器加进 allowedMcpServers；出厂三个列表全空，空的 allowedMcpServers 挡掉一切 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/has-mcp-allowlist.ts` | 3-11 | 13 接一个：MCP 不改代码就扩能力 | 白名单的代码证据：有没有设 allowedMcpServers（空数组也算），有就是组织在决定哪些服务器能加工具 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 142-143 | 13 接一个：MCP 不改代码就扩能力 | 被批准的 MCP 服务器跑在沙箱外面：宿主自己的围栏管不到接进来的那一段 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-lax.json` | 1-6 | 7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 最松的一档：只关掉跳过权限模式并堵住插件市场 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 2-13 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 严格的一档：Bash 每次都要问、联网工具直接拒、用户与项目自写的权限规则不生效 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-bash-sandbox.json` | 1-18 | 7 只读与最小权限：让「不能」替代「别」 | 沙箱的一档：命令关进受限环境跑，且不留逃出口 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 13-21 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 三档设置的对照表：问、拒、关是三种做法不是三个强度 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-hipaa.json` | 18-47 | 7 只读与最小权限：让「不能」替代「别」 | deny 列表里 Read 与 Edit 成对出现：读和写是两种能力，凭据要同拒 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 46-47 | 7 只读与最小权限：让「不能」替代「别」 | denyWrite 只管沙箱里的命令，不管 Claude 自己的文件编辑，所以要补 Edit 规则 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/permission-policy-set.ts` | 13-22 | 7 只读与最小权限：让「不能」替代「别」 | 权限策略的判定只看键在不在不看值：让「不能」比「别」更硬的第一手依据 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/deny-rules-hold.ts` | 6-19 | 7 只读与最小权限：让「不能」替代「别」 | deny 规则默认压得住用户装的插件，写错的值放松不了任何东西 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/hipaa-default/README.md` | 41-42 | 7 只读与最小权限：让「不能」替代「别」 | 一条 Read 规则罩住的目录，Grep 与 Glob 整个算不可读：覆盖面比想象中宽 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/hipaa-default/README.md` | 64-68 | 7 只读与最小权限：让「不能」替代「别」 | 内容规则只管命令的表面写法，管不住程序跑起来之后做的事：机制本身的边界 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `.claude/commands/commit-push-pr.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 列出具体子命令的命令白名单写法 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `.claude/commands/triage-issue.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 只准一个脚本的命令白名单写法 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 17-24 | 7 只读与最小权限：让「不能」替代「别」 | 蓝本给自己写的规矩：只给这次活需要的工具，保留 disallowedTools 列表 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/sandbox.md` | 9-11 | 7 只读与最小权限：让「不能」替代「别」 | 另一套 harness 的三档沙箱模式：read-only、workspace-write、danger-full-access | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/sandbox.md` | 30-30 | 7 只读与最小权限：让「不能」替代「别」 | 执行力度是报告出来的事实，full 与 partial 要说清：只写「已开启沙箱」不算数 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `plugins/README.md` | 25-25 | 7 只读与最小权限：让「不能」替代「别」 | 项目级设置放在 .claude/settings.json：落点一的依据 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 5-5 | 7 只读与最小权限：让「不能」替代「别」 | 设置文件可以放在层级里的任一层：权限配置的三个落点 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-lax.json` | 1-6 | 7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 松档配置只有两行：分档而不是一刀切的实物 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 1-28 | 8 围栏的代价：拦太死也会坏事 | 严档配置共二十八行：围栏加重的规模是可以数的 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 2-13 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 严档多出的三件事：Bash 全要问、拒绝 WebSearch 与 WebFetch、屏蔽用户与项目自写的 allow/ask/deny | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 3-3 | 8 围栏的代价：拦太死也会坏事 | 「当起点，按需要调」：蓝本对围栏松紧的态度 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 10-11 | 8 围栏的代价：拦太死也会坏事 | 警告：这些片段可能不受支持或不正确，配置的正确性由使用者负责 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 13-21 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 三档配置的对照表：给的是分档，不是一份最严配置 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 24-24 | 8 围栏的代价：拦太死也会坏事 | 「合并片段以达到你想要的配置」：目标是想要什么，不是拦住什么 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 27-27 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | sandbox 只作用于 Bash，不覆盖 Read/Write/WebSearch/WebFetch/MCP/hooks：围栏的覆盖面必须写出来 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 36-45 | 8 围栏的代价：拦太死也会坏事 | 两条按命令字符串匹配的正则：第二类误伤（挡住字面、放过真正的风险）的实物 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 74-79 | 8 围栏的代价：拦太死也会坏事 | 命中后以退出码 2 拒绝这次工具调用：硬围栏的动作本身 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 5632-5632 | 8 围栏的代价：拦太死也会坏事 | 危险的 rm 等两分钟再答、然后拒绝并给改写提示，让无人值守会话继续：蓝本给硬拒绝加的兜底 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 1844-1844 | 8 围栏的代价：拦太死也会坏事 | ExitWorktree 在没人能回答时拒绝：清理工作树被挡的原文 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 10084-10084 | 8 围栏的代价：拦太死也会坏事 | deny 规则在混了 cd 的管道命令里被降级成提示：字符串判断不可靠的原文 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 8738-8738 | 8 围栏的代价：拦太死也会坏事 | hook 的 if 条件在每一条含 $() 或 $VAR 的命令上都触发：同一类问题 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 10-12 | 8 围栏的代价：拦太死也会坏事 | 「永远不要跟 harness 较劲」：不跟围栏硬碰的原则 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 100-100 | 8 围栏的代价：拦太死也会坏事 | 沙箱拒绝时的 fallback：告诉用户被挡了并在原地干活 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 155-155 | 8 围栏的代价：拦太死也会坏事 | 速查表里的「创建时权限错误 → 沙箱退路，就在原地干」 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 629-634 | 8 围栏的代价：拦太死也会坏事 | 权限门会让 detached 的 tmux 会话静默卡住、不报任何错：围栏的第三种代价 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 720-731 | 8 围栏的代价：拦太死也会坏事 | 打包方剥掉可执行位，解法是改调用形式而不是 chmod：改调用形式不改权限 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 12-18 | 8 围栏的代价：拦太死也会坏事 | 微测结果：禁止式 4.4 差于不给指导的 3.6，正面配方 3.0 且零方差 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 20-33 | 8 围栏的代价：拦太死也会坏事 | 五条判据：禁止句何时反噬、细化条款会让配方变差、每次重读都付费 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 35-47 | 8 围栏的代价：拦太死也会坏事 | 三十来个技能与提示词模板的审计结果：政策型禁令留、塑形型禁令降级 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 148-158 | 8 围栏的代价：拦太死也会坏事 | 结论是不动它，因为「反事实不可测」：你没法总知道一条规则是否在挣自己的饭 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 330-330 | 8 围栏的代价：拦太死也会坏事 | 「没有你的人类伙伴的许可，不许有例外」：越权型禁令留着的原文 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/stumbles.md` | 22-23 | 8 围栏的代价：拦太死也会坏事 | 权限拒绝与 hook 失败被列为会话的「踉跄」：误伤要记账 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-4 | 9 一段按需加载的指令 | 对照的正面例子：描述把场景写进去，把动作留在正文里——触发该怎么写的依据 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 129-135 | 3 把「做好」说成一句能判断的话 | 澄清问题最多五个、必须短选项或短词作答、只问会实质影响架构与合规的问题 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 303-306 | 3 把「做好」说成一句能判断的话 | 待澄清标记最多三个，只给真正关键、有多种合理解释、没有合理默认值的决定 | 2026-12-07 |

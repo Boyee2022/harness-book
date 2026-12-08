@@ -21,3 +21,4 @@
 | humanlayer/humanlayer | 08f6748 | .claude/skills/grill-me/SKILL.md | 1 | 4 | 触发写坏的反例：描述概括了流程，触发条件只认「用户点名」 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | packages/skill/skill/src/index.ts | 60 | 78 | 注册表只对外露摘要：名字、路由用的描述、额外路由指引 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | packages/skill/skill/src/index.ts | 90 | 96 | 完整正文另走一个接口才拿得到：按需加载在代码里的样子 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | skills/brainstorming/SKILL.md | 1 | 4 | 对照的正面例子：描述把场景写进去，把动作留在正文里——触发该怎么写的依据 | 2026-12-08 |

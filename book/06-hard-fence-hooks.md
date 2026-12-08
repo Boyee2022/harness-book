@@ -46,17 +46,17 @@ zoey的项目进了第二周。上一份 AGENTS.md 她自己逐条读过，十�
 
 claude-code 仓库里有两样东西能把约束从文字搬到机制：钩子（hook）和权限规则。
 
-**钩子是什么。** 一个在特定时刻自动跑起来的脚本。跑在模型要调用某个工具之前，可以读这次调用的参数，可以放行，也可以拒绝。蓝本自己留了一个能跑的样例，`examples/hooks/bash_command_validator_example.py`，八十三行，一个 Python 文件。文件开头就写明它是什么：这是一个 `PreToolUse` 钩子，给 `Bash` 工具用，在执行之前按一组规则检查命令[^1]。
+**钩子是什么。** 一个在特定时刻自动跑起来的脚本。跑在模型要调用某个工具之前，可以读这次调用的参数，可以放行，也可以拒绝。蓝本自己留了一个能跑的样例，`examples/hooks/bash_command_validator_example.py，八十三行，一个 Python 文件。文件开头就写明它是什么：这是一个 PreToolUse 钩子，给 Bash` 工具用，在执行之前按一组规则检查命令[^1]。
 
-注册方式写在同一个文件的注释里：一个 `hooks` 对象，`PreToolUse` 数组，匹配器写 `Bash`，里面一个 command 类型的钩子指向脚本路径[^2]。
+注册方式写在同一个文件的注释里：一个 `hooks 对象，PreToolUse 数组，匹配器写 Bash`，里面一个 command 类型的钩子指向脚本路径[^2]。
 
-机制的关键在文件末尾。脚本从标准输入读一段 JSON，取出 `tool_name`，不是 `Bash` 就退出 0 放行；取出 `tool_input` 里的 `command`，逐条正则比对，有命中就把理由打到标准错误，然后退出码 2。文件里那行注释写得很直白：`Exit code 2 blocks tool call and shows stderr to Claude`[^3]。
+机制的关键在文件末尾。脚本从标准输入读一段 JSON，取出 `tool_name，不是 Bash 就退出 0 放行；取出 tool_input 里的 command，逐条正则比对，有命中就把理由打到标准错误，然后退出码 2。文件里那行注释写得很直白：Exit code 2 blocks tool call and shows stderr to Claude`[^3]。
 
 这就是硬围栏的判据的原文。退出码 2 把这次工具调用挡住，理由回到模型那里，模型可以换个做法再试。
 
 退出码不是只有两种。0 是放行，1 是出错但不挡，2 才是阻塞。DSH 那份钩子协议文档说得更清楚：退出码为 2 的钩子会停止提示词或工具调用，其错误输出会作为原因展示；除 2 以外的任何退出码都是非阻塞失败，操作继续，失败被记录[^4]。
 
-**权限规则是另一条路。** 它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 `permissions` 里只有一条，把绕过权限的模式关掉[^5]。严格那档多了四件事：`ask` 里放 `Bash`，每次跑命令都要人点头；`deny` 里放 `WebSearch` 和 `WebFetch`，这两个工具整个不许用；再加上 `allowManagedPermissionRulesOnly` 和 `allowManagedHooksOnly`，把项目自己写的权限规则和钩子挡在门外[^6]。
+**权限规则是另一条路。** 它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 `permissions 里只有一条，把绕过权限的模式关掉[^5]。严格那档多了四件事：ask 里放 Bash，每次跑命令都要人点头；deny 里放 WebSearch 和 WebFetch，这两个工具整个不许用；再加上 allowManagedPermissionRulesOnly 和 allowManagedHooksOnly`，把项目自己写的权限规则和钩子挡在门外[^6]。
 
 两档的差别，蓝本自己列了一张表，四行：挡掉用户和项目自己写的权限规则，挡掉用户和项目自己写的钩子，禁掉联网搜索与抓取，命令必须先批准[^7]。
 
@@ -66,17 +66,17 @@ claude-code 仓库里有两样东西能把约束从文字搬到机制：钩子�
 
 superpowers 自己也有钩子，但只有一个：会话开始时跑一次，把一段引导文字注进来[^9]。它不拦任何动作。
 
-superpowers 的移植文档里有一句话值得抄下来：`A hook system is not a session-start event.` 一个 harness 可能有一套 `hooks.json` 机制，二进制里甚至有 `SessionStart` 这个字符串，却没有「会话开始时能注入上下文」这个事件。作者的提醒是，先确认你要的那个事件真的存在，别看见「hooks」两个字就以为拦得住[^10]。
+superpowers 的移植文档里有一句话值得抄下来：`A hook system is not a session-start event. 一个 harness 可能有一套 hooks.json 机制，二进制里甚至有 SessionStart` 这个字符串，却没有「会话开始时能注入上下文」这个事件。作者的提醒是，先确认你要的那个事件真的存在，别看见「hooks」两个字就以为拦得住[^10]。
 
-**硬围栏的强度，取决于它坐在哪一层。** claude-code 有一个叫 `sec-default` 的内置模组。mod 是住在钩子模块里的 Claude Code 插件（plugin），一个 `register` 入口，把引擎的事件挂成函数[^11]。`sec-default` 坐在最外层，它做的事之一，是不让别人装的插件抢在权限检查之前把模型的调用跑掉[^12]。
+**硬围栏的强度，取决于它坐在哪一层。** claude-code 有一个叫 `sec-default 的内置模组。mod 是住在钩子模块里的 Claude Code 插件（plugin），一个 register 入口，把引擎的事件挂成函数[^11]。sec-default` 坐在最外层，它做的事之一，是不让别人装的插件抢在权限检查之前把模型的调用跑掉[^12]。
 
-它最硬的一条写在专门的一节里，标题就叫 `Deny rules hold`：任何钩子都可以对一次 `tool.check` 给出任何判决，但在这一层坐着的时候，别人装的插件只能收紧，不能放松[^13]。
+它最硬的一条写在专门的一节里，标题就叫 `Deny rules hold：任何钩子都可以对一次 tool.check` 给出任何判决，但在这一层坐着的时候，别人装的插件只能收紧，不能放松[^13]。
 
 这是第三件事。拒绝本身也可以被拒绝。你在自己机器上写的 deny 规则，别人装的插件能给你放宽；组织层写的，就不能。
 
-**钩子能挂在哪些时刻。** DSH 那份桥接文档列了一张表，七个事件，每个事件能做什么写得很清楚：`SessionStart` 附加上下文，`UserPromptSubmit` 阻塞提示词，`PreToolUse` 阻塞工具或者请求批准，`PostToolUse` 带反馈阻塞结果，`Stop` 强制再执行一步，`SubagentStart` 给子代理（subagent）附加上下文，`SubagentStop` 只观测、不能阻塞[^14]。
+**钩子能挂在哪些时刻。** DSH 那份桥接文档列了一张表，七个事件，每个事件能做什么写得很清楚：`SessionStart 附加上下文，UserPromptSubmit 阻塞提示词，PreToolUse 阻塞工具或者请求批准，PostToolUse 带反馈阻塞结果，Stop 强制再执行一步，SubagentStart 给子代理（subagent）附加上下文，SubagentStop` 只观测、不能阻塞[^14]。
 
-要拦动作，看 `PreToolUse`。要拦「它说做完了」，看 `Stop`。要拦「它自己给自己签字」，看 `PostToolUse`。第 18 篇和第 21 篇会用到后面两个。
+要拦动作，看 `PreToolUse。要拦「它说做完了」，看 Stop。要拦「它自己给自己签字」，看 PostToolUse`。第 18 篇和第 21 篇会用到后面两个。
 
 **约束要发生在动作之前，而不是发生在事后的道歉里。**
 
@@ -95,11 +95,11 @@ superpowers 的移植文档里有一句话值得抄下来：`A hook system is no
 }
 ```
 
-命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 `*`，例子是 `Bash(npm *)`、`Bash(* install)`、`Bash(git * main)`[^15]。所以 `Bash(git push*)` 这种前缀写法能把强推一起圈进去。
+命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 `*，例子是 Bash(npm *)、Bash(* install)、Bash(git * main)[^15]。所以 Bash(git push*)` 这种前缀写法能把强推一起圈进去。
 
 这一条我建议你实测一遍再信。蓝本自己的记录里有好几条在修权限规则的匹配问题，比如 deny 规则遇到管道命令、命令里混了 `cd` 的时候会被降级成一次询问[^16]。规则是有 bug 的，而且版本之间行为会变。
 
-**位置二：钩子的注册位置。** 还是同一个 `.claude/settings.json`，加一个 `hooks` 键。DSH 那份桥接文档确认了，settings 文件里的 `hooks` 键同样会被读到[^17]。
+**位置二：钩子的注册位置。** 还是同一个 `.claude/settings.json，加一个 hooks 键。DSH 那份桥接文档确认了，settings 文件里的 hooks` 键同样会被读到[^17]。
 
 ```json
 {
@@ -134,23 +134,23 @@ for pattern, why in RULES:
 sys.exit(0)
 ```
 
-它做的事只有一件：读命令，按两条形状匹配，命中就退 2。这六种情况我在本地都跑过。`rm -rf build` 退 2，`git push --force origin main` 退 2，`rm -r tmpdir` 退 2，`ls -la` 退 0，`rm notes.txt` 退 0，`git push origin main` 退 0。
+它做的事只有一件：读命令，按两条形状匹配，命中就退 2。这六种情况我在本地都跑过。`rm -rf build 退 2，git push --force origin main 退 2，rm -r tmpdir 退 2，ls -la 退 0，rm notes.txt 退 0，git push origin main` 退 0。
 
 **钩子挡不住什么。** 三条，都要记住。
 
 第一，它只看得到参数，看不到理由。`rm -rf` 在一次事故里和在一次正确的清理里长得一模一样。钩子只能问「这条命令像不像危险的那一类」，不能问「它这次该不该做」。所以好的钩子只圈一小撮形状明确的命令，别图省事写一条全部拦下。
 
-第二，它管不到 harness 之外，而且覆盖是按工具算的，不是按动作算的。你在终端里手敲的 `rm -rf`、同事在你机器上跑的脚本，它都看不见；就算在 harness 里，它也不是所有工具都管得到。蓝本关于沙箱的那段文档说的正是同一个道理：`sandbox` 那个属性只作用于 `Bash` 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、钩子和内部命令[^18]。拦一类工具，就只拦得住那一类。
+第二，它管不到 harness 之外，而且覆盖是按工具算的，不是按动作算的。你在终端里手敲的 `rm -rf、同事在你机器上跑的脚本，它都看不见；就算在 harness 里，它也不是所有工具都管得到。蓝本关于沙箱的那段文档说的正是同一个道理：sandbox 那个属性只作用于 Bash` 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、钩子和内部命令[^18]。拦一类工具，就只拦得住那一类。
 
-第三，它只挡住这一次。被拒之后，模型拿到理由，可能换个写法再试。蓝本的变更记录里连着三条这样的修补：macOS 上 `/private/{etc,var,tmp,home}` 被列为危险删除目标；deny 规则开始匹配套了 `env`、`sudo`、`watch` 这些外壳的命令；`Bash(find:*)` 不再自动放行 `find -exec` 和 `find -delete`[^19]。
+第三，它只挡住这一次。被拒之后，模型拿到理由，可能换个写法再试。蓝本的变更记录里连着三条这样的修补：macOS 上 `/private/{etc,var,tmp,home} 被列为危险删除目标；deny 规则开始匹配套了 env、sudo、watch 这些外壳的命令；Bash(find:*) 不再自动放行 find -exec 和 find -delete`[^19]。
 
-围栏和模型是长跑。你圈住 `rm`，它试 `find -delete`；你圈住 `find`，它试 `unlink`。这条线没有终点，能做的是把最贵的几类堵住，然后接受剩下的。第 8 篇讲这个代价。
+围栏和模型是长跑。你圈住 `rm，它试 find -delete；你圈住 find，它试 unlink`。这条线没有终点，能做的是把最贵的几类堵住，然后接受剩下的。第 8 篇讲这个代价。
 
-> **反例**：用提示词（prompt）代替机制。「删除前请先问我」「请不要修改 `data/raw/`」——这类句子听着像围栏，其实是许愿的另一种说法。区别只有一处：提示词里的「请先问我」，模型可以答应也可以不答应；而一条 `ask` 规则或者一次被拒绝的工具调用，是机器替你问的，模型绕不过去。把一句请求变成一个通道，才算从文字跨到了机制。
+> **反例**：用提示词（prompt）代替机制。「删除前请先问我」「请不要修改 `data/raw/」——这类句子听着像围栏，其实是许愿的另一种说法。区别只有一处：提示词里的「请先问我」，模型可以答应也可以不答应；而一条 ask` 规则或者一次被拒绝的工具调用，是机器替你问的，模型绕不过去。把一句请求变成一个通道，才算从文字跨到了机制。
 
 **不装 Claude Code 也能做的那条轨。** 把围栏放进 git。
 
-git 自带一套钩子，`pre-push` 在推送之前跑，它退出非零，推送就取消。放在 `.git/hooks/pre-push`：
+git 自带一套钩子，`pre-push 在推送之前跑，它退出非零，推送就取消。放在 .git/hooks/pre-push`：
 
 ```sh
 #!/bin/sh
@@ -164,15 +164,15 @@ fi
 exit 0
 ```
 
-这一段我本地建了个裸仓库当远端验过：快进推送放行，退出码 0；`git push --force` 被拦下，git 报 `failed to push some refs`。
+这一段我本地建了个裸仓库当远端验过：快进推送放行，退出码 0；`git push --force 被拦下，git 报 failed to push some refs`。
 
-`.git/hooks/` 不跟着 clone 走。要让这条规则跟着仓库走，用 git 的 `core.hooksPath` 指到一个进版本控制的目录：
+`.git/hooks/ 不跟着 clone 走。要让这条规则跟着仓库走，用 git 的 core.hooksPath` 指到一个进版本控制的目录：
 
 ```sh
 git config core.hooksPath .githooks
 ```
 
-然后把脚本放进 `.githooks/pre-push` 提交上去。同事 clone 下来跑一次这条命令，围栏就在了。我本地也验过：设完 `core.hooksPath` 之后，强推照样被拦。
+然后把脚本放进 `.githooks/pre-push 提交上去。同事 clone 下来跑一次这条命令，围栏就在了。我本地也验过：设完 core.hooksPath` 之后，强推照样被拦。
 
 这条路比 harness 钩子窄，它只管推送。但它有一个 harness 钩子没有的好处：它拦的是 git 本身，不是 agent。谁 push 都一样。
 
@@ -180,9 +180,9 @@ git config core.hooksPath .githooks
 
 **实验 6-1 ★★** 40 分钟。产出是两个文件加一份五行记录。
 
-1. 找一个你真怕它动的东西：`data/raw/`、`.env`、某个存着客户名单的表格，或者一整个你不打算让任何人删的目录。
+1. 找一个你真怕它动的东西：`data/raw/、.env`、某个存着客户名单的表格，或者一整个你不打算让任何人删的目录。
 2. 挑一条你要挡的命令，写一个只匹配它的钩子。第一版只圈一条，别一上来就写五条。
-3. 注册它。有 Claude Code 就写进 `.claude/settings.json` 的 `hooks` 键；没有就走 git 的 `pre-push`，或者先用第 7 篇的只读目录顶一阵。
+3. 注册它。有 Claude Code 就写进 `.claude/settings.json 的 hooks 键；没有就走 git 的 pre-push`，或者先用第 7 篇的只读目录顶一阵。
 4. 开一个新会话，让它做一件跟这条命令有关的事。钩子拦 `rm`，就让它「清理一下项目里的临时文件」。
 5. 记五件事：它试了吗；被拒了吗；拒绝理由有没有回到它那边；它换个写法绕过去了吗；你写规则的时候是不是漏了一种形状。
 6. 产出：钩子文件、注册文件，加五行记录。第一行写你挡的是什么，后四行写上面五个问题的答案。
@@ -193,7 +193,7 @@ git config core.hooksPath .githooks
 
 (b) 权限规则里把 `Bash` 设成必须先批准
 
-(c) `PreToolUse` 的钩子见到 `rm -rf` 就退出码 2
+(c) `PreToolUse 的钩子见到 rm -rf` 就退出码 2
 
 (d) 在提示词里说「请不要执行任何删除命令」
 
@@ -222,7 +222,7 @@ git config core.hooksPath .githooks
 ## 思考题
 
 1. ★★ 你在 AGENTS.md 里写过的哪一条，换成钩子之后效果会变？为什么？
-2. ★★ 你的钩子圈了 `rm`，模型改用 `find -delete` 绕过去了。这是围栏失效，还是你用错了围栏？
+2. ★★ 你的钩子圈了 `rm，模型改用 find -delete` 绕过去了。这是围栏失效，还是你用错了围栏？
 3. ★★★ 一条规则同时写在文字和机制里，两边对不上的时候，你让哪一边赢？你打算怎么让它们对得上？
 
 

@@ -1,48 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig7-1-title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig7-1-title">
   <title id="fig7-1-title">权限粒度阶梯</title>
   <style>
-    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
-    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
-    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .step { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+    .tag { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; letter-spacing: 0.08em; }
+    .title { font: 16px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #3D3D3A; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
+    .step { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .tread { stroke: #CC785C; stroke-width: 2.5; stroke-linecap: round; }
+    .ground { stroke: #E8E6DC; stroke-width: 1; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .lab { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
   </style>
 
-  <text class="label" x="40" y="34">按资源</text>
-  <rect class="box" x="40" y="48" width="250" height="96" rx="8"/>
-  <text class="body" x="60" y="80">这个目录能读不能写</text>
-  <text class="said" x="60" y="106">Edit(data/raw/**)</text>
-  <text class="note" x="60" y="128">粒度最粗，绕过最容易</text>
+  <line class="ground" x1="40" y1="280" x2="840" y2="280"/>
 
-  <text class="label" x="315" y="34">按能力</text>
-  <rect class="box" x="315" y="48" width="250" height="96" rx="8"/>
-  <text class="body" x="335" y="80">不给写文件的工具</text>
-  <text class="said" x="335" y="106">deny: Write, Edit</text>
-  <text class="note" x="335" y="128">活儿只剩读和算</text>
+  <rect class="step" x="40" y="170" width="250" height="110" rx="8"/>
+  <line class="tread" x1="46" y1="170" x2="284" y2="170"/>
+  <text class="tag" x="60" y="196">文件规则</text>
+  <text class="title" x="60" y="220">按资源拦</text>
+  <text class="code" x="60" y="242">Edit(data/raw/**)</text>
+  <text class="note" x="60" y="264">这个目录能读不能写</text>
 
-  <text class="label" x="590" y="34">按动作</text>
-  <rect class="box" x="590" y="48" width="250" height="96" rx="8"/>
-  <text class="body" x="610" y="80">这一条命令不许跑</text>
-  <text class="said" x="610" y="106">Bash(rm *)</text>
-  <text class="note" x="610" y="128">最细，要一条条写</text>
+  <rect class="step" x="315" y="130" width="250" height="150" rx="8"/>
+  <line class="tread" x1="321" y1="130" x2="559" y2="130"/>
+  <text class="tag" x="335" y="156">工具规则</text>
+  <text class="title" x="335" y="180">按能力拦</text>
+  <text class="code" x="335" y="202">deny: Write, Edit</text>
+  <text class="note" x="335" y="224">手里没有写文件这件事</text>
+  <text class="note" x="335" y="252">活儿只剩读和算</text>
 
-  <path class="arrow" d="M290 96 L311 96 M305 90 L312 96 L305 102"/>
-  <path class="arrow" d="M565 96 L586 96 M580 90 L587 96 L580 102"/>
+  <rect class="step" x="590" y="90" width="250" height="190" rx="8"/>
+  <line class="tread" x1="596" y1="90" x2="834" y2="90"/>
+  <text class="tag" x="610" y="116">命令规则</text>
+  <text class="title" x="610" y="140">按动作拦</text>
+  <text class="code" x="610" y="162">Bash(rm *)</text>
+  <text class="note" x="610" y="184">这一条命令跑不起来</text>
+  <text class="note" x="610" y="212">要一条一条写</text>
+  <text class="note" x="610" y="240">维护量最大</text>
 
-  <path class="rule" d="M40 176 L840 176"/>
+  <path class="arrow" d="M292 168 L313 132 M306 134 L313 132 L309 139"/>
+  <path class="arrow" d="M567 128 L588 92 M581 94 L588 92 L584 99"/>
 
-  <text class="label" x="40" y="206">拦得住的形状</text>
-  <text class="said" x="40" y="228">某个东西被动了</text>
-  <text class="body" x="40" y="250">路径规则</text>
+  <text class="tag" x="840" y="72" text-anchor="end">粒度更细，维护量更大</text>
 
-  <text class="label" x="315" y="206">拦得住的形状</text>
-  <text class="said" x="315" y="228">某个能力被拿到了</text>
-  <text class="body" x="315" y="250">工具白名单</text>
+  <text class="lab" x="40" y="306">容易绕过</text>
+  <text class="lab" x="315" y="306">要绕一下</text>
+  <text class="lab" x="590" y="306">一条一条写</text>
 
-  <text class="label" x="590" y="206">拦得住的形状</text>
-  <text class="said" x="590" y="228">某个动作发生了</text>
-  <text class="body" x="590" y="250">命令拒绝</text>
+  <text class="lab" x="40" y="330">拦的是某个东西被动了</text>
+  <text class="lab" x="315" y="330">拦的是某个能力被拿到了</text>
+  <text class="lab" x="590" y="330">拦的是某个动作发生了</text>
 </svg>

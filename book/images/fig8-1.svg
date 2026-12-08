@@ -1,38 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig8-1-title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig8-1-title">
   <title id="fig8-1-title">围栏松紧与两种代价</title>
   <style>
-    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
-    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
-    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .axis { stroke: #d9d9d9; stroke-width: 1; }
-    .c1 { stroke: #b3b3b3; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .c2 { stroke: #8a8a8a; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .dash { stroke: #d9d9d9; stroke-width: 1; stroke-dasharray: 4 4; }
-    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+    .f8-label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
+    .f8-body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .f8-mark { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .f8-note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
+    .f8-axis { stroke: #E8E6DC; stroke-width: 1; }
+    .f8-rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+    .f8-ink { stroke: #141413; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .f8-clay { stroke: #CC785C; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .f8-dot { fill: #CC785C; }
+    .f8-soft { fill: #F5F4ED; stroke: #E8E6DC; stroke-width: 1; }
   </style>
 
-  <line class="axis" x1="90" y1="28" x2="90" y2="176"/>
-  <line class="axis" x1="90" y1="176" x2="830" y2="176"/>
+  <rect x="0" y="0" width="880" height="330" fill="#FAF9F5"/>
 
-  <text class="label" x="90" y="20" text-anchor="middle">代价</text>
+  <line class="f8-axis" x1="100" y1="46" x2="100" y2="210"/>
+  <line class="f8-axis" x1="100" y1="210" x2="820" y2="210"/>
 
-  <path class="c1" d="M100 46 L240 84 L380 118 L520 143 L660 159 L810 170"/>
-  <path class="c2" d="M100 168 L240 156 L380 134 L520 96 L660 56 L810 24"/>
+  <text class="f8-label" x="100" y="34" text-anchor="middle">代价</text>
 
-  <text class="body" x="106" y="38">事故</text>
-  <text class="body" x="540" y="38">返工与绕过</text>
+  <path class="f8-ink" d="M110 70 L250 95 L390 130 L530 165 L670 185 L810 197"/>
+  <path class="f8-clay" d="M110 196 L250 188 L390 165 L530 125 L670 80 L810 55"/>
 
-  <line class="dash" x1="416" y1="28" x2="416" y2="176"/>
-  <circle cx="416" cy="124" r="3.5" fill="#8a8a8a"/>
+  <text class="f8-body" x="116" y="62">事故</text>
+  <text class="f8-mark" x="116" y="188">返工与绕过</text>
 
-  <text class="label" x="100" y="194" text-anchor="middle">松</text>
-  <text class="label" x="460" y="194" text-anchor="middle">围栏松紧</text>
-  <text class="label" x="820" y="194" text-anchor="middle">严</text>
+  <line class="f8-rule" x1="460" y1="46" x2="460" y2="210"/>
+  <circle class="f8-dot" cx="460" cy="147" r="4"/>
+  <text class="f8-mark" x="460" y="36" text-anchor="middle">两种代价打平</text>
 
-  <text class="label" x="416" y="214" text-anchor="middle">两种代价打平</text>
+  <text class="f8-label" x="100" y="232" text-anchor="middle">松</text>
+  <text class="f8-label" x="460" y="232" text-anchor="middle">围栏松紧</text>
+  <text class="f8-label" x="820" y="232" text-anchor="middle">严</text>
 
-  <line class="rule" x1="40" y1="234" x2="840" y2="234"/>
-  <text class="note" x="40" y="256">左边事故多，右边返工多：围栏不是越紧越好，是越准越好</text>
+  <line class="f8-axis" x1="40" y1="268" x2="840" y2="268"/>
+  <text class="f8-note" x="40" y="292">左边事故多，右边返工多：围栏不是越紧越好，是越准越好</text>
+  <text class="f8-note" x="40" y="314">你的仓库该待在哪，取决于你手上哪一种代价更贵</text>
 </svg>
