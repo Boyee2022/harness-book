@@ -14,6 +14,8 @@ jobs:
         run: node --test "tests/**/*.test.mjs"
       - name: 章节格式
         run: node scripts/check-chapters.mjs book/
+      - name: 结构件
+        run: node scripts/check-structure.mjs book/
       - name: 术语双写
         run: node scripts/check-terms.mjs book/
       - name: 引证登记
@@ -22,3 +24,5 @@ jobs:
         run: node scripts/check-links.mjs
       - name: 导航与清单一致
         run: node scripts/gen-nav.mjs --check
+      - name: HTML 与 md 一致
+        run: node scripts/build-html.mjs --check
