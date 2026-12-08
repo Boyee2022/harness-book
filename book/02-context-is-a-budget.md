@@ -12,7 +12,7 @@ takeaway: 读完你会带走：一条判断进不进上下文的尺子、一份�
 
 ## 卡点
 
-陈默在一家券商的研究所实习，要做一份新能源产业链的跟踪报告。第一天的活是把手上散着的公开资料交给 AI，整理成一份能拿到周会上念的东西。
+我在一家券商的研究所实习，要做一份新能源产业链的跟踪报告。第一天的活是把手上散着的公开资料交给 AI，整理成一份能拿到周会上念的东西。
 
 他贴进去的是一份研报全文、某家公司的三份公告、一整个资料文件夹，外加一段他和同事的聊天记录——里面讨论过口径，含税还是不含税。
 
@@ -77,35 +77,35 @@ Context window is filling up. Continue in a new session for best results.
 
 <!-- /banner -->
 
-做 agent 工具的团队，给用户留的话是换个会话。引证是 `humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14`。
+做 agent 工具的团队，给用户留的话是换个会话。[^1]。
 
 这句话值得抠一下。它没说「你太慢了」，也没说「请精简输入」。它给的是一个出口：另开一个会话。
 
-而且这条线是量出来的，不是感觉。humanlayer 把它写成两个常数：普通模型到十万个 token 就提醒，上下文有一百万的大模型到二十万个才提醒（`humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/lib/context-warning.ts:3-18`）。
+而且这条线是量出来的，不是感觉。humanlayer 把它写成两个常数：普通模型到十万个 token 就提醒，上下文有一百万的大模型到二十万个才提醒[^2]。
 
 **产品把上下文当成一笔有刻度的钱。**到线了，它不让你继续往上加，它让你换一个容器。
 
-规矩那半在他们自己给 AI 看的仓库说明里。humanlayer 写了一条：几千条 lint 警告一次性倒进上下文，会把上下文窗口淹掉；要查某个目录的警告，就只查那一个路径，让工具把输出落到文件里，你再去 grep（`humanlayer/humanlayer@08f6748 · CLAUDE.md:63-72`）。
+规矩那半在他们自己给 AI 看的仓库说明里。humanlayer 写了一条：几千条 lint 警告一次性倒进上下文，会把上下文窗口淹掉；要查某个目录的警告，就只查那一个路径，让工具把输出落到文件里，你再去 grep[^3]。
 
 这条规矩值钱在它给了具体做法。输出落在文件里，上下文里只留路径和检索方法。一万行警告不会进窗口，需要哪一行就取哪一行。
 
 同一件事，humanlayer 的技能（skill）里还有另一半：把事实和决策切开。
 
-第 1 篇引过 grill-me 的三条规则，第三条是能靠翻代码回答的问题就去翻代码，不要问人（`humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9`）。放到上下文这件事上，它的含义是：事实归它查，决策留给你。查出来的事实可以进上下文，因为它们可验证；你的决策不进，因为那是后面每一步都要重新问的东西。
+第 1 篇引过 grill-me 的三条规则，第三条是能靠翻代码回答的问题就去翻代码，不要问人[^4]。放到上下文这件事上，它的含义是：事实归它查，决策留给你。查出来的事实可以进上下文，因为它们可验证；你的决策不进，因为那是后面每一步都要重新问的东西。
 
-同族的 grind-research 把这一点做得更狠。它在读文档那一步，要求先把要读的东西完整读进来，再分头派子代理（subagent）去查（`humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:12-15`）；给子代理的规矩只有一句：尽量高效，尽量少占上下文（`humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:108-112`）。
+同族的 grind-research 把这一点做得更狠。它在读文档那一步，要求先把要读的东西完整读进来，再分头派子代理（subagent）去查[^5]；给子代理的规矩只有一句：尽量高效，尽量少占上下文[^6]。
 
 superpowers 走的是另一个说法，说的是同一件事。
 
-它给写技能的人留了一份最佳实践，第一句就把上下文窗口称作公共资源：技能和系统提示、对话历史、其他技能的元数据、你这次的请求，抢的是同一个池子（`obra/superpowers@22f0b46 · skills/writing-skills/references/anthropic-best-practices.md:13-20`）。
+它给写技能的人留了一份最佳实践，第一句就把上下文窗口称作公共资源：技能和系统提示、对话历史、其他技能的元数据、你这次的请求，抢的是同一个池子[^7]。
 
-它更具体的一条在代码评审技能里。有人想自己看 diff，superpowers 把这个念头列成要劝阻的那一类，理由是：你自己看 diff，会烧掉你还要用来推进工作的那部分上下文；该派一个评审者出去，diff 和评判在它的上下文里，回到你这里的只有结论。紧跟着还有半句更狠的：交出去的是精心裁剪的上下文，绝不是你的整段会话历史（`obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:79-80`）。
+它更具体的一条在代码评审技能里。有人想自己看 diff，superpowers 把这个念头列成要劝阻的那一类，理由是：你自己看 diff，会烧掉你还要用来推进工作的那部分上下文；该派一个评审者出去，diff 和评判在它的上下文里，回到你这里的只有结论。紧跟着还有半句更狠的：交出去的是精心裁剪的上下文，绝不是你的整段会话历史[^8]。
 
 第 1 篇那三条就够，在这里长成了同一句话的另一面：交出去的上下文是裁剪过的，不是整段历史。
 
 humanlayer 把这件事做成了机制。
 
-他们的 Claude Code 插件（plugin）在给模型的提示词（prompt）里带一段任务文件夹的地址。这段地址在会话首次关联时送一次，每次压缩之后的第一条提示再送一次（`humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/README.md:51-53`）。代码里那一行注释写得很直白：这段地址随提示词走，关联一次送一次，压缩之后再送一次（`humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/hooks/mod.ts:238-241`）。
+他们的 Claude Code 插件（plugin）在给模型的提示词（prompt）里带一段任务文件夹的地址。这段地址在会话首次关联时送一次，每次压缩之后的第一条提示再送一次[^9]。代码里那一行注释写得很直白：这段地址随提示词走，关联一次送一次，压缩之后再送一次[^10]。
 
 事实留在文件里，上下文里只留一个地址。压缩把对话历史压扁了，地址还在，下一轮它自己去读。
 
@@ -199,3 +199,26 @@ humanlayer 把这件事做成了机制。
 1. ★★ 你手上正在做的一件事，如果只许贴三行进去，你贴哪三行，剩下的放哪儿
 2. ★★ 你删掉一段「过程与闲聊」之前，怎么知道它真的不影响下一步
 3. ★★★ 事实和决策的边界会移动吗：一条事实在你做完决定之后还算不算事实
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: ``humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14``
+
+[^2]: `humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/lib/context-warning.ts:3-18`
+
+[^3]: `humanlayer/humanlayer@08f6748 · CLAUDE.md:63-72`
+
+[^4]: `humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9`
+
+[^5]: `humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:12-15`
+
+[^6]: `humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:108-112`
+
+[^7]: `obra/superpowers@22f0b46 · skills/writing-skills/references/anthropic-best-practices.md:13-20`
+
+[^8]: `obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:79-80`
+
+[^9]: `humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/README.md:51-53`
+
+[^10]: `humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/hooks/mod.ts:238-241`

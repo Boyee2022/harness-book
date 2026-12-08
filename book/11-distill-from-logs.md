@@ -12,11 +12,11 @@ takeaway: 读完你会带走：日志能证明什么、证明不了什么，一�
 
 ## 卡点
 
-组长把小周的表念到第五条就停了。
+组长把zoey的表念到第五条就停了。
 
 那张表有五条结论。第五条她写了两句，堆了三个术语。组长念了半句，把表放下，说，这个我念不下去。
 
-小周回去复盘，复盘不出来。她觉得自己每次都写得很认真，五条都查了出处。
+zoey回去复盘，复盘不出来。她觉得自己每次都写得很认真，五条都查了出处。
 
 翻会话记录能看出来。过去六周，她每周交表前都在同一句话上打转：结论要能直接念。模型每次都给了两句、术语偏专业。她每次都手动改，改完再交。六次里改了六次。
 
@@ -46,13 +46,13 @@ takeaway: 读完你会带走：日志能证明什么、证明不了什么，一�
 
 superpowers 那边有一整条技能叫 diagnosing-superpowers，专门干一件事：回头查某次会话到底发生了什么。它把方法写得很死。
 
-**第一步是钉住问题，不是开始扫。** 它要求一个一个问题地问，问到你能写出一句陈述：哪几次会话、哪一段轮次、你原本期望什么、实际发生了什么、你关心的是哪个可观测量。它有一句话专门否掉那种含糊的抱怨：「它太慢了」是抱怨，不是问题陈述（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:23-28`）。
+**第一步是钉住问题，不是开始扫。** 它要求一个一个问题地问，问到你能写出一句陈述：哪几次会话、哪一段轮次、你原本期望什么、实际发生了什么、你关心的是哪个可观测量。它有一句话专门否掉那种含糊的抱怨：「它太慢了」是抱怨，不是问题陈述[^1]。
 
-**第二步是读磁盘上的记录。** 它的做法是把会话解析成磁盘上的绝对路径，然后读那一段记录本身（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:10-17`）。同一份文件里立了一条规矩：每条结论都要标出文件路径和行号，没有出处就不算结论；每个数字都要来自记录，或者来自你自己跑出来的命令，不能来自记忆。
+**第二步是读磁盘上的记录。** 它的做法是把会话解析成磁盘上的绝对路径，然后读那一段记录本身[^2]。同一份文件里立了一条规矩：每条结论都要标出文件路径和行号，没有出处就不算结论；每个数字都要来自记录，或者来自你自己跑出来的命令，不能来自记忆。
 
 这条规矩是这一篇的判据。**记忆里的「我好像每次都这样」不算证据，记录里的行号才算。**
 
-**第三步是找重复，而且给了阈值。** 它把每一次工具调用拆成四样东西：行号、轮次、工具、键。键是什么按工具类型定：读和写是文件路径，命令行是命令原文，搜索是查询串，派子代理是描述加提示词开头。然后按工具和键分组，超过阈值才报（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:8-20`）。
+**第三步是找重复，而且给了阈值。** 它把每一次工具调用拆成四样东西：行号、轮次、工具、键。键是什么按工具类型定：读和写是文件路径，命令行是命令原文，搜索是查询串，派子代理是描述加提示词开头。然后按工具和键分组，超过阈值才报[^3]。
 
 <!-- grid: three -->
 
@@ -68,33 +68,33 @@ superpowers 那边有一整条技能叫 diagnosing-superpowers，专门干一件
 
 阈值不是我定的。它定的意思是：三次读、两次编辑、两次命令，是「可能是个模式」的起点，不是一条规则。
 
-**第四步是给重复归因。** 这一步最容易被跳过，也最容易得出错的结论。同一个文件被读三次，不等于你干了三遍无用功。改完之后再读一遍，不算；上下文压缩之后再读一遍，算压缩的账；中间什么都没发生就读了第二遍，这一条本身就是一条发现（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:21-25`）。
+**第四步是给重复归因。** 这一步最容易被跳过，也最容易得出错的结论。同一个文件被读三次，不等于你干了三遍无用功。改完之后再读一遍，不算；上下文压缩之后再读一遍，算压缩的账；中间什么都没发生就读了第二遍，这一条本身就是一条发现[^4]。
 
-还有一种重复：助手在记录里重新得出了前面已经说过的结论。它把这条单列出来，要求把两处都引出来（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:26-30`）。
+还有一种重复：助手在记录里重新得出了前面已经说过的结论。它把这条单列出来，要求把两处都引出来[^5]。
 
-**能看出的行为，蓝本列了一张清单。** 工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头（它举的词是 actually、let me instead、that was wrong）、人的纠正、权限被拒、上下文溢出（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/stumbles.md:8-23`）。这张清单说明，日志能看出的是一串动作和它们的顺序，看不出的是动作背后的判断。
+**能看出的行为，蓝本列了一张清单。** 工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头（它举的词是 actually、let me instead、that was wrong）、人的纠正、权限被拒、上下文溢出[^6]。这张清单说明，日志能看出的是一串动作和它们的顺序，看不出的是动作背后的判断。
 
-**它还有两条自我约束。** 一条是只读：会话文件永远不许修改、移动、删除（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:22-22`）。另一条是操作顺序：先量再读，一行记录可能有一兆字节，先数行数、字节数和最长行，再去取具体那几行，不要整份倒出来（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:8-13`）。
+**它还有两条自我约束。** 一条是只读：会话文件永远不许修改、移动、删除[^7]。另一条是操作顺序：先量再读，一行记录可能有一兆字节，先数行数、字节数和最长行，再去取具体那几行，不要整份倒出来[^8]。
 
-**还有一条针对「我以为我认识这个会话」。** 它要求先确认身份：会话 id、工作目录、时间戳、内容要对得上；最近不等于确认；要把它和它的子会话、无关的候选区分开（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:12-15`）。同一份文件还写了另一条：不要拿别的工具的格式套过来，也不要把一个缺失的字段当成零（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:21-25`）。
+**还有一条针对「我以为我认识这个会话」。** 它要求先确认身份：会话 id、工作目录、时间戳、内容要对得上；最近不等于确认；要把它和它的子会话、无关的候选区分开[^9]。同一份文件还写了另一条：不要拿别的工具的格式套过来，也不要把一个缺失的字段当成零[^10]。
 
-它自己的设计文档把这条规矩说成了通则：有字段级细节的参考资料，只覆盖那些在磁盘上核对过的格式；其余的走一套发现流程，并且要明说哪些读到了、哪些没读到，不许编格式（`obra/superpowers@22f0b46 · docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md:25-30`）。
+它自己的设计文档把这条规矩说成了通则：有字段级细节的参考资料，只覆盖那些在磁盘上核对过的格式；其余的走一套发现流程，并且要明说哪些读到了、哪些没读到，不许编格式[^11]。
 
 DSH 那边给出的是日志本身长什么样。
 
-**日志在磁盘上，一个会话一个目录。** 配置里要写一个根目录，所有会话文件都在它下面；同一个工作目录的会话归到一个可读的项目目录里，再按会话 id 归到一个会话自己的目录，目录里是 `session.v3.jsonl` 这类文件（`deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:57-75`）。根目录是必填项，没有默认值，免得会话文件随着进程工作目录的变化散开（`deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:43-49`）。
+**日志在磁盘上，一个会话一个目录。** 配置里要写一个根目录，所有会话文件都在它下面；同一个工作目录的会话归到一个可读的项目目录里，再按会话 id 归到一个会话自己的目录，目录里是 `session.v3.jsonl` 这类文件[^12]。根目录是必填项，没有默认值，免得会话文件随着进程工作目录的变化散开[^13]。
 
 **默认是压缩的，想一行一行读得自己换一种存法。** 物理编码默认是带校验和的压缩帧，也可以设成换行分隔的纯文本，写在同一张配置表里。这一条对读者有用：默认那一档直接 cat 是看不到东西的。
 
-**日志只增不删。** 它写得很直白：会话文件不会被删除，日志在根目录下一直累积，直到外部自己移除，这个接口没有删除动作（`deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:169-169`）。
+**日志只增不删。** 它写得很直白：会话文件不会被删除，日志在根目录下一直累积，直到外部自己移除，这个接口没有删除动作[^14]。
 
-**导出成人能读的样子时，有几样东西被省掉了。** 复制会话为 Markdown 之后，人的提示词按时间顺序变成引用块，最后一条助手回复留在外面，工具活动折进折叠区；推理块、system 与 developer 消息、被注入的上下文、请求头，这些一律不出现在记录里（`deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:32-34`）。
+**导出成人能读的样子时，有几样东西被省掉了。** 复制会话为 Markdown 之后，人的提示词按时间顺序变成引用块，最后一条助手回复留在外面，工具活动折进折叠区；推理块、system 与 developer 消息、被注入的上下文、请求头，这些一律不出现在记录里[^15]。
 
 这不是 bug，这是设计。推理不该出现在给人看的记录里。但对这一篇有直接后果：你能读到的记录里，没有「它当时为什么那么想」。
 
-还有一条容易忽略的：导出的 ZIP 里有会话本身、它的子会话和附件，但侧栏对话和普通 fork 是独立的对话，不在里面（`deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:12-12`）。所以「日志里没有」和「没发生过」是两件事。
+还有一条容易忽略的：导出的 ZIP 里有会话本身、它的子会话和附件，但侧栏对话和普通 fork 是独立的对话，不在里面[^16]。所以「日志里没有」和「没发生过」是两件事。
 
-**查历史的接口是现成的。** DSH 把列出、过滤、读取、搜索会话历史做成了一个服务：列会话、读完整日志、按字面文本过滤事件、读某个事件连同它周围的一小段上下文、搜索会话与事件，各有各的入口（`deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-query/README.zh.md:34-46`）。会话大纲那一层还专门规定：提示词只从带人类来源的事件里填，注入的上下文与工具结果绝不进导航，预览还有字数上限（`deepseek-ai/deepseek-harness@da0d984 · packages/session/session-turn-outline/README.zh.md:44-47`）。
+**查历史的接口是现成的。** DSH 把列出、过滤、读取、搜索会话历史做成了一个服务：列会话、读完整日志、按字面文本过滤事件、读某个事件连同它周围的一小段上下文、搜索会话与事件，各有各的入口[^17]。会话大纲那一层还专门规定：提示词只从带人类来源的事件里填，注入的上下文与工具结果绝不进导航，预览还有字数上限[^18]。
 
 ## 落到你的仓库
 
@@ -195,3 +195,42 @@ DSH 那边给出的是日志本身长什么样。
 1. ★★ 你最近三次做同一类活的会话里，重复出现的那个动作是什么？它的证据能指到第几行？
 2. ★★ 同一个会话里重复三次，和三个会话里各重复一次，哪个更可能是你的规矩？两个都成立时，规则该怎么写才不误伤？
 3. ★★★ 日志里有一个你完全没印象做过的动作。先查什么，才能判断这是你的习惯、一次巧合，还是别的会话派生出来的？
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:23-28`
+
+[^2]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:10-17`
+
+[^3]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:8-20`
+
+[^4]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:21-25`
+
+[^5]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:26-30`
+
+[^6]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/stumbles.md:8-23`
+
+[^7]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:22-22`
+
+[^8]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:8-13`
+
+[^9]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:12-15`
+
+[^10]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:21-25`
+
+[^11]: `obra/superpowers@22f0b46 · docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md:25-30`
+
+[^12]: `deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:57-75`
+
+[^13]: `deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:43-49`
+
+[^14]: `deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:169-169`
+
+[^15]: `deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:32-34`
+
+[^16]: `deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:12-12`
+
+[^17]: `deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-query/README.zh.md:34-46`
+
+[^18]: `deepseek-ai/deepseek-harness@da0d984 · packages/session/session-turn-outline/README.zh.md:44-47`

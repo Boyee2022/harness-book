@@ -133,6 +133,15 @@ export function groupBlocks(blocks) {
   return out
 }
 
+export function extractFootnotes(body) {
+  const defs = new Map()
+  const cleaned = String(body).replace(/^\[\^([^\]]+)\]:[ \t]*(.*)$/gm, (m, id, text) => {
+    defs.set(id, text.trim())
+    return ''
+  })
+  return { cleaned: cleaned.replace(/\n{3,}/g, '\n\n'), defs }
+}
+
 export function inline(text, ctx) {
   let s = escapeHtml(text)
   s = s.replace(/（?`([^`]+)`）?/g, (m, code) => {
@@ -145,6 +154,12 @@ export function inline(text, ctx) {
     return '<a class="cite" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>'
   })
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => '<a href="' + u + '">' + t + '</a>')
+  s = s.replace(/\[\^([^\]]+)\]/g, (m, id) => {
+    if (!ctx.fnMap) return m
+    if (!ctx.fnMap.has(id)) ctx.fnMap.set(id, ctx.fnMap.size + 1)
+    const n = ctx.fnMap.get(id)
+    return '<sup class="fnref"><a href="#fn-' + id + '" id="fnref-' + id + '">' + n + '</a></sup>'
+  })
   s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
   s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
   return s
@@ -370,6 +385,7 @@ export function renderBody(blocks, ctx) {
     }
 
     const raw = block.text.trim()
+    if (/^<!--[\s\S]*-->$/.test(raw)) { i += 1; continue }
     if (raw === '<!-- deck -->') {
       out.push(renderDeck(ctx))
       i += 1
@@ -440,19 +456,44 @@ export function eyebrowOf(fm) {
 
 export function renderChapter(mdText, ctx) {
   const fm = parseFrontMatter(mdText)
-  const blocks = groupBlocks(parseBlocks(normalizeMarkers(fm.body)))
-  const inner = Object.assign({}, ctx, { state: { quizUsed: false } })
+  const { cleaned, defs } = extractFootnotes(fm.body)
+  const blocks = groupBlocks(parseBlocks(normalizeMarkers(cleaned)))
+  const inner = Object.assign({}, ctx, { state: { quizUsed: false }, fnMap: new Map() })
   const body = renderBody(blocks, inner)
   const sections = []
   let n = 0
   for (const b of blocks) {
     if (b.type === 'h2') { n += 1; sections.push({ id: 'p' + n, title: b.text }) }
   }
-  return { fm, body, sections }
+  return { fm, body, sections, fnMap: inner.fnMap, fnDefs: defs }
+}
+
+export function renderFootnoteList(fnMap, defs, ctx) {
+  if (!fnMap || fnMap.size === 0) return ''
+  const out = ['<div class="fn-list" id="fn-list">']
+  out.push('<div class="fn-title">引证</div>')
+  out.push('<ol>')
+  for (const [id] of fnMap) {
+    const raw = String(defs.get(id) || '').replace(/`/g, '').trim()
+    const cite = parseCitation(raw)
+    let label
+    if (cite) {
+      const href = citationUrl(cite, ctx.commits)
+      const text = cite.repo + '@' + cite.short + ' · ' + cite.path + ':' + cite.start + '-' + cite.end
+      label = href
+        ? '<a href="' + href + '" target="_blank" rel="noopener">' + escapeHtml(text) + '</a>'
+        : escapeHtml(text)
+    } else {
+      label = escapeHtml(raw)
+    }
+    out.push('<li id="fn-' + id + '">' + label + ' <a class="fnback" href="#fnref-' + id + '">↩</a></li>')
+  }
+  out.push('</ol></div>')
+  return out.join('')
 }
 
 export function buildHtml(mdText, ctx) {
-  const { fm, body, sections } = renderChapter(mdText, ctx)
+  const { fm, body, sections, fnMap, fnDefs } = renderChapter(mdText, ctx)
   const title = fm.title
   const eyebrow = eyebrowOf(fm)
   const lead = fm.fields.lead || ''
@@ -510,6 +551,7 @@ export function buildHtml(mdText, ctx) {
   h.push('</nav>')
   h.push('<main class="wrap">')
   h.push(body)
+  h.push(renderFootnoteList(fnMap, fnDefs, ctx))
   h.push('</main>')
   h.push('<footer class="wrap">')
   h.push('<div>从许愿到插件 · ' + escapeHtml(eyebrow) + (ctx.author ? ' · ' + escapeHtml(ctx.author) : '') + '</div>')

@@ -85,7 +85,7 @@ converge｜拿代码库对规格、计划、任务，补漏｜这一句钉死了
 
 <!-- /timeline -->
 
-这条顺序是有讲究的。快速开始把 specify、clarify、plan、checklist、tasks、analyze、implement、converge 列成一条完整路径，并且写明 clarify、checklist、analyze 这三个是质量关卡，加进来是因为生产环境的特性需要（`github/spec-kit@be0c8d6 · docs/quickstart.md:42-52`）。
+这条顺序是有讲究的。快速开始把 specify、clarify、plan、checklist、tasks、analyze、implement、converge 列成一条完整路径，并且写明 clarify、checklist、analyze 这三个是质量关卡，加进来是因为生产环境的特性需要[^1]。
 
 **第一处：成功标准是必填段。**规格模板里有一节叫 Success Criteria，标题后面标着必填。里面每一条长这样：
 
@@ -94,7 +94,8 @@ converge｜拿代码库对规格、计划、任务，补漏｜这一句钉死了
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 ```
 
-引证是 `github/spec-kit@be0c8d6 · templates/spec-template.md:106-118`。模板的注释写得很直白：这些标准必须与技术无关，而且必须可度量。
+[^2]
+模板的注释写得很直白：这些标准必须与技术无关，而且必须可度量。
 
 **第二处：每条功能要求带编号，编号后面是一个可测的动作。**模板里长这样：
 
@@ -103,11 +104,11 @@ converge｜拿代码库对规格、计划、任务，补漏｜这一句钉死了
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 ```
 
-引证是 `github/spec-kit@be0c8d6 · templates/spec-template.md:88-99`。
+[^3]
 
 FR-006 值得多看一眼。模板没有把「用户认证」当成一件已经定下来的事，而是把缺口写进了句子：认证方式没指定，是邮箱密码、单点登录还是 OAuth。
 
-写不出尺子的时候，模板让你把「写不出」本身写下来，而不是猜一个。这跟第 1 篇那句「写不出来的时候就写不知道」是一回事。spec-kit 把它做成了硬规矩：模板要求把所有歧义标成待澄清，总数最多三个，只用来问那些真的会改变做法的决定（`github/spec-kit@be0c8d6 · spec-driven.md:180-190`）。
+写不出尺子的时候，模板让你把「写不出」本身写下来，而不是猜一个。这跟第 1 篇那句「写不出来的时候就写不知道」是一回事。spec-kit 把它做成了硬规矩：模板要求把所有歧义标成待澄清，总数最多三个，只用来问那些真的会改变做法的决定[^4]。
 
 **第三处：计划里的每个数，都挂着同一个出口。**计划模板里长这样：
 
@@ -117,27 +118,28 @@ FR-006 值得多看一眼。模板没有把「用户认证」当成一件已经�
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 ```
 
-引证是 `github/spec-kit@be0c8d6 · templates/plan-template.md:33-37`。每个例子的尾巴上都缀着同一句「或者标成待澄清」。你不填数，规格就不算完整；你也拿「差不多」蒙混过去。
+[^5]
+每个例子的尾巴上都缀着同一句「或者标成待澄清」。你不填数，规格就不算完整；你也拿「差不多」蒙混过去。
 
-**第四处：清单。**spec-kit 把规格的自检清单称作「需求的单元测试」。清单里有三条最要紧：没有待澄清标记留着、要求可测且不含糊、成功标准可度量（`github/spec-kit@be0c8d6 · spec-driven.md:194-204`）。
+**第四处：清单。**spec-kit 把规格的自检清单称作「需求的单元测试」。清单里有三条最要紧：没有待澄清标记留着、要求可测且不含糊、成功标准可度量[^6]。
 
-清单模板对勾还有一条语义规定：打了勾表示这条要求的质量被复核通过了，不表示实现做完了（`github/spec-kit@be0c8d6 · templates/checklist-template.md:8-9`）。
+清单模板对勾还有一条语义规定：打了勾表示这条要求的质量被复核通过了，不表示实现做完了[^7]。
 
-这一句治的是「清单全勾就算完」这种误读。实现那一步把清单状态当闸门读：只要还有没勾的，它就停下来问一句「还有没勾完的项，要继续做吗」（`github/spec-kit@be0c8d6 · templates/commands/implement.md:79-84`）。
+这一句治的是「清单全勾就算完」这种误读。实现那一步把清单状态当闸门读：只要还有没勾的，它就停下来问一句「还有没勾完的项，要继续做吗」[^8]。
 
-**尺子写在动手之前。**澄清这一步的说明写着，它的目标是把规格里的歧义和缺失的决策点找出来，记回规格文件里；并且这段流程预期要在出计划之前跑完（`github/spec-kit@be0c8d6 · templates/commands/clarify.md:56-60`）。
+**尺子写在动手之前。**澄清这一步的说明写着，它的目标是把规格里的歧义和缺失的决策点找出来，记回规格文件里；并且这段流程预期要在出计划之前跑完[^9]。
 
 顺序本身比内容更值得抄：先问清楚，再动手。
 
-**对照一下 superpowers。**它把一把尺子压成一条命令。规则很短：声称完成之前，先问哪条命令能证明这件事，然后跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口（`obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38`）。
+**对照一下 superpowers。**它把一把尺子压成一条命令。规则很短：声称完成之前，先问哪条命令能证明这件事，然后跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口[^10]。
 
-它还有一张常见失败表，最后一行值得抄给每个刚上手的人：需求被满足，需要逐行对清单，光测试通过不够（`obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:38-48`）。
+它还有一张常见失败表，最后一行值得抄给每个刚上手的人：需求被满足，需要逐行对清单，光测试通过不够[^11]。
 
 **测试全绿不等于要求被满足。**这是两件事，前一件是工程上的，后一件才是你要的。
 
 **spec-kit 自己有一处不一致。**先说好的：它的模板是提问器，不是填空器。你填不出来，它就问你。
 
-再说一处能复现的矛盾。写成功标准的指南里，「API 响应时间低于 200 毫秒」被列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」（`github/spec-kit@be0c8d6 · templates/commands/specify.md:322-343`）。可计划模板的 Constraints 字段，模板给的范例恰恰是 `<200ms p95`（`github/spec-kit@be0c8d6 · templates/plan-template.md:33-37`）。
+再说一处能复现的矛盾。写成功标准的指南里，「API 响应时间低于 200 毫秒」被列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」[^12]。可计划模板的 Constraints 字段，模板给的范例恰恰是 `<200ms p95`[^5]。
 
 同一个仓库，一个文件把它当反面教材，另一个文件把它当模板。
 
@@ -145,7 +147,7 @@ FR-006 值得多看一眼。模板没有把「用户认证」当成一件已经�
 
 实践上的答案是两层都写，而且各自能判真假。规格层写「用户在 3 分钟内完成注册」，计划层写「p95 响应低于 200 毫秒」。前者验收的人看得懂，后者跑得出来。缺了哪一层，另一层都补不回来。
 
-最后交代一句：`spec-driven.md` 里有一份对照，把传统做法的文档工作写成约 12 小时，把走命令的流程写成 15 分钟（`github/spec-kit@be0c8d6 · spec-driven.md:109-146`）。这是仓库自己的说法，本书不拿它当事实。这一篇要回答的是能不能判断，不是快多少。
+最后交代一句：`spec-driven.md` 里有一份对照，把传统做法的文档工作写成约 12 小时，把走命令的流程写成 15 分钟[^13]。这是仓库自己的说法，本书不拿它当事实。这一篇要回答的是能不能判断，不是快多少。
 
 ## 落到你的仓库
 
@@ -235,3 +237,32 @@ FR-006 值得多看一眼。模板没有把「用户认证」当成一件已经�
 2. ★★ 你手上有一个要求写不出尺子，写出三句你能直接拿去问人的问题
 3. ★★★ 尺子写死了，会不会有人只挑省力的那部分做
 4. ★★★ 一把合理的尺子，会不会把某些做对的事挡在门外
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: `github/spec-kit@be0c8d6 · docs/quickstart.md:42-52`
+
+[^2]: `github/spec-kit@be0c8d6 · templates/spec-template.md:106-118`
+
+[^3]: ``github/spec-kit@be0c8d6 · templates/spec-template.md:88-99``
+
+[^4]: `github/spec-kit@be0c8d6 · spec-driven.md:180-190`
+
+[^5]: `github/spec-kit@be0c8d6 · templates/plan-template.md:33-37`
+
+[^6]: `github/spec-kit@be0c8d6 · spec-driven.md:194-204`
+
+[^7]: `github/spec-kit@be0c8d6 · templates/checklist-template.md:8-9`
+
+[^8]: `github/spec-kit@be0c8d6 · templates/commands/implement.md:79-84`
+
+[^9]: `github/spec-kit@be0c8d6 · templates/commands/clarify.md:56-60`
+
+[^10]: `obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38`
+
+[^11]: `obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:38-48`
+
+[^12]: `github/spec-kit@be0c8d6 · templates/commands/specify.md:322-343`
+
+[^13]: `github/spec-kit@be0c8d6 · spec-driven.md:109-146`

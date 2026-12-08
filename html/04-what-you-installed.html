@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -184,7 +197,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>小周接到一个任务，把投研部的 AI 工作台搭起来。同事在群里发来一条命令，让她照着跑。跑是跑起来了。她打开配置目录，看见一个 profile 目录、几份 .patch.yml，还有一份写着插件清单的文件。三样东西，没一样见过。她截了张图发到群里问「这也太复杂了」，等到下午也没人回。</p>
+<p>zoey接到一个任务，把投研部的 AI 工作台搭起来。同事在群里发来一条命令，让她照着跑。跑是跑起来了。她打开配置目录，看见一个 profile 目录、几份 .patch.yml，还有一份写着插件清单的文件。三样东西，没一样见过。她截了张图发到群里问「这也太复杂了」，等到下午也没人回。</p>
 <p>她卡住的地方不是不会用。是不知道自己每天用的那套东西，是怎么拼起来的。</p>
 <p>这一篇只做认路。第 4 部讲扩工具，第 7 部讲把一整套打成包，两篇都会在这几层上动手，这里不展开。</p>
 <h2 id="p1">卡点</h2>
@@ -244,11 +257,11 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="pull">你装的不是一个东西，是一叠：harness 是底座，插件是底座上的能力单元，包是把它一次带进来的那一份配置，profile 是叠完的成品，预设是你从成品里挑的那一套。</div>
 <h2 id="p2">蓝本怎么解</h2>
 <p class="lead">DeepSeek Harness（DSH）是一个具体实现，它把这几层摆得很清楚，适合拿来当解剖标本。下面只讲机制和配置，不讲界面。</p>
-<p>它的底座叫 Cordis。插件向共享上下文贡献服务、类型化事件和可逆的副作用，产品的每一部分都是插件，包括模型适配器、工具注册表、会话日志，以及 agent 循环本身。没有一块需要打补丁的特权内核，扩展的方式就是把插件挂到别的插件旁边。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>architecture.zh.md:9-11</a>。</p>
-<p>这一句有两个用处。一是「插件」在这里不是营销词，是字面意思。二是工具从哪来也顺带说清了：工具注册表自己也是一个插件，工具是注册进去的一条一条定义，不是一张写死的清单。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>subsystems/<wbr>tools.zh.md:9-11</a>。</p>
-<p>再往上一层，它把「装的方式」也做成了可命名的东西。profile 是存放在 Harness home 里的具名组装：它列出自己叠了哪些组合包，装了哪些树外插件，还存着你自己的 patch 文件。组合包则是配置项及其挂载代码的分发格式。两者都在各自的 package.json 里用一个 dsh 字段声明自己。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>architecture.zh.md:17-21</a>。</p>
-<p>组合包是叠在最底下那层的。base 这个组合包给出模型适配器、工具、持久化、沙箱与审批策略、设置、凭据、遥测，web、headless、sdk、acp 都建在它上面。叠的顺序是：profile 里有序的组合包，然后是各自的 patch 文件，然后是 home patch，最后是命令行上的 overlay。一条 patch 按 id 定位某个条目，替换它整个配置，或者插入新条目。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>architecture.zh.md:23-25</a>。</p>
-<p>组合包的实体就是一张 patch 文档，一份应用到空 profile 根之上的 insert 列表。它自己不挂服务、不发事件、也不持有状态，每条插入行的行为归那条行所属的包。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>bundle/<wbr>base/<wbr>README.zh.md:86-86</a>。</p>
+<p>它的底座叫 Cordis。插件向共享上下文贡献服务、类型化事件和可逆的副作用，产品的每一部分都是插件，包括模型适配器、工具注册表、会话日志，以及 agent 循环本身。没有一块需要打补丁的特权内核，扩展的方式就是把插件挂到别的插件旁边。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
+<p>这一句有两个用处。一是「插件」在这里不是营销词，是字面意思。二是工具从哪来也顺带说清了：工具注册表自己也是一个插件，工具是注册进去的一条一条定义，不是一张写死的清单。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
+<p>再往上一层，它把「装的方式」也做成了可命名的东西。profile 是存放在 Harness home 里的具名组装：它列出自己叠了哪些组合包，装了哪些树外插件，还存着你自己的 patch 文件。组合包则是配置项及其挂载代码的分发格式。两者都在各自的 package.json 里用一个 dsh 字段声明自己。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
+<p>组合包是叠在最底下那层的。base 这个组合包给出模型适配器、工具、持久化、沙箱与审批策略、设置、凭据、遥测，web、headless、sdk、acp 都建在它上面。叠的顺序是：profile 里有序的组合包，然后是各自的 patch 文件，然后是 home patch，最后是命令行上的 overlay。一条 patch 按 id 定位某个条目，替换它整个配置，或者插入新条目。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<p>组合包的实体就是一张 patch 文档，一份应用到空 profile 根之上的 insert 列表。它自己不挂服务、不发事件、也不持有状态，每条插入行的行为归那条行所属的包。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <p>里面长这样。</p>
 <pre><code class="language-yaml">- insert:
     - id: tool-plugin-manager
@@ -261,10 +274,10 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 
     - id: timer
       name: '@deepseek-ai/cordis-plugin-timer'</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/cordis.patch.yml" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>bundle/<wbr>base/<wbr>cordis.patch.yml:15-25</a>。</p>
+<p><sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
 <p>往下还有模型适配器、会话存储、设置这些行，一行一个 id。文件里行的先后不携带加载语义，真正决定它跑不跑的是服务可不可用。</p>
 <h3>这里有个坑，也是这一篇最该记住的一条规则</h3>
-<p>patch 按 id 定位条目，替换它整个配置，不是合并进它。后面的层按 id 覆盖行，每行最后一次写入生效。所以你想改一个字段又保留其他字段，得把整条重写一遍，不能只写你改的那个。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>bundle/<wbr>base/<wbr>README.zh.md:88-90</a>。</p>
+<p>patch 按 id 定位条目，替换它整个配置，不是合并进它。后面的层按 id 覆盖行，每行最后一次写入生效。所以你想改一个字段又保留其他字段，得把整条重写一遍，不能只写你改的那个。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
 <p>装法其实很短。最小的一个自定义 profile，是一个 package.json，在 dsh 字段里列出组合包。</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;my-profile&quot;,
@@ -275,7 +288,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
     }
   }
 }</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>bundle/<wbr>base/<wbr>README.zh.md:35-43</a>。要再加别的组合包，跑 <code>dsh plugin --profile &lt;name&gt; add &lt;package&gt;</code>，树外的组合包就是这么装进 profile 的。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>bundle/<wbr>README.zh.md:32-32</a>。</p>
+<p><sup class="fnref"><a href="#fn-9" id="fnref-9">8</a></sup>
+要再加别的组合包，跑 <code>dsh plugin --profile &lt;name&gt; add &lt;package&gt;</code>，树外的组合包就是这么装进 profile 的。<sup class="fnref"><a href="#fn-8" id="fnref-8">9</a></sup>。</p>
 <p>预设住在配置里，写死这个 Agent 带哪些子插件。可以同时声明多个，由会话来选。</p>
 <pre><code class="language-yaml">- id: agent-preset-registry
   name: '@deepseek-ai/dsh-agent-preset-registry'
@@ -286,7 +300,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
   config:
     id: standard
     plugins: []</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/preset/agent-preset/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>preset/<wbr>agent-preset/<wbr>README.zh.md:29-37</a>。</p>
+<p><sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
 <p>MCP 是入口，不是层。接一台外部服务器，只要加一条配置。</p>
 <pre><code class="language-yaml">- id: mcp-github
   name: '@deepseek-ai/dsh-mcp-client'
@@ -297,9 +311,10 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
     args: ['-y', '@modelcontextprotocol/server-github']
     env:
       GITHUB_TOKEN: !!js process.env.GITHUB_TOKEN</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>mcp/<wbr>mcp-client/<wbr>README.zh.md:35-43</a>。接完以后，服务器的工具出现在模型的工具列表里，名字带服务器前缀，比如 <code>mcp__github__create_issue</code>。名字稳定，会话历史和权限规则在重启之后还认。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>mcp/<wbr>mcp-client/<wbr>README.zh.md:86-86</a>。</p>
+<p><sup class="fnref"><a href="#fn-12" id="fnref-12">11</a></sup>
+接完以后，服务器的工具出现在模型的工具列表里，名字带服务器前缀，比如 <code>mcp__github__create_issue</code>。名字稳定，会话历史和权限规则在重启之后还认。<sup class="fnref"><a href="#fn-11" id="fnref-11">12</a></sup>。</p>
 <div class="banner"><div class="en">Developer preview. Breaking compatibility changes will land.</div><div class="zh">开发者预览阶段，未来会出现破坏兼容性的变更。</div></div>
-<p>DSH 把这句话写在 README 的最前面。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13</a>。</p>
+<p>DSH 把这句话写在 README 的最前面。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <p>所以这一篇里所有关于 DSH 结构的描述，都绑在一个 commit 上，不写「最新版」。你照着搭的东西，半年后接口可能已经变了。</p>
 <p>DSH 是一个具体实现，你手上的东西未必用这些名字。要认的是三件事：哪些是开箱就有的，哪些是你加装的，加装的那一层又是被哪份配置拉起来的。</p>
 <h2 id="p3">落到你的仓库</h2>
@@ -313,7 +328,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="timeline"><div class="step"><div class="n">工具不见了</div><div>先查它有没有被注册<div class="pin">插件层：工具是一条注册进去的定义</div></div></div><div class="step"><div class="n">工具在，行为不对</div><div>先查你装的那一套默认<div class="pin">包层与预设层</div></div></div><div class="step"><div class="n">工具多了</div><div>先查预设，再查外部来源<div class="pin">预设层与 MCP 入口</div></div></div><div class="step"><div class="n">模型或提示词不对</div><div>先查预设<div class="pin">预设层</div></div></div><div class="step"><div class="n">整个起不来</div><div>先查配置与宿主<div class="pin">最底下那层</div></div></div></div>
 <p>DSH 里有一个命令能把这棵树整个摊开。</p>
 <pre><code class="language-sh">dsh --profile web --dump-config</code></pre>
-<p>它打印你这台机器启动时真正用的那份配置树，打印出来的任何一条，都可以用你自己的 patch 换掉。引证是 <a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>architecture.zh.md:31-37</a>。</p>
+<p>它打印你这台机器启动时真正用的那份配置树，打印出来的任何一条，都可以用你自己的 patch 换掉。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
 <p>你手上没有 DSH 也行。同一件事在你的工具上等价于三步：打开设置页看插件列表，打开配置目录看有哪些文件，然后对着上面那张排查顺序，一个一个归位。</p>
 <div class="quote"><b>反例</b>：照着文档装了一堆插件，却说不清自己装的是哪一层。后来工具互相打架，你既不知道该关掉哪一个，也不知道该改哪份配置，只能全部删掉重装。装的东西不一定要多，但每一件都得能说出来：它在哪一层，它替你省掉了哪一步。</div>
 <h2 id="p4">你的最小版本</h2>
@@ -334,6 +349,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出 harness、插件、包、预设各自替我省掉了哪一步</span></label><label><input type="checkbox"><span>我知道自己装的东西，一件一件属于哪一层</span></label><label><input type="checkbox"><span>我知道 MCP 是接口不是层，它给我省掉了哪一步</span></label><label><input type="checkbox"><span>我能说出「工具不见了」和「工具行为不对」分别先查哪一层</span></label><label><input type="checkbox"><span>我能解释配置为什么是整条覆盖，不是合并</span></label><label><input type="checkbox"><span>我能说出 profile 和预设的区别：一个是叠完的成品，一个是从成品里挑的一套</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你现在装的每一样东西，能说清它替你省掉了哪一步吗？哪一样你说不出？</div><div class="q-item"><span class="stars">★★★</span>换一个不带这些名词的工具，你还能认出它有哪几层吗？靠什么认？</div><div class="q-item"><span class="stars">★★</span>挑一个你最近遇到过的「它做不到」，用你今天认出来的层重新解释一遍。</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:9-11</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:9-11</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:17-21</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:23-25</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:86-86</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/cordis.patch.yml" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/cordis.patch.yml:15-25</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:88-90</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:35-43</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/preset/agent-preset/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/README.zh.md:29-37</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:31-37</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 1 部 · 许愿 · 第 4 篇 · Boyee</div>

@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -184,7 +197,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>小周的行业跟踪表项目跑在笔记本上。她把工作目录设成了家目录，因为尽调底稿、Wind 导出、去年的研报分散在 <code>~/Documents</code> 和 <code>~/Downloads</code> 里。</p>
+<p>zoey的行业跟踪表项目跑在笔记本上。她把工作目录设成了家目录，因为尽调底稿、Wind 导出、去年的研报分散在 <code>~/Documents</code> 和 <code>~/Downloads</code> 里。</p>
 <p>第一天没事。第三天她说「把临时文件清一下」，助手开始动手。她事后翻记录才发现，它动了 <code>~/Downloads</code> 里一个叫「客户资料最终版」的文件夹。</p>
 <p>那东西不该被它碰。它也确实没做坏事，它只是把 <code>~/Downloads</code> 当成了临时文件堆放的地方。</p>
 <p>问题不在于它不听话，在于她给了它整个家目录。</p>
@@ -195,7 +208,6 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>真正的安全要求长这样：这个目录你写不进去。</p>
 <p>差别不在语气，在可执行性。前者要对方记得，后者要对方做不到。</p>
 <div class="pull">能用「不能」表达的，不要用「别」。</div>
-<div class="card"><div class="kicker">抽一档</div><p style="margin-top:8px">同一句「别碰这堆数据」，四种写法。抽一张，看你手里那一句是请求还是机制。</p><div class="deck" id="deck"><div class="card-slot">AGENTS.md 里写「原始数据不要改」</div><div class="card-slot">提示词里强调「请务必不要动原始数据」</div><div class="card-slot">权限规则里 deny Edit(data/raw/**)</div><div class="card-slot">把 data/raw 挂成只读目录</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">前两张是请求，靠它配合；后两张是机制，靠它做不到。</span></div></div>
 <p>同一句「原始数据别动」，写成下面四种样子。抽一张，看看它是请求还是机制。</p>
 <h3>「只读」其实是三个问题</h3>
 <p>「那个目录只读，别的不用管。」</p>
@@ -263,44 +275,44 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <h2 id="p2">蓝本怎么解</h2>
 <h3>三档现成的设置</h3>
 <p class="lead">claude-code 把权限做成了三份现成的设置文件，可以直接抄。</p>
-<p>宽松档只有一个开关加一条市场限制：禁用跳过权限模式，加一个空的插件市场白名单<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-lax.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>settings-lax.json:1-6</a>。</p>
-<p>严格档在宽松档上加三样：Bash 每次都要问，联网的两个工具直接拒，以及不许用户和项目自己写的权限规则生效<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-strict.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>settings-strict.json:2-13</a>。</p>
-<p>沙箱档换了个方向：不问也不拒，改成把命令关进一个受限环境里跑，并且不给任何命令留逃出去的口子<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-bash-sandbox.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>settings-bash-sandbox.json:1-18</a>。</p>
-<p>仓库自己的说明用一张表把三档的区别列成一行一行：禁用跳过权限模式、堵住插件市场、禁掉用户自定义的权限规则、禁掉用户自定义的 hook、拒掉联网工具、Bash 要批准、Bash 必须在沙箱里跑<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>README.md:13-21</a>。</p>
+<p>宽松档只有一个开关加一条市场限制：禁用跳过权限模式，加一个空的插件市场白名单<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
+<p>严格档在宽松档上加三样：Bash 每次都要问，联网的两个工具直接拒，以及不许用户和项目自己写的权限规则生效<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
+<p>沙箱档换了个方向：不问也不拒，改成把命令关进一个受限环境里跑，并且不给任何命令留逃出去的口子<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
+<p>仓库自己的说明用一张表把三档的区别列成一行一行：禁用跳过权限模式、堵住插件市场、禁掉用户自定义的权限规则、禁掉用户自定义的 hook、拒掉联网工具、Bash 要批准、Bash 必须在沙箱里跑<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
 <p>看这张表就能明白一件事：三档不是三个强度，是三种做法。问、拒、关，是三种不同的代价。</p>
 <h3>路径规则：读和写是两条规则</h3>
 <p>上面两档都还停在「哪个工具」这一层。真到「这个目录别动」，靠的是另一层写法。</p>
-<p>严格档那份文件的 deny 列表里，同一个路径出现了两次：<code>Read(~/.ssh/<strong>)</code> 和 <code>Edit(~/.ssh/</strong>)</code>，一路排到 <code>~/.netrc</code><a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-hipaa.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>settings-hipaa.json:18-47</a>。</p>
+<p>严格档那份文件的 deny 列表里，同一个路径出现了两次：<code>Read(~/.ssh/<strong>)</code> 和 <code>Edit(~/.ssh/</strong>)</code>，一路排到 <code>~/.netrc</code><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <p>为什么读和写要分开写：读和写是两种能力，一个管看不看得到，一个管动不动得了。</p>
 <p>凭据文件尤其要分开。只禁写不禁读，凭据照样会进它的上下文，然后跟着对话往外走。你以为在防泄露，其实只是把文件弄脏了。</p>
 <h3>沙箱不管 Read 和 Write</h3>
 <div class="banner"><div class="en">The `sandbox` property only applies to the `Bash` tool; it does not apply to other tools (like Read, Write, WebSearch, WebFetch, MCPs), hooks, or internal commands.</div><div class="zh">沙箱这个属性只管 Bash 工具，不管 Read、Write、WebSearch、WebFetch、MCP 这些工具，也不管 hook 和内部命令。</div></div>
 <p>所以「让这个目录只读」这件事，靠沙箱办不到。沙箱拦的是命令里对文件的读写，Claude 自己用 Read 和 Write 工具去读去写，走的是另一条路。</p>
 <h3>沙箱的 denyWrite 也只管命令</h3>
-<p>更细一层。沙箱里的 <code>denyWrite</code> 拦的是沙箱里跑的命令。说明文件里写得很直白：denyWrite 管沙箱里的命令，不管 Claude 自己的文件编辑，要给每个路径补一条 Edit 规则<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README-hipaa.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>README-hipaa.md:46-47</a>。</p>
+<p>更细一层。沙箱里的 <code>denyWrite</code> 拦的是沙箱里跑的命令。说明文件里写得很直白：denyWrite 管沙箱里的命令，不管 Claude 自己的文件编辑，要给每个路径补一条 Edit 规则<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
 <p>所以同一个「这个目录只读」的诉求，要写两处。设置文件的 deny 里加一条 Edit 路径规则，沙箱的 filesystem 里加同一条路径。少写一处，就是留了一个口子。</p>
 <h3>规则存在才生效，规则压得住插件</h3>
 <p>两件事让「不能」比「别」更硬。</p>
-<p>第一，权限策略的判定只看键在不在，不看值。托管设置里只要有 permissions 下的任何键，或者那五个键之一，就算设了权限策略<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/permission-policy-set.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>sec-default/<wbr>hooks/<wbr>policy/<wbr>permission-policy-set.ts:13-22</a>。</p>
-<p>第二，deny 规则压得住用户自己装的插件，默认压得住。例外只有一种：管理员显式把 <code>allowModsToOverrideDenyRules</code> 设成布尔值 true。而且值写错成字符串「true」或者数字 1，一点都放松不了<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/deny-rules-hold.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>sec-default/<wbr>hooks/<wbr>policy/<wbr>deny-rules-hold.ts:6-19</a>。</p>
+<p>第一，权限策略的判定只看键在不在，不看值。托管设置里只要有 permissions 下的任何键，或者那五个键之一，就算设了权限策略<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
+<p>第二，deny 规则压得住用户自己装的插件，默认压得住。例外只有一种：管理员显式把 <code>allowModsToOverrideDenyRules</code> 设成布尔值 true。而且值写错成字符串「true」或者数字 1，一点都放松不了<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <p>这一条对个人用户没什么意义，你装不装插件是你自己的事。对团队有意义：公司的「不能」不会因为你本地装了个插件就失效。</p>
 <h3>规则只看字面形式</h3>
 <p>最后一条限制，是这一篇最该记住的。</p>
-<p>命令规则匹配的是命令的字面形式。说明里那句话没有绕弯子：内容规则只管命令的表面写法，文件规则也管不住程序跑起来之后做的事<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>hipaa-default/<wbr>README.md:64-68</a>。</p>
+<p>命令规则匹配的是命令的字面形式。说明里那句话没有绕弯子：内容规则只管命令的表面写法，文件规则也管不住程序跑起来之后做的事<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。</p>
 <p>意思很具体：你拒了 <code>rm -rf</code>，<code>rm --recursive --force</code> 不一定被拒；你拒了某个路径的读，一个先复制再读的程序也不一定被拒。</p>
 <p>这不是缺陷，是机制本身的边界。围栏挡的是说得出口的形状，不是想得到的全部办法。想兜住所有情况，规则就得写得很长；写长了就没人维护。</p>
-<p>好消息是同一条规则覆盖面比想象中宽。一条 Read 规则罩住的目录，Grep 和 Glob 也在里面，整个算不可读<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>hipaa-default/<wbr>README.md:41-42</a>。你不用逐个工具补一遍。</p>
+<p>好消息是同一条规则覆盖面比想象中宽。一条 Read 规则罩住的目录，Grep 和 Glob 也在里面，整个算不可读<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。你不用逐个工具补一遍。</p>
 <h3>两种命令白名单的写法</h3>
-<p>仓库自己的斜杠命令给了两种写法。第一种列具体子命令：<code>Bash(git checkout --branch:<em>)</code>、<code>Bash(git add:</em>)</code>、<code>Bash(git status:<em>)</code>、<code>Bash(git push:</em>)</code>、<code>Bash(git commit:<em>)</code>、<code>Bash(gh pr create:</em>)</code><a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/commit-push-pr.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/<wbr>commands/<wbr>commit-push-pr.md:1-3</a>。</p>
-<p>第二种只准一个脚本：<code>Bash(./scripts/gh.sh:*)</code><a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/triage-issue.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/<wbr>commands/<wbr>triage-issue.md:1-3</a>。</p>
+<p>仓库自己的斜杠命令给了两种写法。第一种列具体子命令：<code>Bash(git checkout --branch:<em>)</code>、<code>Bash(git add:</em>)</code>、<code>Bash(git status:<em>)</code>、<code>Bash(git push:</em>)</code>、<code>Bash(git commit:<em>)</code>、<code>Bash(gh pr create:</em>)</code><sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
+<p>第二种只准一个脚本：<code>Bash(./scripts/gh.sh:*)</code><sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。</p>
 <p>前者粗一点，后者细得多。第二种适合你有一堆现成脚本的情况：脚本里的逻辑你审过，命令本身就不用逐条列。</p>
-<p>蓝本还给自己写了条规矩：只给这次活需要的工具，保留 <code>--disallowedTools</code> 列表<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:17-24</a>。</p>
+<p>蓝本还给自己写了条规矩：只给这次活需要的工具，保留 <code>--disallowedTools</code> 列表<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <h3>另一套 harness 怎么做</h3>
-<p>DSH 那边把同一件事做成了三个模式：<code>read-only</code>、<code>workspace-write</code>、<code>danger-full-access</code>，前两个能交给执行方，第三个直接放行<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>subsystems/<wbr>sandbox.md:9-11</a>。</p>
-<p>它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/<wbr>subsystems/<wbr>sandbox.md:30-30</a>。</p>
+<p>DSH 那边把同一件事做成了三个模式：<code>read-only</code>、<code>workspace-write</code>、<code>danger-full-access</code>，前两个能交给执行方，第三个直接放行<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
+<p>它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
 <p>这句话治的是另一个毛病：只写「已开启沙箱」不算数，得说清楚管住了多少。</p>
 <h2 id="p3">落到你的仓库</h2>
-<p class="lead">权限配置有三个落点。项目的放 <code>.claude/settings.json</code>，插件和项目配置都走这个文件<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/plugins/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · plugins/<wbr>README.md:25-25</a>。用户的放 <code>~/.claude/settings.json</code>。企业级的是托管设置。同一份东西可以放在层级里的任一层<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/<wbr>settings/<wbr>README.md:5-5</a>。</p>
+<p class="lead">权限配置有三个落点。项目的放 <code>.claude/settings.json</code>，插件和项目配置都走这个文件<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。用户的放 <code>~/.claude/settings.json</code>。企业级的是托管设置。同一份东西可以放在层级里的任一层<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup>。</p>
 <p>项目级那份跟仓库走，别人 clone 下来就带着。跟 AGENTS.md 一个道理，只是这次管的是能不能做，不是该怎么做。</p>
 <p>下面三档按你要防的事情挑一档。</p>
 <h3>第一档，路径层。</h3>
@@ -357,6 +369,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出「别」和「不能」的区别：一个是请求，一个是机制</span></label><label><input type="checkbox"><span>我知道「只读」至少要分成读、写、动作三件事分别配</span></label><label><input type="checkbox"><span>我给过的最大范围是工作目录还是整个家目录</span></label><label><input type="checkbox"><span>我的凭据路径既拒读也拒写</span></label><label><input type="checkbox"><span>我知道沙箱只管 Bash 工具，Read 和 Write 它管不到</span></label><label><input type="checkbox"><span>我知道命令规则只匹配字面形式</span></label><label><input type="checkbox"><span>我能说出三种粒度，并说出我为什么选了这一档</span></label><label><input type="checkbox"><span>我知道 denyWrite 要配 Edit 规则才不留口子</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你现在给 AI 的权限里，有哪一条是你从来没想清楚为什么给它的？</div><div class="q-item"><span class="stars">★★</span>「这个目录只读」这句话，落到你的仓库里是几条规则？写出来。</div><div class="q-item"><span class="stars">★★★</span>命令规则只匹配字面形式这条限制，能不能用别的机制补上？补上以后代价是什么？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-lax.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-strict.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-bash-sandbox.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-bash-sandbox.json:1-18</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-hipaa.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-hipaa.json:18-47</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README-hipaa.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:46-47</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/permission-policy-set.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/permission-policy-set.ts:13-22</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/deny-rules-hold.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/deny-rules-hold.ts:6-19</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:64-68</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:41-42</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/commit-push-pr.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/commands/commit-push-pr.md:1-3</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/triage-issue.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/commands/triage-issue.md:1-3</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:17-24</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:9-11</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:30-30</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/plugins/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · plugins/README.md:25-25</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:5-5</a> <a class="fnback" href="#fnref-17">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 2 部 · 围栏 · 第 7 篇 · Boyee</div>

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import nav from '../nav.json'
+import { bookFootnotes } from './md-footnotes.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -8,6 +9,11 @@ export default defineConfig({
   base: '/harness-book/',
   srcDir: 'book',
   outDir: '.vitepress/dist',
+  markdown: {
+    config(md) {
+      md.use(bookFootnotes)
+    }
+  },
   themeConfig: {
     nav: nav.nav,
     sidebar: nav.sidebar,

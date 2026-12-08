@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -229,12 +242,11 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>三分钟。工具没换，模型没换，你只换了三句话。</p>
 <p>多数人把这三版记成三次失败。我看着更像一件事分三次付了账。</p>
 <p>模型写下来的每一行，都是从概率分布里采出来的。你的话是条件，没写进去的部分不构成条件。空着的地方，它只能按训练里最常见的样子填。同一个模糊的要求问两遍，它给你两种都算常见的答案。</p>
-<div class="card"><div class="kicker">抽卡</div><p style="margin-top:8px">同一个模糊的请求，再抽一次给你另一个答案。两个都算常见。</p><div class="deck" id="deck"><div class="card-slot">12 列的宽表</div><div class="card-slot">带趋势图的看板</div><div class="card-slot">三张指标卡</div><div class="card-slot">一页周报模板</div><div class="card-slot">可筛选的明细表</div><div class="card-slot">带提醒的日历</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">它们都「合理」。没有一个是你要的。</span></div></div>
 <p>所以这三分钟里发生的是：你每说一句「不对」，就把一个维度钉死一次。第一句钉样式，第二句钉改动范围，第三句钉回退。钉到第三次，一条需求才算说完，中间搭进去三版代码。</p>
 <p>我管这个叫<strong>需求欠账</strong>。欠着不还，就在返工里分期还，利息是你和它往返的轮次。</p>
 <div class="pull">你回答不上来的那个问题，它会替你随机回答。</div>
 <p>这句话在写代码的人身上是这样，在不写代码的人身上更狠。</p>
-<p>小周是金融背景的实习生，第一周独立跟一个任务：每周给组长一份行业跟踪表。她对 AI 说，帮我做个行业跟踪表。</p>
+<p>zoey是金融背景的实习生，第一周独立跟一个任务：每周给组长一份行业跟踪表。她对 AI 说，帮我做个行业跟踪表。</p>
 <div class="grid two"><div class="card"><h3>第一版</h3>
 <p>12 列，营收、增速、市占率、估值都有。她看了三秒，说不是这个。</p></div><div class="card"><h3>第二版</h3>
 <p>加了趋势图和配色，还是不对。</p></div><div class="card"><h3>第三版</h3>
@@ -254,30 +266,30 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="quote"><b>反例</b>：把「它不听话」当成原因。我这几年见到的返工，九成是我没说清；剩下那一成是我说清了，仓库里也没有一条东西保证它必须照做。后一个问题归第 2 部。</div>
 <p>这一部管前两件。上下文给多少，第 2 篇讲。完成标准怎么写，第 3 篇讲。说清了它也不照做，那是围栏的事。同一段话你不想说第三遍，第 3 部用技能解决。</p>
 <h2 id="p2">蓝本怎么解</h2>
-<p class="lead">superpowers 的 brainstorming 技能（skill），开头就把话说死了，你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。后面跟了四步，顺序不能换，摆方案让人挑、写设计文档、拿批准、进写计划。引证是 <a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>brainstorming/<wbr>SKILL.md:1-33</a>。</p>
+<p class="lead">superpowers 的 brainstorming 技能（skill），开头就把话说死了，你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。后面跟了四步，顺序不能换，摆方案让人挑、写设计文档、拿批准、进写计划。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
 <p>薄这个字用得准。描述这件事本身有天花板，跟你会不会写字没关系。你想要什么，常常是在看见几个选项之后才成形的，看不见的时候只能给一个模糊的词。</p>
 <p>它对「心里也没有」这一种给了三条硬规矩。</p>
 <div class="grid three"><div class="card"><h3>第一条，不许给菜单。</h3>
-<p>同一份文件把「先给几个选项让他挑」列为红旗，理由是选项会引导，对方会挑一个看起来对的，而不是说出自己真要的<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>brainstorming/<wbr>SKILL.md:285-294</a>。它要求的是开放式提问，不带示例答案，因为他们自己的话带着意图，那是你的选项给不了的<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>brainstorming/<wbr>SKILL.md:114-119</a>。这一条直接对着抽卡：你给 AI 一个菜单，它就从菜单里抽；你让它自己说，它才可能说出菜单上没有的东西。</p></div><div class="card"><h3>第二条，没批准什么都不许建。</h3>
-<p>它设了一道硬闸，设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目，读和查随便<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>brainstorming/<wbr>SKILL.md:269-283</a>。</p></div><div class="card"><h3>第三条，摆方案要单独一条消息。</h3>
+<p>同一份文件把「先给几个选项让他挑」列为红旗，理由是选项会引导，对方会挑一个看起来对的，而不是说出自己真要的<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。它要求的是开放式提问，不带示例答案，因为他们自己的话带着意图，那是你的选项给不了的<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。这一条直接对着抽卡：你给 AI 一个菜单，它就从菜单里抽；你让它自己说，它才可能说出菜单上没有的东西。</p></div><div class="card"><h3>第二条，没批准什么都不许建。</h3>
+<p>它设了一道硬闸，设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目，读和查随便<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p></div><div class="card"><h3>第三条，摆方案要单独一条消息。</h3>
 <p>先让人挑完再写文档。混在一条长消息里，人只会回一句「可以」，那不叫批准。</p></div></div>
 <p>我平时用一个叫 grilling 的技能处理这件事。方法很朴素，把这次要做的决定画成一棵树，每个决策下面挂着依赖它的子决策。每一轮只问前提已经齐了的那些问题，一轮问完，等你的回答再算下一轮。树上没有一处默认假设，才动手。</p>
 <p>它有两处我觉得关键。</p>
 <p>一处是分工，事实归它查，决定归你。它能翻代码、查文档、读仓库的，不许拿来问你。问你的只能是它没法替你拍板的事。</p>
 <p>另一处是每道题后面跟一个推荐答案。人对着空白说不清想要什么，对着一个具体选项能说清。你否定它的推荐，比从零想一个答案容易，而且否定的那一刻，你要什么就露出来了。</p>
 <p>这套做法的作用，是把「心里没有」变成「心里有」。你答不出「好用指什么」，是因为还没在几个具体方案之间比过；它把三个方案摆到你面前，偏好就出来了。</p>
-<p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共只有三条规则<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/<wbr>skills/<wbr>grill-me/<wbr>SKILL.md:5-9</a>：走完设计树的每个分支，把决策之间的依赖一个个解决掉，每个问题都给出推荐答案；一次只问一个，等反馈再继续；能靠翻代码回答的问题，就去翻代码，不要问人。</p>
-<p>第三条最容易被忽略。它把事实和决策切开：事实它自己查，决策留给你。小周把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p>
+<p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共只有三条规则<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>：走完设计树的每个分支，把决策之间的依赖一个个解决掉，每个问题都给出推荐答案；一次只问一个，等反馈再继续；能靠翻代码回答的问题，就去翻代码，不要问人。</p>
+<p>第三条最容易被忽略。它把事实和决策切开：事实它自己查，决策留给你。zoey把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p>
 <p>一次盘问长这样。</p>
-<div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">小周</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">小周</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">小周</span>（停了三秒）她要能念的。</div></div>
-<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。注意最后一步是小周自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
+<div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">zoey</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">zoey</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">zoey</span>（停了三秒）她要能念的。</div></div>
+<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。注意最后一步是zoey自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
 <p>同一个仓库里还有两个同族技能，grind-design-discussion 和 grind-research，分别盘问设计文档和研究报告，盘问的对象从人扩展到了文档。</p>
 <p>代价也说清楚。一轮要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦，尤其在你本来就着急的时候。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
 <p>上下文这件事上也有一句现成的。</p>
 <div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
-<p>做 agent 工具、天天跟上下文打交道的团队，给用户留的话是换个会话。引证是 <a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/<wbr>riptide-ui/<wbr>src/<wbr>components/<wbr>ContextWarningBanner.tsx:9-14</a>。</p>
+<p>做 agent 工具、天天跟上下文打交道的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
 <p>对需求的含义是，问出来的东西别一股脑塞进去。改哪个文件、谁在调用它、上一次为什么出事，三条就够，整个仓库贴进去只会把有用的那几行稀释掉。</p>
-<p>最后一个断点在验收。superpowers 的验收技能里有一句硬话，没有新的验证证据，不许声称完成。后面跟了五步，先问哪条命令能证明这件事，再跑完整条命令，读全量输出和退出码，看输出是否支持这个结论，最后才开口。引证是 <a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>verification-before-completion/<wbr>SKILL.md:10-38</a>。</p>
+<p>最后一个断点在验收。superpowers 的验收技能里有一句硬话，没有新的验证证据，不许声称完成。后面跟了五步，先问哪条命令能证明这件事，再跑完整条命令，读全量输出和退出码，看输出是否支持这个结论，最后才开口。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
 <p>尺子是三样东西里最容易漏的一样。你说不清怎么算干完，它就只能按「看起来完成了」交差。</p>
 <div class="pull">欠下的需求，最后都用返工还。</div>
 <h2 id="p3">落到你的仓库</h2>
@@ -311,6 +323,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出「许愿」和「提要求」的差别</span></label><label><input type="checkbox"><span>我知道自己上一次返工，欠的是对象、上下文还是尺子</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我的下一次请求里有一句能判真假的完成标准</span></label><label><input type="checkbox"><span>我试过让它先问五个问题再动手</span></label><label><input type="checkbox"><span>我知道第 1 部修不了「说清了它也不照做」这件事</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那件正在做的事，如果交给一个不了解背景的人，他会问你哪三个问题？</div><div class="q-item"><span class="stars">★★★</span>盘问能问出你隐约知道的东西，问不出你从没见过的选项。后一种情况该去哪里找选项？</div><div class="q-item"><span class="stars">★★</span>把你这周要交的一份业务产出拆成三问：对象、上下文、尺子。哪一问你答不上来？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-33</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:285-294</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:114-119</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-7">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 1 部 · 许愿 · 第 1 篇 · Boyee</div>

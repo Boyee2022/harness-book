@@ -8,7 +8,7 @@ lead: 第 5 篇讲文字围栏，第 6 篇讲 hook 怎么拒绝。这一篇讲�
 takeaway: 读完你会带走：三种权限粒度、一份三档设置模板，和一句判断——你要防的那件事该用哪一档拦。
 ---
 
-小周的行业跟踪表项目跑在笔记本上。她把工作目录设成了家目录，因为尽调底稿、Wind 导出、去年的研报分散在 `~/Documents` 和 `~/Downloads` 里。
+zoey的行业跟踪表项目跑在笔记本上。她把工作目录设成了家目录，因为尽调底稿、Wind 导出、去年的研报分散在 `~/Documents` 和 `~/Downloads` 里。
 
 第一天没事。第三天她说「把临时文件清一下」，助手开始动手。她事后翻记录才发现，它动了 `~/Downloads` 里一个叫「客户资料最终版」的文件夹。
 
@@ -74,13 +74,13 @@ takeaway: 读完你会带走：三种权限粒度、一份三档设置模板，�
 
 claude-code 把权限做成了三份现成的设置文件，可以直接抄。
 
-宽松档只有一个开关加一条市场限制：禁用跳过权限模式，加一个空的插件市场白名单（`anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6`）。
+宽松档只有一个开关加一条市场限制：禁用跳过权限模式，加一个空的插件市场白名单[^1]。
 
-严格档在宽松档上加三样：Bash 每次都要问，联网的两个工具直接拒，以及不许用户和项目自己写的权限规则生效（`anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`）。
+严格档在宽松档上加三样：Bash 每次都要问，联网的两个工具直接拒，以及不许用户和项目自己写的权限规则生效[^2]。
 
-沙箱档换了个方向：不问也不拒，改成把命令关进一个受限环境里跑，并且不给任何命令留逃出去的口子（`anthropics/claude-code@2bc9f90 · examples/settings/settings-bash-sandbox.json:1-18`）。
+沙箱档换了个方向：不问也不拒，改成把命令关进一个受限环境里跑，并且不给任何命令留逃出去的口子[^3]。
 
-仓库自己的说明用一张表把三档的区别列成一行一行：禁用跳过权限模式、堵住插件市场、禁掉用户自定义的权限规则、禁掉用户自定义的 hook、拒掉联网工具、Bash 要批准、Bash 必须在沙箱里跑（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`）。
+仓库自己的说明用一张表把三档的区别列成一行一行：禁用跳过权限模式、堵住插件市场、禁掉用户自定义的权限规则、禁掉用户自定义的 hook、拒掉联网工具、Bash 要批准、Bash 必须在沙箱里跑[^4]。
 
 看这张表就能明白一件事：三档不是三个强度，是三种做法。问、拒、关，是三种不同的代价。
 
@@ -88,7 +88,7 @@ claude-code 把权限做成了三份现成的设置文件，可以直接抄。
 
 上面两档都还停在「哪个工具」这一层。真到「这个目录别动」，靠的是另一层写法。
 
-严格档那份文件的 deny 列表里，同一个路径出现了两次：`Read(~/.ssh/**)` 和 `Edit(~/.ssh/**)`，一路排到 `~/.netrc`（`anthropics/claude-code@2bc9f90 · examples/settings/settings-hipaa.json:18-47`）。
+严格档那份文件的 deny 列表里，同一个路径出现了两次：`Read(~/.ssh/**)` 和 `Edit(~/.ssh/**)`，一路排到 `~/.netrc`[^5]。
 
 为什么读和写要分开写：读和写是两种能力，一个管看不看得到，一个管动不动得了。
 
@@ -107,7 +107,7 @@ The `sandbox` property only applies to the `Bash` tool; it does not apply to oth
 
 ### 沙箱的 denyWrite 也只管命令
 
-更细一层。沙箱里的 `denyWrite` 拦的是沙箱里跑的命令。说明文件里写得很直白：denyWrite 管沙箱里的命令，不管 Claude 自己的文件编辑，要给每个路径补一条 Edit 规则（`anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:46-47`）。
+更细一层。沙箱里的 `denyWrite` 拦的是沙箱里跑的命令。说明文件里写得很直白：denyWrite 管沙箱里的命令，不管 Claude 自己的文件编辑，要给每个路径补一条 Edit 规则[^6]。
 
 所以同一个「这个目录只读」的诉求，要写两处。设置文件的 deny 里加一条 Edit 路径规则，沙箱的 filesystem 里加同一条路径。少写一处，就是留了一个口子。
 
@@ -115,9 +115,9 @@ The `sandbox` property only applies to the `Bash` tool; it does not apply to oth
 
 两件事让「不能」比「别」更硬。
 
-第一，权限策略的判定只看键在不在，不看值。托管设置里只要有 permissions 下的任何键，或者那五个键之一，就算设了权限策略（`anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/permission-policy-set.ts:13-22`）。
+第一，权限策略的判定只看键在不在，不看值。托管设置里只要有 permissions 下的任何键，或者那五个键之一，就算设了权限策略[^7]。
 
-第二，deny 规则压得住用户自己装的插件，默认压得住。例外只有一种：管理员显式把 `allowModsToOverrideDenyRules` 设成布尔值 true。而且值写错成字符串「true」或者数字 1，一点都放松不了（`anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/deny-rules-hold.ts:6-19`）。
+第二，deny 规则压得住用户自己装的插件，默认压得住。例外只有一种：管理员显式把 `allowModsToOverrideDenyRules` 设成布尔值 true。而且值写错成字符串「true」或者数字 1，一点都放松不了[^8]。
 
 这一条对个人用户没什么意义，你装不装插件是你自己的事。对团队有意义：公司的「不能」不会因为你本地装了个插件就失效。
 
@@ -125,35 +125,35 @@ The `sandbox` property only applies to the `Bash` tool; it does not apply to oth
 
 最后一条限制，是这一篇最该记住的。
 
-命令规则匹配的是命令的字面形式。说明里那句话没有绕弯子：内容规则只管命令的表面写法，文件规则也管不住程序跑起来之后做的事（`anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:64-68`）。
+命令规则匹配的是命令的字面形式。说明里那句话没有绕弯子：内容规则只管命令的表面写法，文件规则也管不住程序跑起来之后做的事[^9]。
 
 意思很具体：你拒了 `rm -rf`，`rm --recursive --force` 不一定被拒；你拒了某个路径的读，一个先复制再读的程序也不一定被拒。
 
 这不是缺陷，是机制本身的边界。围栏挡的是说得出口的形状，不是想得到的全部办法。想兜住所有情况，规则就得写得很长；写长了就没人维护。
 
-好消息是同一条规则覆盖面比想象中宽。一条 Read 规则罩住的目录，Grep 和 Glob 也在里面，整个算不可读（`anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:41-42`）。你不用逐个工具补一遍。
+好消息是同一条规则覆盖面比想象中宽。一条 Read 规则罩住的目录，Grep 和 Glob 也在里面，整个算不可读[^10]。你不用逐个工具补一遍。
 
 ### 两种命令白名单的写法
 
-仓库自己的斜杠命令给了两种写法。第一种列具体子命令：`Bash(git checkout --branch:*)`、`Bash(git add:*)`、`Bash(git status:*)`、`Bash(git push:*)`、`Bash(git commit:*)`、`Bash(gh pr create:*)`（`anthropics/claude-code@2bc9f90 · .claude/commands/commit-push-pr.md:1-3`）。
+仓库自己的斜杠命令给了两种写法。第一种列具体子命令：`Bash(git checkout --branch:*)`、`Bash(git add:*)`、`Bash(git status:*)`、`Bash(git push:*)`、`Bash(git commit:*)`、`Bash(gh pr create:*)`[^11]。
 
-第二种只准一个脚本：`Bash(./scripts/gh.sh:*)`（`anthropics/claude-code@2bc9f90 · .claude/commands/triage-issue.md:1-3`）。
+第二种只准一个脚本：`Bash(./scripts/gh.sh:*)`[^12]。
 
 前者粗一点，后者细得多。第二种适合你有一堆现成脚本的情况：脚本里的逻辑你审过，命令本身就不用逐条列。
 
-蓝本还给自己写了条规矩：只给这次活需要的工具，保留 `--disallowedTools` 列表（`anthropics/claude-code@2bc9f90 · CLAUDE.md:17-24`）。
+蓝本还给自己写了条规矩：只给这次活需要的工具，保留 `--disallowedTools` 列表[^13]。
 
 ### 另一套 harness 怎么做
 
-DSH 那边把同一件事做成了三个模式：`read-only`、`workspace-write`、`danger-full-access`，前两个能交给执行方，第三个直接放行（`deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:9-11`）。
+DSH 那边把同一件事做成了三个模式：`read-only`、`workspace-write`、`danger-full-access`，前两个能交给执行方，第三个直接放行[^14]。
 
-它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来（`deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:30-30`）。
+它还多一句提醒：执行力度是报告出来的事实。full 表示后端管住了这个模式承诺的每一个文件效果，partial 表示只管住了一部分，用到绝对保证的调用方必须自己拒绝或者把区别说出来[^15]。
 
 这句话治的是另一个毛病：只写「已开启沙箱」不算数，得说清楚管住了多少。
 
 ## 落到你的仓库
 
-权限配置有三个落点。项目的放 `.claude/settings.json`，插件和项目配置都走这个文件（`anthropics/claude-code@2bc9f90 · plugins/README.md:25-25`）。用户的放 `~/.claude/settings.json`。企业级的是托管设置。同一份东西可以放在层级里的任一层（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:5-5`）。
+权限配置有三个落点。项目的放 `.claude/settings.json`，插件和项目配置都走这个文件[^16]。用户的放 `~/.claude/settings.json`。企业级的是托管设置。同一份东西可以放在层级里的任一层[^17]。
 
 项目级那份跟仓库走，别人 clone 下来就带着。跟 AGENTS.md 一个道理，只是这次管的是能不能做，不是该怎么做。
 
@@ -264,3 +264,40 @@ DSH 那边把同一件事做成了三个模式：`read-only`、`workspace-write`
 1. ★★ 你现在给 AI 的权限里，有哪一条是你从来没想清楚为什么给它的？
 2. ★★ 「这个目录只读」这句话，落到你的仓库里是几条规则？写出来。
 3. ★★★ 命令规则只匹配字面形式这条限制，能不能用别的机制补上？补上以后代价是什么？
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6`
+
+[^2]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`
+
+[^3]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-bash-sandbox.json:1-18`
+
+[^4]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`
+
+[^5]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-hipaa.json:18-47`
+
+[^6]: `anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:46-47`
+
+[^7]: `anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/permission-policy-set.ts:13-22`
+
+[^8]: `anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/deny-rules-hold.ts:6-19`
+
+[^9]: `anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:64-68`
+
+[^10]: `anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:41-42`
+
+[^11]: `anthropics/claude-code@2bc9f90 · .claude/commands/commit-push-pr.md:1-3`
+
+[^12]: `anthropics/claude-code@2bc9f90 · .claude/commands/triage-issue.md:1-3`
+
+[^13]: `anthropics/claude-code@2bc9f90 · CLAUDE.md:17-24`
+
+[^14]: `deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:9-11`
+
+[^15]: `deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:30-30`
+
+[^16]: `anthropics/claude-code@2bc9f90 · plugins/README.md:25-25`
+
+[^17]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:5-5`

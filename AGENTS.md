@@ -26,6 +26,7 @@
 - **Markdown 是唯一内容源。** 站点只是渲染层；断网 clone 后不装任何东西也要能读全。
 - **HTML 是产物，不是第二份稿子。** 正文只写一遍 md，`html/` 由 `node scripts/build-html.mjs` 生成；改完 md 必须重跑脚本，CI 用 `--check` 守住。版式约定见 `docs/HTML-RENDER.md`（时间线、卡片网格、对话、提示条、抽卡都是 md 里的行内注释）。
 - **引证格式**：`<repo>@<7位commit> · <path>:<起>-<止>`；单条 ≤40 行；每条必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
+- **引证不写行内**：正文只放上标 `[^1]`，完整引证写在篇末的定义行，定义之间留空行。生成器把它变成指向该 commit 原文的链接（见 `docs/HTML-RENDER.md`）。
 - **七个蓝本之外不引**：`obra/superpowers`、`anthropics/claude-code`、`github/spec-kit`、`bmad-code-org/BMAD-METHOD`、`agentsmd/agents.md`、`humanlayer/humanlayer`、`deepseek-ai/deepseek-harness`。
 - **不使用 `bettercallzaal/ZAOOS`**，任何形式都不引。
 - **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；不设字数上下限，写够就停。

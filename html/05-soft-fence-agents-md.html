@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -184,24 +197,24 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>小周把她的行业跟踪表做成一个 Python 项目，在根目录放了一份 AGENTS.md。十条规则，是 AI 替她写的，她一条条读过，都觉得在理。</p>
+<p>zoey把她的行业跟踪表做成一个 Python 项目，在根目录放了一份 AGENTS.md。十条规则，是 AI 替她写的，她一条条读过，都觉得在理。</p>
 <p>一周后她发现，十条里没有一条真约束住了什么。</p>
 <p>不是 agent 不听话。是其中三条说的东西已经不存在了：她把原始数据目录从 <code>data/</code> 改成 <code>inputs/</code>，规则里还写着「原始数据放在 <code>data/</code>」；项目里根本没有测试，「改完跑 <code>pytest</code>」是句空话；剩下一条要求「提交前更新 CHANGELOG」，这个仓库从来没有 CHANGELOG。</p>
 <p>真正咬人的是最后一条：她要求「动手前先说明打算怎么改」。它确实改了，改之前一声没吭。规则在那儿，它就是一句话。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">小周那份 AGENTS.md 没写坏，它按推荐的样子写的：仓库根目录一个 Markdown 文件。序章说过，第二级叫围栏，指的是在它伸手之前把它拦下来的那些东西，权限规则、hook、只读目录都算。那是硬围栏，是第 6、7 篇的事。这一篇讲围栏的第一层，也是最弱的一层：文字。</p>
+<p class="lead">zoey那份 AGENTS.md 没写坏，它按推荐的样子写的：仓库根目录一个 Markdown 文件。序章说过，第二级叫围栏，指的是在它伸手之前把它拦下来的那些东西，权限规则、hook、只读目录都算。那是硬围栏，是第 6、7 篇的事。这一篇讲围栏的第一层，也是最弱的一层：文字。</p>
 <h3>它是什么。</h3>
-<p>AGENTS.md 是一个纯 Markdown 文件，harness 读它、把它放进上下文，当成这个项目的说明材料。这个格式没有必填字段，也没有规定章节，「标题随你写，agent 只是把你给的文本解析一下」<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>FAQSection.tsx:13-15</a>。所谓围栏，在这个格式里就只是这个文件。</p>
+<p>AGENTS.md 是一个纯 Markdown 文件，harness 读它、把它放进上下文，当成这个项目的说明材料。这个格式没有必填字段，也没有规定章节，「标题随你写，agent 只是把你给的文本解析一下」<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。所谓围栏，在这个格式里就只是这个文件。</p>
 <h3>为什么写在仓库里。</h3>
-<p>三条理由，都很实在。README 是给人看的：快速上手、项目介绍、贡献指南。AGENTS.md 装的是 agent 额外需要、但塞进 README 会把 README 弄脏的东西：构建步骤、测试、约定<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>WhySection.tsx:18-26</a>。文件跟着仓库走，别人 clone 下来就带着。它是仓库里一个普通文件，能进版本评审，改了什么、谁改的、为什么改，都留痕。</p>
+<p>三条理由，都很实在。README 是给人看的：快速上手、项目介绍、贡献指南。AGENTS.md 装的是 agent 额外需要、但塞进 README 会把 README 弄脏的东西：构建步骤、测试、约定<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。文件跟着仓库走，别人 clone 下来就带着。它是仓库里一个普通文件，能进版本评审，改了什么、谁改的、为什么改，都留痕。</p>
 <h3>它不是什么。</h3>
 <p>它不是拦截器。它没有「拒绝」这个动作。</p>
 <h3>软围栏的三个失效面。</h3>
 <p>三个都不是「它笨」，是软围栏本身的性质。</p>
-<p>第一个是忽略。蓝本 FAQ 里那句「agent 会自动跑 AGENTS.md 里的测试命令吗」，答的是：会，如果你列出来；agent 会「尝试」执行相关的程序化检查，并在收尾前修好失败<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>FAQSection.tsx:23-25</a>。关键词是「尝试」。规则有没有被遵守，取决于那一刻 agent 觉得什么更合适，而不是取决于你写没写。</p>
-<p>第二个是绕过。同一个 FAQ 回答「规则打架怎么办」：离被改的文件最近的那份 AGENTS.md 赢，而用户在聊天里明确说的话压过一切<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>FAQSection.tsx:18-20</a>。也就是说，仓库里的规矩不是最高权威，聊天才是。你在对话里随口一句「这次先跳过那条」，文件里的规矩就作废了。</p>
-<p>第三个是遗忘。文件读进上下文，只在那一刻。claude-code 那个把 AGENTS.md 当 CLAUDE.md 读的插件自己列了差距：嵌套的那份文件只在文本读取时附上，附上后不登记进引擎的已读文件清单，上下文一压缩它就不会被恢复；会话进行到一半改了它，也不会再通报一声<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>agents-md/<wbr>README.md:131-139</a>。长任务里上下文一压缩，那条规则就没了。</p>
-<p>还有个不伤人的，但费时间：过时。仓库结构变了，规则还站在原地，说的话早就旧了。FAQ 里那条「以后还能改吗」答的是「当然，把 AGENTS.md 当活文档」<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>FAQSection.tsx:28-29</a>。活文档的意思是得有人养它。</p>
+<p>第一个是忽略。蓝本 FAQ 里那句「agent 会自动跑 AGENTS.md 里的测试命令吗」，答的是：会，如果你列出来；agent 会「尝试」执行相关的程序化检查，并在收尾前修好失败<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。关键词是「尝试」。规则有没有被遵守，取决于那一刻 agent 觉得什么更合适，而不是取决于你写没写。</p>
+<p>第二个是绕过。同一个 FAQ 回答「规则打架怎么办」：离被改的文件最近的那份 AGENTS.md 赢，而用户在聊天里明确说的话压过一切<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。也就是说，仓库里的规矩不是最高权威，聊天才是。你在对话里随口一句「这次先跳过那条」，文件里的规矩就作废了。</p>
+<p>第三个是遗忘。文件读进上下文，只在那一刻。claude-code 那个把 AGENTS.md 当 CLAUDE.md 读的插件自己列了差距：嵌套的那份文件只在文本读取时附上，附上后不登记进引擎的已读文件清单，上下文一压缩它就不会被恢复；会话进行到一半改了它，也不会再通报一声<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。长任务里上下文一压缩，那条规则就没了。</p>
+<p>还有个不伤人的，但费时间：过时。仓库结构变了，规则还站在原地，说的话早就旧了。FAQ 里那条「以后还能改吗」答的是「当然，把 AGENTS.md 当活文档」<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。活文档的意思是得有人养它。</p>
 <div class="pull">规则要写在仓库里，写在 AGENTS.md 里，因为它跟着仓库走。但仓库里的规则只是一段文字：能被读到，能被理解，也能被忽略。</div>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig5-1-title">
   <title id="fig5-1-title">软围栏的生效路径</title>
@@ -255,18 +268,18 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <h2 id="p2">蓝本怎么解</h2>
 <p class="lead">agents.md 这个仓库给的不是一套规定，是四样东西。</p>
 <h3>一个开放格式，而不是又一个专有格式。</h3>
-<p>它自己的说法是：与其再引入一个专有文件，不如取一个谁都能用的名字和格式<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>WhySection.tsx:57-59</a>。这是它能活下来的原因：你在任何一个 harness 里都能用同一份文件，不用为每个工具各写一份规矩。</p>
+<p>它自己的说法是：与其再引入一个专有文件，不如取一个谁都能用的名字和格式<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。这是它能活下来的原因：你在任何一个 harness 里都能用同一份文件，不用为每个工具各写一份规矩。</p>
 <h3>位置定死了。</h3>
-<p>根目录一份；仓库大到分不清谁是谁，就在每个子包里各放一份，agent 自动读目录树上最近的那份，最近的优先<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>HowToUseSection.tsx:35-38</a>。</p>
+<p>根目录一份；仓库大到分不清谁是谁，就在每个子包里各放一份，agent 自动读目录树上最近的那份，最近的优先<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <h3>它自己那份 AGENTS.md 是一份范本。</h3>
-<p>四十三行，四节。写法上值得抄的是两点。一是每条规则带一个具体命令和一个理由：用 <code>npm run dev</code>，不要在 agent 会话里跑 <code>npm run build</code>，理由是生产构建会把 <code>.next</code> 换成生产产物、关掉热重载，还可能让 dev server 处在不一致的状态<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:8-15</a>。二是最后那张命令表，两列，命令、用途，不解释每个命令为什么，只保证你不用猜<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:30-37</a>。</p>
+<p>四十三行，四节。写法上值得抄的是两点。一是每条规则带一个具体命令和一个理由：用 <code>npm run dev</code>，不要在 agent 会话里跑 <code>npm run build</code>，理由是生产构建会把 <code>.next</code> 换成生产产物、关掉热重载，还可能让 dev server 处在不一致的状态<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。二是最后那张命令表，两列，命令、用途，不解释每个命令为什么，只保证你不用猜<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
 <h3>它推荐写什么，也说清了不推荐写什么。</h3>
-<p>那份清单是：项目概览、构建与测试命令、代码风格、测试说明、安全注意事项<a class="cite" href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/<wbr>HowToUseSection.tsx:16-26</a>。你把它当体检表用，不要当模板填。这五样有个共同点：缺了它就会瞎猜的东西。</p>
+<p>那份清单是：项目概览、构建与测试命令、代码风格、测试说明、安全注意事项<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。你把它当体检表用，不要当模板填。这五样有个共同点：缺了它就会瞎猜的东西。</p>
 <h3>对照 claude-code。</h3>
-<p>那边读 AGENTS.md 的方式值得看一眼：它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选，默认那档是「项目自己没有指令文件时才读 AGENTS.md」<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>agents-md/<wbr>README.md:3-19</a>。更要紧的是它交代了文件怎么进到模型眼前：引擎把这些文件渲染进 <code>claudeMd</code>，加上自己的前言和框架，按名字报出来；对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/<wbr>agents-md/<wbr>README.md:30-41</a>。</p>
+<p>那边读 AGENTS.md 的方式值得看一眼：它把 AGENTS.md 当成 CLAUDE.md 那样读，做成了一个可开关的插件（plugin），四档模式可选，默认那档是「项目自己没有指令文件时才读 AGENTS.md」<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。更要紧的是它交代了文件怎么进到模型眼前：引擎把这些文件渲染进 <code>claudeMd</code>，加上自己的前言和框架，按名字报出来；对下游来说，一份 AGENTS.md 和一份项目指令文件没有任何区别<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
 <p>这一句是这一篇的机制底牌：你跟它说的话，和 AGENTS.md 里那句话，在它眼里是同一类东西。</p>
 <h3>软围栏想变硬，方向写在那儿。</h3>
-<p>claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:5-8</a>。让这句话不塌的不是这句话，是 <code>.github/workflows/workflow-hardening.yml</code> 这个会在 CI 里失败的检查<a class="cite" href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a>。一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。</p>
+<p>claude-code 仓库自己的 CLAUDE.md 写着一句「这三条防护，改 workflow 的时候别破坏」<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。让这句话不塌的不是这句话，是 <code>.github/workflows/workflow-hardening.yml</code> 这个会在 CI 里失败的检查<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。一条规则旁边配一个会失败的检查，软围栏才有牙齿。怎么做，第 6 篇接着讲。</p>
 <h2 id="p3">落到你的仓库</h2>
 <p class="lead">第 1 篇末尾说，说清了它也不照做，归围栏。那是围栏的第一层。</p>
 <h3>位置一：仓库根目录那一份。</h3>
@@ -290,7 +303,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <h3>第一，这条规则能不能被一个动作验证？</h3>
 <p>能就写，不能就别写。「请认真测试」不是规则，是态度；「改完必须能跑 <code>pytest</code>，全绿」是规则，因为有命令、有结果、能当场判真假。</p>
 <h3>第二，规则里出现的路径和命令必须是真的。</h3>
-<p>小周那条「原始数据放在 <code>data/</code>」在她改目录的第二天就废了。规则引用一个不存在的路径，等于没有规则，还多了一份误导。</p>
+<p>zoey那条「原始数据放在 <code>data/</code>」在她改目录的第二天就废了。规则引用一个不存在的路径，等于没有规则，还多了一份误导。</p>
 <h3>第三，只钉最容易出错的那几条。</h3>
 <p>十条规则里往往有八条是没人会犯的错，剩下两条是真正咬人的。真正咬人的那两条，值得单独配一个检查；剩下八条写进去只是稀释注意力。规则越多，每条被当回事的概率越低。这是我的判断，不是蓝本的说法。</p>
 <h3>第四，每条规则后面跟一个理由。</h3>
@@ -323,6 +336,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出 AGENTS.md 是什么（一个被读进上下文的 Markdown 文件），也能说出它不是什么（一个会拒绝的拦截器）</span></label><label><input type="checkbox"><span>我知道软围栏的三个失效面：被忽略、被绕过、换会话就忘</span></label><label><input type="checkbox"><span>我仓库里每条规则都含一个具体路径或一条具体命令</span></label><label><input type="checkbox"><span>我已经删掉或改写了至少一条「请认真测试」式的空话</span></label><label><input type="checkbox"><span>我知道规则会过时，也知道谁负责在结构变了之后改它</span></label><label><input type="checkbox"><span>我的 AGENTS.md 在三十行以内</span></label><label><input type="checkbox"><span>我知道再往下一层要靠机制，第 6 篇开始讲</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上「上周咬过你一口」的那件事，写成一条能被动作验证的规则长什么样？写成愿望又长什么样？</div><div class="q-item"><span class="stars">★★</span>如果这份 AGENTS.md 只能留三条规则，被你删掉的那几条里，哪一条最可能其实比留下的更咬人？</div><div class="q-item"><span class="stars">★★★</span>一条规则带理由、一条规则不带理由，在 agent 遇到规则没覆盖的情况时会有什么不同？带理由会不会带来新的风险，比如它自己给自己找理由绕过去？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:13-15</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/WhySection.tsx:18-26</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:23-25</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:18-20</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:131-139</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:28-29</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/WhySection.tsx:57-59</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/HowToUseSection.tsx:35-38</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:8-15</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:30-37</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/HowToUseSection.tsx:16-26</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:3-19</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:30-41</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:5-8</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a> <a class="fnback" href="#fnref-15">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 2 部 · 围栏 · 第 5 篇 · Boyee</div>

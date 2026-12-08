@@ -132,6 +132,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 `

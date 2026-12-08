@@ -10,7 +10,7 @@ takeaway: 读完你会带走：围栏的两种误伤，一个「什么时候该�
 
 如果你正遇到「规则这次真的管住了它，可正当的活也被挡住了」，读这一篇。
 
-小周给项目上了两道围栏：一条 hook，命令里带 `rm` 就拒绝；一条权限规则，`data/raw/` 只读。
+zoey给项目上了两道围栏：一条 hook，命令里带 `rm` 就拒绝；一条权限规则，`data/raw/` 只读。
 
 第二周她重跑周报流水线，第一步是清空旧产物 `reports/tmp/`，被拒。她去改 hook，加了一条例外，放行这一条。
 
@@ -62,9 +62,9 @@ hook 检查的是命令字符串。它不看你为什么敲这条命令，也不
 
 第 5 篇说过软围栏只是一段文字。这一篇要补一句：文字也有代价，而且这个代价是能测的。
 
-superpowers 在 2026-06-10 跑了一批微测试，结果写在他们自己的设计文档里（`obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:12-18`）。测的是「不要把简报重述一遍」这句禁止式指令：禁止式写法下，规格里的值被重抄了 4.4 次；完全不给指导的对照组是 3.6 次。**写了禁止句，比不写还差。** 换成正面配方——「你的派发单应该包含：（1）到（5）」——降到 3.0 次，而且零方差。
+superpowers 在 2026-06-10 跑了一批微测试，结果写在他们自己的设计文档里[^1]。测的是「不要把简报重述一遍」这句禁止式指令：禁止式写法下，规格里的值被重抄了 4.4 次；完全不给指导的对照组是 3.6 次。**写了禁止句，比不写还差。** 换成正面配方——「你的派发单应该包含：（1）到（5）」——降到 3.0 次，而且零方差。
 
-同一份文档给了五条判据（`obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:20-33`）。第四条最有用：当模型对产出有自己的企图时，禁止式指令会反噬，只有正面配方管用；给一个已经有效的配方再加「但是要注意例外」这种细化条款，会让它变差，不是变好。
+同一份文档给了五条判据[^2]。第四条最有用：当模型对产出有自己的企图时，禁止式指令会反噬，只有正面配方管用；给一个已经有效的配方再加「但是要注意例外」这种细化条款，会让它变差，不是变好。
 
 第五条是成本本身：Codex 在一个长会话里把 SKILL.md 重读了大约 500 次，散文的长度是一个真实成本。
 
@@ -76,21 +76,21 @@ superpowers 在 2026-06-10 跑了一批微测试，结果写在他们自己的�
 
 **claude-code 的做法是分档，而且把分档写成了一张表。**
 
-仓库里放着两个现成的设置文件。松的那份只有两行（`anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6`），严的那份有二十八行（`anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:1-28`）。多出来的是三件事：所有 Bash 命令都要问、`WebSearch` 与 `WebFetch` 直接拒绝、用户和项目自己写的 `allow`、`ask`、`deny` 一律不算数（`anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`）。
+仓库里放着两个现成的设置文件。松的那份只有两行[^3]，严的那份有二十八行[^4]。多出来的是三件事：所有 Bash 命令都要问、`WebSearch` 与 `WebFetch` 直接拒绝、用户和项目自己写的 `allow`、`ask`、`deny` 一律不算数[^5]。
 
-README 用一张表把三档并排放开（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`）。这不是一份「最严的配置」，是三档。
+README 用一张表把三档并排放开[^6]。这不是一份「最严的配置」，是三档。
 
 这个仓库对围栏代价的态度，写在四句话里。
 
-第一句：「把这些当起点，按你的需要调。」（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:3-3`）
+第一句：「把这些当起点，按你的需要调。」[^7]
 
-第二句是警告：这些是社区维护的片段，可能不受支持或者不正确，「你对自己设置的正确性负责」（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:10-11`）。
+第二句是警告：这些是社区维护的片段，可能不受支持或者不正确，「你对自己设置的正确性负责」[^8]。
 
-第三句：「考虑把上面的片段合并，以达到你想要的配置。」（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:24-24`）
+第三句：「考虑把上面的片段合并，以达到你想要的配置。」[^9]
 
 关键词是「你想要的配置」，不是「最严的配置」。蓝本把目标写成了想要什么，不是拦住什么。
 
-第四句最实在，写在 Tips 末尾：sandbox 这个属性只对 Bash 工具生效，不管 `Read`、`Write`、`WebSearch`、`WebFetch`、MCP、hooks 和内部命令（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:27-27`）。
+第四句最实在，写在 Tips 末尾：sandbox 这个属性只对 Bash 工具生效，不管 `Read`、`Write`、`WebSearch`、`WebFetch`、MCP、hooks 和内部命令[^10]。
 
 **一条围栏的覆盖面必须写出来。** 你以为开了 sandbox 就把整个 agent 关起来了，其实它只管一条命令；同一份配置里，`WebFetch` 一个字都没管。
 
@@ -98,17 +98,17 @@ README 用一张表把三档并排放开（`anthropics/claude-code@2bc9f90 · ex
 
 claude-code 的 CHANGELOG 里记着一次次加严，也记着一次次加严之后卡住了人。
 
-「改成有些工具调用在 bypass 模式下也要问，或者在没人能问的时候直接拒绝。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:2200-2200`）人在场是「问一下」，人不在场是「不许做」。
+「改成有些工具调用在 bypass 模式下也要问，或者在没人能问的时候直接拒绝。」[^11]人在场是「问一下」，人不在场是「不许做」。
 
-「危险的 `rm` 提示在 bypass 和 auto 模式下改成等两分钟再答，然后拒绝这条命令并给一个改写提示，让无人值守的会话能继续走下去。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:5632-5632`）这条最值得看。他们没有取消这个拒绝，是给它加了一个兜底：两分钟没人答，就告诉它换个写法，让活能接着干。
+「危险的 `rm` 提示在 bypass 和 auto 模式下改成等两分钟再答，然后拒绝这条命令并给一个改写提示，让无人值守的会话能继续走下去。」[^12]这条最值得看。他们没有取消这个拒绝，是给它加了一个兜底：两分钟没人答，就告诉它换个写法，让活能接着干。
 
-「ExitWorktree 改成在删可能存着未保存改动的工作树之前问；不询问模式或没人能回答时拒绝，除非有 allow 规则、auto 或 bypass 模式允许。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:1844-1844`）
+「ExitWorktree 改成在删可能存着未保存改动的工作树之前问；不询问模式或没人能回答时拒绝，除非有 allow 规则、auto 或 bypass 模式允许。」[^13]
 
-还有一条是往松的方向走的：「`--dangerously-skip-permissions` 现在绕过对 `.claude/`、`.git/`、`.vscode/`、shell 配置文件的写入提示。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:9540-9540`）逃生舱的边界在往回收，因为总有人需要在那几个目录里写东西。
+还有一条是往松的方向走的：「`--dangerously-skip-permissions` 现在绕过对 `.claude/`、`.git/`、`.vscode/`、shell 配置文件的写入提示。」[^14]逃生舱的边界在往回收，因为总有人需要在那几个目录里写东西。
 
 **第二类误伤，仓库里有个能跑的例子。**
 
-claude-code 的例子目录里有一个 hook，作用是把 `grep` 换成 `rg`、把 `find -name` 换成 `rg --files`（`anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:36-45`）。它用两条正则匹配命令字符串，命中就以退出码 2 拒绝这次工具调用（`anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:74-79`）。
+claude-code 的例子目录里有一个 hook，作用是把 `grep` 换成 `rg`、把 `find -name` 换成 `rg --files`[^15]。它用两条正则匹配命令字符串，命中就以退出码 2 拒绝这次工具调用[^16]。
 
 我把这两条正则抄到本地跑了六条命令，结果是这样的。
 
@@ -125,37 +125,37 @@ allowed | rg -n foo .
 
 这不是那个 hook 写错了，是这一类围栏的共同形状：它读字符串，不读意图。
 
-蓝本自己也知道这个形状不可靠。CHANGELOG 里有一条：「修好了 `Bash(...)` 的 deny 规则在管道命令里混了 `cd` 和别的段时被降级成提示的问题。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:10084-10084`）还有一条：「修好了 hook 的 `if: "Bash(...)"` 条件在每一条含 `$()` 或 `$VAR` 的 Bash 命令上都触发的问题。」（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:8738-8738`）
+蓝本自己也知道这个形状不可靠。CHANGELOG 里有一条：「修好了 `Bash(...)` 的 deny 规则在管道命令里混了 `cd` 和别的段时被降级成提示的问题。」[^17]还有一条：「修好了 hook 的 `if: "Bash(...)"` 条件在每一条含 `$()` 或 `$VAR` 的 Bash 命令上都触发的问题。」[^18]
 
 两条都在修同一件事：围栏以为自己在判断风险，其实在数字符串。
 
 **superpowers 的做法是不跟围栏较劲，给每条围栏配一条退路。**
 
-管工作树的那个技能（skill），开头就写着核心原则：先探测已有的隔离，再用原生工具，再退到 git，永远不要跟 harness 较劲（`obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:10-12`）。
+管工作树的那个技能（skill），开头就写着核心原则：先探测已有的隔离，再用原生工具，再退到 git，永远不要跟 harness 较劲[^19]。
 
-怎么落到纸上？沙箱挡了 `git worktree add` 的时候怎么办？它写了一条 fallback：如果是权限错误（沙箱拒绝），告诉用户沙箱挡住了工作树（worktree）创建，然后在当前目录里干活，接着跑初始化和基线测试（`obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:100-100`）。速查表里也有一行：「创建时权限错误 → 沙箱退路，就在原地干」（`obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:155-155`）。
+怎么落到纸上？沙箱挡了 `git worktree add` 的时候怎么办？它写了一条 fallback：如果是权限错误（沙箱拒绝），告诉用户沙箱挡住了工作树（worktree）创建，然后在当前目录里干活，接着跑初始化和基线测试[^20]。速查表里也有一行：「创建时权限错误 → 沙箱退路，就在原地干」[^21]。
 
 这就是「什么时候该放宽」的答案的一半：**不是先想该不该放宽，是先写好被挡之后怎么办。**
 
-另一半是「改调用形式，不改权限」。他们自己的移植文档写：有些打包方会丢掉 Unix 文件模式，一个裸的 `scripts/foo.sh` 在那个 harness 上会报 Permission denied，尽管仓库的目录树记着 100755；所以每一处脚本调用都写成走解释器，比如 `bash scripts/foo.sh`；「不要把前缀收拾干净，也不要去够打包那侧的 `chmod`：权限是在消费端丢的，只有调用形式能活下来」（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:720-731`）。
+另一半是「改调用形式，不改权限」。他们自己的移植文档写：有些打包方会丢掉 Unix 文件模式，一个裸的 `scripts/foo.sh` 在那个 harness 上会报 Permission denied，尽管仓库的目录树记着 100755；所以每一处脚本调用都写成走解释器，比如 `bash scripts/foo.sh`；「不要把前缀收拾干净，也不要去够打包那侧的 `chmod`：权限是在消费端丢的，只有调用形式能活下来」[^22]。
 
-还有一种代价，最安静的一种。他们的移植文档写：很多 harness 会卡在首次启动引导、「你信任这个文件夹吗」、沙箱模式或权限门上，而一个 detached 的 tmux 会话会「坐在那里，不报任何错」（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:629-634`）。
+还有一种代价，最安静的一种。他们的移植文档写：很多 harness 会卡在首次启动引导、「你信任这个文件夹吗」、沙箱模式或权限门上，而一个 detached 的 tmux 会话会「坐在那里，不报任何错」[^23]。
 
 围栏的第三种代价不是误伤，是静默。人在屏幕上看到的是「它不动了」，不是「它被拒了」。
 
 **文本这一层，要区分「挡越权」和「管表达」。**
 
-superpowers 那份设计文档最后记了一个结论。他们本来打算改一条「不许留占位符」的清单，理由是禁止式指令在模型有自己企图的时候会反噬。测完的结论是：不动它。「当前这一代模型即使在刻意压力下也不会在计划里产出占位符，有或没有那份禁用模式清单都一样。处置：把 No Placeholders 那一节原样留着（它代价很小，而反事实不可测）；不要开后续 PR。」（`obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:148-158`）
+superpowers 那份设计文档最后记了一个结论。他们本来打算改一条「不许留占位符」的清单，理由是禁止式指令在模型有自己企图的时候会反噬。测完的结论是：不动它。「当前这一代模型即使在刻意压力下也不会在计划里产出占位符，有或没有那份禁用模式清单都一样。处置：把 No Placeholders 那一节原样留着（它代价很小，而反事实不可测）；不要开后续 PR。」[^24]
 
 「反事实不可测」这五个字是这一篇最诚实的一句。**你没法总是知道一条规则是不是在挣自己的饭。** 所以别假装能知道。能做的只有把判据写下来，让「撤规则」这件事有一个人负责。
 
-他们审了三十来个技能与提示词模板，给出的处置是分类：留着的禁令大约二十条，性质是政策而不是塑形，比如「未经许可不许推送」；被降级的是塑形类禁令，因为那一类会反噬（`obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:35-47`）。
+他们审了三十来个技能与提示词模板，给出的处置是分类：留着的禁令大约二十条，性质是政策而不是塑形，比如「未经许可不许推送」；被降级的是塑形类禁令，因为那一类会反噬[^25]。
 
-区分标准就一句：**这条禁令挡的是越权，还是挡的是表达方式？** 前者留着，后者改成正面配方。superpowers 在测试驱动那个技能里把这条写成了硬规矩：「没有你的人类伙伴的许可，不许有例外。」（`obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:330-330`）
+区分标准就一句：**这条禁令挡的是越权，还是挡的是表达方式？** 前者留着，后者改成正面配方。superpowers 在测试驱动那个技能里把这条写成了硬规矩：「没有你的人类伙伴的许可，不许有例外。」[^26]
 
 **最后，他们把「被拒」当成一种要记的病。**
 
-superpowers 的诊断技能里有一张清单，列的是「这次会话在哪里停了」。清单里有一条是「权限拒绝、hook 失败、API 错误、速率限制、被中断的轮次，以及任务中途发生的上下文溢出」（`obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/stumbles.md:22-23`）。
+superpowers 的诊断技能里有一张清单，列的是「这次会话在哪里停了」。清单里有一条是「权限拒绝、hook 失败、API 错误、速率限制、被中断的轮次，以及任务中途发生的上下文溢出」[^27]。
 
 围栏被触发一次，在他们的账本里就是一次踉跄。这条值得记住：**一条围栏每误伤一次，就往账本上记一笔。** 攒到一定数量，你就该动它了。
 
@@ -266,3 +266,60 @@ superpowers 的诊断技能里有一张清单，列的是「这次会话在哪�
 1. ★★ 你仓库里最容易误伤的那条规则是什么？把它改成按目录判据，你会怎么写？
 2. ★★ 「规则越多，人越容易整体绕过它」这句话，在你的仓库里最可能先在哪条规则上应验？
 3. ★★★ superpowers 说「反事实不可测」，所以他们把一条可能不挣饭的禁令留在原地。你要在自己的仓库里做同样的判断，你会留下什么信号当证据？
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: `obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:12-18`
+
+[^2]: `obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:20-33`
+
+[^3]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6`
+
+[^4]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:1-28`
+
+[^5]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`
+
+[^6]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`
+
+[^7]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:3-3`
+
+[^8]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:10-11`
+
+[^9]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:24-24`
+
+[^10]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:27-27`
+
+[^11]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:2200-2200`
+
+[^12]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:5632-5632`
+
+[^13]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:1844-1844`
+
+[^14]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:9540-9540`
+
+[^15]: `anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:36-45`
+
+[^16]: `anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:74-79`
+
+[^17]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:10084-10084`
+
+[^18]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:8738-8738`
+
+[^19]: `obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:10-12`
+
+[^20]: `obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:100-100`
+
+[^21]: `obra/superpowers@22f0b46 · skills/using-git-worktrees/SKILL.md:155-155`
+
+[^22]: `obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:720-731`
+
+[^23]: `obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:629-634`
+
+[^24]: `obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:148-158`
+
+[^25]: `obra/superpowers@22f0b46 · docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md:35-47`
+
+[^26]: `obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:330-330`
+
+[^27]: `obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/stumbles.md:22-23`

@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -252,44 +265,46 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <h2 id="p2">蓝本怎么解</h2>
 <p class="lead">spec-kit 把「完成」写在四个地方。它把一句人话变成一条可判定的链，这四个地方专门用来钉死标准。</p>
 <div class="timeline"><div class="step"><div class="n">specify</div><div>写成功标准，每条要可度量<div class="pin">这一句钉死了：交付长什么样</div></div></div><div class="step"><div class="n">clarify</div><div>把没定的挑出来问，最多 5 个问题<div class="pin">这一句钉死了：还有哪些没定</div></div></div><div class="step"><div class="n">plan</div><div>写性能目标与约束，填不出就标待澄清<div class="pin">这一句钉死了：数是多少</div></div></div><div class="step"><div class="n">checklist</div><div>按清单逐条核规格有没有漏<div class="pin">这一句钉死了：怎么算写完了</div></div></div><div class="step"><div class="n">tasks</div><div>每个用户故事带一句「怎么单独验它」<div class="pin">这一句钉死了：这一块怎么验</div></div></div><div class="step"><div class="n">implement</div><div>读清单状态当闸门，有未勾项就停下来问<div class="pin">这一句钉死了：现在能不能开工</div></div></div><div class="step"><div class="n">converge</div><div>拿代码库对规格、计划、任务，补漏<div class="pin">这一句钉死了：是不是真做完了</div></div></div></div>
-<p>这条顺序是有讲究的。快速开始把 specify、clarify、plan、checklist、tasks、analyze、implement、converge 列成一条完整路径，并且写明 clarify、checklist、analyze 这三个是质量关卡，加进来是因为生产环境的特性需要<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/quickstart.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/<wbr>quickstart.md:42-52</a>。</p>
+<p>这条顺序是有讲究的。快速开始把 specify、clarify、plan、checklist、tasks、analyze、implement、converge 列成一条完整路径，并且写明 clarify、checklist、analyze 这三个是质量关卡，加进来是因为生产环境的特性需要<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
 <h3>第一处：成功标准是必填段。</h3>
 <p>规格模板里有一节叫 Success Criteria，标题后面标着必填。里面每一条长这样：</p>
 <pre><code class="language-md">- **SC-001**: [Measurable metric, e.g., &quot;Users can complete account creation in under 2 minutes&quot;]
 - **SC-002**: [Measurable metric, e.g., &quot;System handles 1000 concurrent users without degradation&quot;]</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>spec-template.md:106-118</a>。模板的注释写得很直白：这些标准必须与技术无关，而且必须可度量。</p>
+<p><sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>
+模板的注释写得很直白：这些标准必须与技术无关，而且必须可度量。</p>
 <h3>第二处：每条功能要求带编号，编号后面是一个可测的动作。</h3>
 <p>模板里长这样：</p>
 <pre><code class="language-md">- **FR-001**: System MUST [specific capability, e.g., &quot;allow users to create accounts&quot;]
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>spec-template.md:88-99</a>。</p>
+<p><sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
 <p>FR-006 值得多看一眼。模板没有把「用户认证」当成一件已经定下来的事，而是把缺口写进了句子：认证方式没指定，是邮箱密码、单点登录还是 OAuth。</p>
-<p>写不出尺子的时候，模板让你把「写不出」本身写下来，而不是猜一个。这跟第 1 篇那句「写不出来的时候就写不知道」是一回事。spec-kit 把它做成了硬规矩：模板要求把所有歧义标成待澄清，总数最多三个，只用来问那些真的会改变做法的决定<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:180-190</a>。</p>
+<p>写不出尺子的时候，模板让你把「写不出」本身写下来，而不是猜一个。这跟第 1 篇那句「写不出来的时候就写不知道」是一回事。spec-kit 把它做成了硬规矩：模板要求把所有歧义标成待澄清，总数最多三个，只用来问那些真的会改变做法的决定<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
 <h3>第三处：计划里的每个数，都挂着同一个出口。</h3>
 <p>计划模板里长这样：</p>
 <pre><code class="language-md">**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 **Constraints**: [domain-specific, e.g., &lt;200ms p95, &lt;100MB memory, offline-capable or NEEDS CLARIFICATION]
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]</code></pre>
-<p>引证是 <a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/plan-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>plan-template.md:33-37</a>。每个例子的尾巴上都缀着同一句「或者标成待澄清」。你不填数，规格就不算完整；你也拿「差不多」蒙混过去。</p>
+<p><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>
+每个例子的尾巴上都缀着同一句「或者标成待澄清」。你不填数，规格就不算完整；你也拿「差不多」蒙混过去。</p>
 <h3>第四处：清单。</h3>
-<p>spec-kit 把规格的自检清单称作「需求的单元测试」。清单里有三条最要紧：没有待澄清标记留着、要求可测且不含糊、成功标准可度量<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:194-204</a>。</p>
-<p>清单模板对勾还有一条语义规定：打了勾表示这条要求的质量被复核通过了，不表示实现做完了<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/checklist-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>checklist-template.md:8-9</a>。</p>
-<p>这一句治的是「清单全勾就算完」这种误读。实现那一步把清单状态当闸门读：只要还有没勾的，它就停下来问一句「还有没勾完的项，要继续做吗」<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>commands/<wbr>implement.md:79-84</a>。</p>
+<p>spec-kit 把规格的自检清单称作「需求的单元测试」。清单里有三条最要紧：没有待澄清标记留着、要求可测且不含糊、成功标准可度量<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<p>清单模板对勾还有一条语义规定：打了勾表示这条要求的质量被复核通过了，不表示实现做完了<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
+<p>这一句治的是「清单全勾就算完」这种误读。实现那一步把清单状态当闸门读：只要还有没勾的，它就停下来问一句「还有没勾完的项，要继续做吗」<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <h3>尺子写在动手之前。</h3>
-<p>澄清这一步的说明写着，它的目标是把规格里的歧义和缺失的决策点找出来，记回规格文件里；并且这段流程预期要在出计划之前跑完<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>commands/<wbr>clarify.md:56-60</a>。</p>
+<p>澄清这一步的说明写着，它的目标是把规格里的歧义和缺失的决策点找出来，记回规格文件里；并且这段流程预期要在出计划之前跑完<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。</p>
 <p>顺序本身比内容更值得抄：先问清楚，再动手。</p>
 <h3>对照一下 superpowers。</h3>
-<p>它把一把尺子压成一条命令。规则很短：声称完成之前，先问哪条命令能证明这件事，然后跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>verification-before-completion/<wbr>SKILL.md:10-38</a>。</p>
-<p>它还有一张常见失败表，最后一行值得抄给每个刚上手的人：需求被满足，需要逐行对清单，光测试通过不够<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>verification-before-completion/<wbr>SKILL.md:38-48</a>。</p>
+<p>它把一把尺子压成一条命令。规则很短：声称完成之前，先问哪条命令能证明这件事，然后跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
+<p>它还有一张常见失败表，最后一行值得抄给每个刚上手的人：需求被满足，需要逐行对清单，光测试通过不够<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
 <h3>测试全绿不等于要求被满足。</h3>
 <p>这是两件事，前一件是工程上的，后一件才是你要的。</p>
 <h3>spec-kit 自己有一处不一致。</h3>
 <p>先说好的：它的模板是提问器，不是填空器。你填不出来，它就问你。</p>
-<p>再说一处能复现的矛盾。写成功标准的指南里，「API 响应时间低于 200 毫秒」被列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>commands/<wbr>specify.md:322-343</a>。可计划模板的 Constraints 字段，模板给的范例恰恰是 <code>&lt;200ms p95</code><a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/plan-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/<wbr>plan-template.md:33-37</a>。</p>
+<p>再说一处能复现的矛盾。写成功标准的指南里，「API 响应时间低于 200 毫秒」被列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。可计划模板的 Constraints 字段，模板给的范例恰恰是 <code>&lt;200ms p95</code><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <p>同一个仓库，一个文件把它当反面教材，另一个文件把它当模板。</p>
 <p>这不一定是 bug，是分层：规格层写给业务看，说人话；计划层写给工程看，写数字。新人第一次走这套流程，最容易卡在这里，一句带数字的话到底该写在哪一层。</p>
 <p>实践上的答案是两层都写，而且各自能判真假。规格层写「用户在 3 分钟内完成注册」，计划层写「p95 响应低于 200 毫秒」。前者验收的人看得懂，后者跑得出来。缺了哪一层，另一层都补不回来。</p>
-<p>最后交代一句：<code>spec-driven.md</code> 里有一份对照，把传统做法的文档工作写成约 12 小时，把走命令的流程写成 15 分钟<a class="cite" href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:109-146</a>。这是仓库自己的说法，本书不拿它当事实。这一篇要回答的是能不能判断，不是快多少。</p>
+<p>最后交代一句：<code>spec-driven.md</code> 里有一份对照，把传统做法的文档工作写成约 12 小时，把走命令的流程写成 15 分钟<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。这是仓库自己的说法，本书不拿它当事实。这一篇要回答的是能不能判断，不是快多少。</p>
 <h2 id="p3">落到你的仓库</h2>
 <p class="lead">一页纸照第 1 篇那个格式，尺子那一行多写点东西：</p>
 <pre><code class="language-md"># 两家数据源的财务核对
@@ -329,6 +344,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出「做好」和「能判断」差在哪</span></label><label><input type="checkbox"><span>我最近一次返工，欠的是尺子还是别的</span></label><label><input type="checkbox"><span>我手上有一个要求，能改写成带对象、条件、阈值、证据的一句话</span></label><label><input type="checkbox"><span>我的尺子里没有「专业」「干净」「优化」「快一点」这类词</span></label><label><input type="checkbox"><span>我知道写不出尺子的时候该去问谁</span></label><label><input type="checkbox"><span>我能说出一条别人跑得出来的检查</span></label><label><input type="checkbox"><span>我知道尺子写在动手之前和写在验收之后，代价不一样</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你上周交的那份东西，拿现在这把尺子去量，哪一句会最先卡住</div><div class="q-item"><span class="stars">★★</span>你手上有一个要求写不出尺子，写出三句你能直接拿去问人的问题</div><div class="q-item"><span class="stars">★★★</span>尺子写死了，会不会有人只挑省力的那部分做</div><div class="q-item"><span class="stars">★★★</span>一把合理的尺子，会不会把某些做对的事挡在门外</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/quickstart.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/quickstart.md:42-52</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:106-118</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:88-99</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:180-190</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/plan-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/plan-template.md:33-37</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:194-204</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/checklist-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/checklist-template.md:8-9</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/implement.md:79-84</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:56-60</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:38-48</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:322-343</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:109-146</a> <a class="fnback" href="#fnref-13">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 1 部 · 许愿 · 第 3 篇 · Boyee</div>

@@ -8,7 +8,7 @@ lead: 第 4 篇认过 MCP 是入口，不是层。这一篇往下挖一层：接
 takeaway: 读完你会带走：MCP 是什么和不是什么，接之前该问的四个问题，一条最小配置，和一条不用 MCP 的替代轨。
 ---
 
-小周要把投研部的三个系统接进来：工单、文档库、行情快照。她在群里问了一句「有没有现成的服务器能接」，同事发来三个链接和一句「装上就行」。
+zoey要把投研部的三个系统接进来：工单、文档库、行情快照。她在群里问了一句「有没有现成的服务器能接」，同事发来三个链接和一句「装上就行」。
 
 她照着配了一行，工具列表里多出四十多个名字，会话明显慢了。有一次她问今天的市场情绪，模型去调行情那个工具，等了整整一分钟，回了一句「服务不可用」。
 
@@ -62,11 +62,11 @@ takeaway: 读完你会带走：MCP 是什么和不是什么，接之前该问的
 
 主蓝本是 DeepSeek Harness（DSH）。它把 MCP 做成了四个包，最要紧的两个是客户端和管理器。
 
-**先把边界说清楚，这是这一篇的地基。** DSH 自己的文档写得很直白：它解析你选的配置，启动 stdio（标准输入输出）命令，或连上一个 Streamable HTTP 端点，发现 MCP 工具，以 `mcp__<serverName>__<tool>` 的形式公开这些工具。然后加了一句更重要的：**它不负责**下载服务器、初始化那个服务器的数据库、选模型、建云端账号、迁移数据，也不监管那个独立跑的 HTTP 服务。stdio 那种子进程随插件的生命周期起停；HTTP 那种，上游必须已经在跑。引证是 `deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:11-11`。
+**先把边界说清楚，这是这一篇的地基。** DSH 自己的文档写得很直白：它解析你选的配置，启动 stdio（标准输入输出）命令，或连上一个 Streamable HTTP 端点，发现 MCP 工具，以 `mcp__<serverName>__<tool>` 的形式公开这些工具。然后加了一句更重要的：**它不负责**下载服务器、初始化那个服务器的数据库、选模型、建云端账号、迁移数据，也不监管那个独立跑的 HTTP 服务。stdio 那种子进程随插件的生命周期起停；HTTP 那种，上游必须已经在跑。[^1]。
 
 这一句把责任划清了：**你接进来的是别人的服务，别人负责它活着。** 剩下的所有麻烦，都是这句话的展开。
 
-**接一个要写多少配置。一条。** 本地程序用 stdio，远端服务用 Streamable HTTP，官方 SDK（客户端和服务器说同一种协议的那一层）优先选可用的协议修订版并回退到旧版。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:28-28`。最小配置长这样。
+**接一个要写多少配置。一条。** 本地程序用 stdio，远端服务用 Streamable HTTP，官方 SDK（客户端和服务器说同一种协议的那一层）优先选可用的协议修订版并回退到旧版。[^2]。最小配置长这样。
 
 ```yaml
 - id: mcp-github
@@ -80,11 +80,12 @@ takeaway: 读完你会带走：MCP 是什么和不是什么，接之前该问的
       GITHUB_TOKEN: !!js process.env.GITHUB_TOKEN
 ```
 
-引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43`。没有别的必填项，harness 起来之后，服务器的工具就进模型的工具列表。
+[^3]
+没有别的必填项，harness 起来之后，服务器的工具就进模型的工具列表。
 
-**工具叫什么名字。** 模型看到的每个工具都带服务器前缀，形态是 `mcp__<serverName>__<rawName>`。只要服务器保持同样的工具名称，这个名字就不变，所以会话历史和权限规则在重启和重载之后仍然有效。两个服务器可以同时提供一个叫 `search` 的工具，分别是两个不同的前缀。同一个作用域里两台服务器不能用同一个名字，后加载的那条会在加载时以明确错误失败。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86`（`deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:88-92`）。
+**工具叫什么名字。** 模型看到的每个工具都带服务器前缀，形态是 `mcp__<serverName>__<rawName>`。只要服务器保持同样的工具名称，这个名字就不变，所以会话历史和权限规则在重启和重载之后仍然有效。两个服务器可以同时提供一个叫 `search` 的工具，分别是两个不同的前缀。同一个作用域里两台服务器不能用同一个名字，后加载的那条会在加载时以明确错误失败。[^5][^4]。
 
-名字稳定这件事有代价。它的公开名称算法被测试固定成 v1 约定，文档自己写着：发布后更改会破坏会话历史与权限规则。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:290-290`。
+名字稳定这件事有代价。它的公开名称算法被测试固定成 v1 约定，文档自己写着：发布后更改会破坏会话历史与权限规则。[^6]。
 
 **它什么时候会失败，失败了是什么样子。** 这一段值得逐条记住，因为「多一个会失败的地方」不是修辞，是有形状的。
 
@@ -100,27 +101,27 @@ takeaway: 读完你会带走：MCP 是什么和不是什么，接之前该问的
 
 重连十次还不行｜该服务器的工具被移除，重连停止｜直到你重载配置或重启
 
-<!-- /timeline -->
+<!-- /timeline -->[^11][^8][^9][^10]
 
-引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:76-76`（`deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:61-61`）（`deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:96-98`）（`deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:104-104`）。错误本身也有结构：服务器报错和请求失败会抛出同一种错误对象，错误码（code）告诉调用方这次请求的结果到底知不知道，比如 `MCP_TOOL_ERROR`、`MCP_CONNECTION_CLOSED`、`MCP_TIMEOUT`。引证是 `deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/mcp.zh.md:58-58`。
+错误本身也有结构：服务器报错和请求失败会抛出同一种错误对象，错误码（code）告诉调用方这次请求的结果到底知不知道，比如 `MCP_TOOL_ERROR`、`MCP_CONNECTION_CLOSED`、`MCP_TIMEOUT`。[^7]。
 
-**默认是宽容的，这是你要知道的第一件事。** 初始连接或工具同步失败时，默认不拒绝插件激活，harness 照样起来，工具就是不在。想让它当场失败，得自己把 `failOnStartupError` 打开。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:66-66`。我的经验是：内部系统接进来，先把这个开关打开跑一次，看它到底连不连得上，再决定要不要宽容。
+**默认是宽容的，这是你要知道的第一件事。** 初始连接或工具同步失败时，默认不拒绝插件激活，harness 照样起来，工具就是不在。想让它当场失败，得自己把 `failOnStartupError` 打开。[^12]。我的经验是：内部系统接进来，先把这个开关打开跑一次，看它到底连不连得上，再决定要不要宽容。
 
-**密钥不进你的仓库。** stdio 的子进程在启动之前，环境里名字像凭据的变量和所有 `DSH_*` 变量会被主动删掉，然后才把你在配置里写的 `env` 合并上去。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:187-187`。同一份指南里还有一句更实用的：某个可选功能还需要别的密钥，就把那个变量加进配置项的 `config.env`，不要把密钥直接写进 YAML。引证是 `deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:13-13`。
+**密钥不进你的仓库。** stdio 的子进程在启动之前，环境里名字像凭据的变量和所有 `DSH_*` 变量会被主动删掉，然后才把你在配置里写的 `env` 合并上去。[^13]。同一份指南里还有一句更实用的：某个可选功能还需要别的密钥，就把那个变量加进配置项的 `config.env`，不要把密钥直接写进 YAML。[^14]。
 
-**工具列表会撑大你的上下文。** 工具注册期间，工具描述和输入结构（schema）会进入每一次请求。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217`。小周那次会话变慢，账就在这里。缓解办法是按需加载：把 `toolLoading` 设成 `on-demand`，这个服务器的工具不进任何工具列表，系统提示词只列每个工具的名字和描述的第一行，模型要用的时候再调 `mcp__<serverName>__load_tools` 加载。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109`。
+**工具列表会撑大你的上下文。** 工具注册期间，工具描述和输入结构（schema）会进入每一次请求。[^15]。zoey那次会话变慢，账就在这里。缓解办法是按需加载：把 `toolLoading` 设成 `on-demand`，这个服务器的工具不进任何工具列表，系统提示词只列每个工具的名字和描述的第一行，模型要用的时候再调 `mcp__<serverName>__load_tools` 加载。[^16]。
 
-**一台坏了会不会拖垮别的。** 这里有一个反直觉的地方，值得单独讲。把服务器写成各自独立的配置行时，有问题的那行——少写了 `command`、字段串了传输方式、模板写错、或者名字被占了——只让自己失败，宿主给一条警告，其他服务器照常启动。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:116-116`。
+**一台坏了会不会拖垮别的。** 这里有一个反直觉的地方，值得单独讲。把服务器写成各自独立的配置行时，有问题的那行——少写了 `command`、字段串了传输方式、模板写错、或者名字被占了——只让自己失败，宿主给一条警告，其他服务器照常启动。[^17]。
 
-但如果几台服务器被塞进同一个 `servers` 字典，结论反过来：那个字典是作为一个值整体校验的，一个条目不合法，管理器这一行就起不来，它名下的服务器行都在等它。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:243-243`。
+但如果几台服务器被塞进同一个 `servers` 字典，结论反过来：那个字典是作为一个值整体校验的，一个条目不合法，管理器这一行就起不来，它名下的服务器行都在等它。[^18]。
 
 我的判断是：一台一台分开写，比把八台写进一个字典更值得。分开的坏处是配置长一点，好处是坏的那台只坏自己。
 
-**再说一遍版本这件事。** DSH 自己把状态写在 README 最前面：开发者预览阶段，正在快速迭代，未来将出现破坏兼容性的变更。引证是 `deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13`。同一份 MCP 客户端文档的末尾还写着，它依赖的 SDK 仍在演化，上游的破坏性变更需要更新桥接。引证是 `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:293-293`。
+**再说一遍版本这件事。** DSH 自己把状态写在 README 最前面：开发者预览阶段，正在快速迭代，未来将出现破坏兼容性的变更。[^19]。同一份 MCP 客户端文档的末尾还写着，它依赖的 SDK 仍在演化，上游的破坏性变更需要更新桥接。[^20]。
 
 所以这一篇讲的接法，是 DSH 在这个 commit 上的一种接法，不是 MCP 的唯一标准做法。MCP 本身是协议，协议只管握手和消息长什么样；配置写在哪儿、叫什么名字、工具怎么命名，各家宿主自己定。
 
-**别家怎么做。** spec-kit 仓库里有一个真的 MCP 服务器，命令叫 `specify mcp`。它只走 stdio，不提供 HTTP，也不提供 SSE 这种服务器主动推送的方式，更不做守护进程管理；因为标准输出（stdout）被协议帧占着，这个服务器不打印横幅、富输出、启动消息、警告和日志。引证是 `github/spec-kit@be0c8d6 · docs/overview/mcp.md:11-16`。它暴露的工具全部只读、只在本地、不联网，多余的参数会被拒绝。引证是 `github/spec-kit@be0c8d6 · docs/overview/mcp.md:18-21`。它也不暴露修改类操作，不装东西、不更新、不跑工作流。引证是 `github/spec-kit@be0c8d6 · docs/overview/mcp.md:53-54`。它自己还标着实验性：命令清单和工具契约在接口稳定之前都会变。引证是 `github/spec-kit@be0c8d6 · docs/overview/mcp.md:3-5`。
+**别家怎么做。** spec-kit 仓库里有一个真的 MCP 服务器，命令叫 `specify mcp`。它只走 stdio，不提供 HTTP，也不提供 SSE 这种服务器主动推送的方式，更不做守护进程管理；因为标准输出（stdout）被协议帧占着，这个服务器不打印横幅、富输出、启动消息、警告和日志。[^21]。它暴露的工具全部只读、只在本地、不联网，多余的参数会被拒绝。[^22]。它也不暴露修改类操作，不装东西、不更新、不跑工作流。[^23]。它自己还标着实验性：命令清单和工具契约在接口稳定之前都会变。[^24]。
 
 Claude Code 那边看的是组织视角。有个受管配置文件整个内容就是一件事：把 MCP 关掉。
 
@@ -130,9 +131,10 @@ Claude Code 那边看的是组织视角。有个受管配置文件整个内容�
 }
 ```
 
-引证是 `anthropics/claude-code@2bc9f90 · examples/settings/managed-mcp-hipaa.json:1-3`。配套的说明写着：把你审过的 MCP 服务器加进 `allowedMcpServers`，出厂状态下这三个列表都是空的，空的 `allowedMcpServers` 挡掉一切。引证是 `anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:43-45`。白名单这件事在代码里就是一行判断：有没有设 `allowedMcpServers`（设了空数组也算），有的话就是组织在决定哪些服务器能加工具。引证是 `anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/has-mcp-allowlist.ts:3-11`。
+[^27]
+配套的说明写着：把你审过的 MCP 服务器加进 `allowedMcpServers`，出厂状态下这三个列表都是空的，空的 `allowedMcpServers` 挡掉一切。[^25]。白名单这件事在代码里就是一行判断：有没有设 `allowedMcpServers`（设了空数组也算），有的话就是组织在决定哪些服务器能加工具。[^26]。
 
-最后一行最该记住：被批准的 MCP 服务器跑在沙箱外面。引证是 `anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:142-143`。
+最后一行最该记住：被批准的 MCP 服务器跑在沙箱外面。[^28]。
 
 这句话对金融数据尤其要紧。你接的是行情和工单，里面有内部的东西。服务器跑在围栏外面，宿主给你的权限规则管的是它自己那几段代码，管不到那一段。
 
@@ -265,3 +267,62 @@ esac
 1. ★★ 你手上正在用的那套东西，接进来的服务器里，哪一个最可能先挂？挂了之后你怎么知道是它挂了而不是别的地方坏了？
 2. ★★★ 一个 MCP 服务器和一条你写的脚本，除了「谁维护」以外，还有哪三件事不一样？哪一件最容易被忽略？
 3. ★★ 挑一个你现在接着的服务，把它换成一个命令行脚本，估一估你少担了哪一份责任，多担了哪一份。
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: ``deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:11-11``
+
+[^2]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:28-28``
+
+[^3]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43`
+
+[^4]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:88-92`
+
+[^5]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86`
+
+[^6]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:290-290``
+
+[^7]: ``deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/mcp.zh.md:58-58``
+
+[^8]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:61-61`
+
+[^9]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:96-98`
+
+[^10]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:104-104`
+
+[^11]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:76-76`
+
+[^12]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:66-66``
+
+[^13]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:187-187``
+
+[^14]: ``deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:13-13``
+
+[^15]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217``
+
+[^16]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109``
+
+[^17]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:116-116``
+
+[^18]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:243-243``
+
+[^19]: ``deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13``
+
+[^20]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:293-293``
+
+[^21]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:11-16``
+
+[^22]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:18-21``
+
+[^23]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:53-54``
+
+[^24]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:3-5``
+
+[^25]: ``anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:43-45``
+
+[^26]: ``anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/has-mcp-allowlist.ts:3-11``
+
+[^27]: `anthropics/claude-code@2bc9f90 · examples/settings/managed-mcp-hipaa.json:1-3`
+
+[^28]: ``anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:142-143``

@@ -14,7 +14,7 @@ takeaway: 读完你会带走：软围栏与硬围栏的判据，一个能跑的�
 
 ## 卡点
 
-小周的项目进了第二周。上一份 AGENTS.md 她自己逐条读过，十条规则都改成了能被动作验证的样子。
+zoey的项目进了第二周。上一份 AGENTS.md 她自己逐条读过，十条规则都改成了能被动作验证的样子。
 
 周三下午，agent 跑了一趟清洗脚本，把 `data/raw/` 下的三个 parquet 重写了一遍。
 
@@ -42,40 +42,39 @@ takeaway: 读完你会带走：软围栏与硬围栏的判据，一个能跑的�
 
 <!-- deck -->
 
-
 ## 蓝本怎么解
 
 claude-code 仓库里有两样东西能把约束从文字搬到机制：钩子（hook）和权限规则。
 
-**钩子是什么。** 一个在特定时刻自动跑起来的脚本。跑在模型要调用某个工具之前，可以读这次调用的参数，可以放行，也可以拒绝。蓝本自己留了一个能跑的样例，`examples/hooks/bash_command_validator_example.py`，八十三行，一个 Python 文件。文件开头就写明它是什么：这是一个 `PreToolUse` 钩子，给 `Bash` 工具用，在执行之前按一组规则检查命令（`anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:3-7`）。
+**钩子是什么。** 一个在特定时刻自动跑起来的脚本。跑在模型要调用某个工具之前，可以读这次调用的参数，可以放行，也可以拒绝。蓝本自己留了一个能跑的样例，`examples/hooks/bash_command_validator_example.py`，八十三行，一个 Python 文件。文件开头就写明它是什么：这是一个 `PreToolUse` 钩子，给 `Bash` 工具用，在执行之前按一组规则检查命令[^1]。
 
-注册方式写在同一个文件的注释里：一个 `hooks` 对象，`PreToolUse` 数组，匹配器写 `Bash`，里面一个 command 类型的钩子指向脚本路径（`anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:13-27`）。
+注册方式写在同一个文件的注释里：一个 `hooks` 对象，`PreToolUse` 数组，匹配器写 `Bash`，里面一个 command 类型的钩子指向脚本路径[^2]。
 
-机制的关键在文件末尾。脚本从标准输入读一段 JSON，取出 `tool_name`，不是 `Bash` 就退出 0 放行；取出 `tool_input` 里的 `command`，逐条正则比对，有命中就把理由打到标准错误，然后退出码 2。文件里那行注释写得很直白：`Exit code 2 blocks tool call and shows stderr to Claude`（`anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:56-79`）。
+机制的关键在文件末尾。脚本从标准输入读一段 JSON，取出 `tool_name`，不是 `Bash` 就退出 0 放行；取出 `tool_input` 里的 `command`，逐条正则比对，有命中就把理由打到标准错误，然后退出码 2。文件里那行注释写得很直白：`Exit code 2 blocks tool call and shows stderr to Claude`[^3]。
 
 这就是硬围栏的判据的原文。退出码 2 把这次工具调用挡住，理由回到模型那里，模型可以换个做法再试。
 
-退出码不是只有两种。0 是放行，1 是出错但不挡，2 才是阻塞。DSH 那份钩子协议文档说得更清楚：退出码为 2 的钩子会停止提示词或工具调用，其错误输出会作为原因展示；除 2 以外的任何退出码都是非阻塞失败，操作继续，失败被记录（`deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hook-protocol/README.zh.md:34-40`）。
+退出码不是只有两种。0 是放行，1 是出错但不挡，2 才是阻塞。DSH 那份钩子协议文档说得更清楚：退出码为 2 的钩子会停止提示词或工具调用，其错误输出会作为原因展示；除 2 以外的任何退出码都是非阻塞失败，操作继续，失败被记录[^4]。
 
-**权限规则是另一条路。** 它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 `permissions` 里只有一条，把绕过权限的模式关掉（`anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:2-5`）。严格那档多了四件事：`ask` 里放 `Bash`，每次跑命令都要人点头；`deny` 里放 `WebSearch` 和 `WebFetch`，这两个工具整个不许用；再加上 `allowManagedPermissionRulesOnly` 和 `allowManagedHooksOnly`，把项目自己写的权限规则和钩子挡在门外（`anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`）。
+**权限规则是另一条路。** 它管的不是某条命令，是某一类工具。蓝本给了两档现成的配置。宽松那档的 `permissions` 里只有一条，把绕过权限的模式关掉[^5]。严格那档多了四件事：`ask` 里放 `Bash`，每次跑命令都要人点头；`deny` 里放 `WebSearch` 和 `WebFetch`，这两个工具整个不许用；再加上 `allowManagedPermissionRulesOnly` 和 `allowManagedHooksOnly`，把项目自己写的权限规则和钩子挡在门外[^6]。
 
-两档的差别，蓝本自己列了一张表，四行：挡掉用户和项目自己写的权限规则，挡掉用户和项目自己写的钩子，禁掉联网搜索与抓取，命令必须先批准（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`）。
+两档的差别，蓝本自己列了一张表，四行：挡掉用户和项目自己写的权限规则，挡掉用户和项目自己写的钩子，禁掉联网搜索与抓取，命令必须先批准[^7]。
 
 分工到这里就清楚了。权限规则粗，一刀切一整个工具；钩子细，一条命令一条命令地看。两者叠起来用。
 
-**同一件事，机制能做，文字也能做。** superpowers 那边，闸写在技能（skill）正文里：设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目（`obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283`）。那是文字闸，会被忽略，正是第 5 篇说的那件事。
+**同一件事，机制能做，文字也能做。** superpowers 那边，闸写在技能（skill）正文里：设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目[^8]。那是文字闸，会被忽略，正是第 5 篇说的那件事。
 
-superpowers 自己也有钩子，但只有一个：会话开始时跑一次，把一段引导文字注进来（`obra/superpowers@22f0b46 · hooks/hooks.json:1-18`）。它不拦任何动作。
+superpowers 自己也有钩子，但只有一个：会话开始时跑一次，把一段引导文字注进来[^9]。它不拦任何动作。
 
-superpowers 的移植文档里有一句话值得抄下来：`A hook system is not a session-start event.` 一个 harness 可能有一套 `hooks.json` 机制，二进制里甚至有 `SessionStart` 这个字符串，却没有「会话开始时能注入上下文」这个事件。作者的提醒是，先确认你要的那个事件真的存在，别看见「hooks」两个字就以为拦得住（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:245-251`）。
+superpowers 的移植文档里有一句话值得抄下来：`A hook system is not a session-start event.` 一个 harness 可能有一套 `hooks.json` 机制，二进制里甚至有 `SessionStart` 这个字符串，却没有「会话开始时能注入上下文」这个事件。作者的提醒是，先确认你要的那个事件真的存在，别看见「hooks」两个字就以为拦得住[^10]。
 
-**硬围栏的强度，取决于它坐在哪一层。** claude-code 有一个叫 `sec-default` 的内置模组。mod 是住在钩子模块里的 Claude Code 插件（plugin），一个 `register` 入口，把引擎的事件挂成函数（`anthropics/claude-code@2bc9f90 · mods/README.md:3-6`）。`sec-default` 坐在最外层，它做的事之一，是不让别人装的插件抢在权限检查之前把模型的调用跑掉（`anthropics/claude-code@2bc9f90 · mods/README.md:10-10`）。
+**硬围栏的强度，取决于它坐在哪一层。** claude-code 有一个叫 `sec-default` 的内置模组。mod 是住在钩子模块里的 Claude Code 插件（plugin），一个 `register` 入口，把引擎的事件挂成函数[^11]。`sec-default` 坐在最外层，它做的事之一，是不让别人装的插件抢在权限检查之前把模型的调用跑掉[^12]。
 
-它最硬的一条写在专门的一节里，标题就叫 `Deny rules hold`：任何钩子都可以对一次 `tool.check` 给出任何判决，但在这一层坐着的时候，别人装的插件只能收紧，不能放松（`anthropics/claude-code@2bc9f90 · mods/sec-default/README.md:253-257`）。
+它最硬的一条写在专门的一节里，标题就叫 `Deny rules hold`：任何钩子都可以对一次 `tool.check` 给出任何判决，但在这一层坐着的时候，别人装的插件只能收紧，不能放松[^13]。
 
 这是第三件事。拒绝本身也可以被拒绝。你在自己机器上写的 deny 规则，别人装的插件能给你放宽；组织层写的，就不能。
 
-**钩子能挂在哪些时刻。** DSH 那份桥接文档列了一张表，七个事件，每个事件能做什么写得很清楚：`SessionStart` 附加上下文，`UserPromptSubmit` 阻塞提示词，`PreToolUse` 阻塞工具或者请求批准，`PostToolUse` 带反馈阻塞结果，`Stop` 强制再执行一步，`SubagentStart` 给子代理（subagent）附加上下文，`SubagentStop` 只观测、不能阻塞（`deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:58-66`）。
+**钩子能挂在哪些时刻。** DSH 那份桥接文档列了一张表，七个事件，每个事件能做什么写得很清楚：`SessionStart` 附加上下文，`UserPromptSubmit` 阻塞提示词，`PreToolUse` 阻塞工具或者请求批准，`PostToolUse` 带反馈阻塞结果，`Stop` 强制再执行一步，`SubagentStart` 给子代理（subagent）附加上下文，`SubagentStop` 只观测、不能阻塞[^14]。
 
 要拦动作，看 `PreToolUse`。要拦「它说做完了」，看 `Stop`。要拦「它自己给自己签字」，看 `PostToolUse`。第 18 篇和第 21 篇会用到后面两个。
 
@@ -96,11 +95,11 @@ superpowers 的移植文档里有一句话值得抄下来：`A hook system is no
 }
 ```
 
-命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 `*`，例子是 `Bash(npm *)`、`Bash(* install)`、`Bash(git * main)`（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:11672-11672`）。所以 `Bash(git push*)` 这种前缀写法能把强推一起圈进去。
+命令级的规则也有。蓝本的变更记录里写着，Bash 权限规则支持在任意位置放 `*`，例子是 `Bash(npm *)`、`Bash(* install)`、`Bash(git * main)`[^15]。所以 `Bash(git push*)` 这种前缀写法能把强推一起圈进去。
 
-这一条我建议你实测一遍再信。蓝本自己的记录里有好几条在修权限规则的匹配问题，比如 deny 规则遇到管道命令、命令里混了 `cd` 的时候会被降级成一次询问（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:10083-10084`）。规则是有 bug 的，而且版本之间行为会变。
+这一条我建议你实测一遍再信。蓝本自己的记录里有好几条在修权限规则的匹配问题，比如 deny 规则遇到管道命令、命令里混了 `cd` 的时候会被降级成一次询问[^16]。规则是有 bug 的，而且版本之间行为会变。
 
-**位置二：钩子的注册位置。** 还是同一个 `.claude/settings.json`，加一个 `hooks` 键。DSH 那份桥接文档确认了，settings 文件里的 `hooks` 键同样会被读到（`deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:34-34`）。
+**位置二：钩子的注册位置。** 还是同一个 `.claude/settings.json`，加一个 `hooks` 键。DSH 那份桥接文档确认了，settings 文件里的 `hooks` 键同样会被读到[^17]。
 
 ```json
 {
@@ -141,9 +140,9 @@ sys.exit(0)
 
 第一，它只看得到参数，看不到理由。`rm -rf` 在一次事故里和在一次正确的清理里长得一模一样。钩子只能问「这条命令像不像危险的那一类」，不能问「它这次该不该做」。所以好的钩子只圈一小撮形状明确的命令，别图省事写一条全部拦下。
 
-第二，它管不到 harness 之外，而且覆盖是按工具算的，不是按动作算的。你在终端里手敲的 `rm -rf`、同事在你机器上跑的脚本，它都看不见；就算在 harness 里，它也不是所有工具都管得到。蓝本关于沙箱的那段文档说的正是同一个道理：`sandbox` 那个属性只作用于 `Bash` 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、钩子和内部命令（`anthropics/claude-code@2bc9f90 · examples/settings/README.md:27-27`）。拦一类工具，就只拦得住那一类。
+第二，它管不到 harness 之外，而且覆盖是按工具算的，不是按动作算的。你在终端里手敲的 `rm -rf`、同事在你机器上跑的脚本，它都看不见；就算在 harness 里，它也不是所有工具都管得到。蓝本关于沙箱的那段文档说的正是同一个道理：`sandbox` 那个属性只作用于 `Bash` 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、钩子和内部命令[^18]。拦一类工具，就只拦得住那一类。
 
-第三，它只挡住这一次。被拒之后，模型拿到理由，可能换个写法再试。蓝本的变更记录里连着三条这样的修补：macOS 上 `/private/{etc,var,tmp,home}` 被列为危险删除目标；deny 规则开始匹配套了 `env`、`sudo`、`watch` 这些外壳的命令；`Bash(find:*)` 不再自动放行 `find -exec` 和 `find -delete`（`anthropics/claude-code@2bc9f90 · CHANGELOG.md:9832-9834`）。
+第三，它只挡住这一次。被拒之后，模型拿到理由，可能换个写法再试。蓝本的变更记录里连着三条这样的修补：macOS 上 `/private/{etc,var,tmp,home}` 被列为危险删除目标；deny 规则开始匹配套了 `env`、`sudo`、`watch` 这些外壳的命令；`Bash(find:*)` 不再自动放行 `find -exec` 和 `find -delete`[^19]。
 
 围栏和模型是长跑。你圈住 `rm`，它试 `find -delete`；你圈住 `find`，它试 `unlink`。这条线没有终点，能做的是把最贵的几类堵住，然后接受剩下的。第 8 篇讲这个代价。
 
@@ -225,3 +224,44 @@ git config core.hooksPath .githooks
 1. ★★ 你在 AGENTS.md 里写过的哪一条，换成钩子之后效果会变？为什么？
 2. ★★ 你的钩子圈了 `rm`，模型改用 `find -delete` 绕过去了。这是围栏失效，还是你用错了围栏？
 3. ★★★ 一条规则同时写在文字和机制里，两边对不上的时候，你让哪一边赢？你打算怎么让它们对得上？
+
+
+<!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
+
+[^1]: `anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:3-7`
+
+[^2]: `anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:13-27`
+
+[^3]: `anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:56-79`
+
+[^4]: `deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hook-protocol/README.zh.md:34-40`
+
+[^5]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:2-5`
+
+[^6]: `anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13`
+
+[^7]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21`
+
+[^8]: `obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283`
+
+[^9]: `obra/superpowers@22f0b46 · hooks/hooks.json:1-18`
+
+[^10]: `obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:245-251`
+
+[^11]: `anthropics/claude-code@2bc9f90 · mods/README.md:3-6`
+
+[^12]: `anthropics/claude-code@2bc9f90 · mods/README.md:10-10`
+
+[^13]: `anthropics/claude-code@2bc9f90 · mods/sec-default/README.md:253-257`
+
+[^14]: `deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:58-66`
+
+[^15]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:11672-11672`
+
+[^16]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:10083-10084`
+
+[^17]: `deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:34-34`
+
+[^18]: `anthropics/claude-code@2bc9f90 · examples/settings/README.md:27-27`
+
+[^19]: `anthropics/claude-code@2bc9f90 · CHANGELOG.md:9832-9834`

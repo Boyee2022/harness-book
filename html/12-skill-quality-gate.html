@@ -140,6 +140,19 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
 .toc a.on{color:var(--coral);font-weight:600}
 
+
+/* 脚注：正文里只留上标，完整引证收在篇末 */
+.fnref{font-size:.72em;line-height:0;vertical-align:super}
+.fnref a{color:var(--coral);text-decoration:none;font-weight:600;padding:0 1px}
+.fnref a:hover{text-decoration:underline}
+.fn-list{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--ink3)}
+.fn-list .fn-title{font-family:var(--cn);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.fn-list ol{margin:0;padding-left:20px}
+.fn-list li{margin:6px 0}
+.fn-list li a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
+.fn-list .fnback{border:0;color:var(--coral)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -179,7 +192,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <main class="wrap">
 <p>如果你正遇到「技能写了，行为却没变」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">小周的行业跟踪表写成技能，已经两周了。</p>
+<p class="lead">zoey的行业跟踪表写成技能，已经两周了。</p>
 <p>触发、正文、边界三段，按第 9 篇那套写的。触发那句是：当用户要出行业跟踪表、要整理本周行业动态，或提到某份跟踪表文件时用。</p>
 <p>第一次用，没反应。她说「帮我出这周的行业跟踪表」，助手没加载技能，照旧先问了她两个问题，然后开始写，写出来的五条结论一条出处都没有。</p>
 <p>她改了触发句，加上「或提到行业动态」。第二次用，来了 —— 问题是它每次都来。</p>
@@ -191,58 +204,58 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>三件：没加载、加载了但不该加载、加载了但做错。</p>
 <h2 id="p2">蓝本怎么解</h2>
 <p class="lead">superpowers 是这一篇的主蓝本。它对「怎么知道一条技能写对了」这件事，态度很直接：写技能就是写代码，测试驱动开发那套照搬。</p>
-<p>一句话的原则<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:10-16</a>：如果你没看着它在没有这条技能的时候失败过，你不知道这条技能教的是不是对的那件事。</p>
-<p>后面跟着一张对照表，把测试驱动开发的每个词换成了技能世界的说法<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:30-45</a>。测试用例是带子代理的压力场景，生产代码是技能文档，测试失败是助手在没有技能时违规，测试通过是助手在技能在场时照做。</p>
+<p>一句话的原则<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>：如果你没看着它在没有这条技能的时候失败过，你不知道这条技能教的是不是对的那件事。</p>
+<p>后面跟着一张对照表，把测试驱动开发的每个词换成了技能世界的说法<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。测试用例是带子代理的压力场景，生产代码是技能文档，测试失败是助手在没有技能时违规，测试通过是助手在技能在场时照做。</p>
 <p>所以第一件事是反过来的：先造场景，看它怎么错。</p>
 <h3>铁律</h3>
-<p>技能写作指南里有一节叫铁律<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:163-182</a>：没有先失败的测试，不许写技能。</p>
+<p>技能写作指南里有一节叫铁律<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>：没有先失败的测试，不许写技能。</p>
 <pre><code class="language-md">NO SKILL WITHOUT A FAILING TEST FIRST</code></pre>
 <p>这一条对新技能和改旧技能一视同仁。指南自己列了不算例外的几种情况：只加一段、只补一节、文档更新、留着当参考、边测边改。全都算违规。写完再测，删掉重来。</p>
 <h3>四类技能，四种测法</h3>
 <p>指南按技能类型分了四类，每类的测法不一样，成功判据也不一样。</p>
-<p>纪律型（比如验收那道关）测压力：学术问题、压力场景、多重压力叠加，判据是「在最大压力下还守不守规矩」<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:184-198</a>。</p>
-<p>模式型多一条，测法里明写着：反例 —— 它知不知道什么时候不该用这条模式。这一条正好是误触发那一关<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:211-231</a>。</p>
+<p>纪律型（比如验收那道关）测压力：学术问题、压力场景、多重压力叠加，判据是「在最大压力下还守不守规矩」<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<p>模式型多一条，测法里明写着：反例 —— 它知不知道什么时候不该用这条模式。这一条正好是误触发那一关<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <h3>「不测」的那些理由，和微测怎么跑</h3>
-<p>指南还列了一张表，全是「为什么这条技能不用测」的说法<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:233-246</a>。「技能一看就清楚」「测试是过度」「我很有信心」「学术审阅就够了」。每一条后面跟着它自己的现实。</p>
-<p>真要跑的时候，微测那一节给了几条硬规矩<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:295-305</a>：每次调用用一个全新的上下文；一定要带一个「不给指引」的对照组，对照组不犯这个错，说明没东西可修；每个变体至少五次；五条被标出来的命中要人工读一遍；五次给出五种解释，说明措辞没咬住。</p>
+<p>指南还列了一张表，全是「为什么这条技能不用测」的说法<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。「技能一看就清楚」「测试是过度」「我很有信心」「学术审阅就够了」。每一条后面跟着它自己的现实。</p>
+<p>真要跑的时候，微测那一节给了几条硬规矩<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>：每次调用用一个全新的上下文；一定要带一个「不给指引」的对照组，对照组不犯这个错，说明没东西可修；每个变体至少五次；五条被标出来的命中要人工读一遍；五次给出五种解释，说明措辞没咬住。</p>
 <h3>蓝本那套脚本，到底测的是什么</h3>
 <p>现在说最要紧的一段。蓝本仓库里有个 <code>tests/</code> 目录，跟技能沾边的检查有三类，我把它拆开看。</p>
 <div class="grid three"><div class="card"><h3>布局</h3>
-<p>脚本名是 <code>test-no-dev-files-in-skills.sh</code>。它检查技能目录里不许出现开发用的文件。理由写在脚本自己的注释里<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-layout/test-no-dev-files-in-skills.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>skill-layout/<wbr>test-no-dev-files-in-skills.sh:2-8</a>：技能目录会跟 <code>SKILL.md</code> 一起装到用户机器上，助手干活的时候会去读和 grep 这些目录；而压力场景的开头写着「This is a real scenario. You must choose and act」这种句子，助手捡到了可能当成真的指令去执行。所以场景和创作日志得放 <code>tests/</code> 下面，不许放 <code>skills/</code> 下面。</p></div><div class="card"><h3>体量</h3>
-<p>脚本名是 <code>test-skill-size.sh</code>。它卡在两万字节。理由也在注释里<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-size/test-skill-size.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>skill-size/<wbr>test-skill-size.sh:2-11</a>：上下文压缩之后，助手会把调用过的技能重新贴回来，但截到两万字符为止；超出那段的部分，这一整场会话里就没了，除非它重新去读文件。所以只是偶尔才用到的内容，放 <code>references/</code> 里，到那一步再从磁盘读。</p></div><div class="card"><h3>命名和头字段</h3>
-<p>脚本名是 <code>test-skill-structure.sh</code>。它检查技能名字跟目录名对不对得上、描述是不是以 <code>Use when</code> 开头、有没有超过 1024 个字符、描述里有没有混进 dispatch、then、step 这几个流程词。最后这条跟第 9 篇那句「描述别概括流程」是同一件事，只不过这次写成了检查<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>diagnosing-superpowers/<wbr>test-skill-structure.sh:31-48</a>。</p></div></div>
-<p>这个脚本自己在开头写了一句话，是这一篇最该引的一句<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>diagnosing-superpowers/<wbr>test-skill-structure.sh:2-5</a>：行为由维护者另存的情景评测来测，这个脚本只检查 shell 能检查的东西。</p>
-<p><strong>蓝本那套脚本，测的是布局、体量、命名。测「行为」的评测在另一个仓库。</strong> 贡献指南里也是这么分的：插件的基础设施测试留在 <code>tests/</code> 里，技能行为的评测搬到另一个仓库去<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/AGENTS.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · AGENTS.md:99-110</a>。</p>
-<p>顺带说一句，目录名会骗人。<code>tests/writing-skills/</code> 下面那个测试，测的其实是画图脚本能不能把示意图渲染出来<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/writing-skills/test-render-graphs.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>writing-skills/<wbr>test-render-graphs.sh:85-108</a>，跟这条技能在真实请求里表现如何没关系。</p>
+<p>脚本名是 <code>test-no-dev-files-in-skills.sh</code>。它检查技能目录里不许出现开发用的文件。理由写在脚本自己的注释里<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>：技能目录会跟 <code>SKILL.md</code> 一起装到用户机器上，助手干活的时候会去读和 grep 这些目录；而压力场景的开头写着「This is a real scenario. You must choose and act」这种句子，助手捡到了可能当成真的指令去执行。所以场景和创作日志得放 <code>tests/</code> 下面，不许放 <code>skills/</code> 下面。</p></div><div class="card"><h3>体量</h3>
+<p>脚本名是 <code>test-skill-size.sh</code>。它卡在两万字节。理由也在注释里<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>：上下文压缩之后，助手会把调用过的技能重新贴回来，但截到两万字符为止；超出那段的部分，这一整场会话里就没了，除非它重新去读文件。所以只是偶尔才用到的内容，放 <code>references/</code> 里，到那一步再从磁盘读。</p></div><div class="card"><h3>命名和头字段</h3>
+<p>脚本名是 <code>test-skill-structure.sh</code>。它检查技能名字跟目录名对不对得上、描述是不是以 <code>Use when</code> 开头、有没有超过 1024 个字符、描述里有没有混进 dispatch、then、step 这几个流程词。最后这条跟第 9 篇那句「描述别概括流程」是同一件事，只不过这次写成了检查<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p></div></div>
+<p>这个脚本自己在开头写了一句话，是这一篇最该引的一句<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>：行为由维护者另存的情景评测来测，这个脚本只检查 shell 能检查的东西。</p>
+<p><strong>蓝本那套脚本，测的是布局、体量、命名。测「行为」的评测在另一个仓库。</strong> 贡献指南里也是这么分的：插件的基础设施测试留在 <code>tests/</code> 里，技能行为的评测搬到另一个仓库去<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。</p>
+<p>顺带说一句，目录名会骗人。<code>tests/writing-skills/</code> 下面那个测试，测的其实是画图脚本能不能把示意图渲染出来<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>，跟这条技能在真实请求里表现如何没关系。</p>
 <h3>有一处，是真的在测「加载」</h3>
 <pre><code class="language-`tests/explicit-skill-requests/` 下面那个脚本不一样。">
-它跑一次真会话：把插件挂上，让助手回一句，然后把流式输出存成日志。它从日志里找有没有那次技能调用 —— 找 `&quot;name&quot;:&quot;Skill&quot;` 加上技能名（`obra/superpowers@22f0b46 · tests/explicit-skill-requests/run-test.sh:81-95`）。它还会顺手列出这一轮实际触发了哪几条技能。
+它跑一次真会话：把插件挂上，让助手回一句，然后把流式输出存成日志。它从日志里找有没有那次技能调用 —— 找 `&quot;name&quot;:&quot;Skill&quot;` 加上技能名[^14]。它还会顺手列出这一轮实际触发了哪几条技能。
 
-而且它查一件更容易漏的事：有没有抢跑 —— 在技能加载之前，助手是不是已经动手调别的工具了（`obra/superpowers@22f0b46 · tests/explicit-skill-requests/run-test.sh:97-121`）。
+而且它查一件更容易漏的事：有没有抢跑 —— 在技能加载之前，助手是不是已经动手调别的工具了[^15]。
 
 这一关考的是「该触发时触发」和「加载早于动手」。
 
 但它有个明确的边界：它测的是**点名**的请求。用户直接说了「请用某某技能」，它才去加载。用户没点名、只是描述了活儿，它会不会自己找对技能，这条测试管不了。
 
-蓝本自己知道这个边界在哪。它给新 harness 定的验收测试是这么写的（`obra/superpowers@22f0b46 · AGENTS.md:84-88`）：开一个干净会话，发过去一句「我们做个 react 待办列表」，一个接对了的集成，应该在写任何代码之前自动触发 brainstorming 技能。
+蓝本自己知道这个边界在哪。它给新 harness 定的验收测试是这么写的[^16]：开一个干净会话，发过去一句「我们做个 react 待办列表」，一个接对了的集成，应该在写任何代码之前自动触发 brainstorming 技能。
 
-移植文档里有一句更实在的（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:596-599`）：自动化测试覆盖的是接线；真正能证明这个集成确实会触发技能的，是下一步的实跑。
+移植文档里有一句更实在的[^17]：自动化测试覆盖的是接线；真正能证明这个集成确实会触发技能的，是下一步的实跑。
 
-还有一种坏法，连报错都没有（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:575-576`）：接了个引导件，别的技能一条都不触发，也不吭声。
+还有一种坏法，连报错都没有[^18]：接了个引导件，别的技能一条都不触发，也不吭声。
 
 ### 「不该触发」这一关，别处有人做全了
 
 superpowers 那套脚本里没有「不该触发」的用例，那边测的是点名加载。BMAD 那套做法补上了这一块。
 
-它的判词写在一条「触发透镜」里（`bmad-code-org/BMAD-METHOD@5b9138e · skills/toolsmith/bmad-toolsmith/lenses/lens-trigger.md:3-15`）：模型只凭描述决定要不要加载一条技能，所以描述得在真实请求上响，在邻居请求上保持安静。
+它的判词写在一条「触发透镜」里[^19]：模型只凭描述决定要不要加载一条技能，所以描述得在真实请求上响，在邻居请求上保持安静。
 
-它把「响」和「静」都写成了带标记的用例（`bmad-code-org/BMAD-METHOD@5b9138e · evals/toolsmith/bmad-toolsmith/triggers.json:58-92`）。不触发那一列里挑几条：「跑一下某个技能的评测，把基准给我看」不触发；「我装了哪些技能」不触发；「帮我想几个产品名字」不触发。
+它把「响」和「静」都写成了带标记的用例[^20]。不触发那一列里挑几条：「跑一下某个技能的评测，把基准给我看」不触发；「我装了哪些技能」不触发；「帮我想几个产品名字」不触发。
 
 注意这些近邻的特征：每一个都跟被测技能共享一批词。这就是「邻居」的意思 —— 不是不相干的请求，是差一个字、一个词的请求。
 
 透镜里还写着一条规矩：一条技能的用例清单里，必须放几条兄弟技能的近似反例，两边各八到十条。
 
-它那套校验也是分两层的：先过一遍确定性规则（`bmad-code-org/BMAD-METHOD@5b9138e · tools/validate_skills.py:13-29`），剩下的交给需要判断的部分。
+它那套校验也是分两层的：先过一遍确定性规则[^21]，剩下的交给需要判断的部分。
 
 **一句话收住这一节**：蓝本把「这条技能对不对」拆成了两堆。一堆能机械查 —— 布局、体量、命名、点名的请求会不会加载，这些可以进流水线。另一堆只有真跑一遍才知道 —— 真实请求上会不会自己找对技能、压力下还守不守规矩、出来的结果对不对。你自己写技能时，先想清楚哪些能机械查，哪些必须真跑。
 
@@ -254,11 +267,11 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 &lt;!-- grid: three --&gt;
 
 
-**检查一 · 该触发时触发了吗**。一句话就够：一条你真的会说的请求，加一个能判真假的结果。判据别写「它加载了技能」，写你能看见的东西 —— 比如它先报了一句「我现在用行业跟踪表这条流程」。蓝本要求助手在调用技能之后先报一声用哪条做什么（`obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:24-24`），所以这件事在对话里直接看得见，不用翻日志。
+**检查一 · 该触发时触发了吗**。一句话就够：一条你真的会说的请求，加一个能判真假的结果。判据别写「它加载了技能」，写你能看见的东西 —— 比如它先报了一句「我现在用行业跟踪表这条流程」。蓝本要求助手在调用技能之后先报一声用哪条做什么[^22]，所以这件事在对话里直接看得见，不用翻日志。
 
-**检查二 · 不该触发时触发了吗**。三条里最容易漏的一条。关键是找「近邻」：跟你这条技能用词共享、但不是同一件事的请求。从你自己的历史里找：把最近说过的话里跟技能共享的词标出来，挑出那些「如果这条技能真被加载，我其实并不想它接手」的。小周那条技能的近邻就是「上周那份跟踪表第三行有个错别字，改一下」：共享了「跟踪表」，但她只想改一个字。
+**检查二 · 不该触发时触发了吗**。三条里最容易漏的一条。关键是找「近邻」：跟你这条技能用词共享、但不是同一件事的请求。从你自己的历史里找：把最近说过的话里跟技能共享的词标出来，挑出那些「如果这条技能真被加载，我其实并不想它接手」的。zoey那条技能的近邻就是「上周那份跟踪表第三行有个错别字，改一下」：共享了「跟踪表」，但她只想改一个字。
 
-**检查三 · 触发之后做对了吗**。判据要落在产出上，不是落在它自己的说法上。小周那条：五条结论、每条带出处、文件落在 `reports/` 下面且带周次 —— 这三样当场就能核对。蓝本那边对应的写法是按技能类型定判据：纪律型看「在最大压力下还守不守规矩」，模式型看「它能不能认出什么时候不该用」。
+**检查三 · 触发之后做对了吗**。判据要落在产出上，不是落在它自己的说法上。zoey那条：五条结论、每条带出处、文件落在 `reports/` 下面且带周次 —— 这三样当场就能核对。蓝本那边对应的写法是按技能类型定判据：纪律型看「在最大压力下还守不守规矩」，模式型看「它能不能认出什么时候不该用」。
 
 
 &lt;!-- /grid --&gt;
@@ -313,7 +326,7 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 
 **(e) 是。** 蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。
 
-**(f) 不是。** 三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— 小周第三周那个坏法，一条触发用例全过。
+**(f) 不是。** 三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— zoey第三周那个坏法，一条触发用例全过。
 
 ## 自检清单
 
@@ -331,7 +344,11 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 1. ★★ 你手上那条技能，最可能烂在哪一关？你打算用哪两次新会话分辨出来？
 2. ★★ 你的技能目录里有几条从来没被触发过的技能？你打算怎么在不冒风险的前提下，确认它们可以删？
 3. ★★★ 三道关里，哪一道最难在流水线里自动跑？为什么？这一条决定了你该把多少力气放在写脚本上。
+
+&lt;!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 --&gt;
+
 </code></pre>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:10-16</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:30-45</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:163-182</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:184-198</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:211-231</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:233-246</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:295-305</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-layout/test-no-dev-files-in-skills.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/skill-layout/test-no-dev-files-in-skills.sh:2-8</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-size/test-skill-size.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/skill-size/test-skill-size.sh:2-11</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/diagnosing-superpowers/test-skill-structure.sh:31-48</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/diagnosing-superpowers/test-skill-structure.sh:2-5</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/AGENTS.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · AGENTS.md:99-110</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/writing-skills/test-render-graphs.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/writing-skills/test-render-graphs.sh:85-108</a> <a class="fnback" href="#fnref-13">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>从许愿到插件 · 第 3 部 · 技能 · 第 12 篇 · Boyee</div>
@@ -342,7 +359,7 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 <span>正文 CC BY-SA 4.0 · 代码 MIT</span>
 </div>
 </footer>
-<script>window.__BOOK__ = {"id":"12-skill-quality-gate","quiz":{"a":{"ok":true,"why":"第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。"},"b":{"ok":true,"why":"第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。"},"c":{"ok":false,"why":"通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。"},"d":{"ok":true,"why":"纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。"},"e":{"ok":true,"why":"蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。"},"f":{"ok":false,"why":"三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— 小周第三周那个坏法，一条触发用例全过。"}},"deck":null};</script>
+<script>window.__BOOK__ = {"id":"12-skill-quality-gate","quiz":{"a":{"ok":true,"why":"第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。"},"b":{"ok":true,"why":"第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。"},"c":{"ok":false,"why":"通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。"},"d":{"ok":true,"why":"纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。"},"e":{"ok":true,"why":"蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。"},"f":{"ok":false,"why":"三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— zoey第三周那个坏法，一条触发用例全过。"}},"deck":null};</script>
 <script>
 
 (function () {
