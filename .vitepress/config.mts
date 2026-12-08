@@ -10,6 +10,9 @@ export default defineConfig({
   base: '/harness-book/',
   srcDir: 'book',
   outDir: '.vitepress/dist',
+  // 全书只有一套纸墨主题，深色模式下站点自带的深色变量会盖过这套调色板，
+  // 侧栏会变成深底深字，所以固定亮色，不提供切换。
+  appearance: false,
   markdown: {
     config(md) {
       md.use(bookFootnotes)
