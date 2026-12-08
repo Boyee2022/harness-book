@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蒸馏：从会话日志里长出规则 · 从许愿到插件</title>
+<meta name="description" content="规矩不一定是想出来的。你的历史会话里已经写着你的习惯，只是没人回去读。这一篇讲怎么从日志里把规则挑出来。">
+<style>
+
+:root{
+  --ink:#18181B; --ink2:#444; --ink3:#71717A; --line:#E5E7EB; --soft:#F7F7F8; --soft2:#FBFBFC;
+  --coral:#E4657B; --peach:#EE8563;
+  --sans:MiSans,"PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --latin:Outfit,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Playfair Display",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --cn:"Alimama FangYuanTi VF",MiSans,"PingFang SC","Microsoft Yahei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:24px;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--peach));z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;
+  padding:16px 32px;color:rgba(255,255,255,.95);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);color:var(--ink);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-weight:600;letter-spacing:.06em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:24px;font-family:var(--latin);font-size:14px;font-weight:450;margin-left:auto}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.nav .cta{font-family:var(--latin);font-size:14px;line-height:20px;padding:7px 16px;border-radius:100px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+.nav.solid .cta{background:var(--coral);color:#fff}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;color:rgba(255,255,255,.95);padding:150px 24px 110px;
+  background:
+    radial-gradient(46% 58% at 32% 46%, rgba(58,30,74,.62), transparent 62%),
+    radial-gradient(38% 46% at 68% 58%, rgba(255,186,128,.55), transparent 60%),
+    radial-gradient(30% 34% at 52% 30%, rgba(120,40,110,.38), transparent 60%),
+    linear-gradient(118deg,#E4657B 0%,#E8726E 38%,#EE8563 74%,#F29B6B 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%, rgba(255,255,255,.10), transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,9vw,108px);line-height:1;letter-spacing:-.04em;margin:18px 0 0}
+.hero .sub{font-size:22px;line-height:30.8px;font-weight:500;margin:26px 0 0;max-width:660px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.pill{display:inline-block;padding:14px 26px;border-radius:12px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.95);
+  font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans)}
+.pill:hover{background:rgba(255,255,255,.24)}
+.hero .meta{margin-top:44px;font-size:14px;opacity:.78;font-family:var(--latin)}
+
+/* 正文 */
+main{padding:72px 0 40px}
+h2{font-family:var(--cn);font-size:28px;line-height:1.2;letter-spacing:-.4px;font-weight:600;margin:64px 0 18px}
+h3{font-size:18px;line-height:1.4;font-weight:600;margin:28px 0 10px}
+p{margin:14px 0}
+.lead{font-size:18px;line-height:28px;color:var(--ink2)}
+.card{background:var(--soft);border-radius:20px;padding:28px;margin:22px 0}
+.card.white{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-family:var(--latin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.tag{display:inline-block;font-family:var(--latin);font-size:12px;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.tag.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--cn);font-size:22px;line-height:1.5;font-weight:600;margin:30px 0;padding-left:18px;border-left:3px solid var(--coral)}
+.quote{background:var(--soft2);border-radius:20px;padding:24px 28px;margin:24px 0;color:var(--ink2)}
+.quote b{color:var(--coral)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;
+  text-decoration:none;color:var(--ink2);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--coral);color:var(--coral)}
+.card .cite{display:block}
+pre{background:#16161A;color:#EDEDEF;border-radius:16px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border-radius:6px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:26px 0}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.04em}
+.banner{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:16px 20px;margin:20px 0}
+.banner .en{font-family:var(--latin);font-size:15px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink3);margin-top:6px}
+
+/* 时间线 */
+.timeline{display:grid;gap:12px;margin:26px 0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:18px 20px}
+.step .n{font-family:var(--latin);font-size:13px;color:var(--ink3);padding-top:2px}
+.step .pin{font-family:var(--latin);font-size:12px;color:var(--coral);margin-top:6px}
+
+/* 抽卡演示 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;font-size:14px;color:var(--ink2);transition:all .2s}
+.card-slot.on{border-color:var(--coral);background:#FFF5F6;color:var(--coral);font-weight:600;transform:translateY(-2px)}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:15px;padding:10px 20px;border-radius:100px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--coral);color:var(--coral)}
+
+/* 对话 */
+.chat{display:grid;gap:10px;margin:22px 0}
+.msg{max-width:78%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:23px}
+.msg.q{background:var(--soft);color:var(--ink);justify-self:start;border-bottom-left-radius:6px}
+.msg.a{background:var(--coral);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.msg .who{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-family:var(--latin)}
+
+/* 测验 */
+.quiz{display:grid;gap:10px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--coral)}
+.opt .k{font-family:var(--latin);color:var(--ink3);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#16A34A;background:#F0FDF4}
+.opt.wrong{border-color:#DC2626;background:#FEF2F2}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:8px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--soft);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--coral);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink3);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:14px}
+.q-item{background:var(--soft);border-radius:16px;padding:20px 22px}
+.q-item .stars{font-family:var(--latin);color:var(--coral);font-size:14px;margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:120px;width:180px;font-size:13px;line-height:20px;color:var(--ink3);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
+.toc a.on{color:var(--coral);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
+.foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 3 部 · 技能 · 第 11 篇</div>
+<h1>蒸馏：从会话日志里长出规则</h1>
+<p class="sub">规矩不一定是想出来的。你的历史会话里已经写着你的习惯，只是没人回去读。这一篇讲怎么从日志里把规则挑出来。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：日志能证明什么、证明不了什么，一条四步的蒸馏流程，和一道不能越过的门槛。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>如果你正遇到「同事说，你每次都这样，可你自己想不起来哪里每次都这样」，读这一篇。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">组长把小周的表念到第五条就停了。</p>
+<p>那张表有五条结论。第五条她写了两句，堆了三个术语。组长念了半句，把表放下，说，这个我念不下去。</p>
+<p>小周回去复盘，复盘不出来。她觉得自己每次都写得很认真，五条都查了出处。</p>
+<p>翻会话记录能看出来。过去六周，她每周交表前都在同一句话上打转：结论要能直接念。模型每次都给了两句、术语偏专业。她每次都手动改，改完再交。六次里改了六次。</p>
+<p>她自己不知道自己有这么一条规矩。这条规矩一直躺在六份不同的会话记录里，谁也没去读。</p>
+<p>规则有两个来源。第 10 篇讲第一个：一次做对了，把那次的过程冻成技能。这一篇讲第二个：不从脑子里想，从你自己的历史里长出来。</p>
+<div class="pull">日志能证明你做了什么，证明不了你当时为什么那么想。</div>
+<p>这是这一篇的门槛，也是这一篇最容易写错的地方。日志不是录像，是一份行动记录。它留下了做了什么、说了什么、按什么顺序；它没有留下你当时为什么那么想。</p>
+<div class="grid two"><div class="card"><h3>日志能证明的</h3>
+<p>改了哪些文件、跑了哪些命令、结果是什么；你每一句提示词（prompt），逐条带时间；先查了什么后改了什么，哪一步卡住；同一个动作出现了几次，每次在第几行；某一轮你什么都没说，只看着它做。</p></div><div class="card"><h3>日志证明不了的</h3>
+<p>它当时为什么那么想；你没打出来的那部分意图；没被导出的那次会话；一次重读是因为改过、压缩过，还是什么都没变；缺失的字段不等于零。</p></div></div>
+<p>第二列不是谦虚。两个蓝本各自用代码和文字把这几件事写死了，下一节看。</p>
+<p>抽一条日志里的痕迹，看看它属于哪一类。</p>
+<div class="card"><div class="kicker">抽一条日志痕迹</div><p style="margin-top:8px">抽到的这五条，是会话日志里常见的痕迹。哪几条能变成一条写进仓库的规则，先自己判一遍。</p><div class="deck" id="deck"><div class="card-slot">同一个文件连着读了三次，中间什么都没改</div><div class="card-slot">同一个口径问题在六个会话里被问起</div><div class="card-slot">某次会话里把单位从万元改成亿元</div><div class="card-slot">导出的记录里没有推理块</div><div class="card-slot">三个会话里同一个没定义的指标名都被纠正</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">只有跨会话重复出现的那几条能变成规则；同一个会话里重复的只是线索。</span></div></div>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">superpowers 那边有一整条技能叫 diagnosing-superpowers，专门干一件事：回头查某次会话到底发生了什么。它把方法写得很死。</p>
+<h3>第一步是钉住问题，不是开始扫。</h3>
+<p>它要求一个一个问题地问，问到你能写出一句陈述：哪几次会话、哪一段轮次、你原本期望什么、实际发生了什么、你关心的是哪个可观测量。它有一句话专门否掉那种含糊的抱怨：「它太慢了」是抱怨，不是问题陈述<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>SKILL.md:23-28</a>。</p>
+<h3>第二步是读磁盘上的记录。</h3>
+<p>它的做法是把会话解析成磁盘上的绝对路径，然后读那一段记录本身<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>SKILL.md:10-17</a>。同一份文件里立了一条规矩：每条结论都要标出文件路径和行号，没有出处就不算结论；每个数字都要来自记录，或者来自你自己跑出来的命令，不能来自记忆。</p>
+<p>这条规矩是这一篇的判据。<strong>记忆里的「我好像每次都这样」不算证据，记录里的行号才算。</strong></p>
+<h3>第三步是找重复，而且给了阈值。</h3>
+<p>它把每一次工具调用拆成四样东西：行号、轮次、工具、键。键是什么按工具类型定：读和写是文件路径，命令行是命令原文，搜索是查询串，派子代理是描述加提示词开头。然后按工具和键分组，超过阈值才报<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>prompts/<wbr>repeated-work.md:8-20</a>。</p>
+<div class="grid three"><div class="card"><h3>读和搜索</h3>
+<p>三次。</p></div><div class="card"><h3>编辑</h3>
+<p>两次。</p></div><div class="card"><h3>命令行</h3>
+<p>两次。状态检查和跑测试不算。</p></div></div>
+<p>还有一类：派子代理（subagent），两次，而且描述得一样。</p>
+<p>阈值不是我定的。它定的意思是：三次读、两次编辑、两次命令，是「可能是个模式」的起点，不是一条规则。</p>
+<h3>第四步是给重复归因。</h3>
+<p>这一步最容易被跳过，也最容易得出错的结论。同一个文件被读三次，不等于你干了三遍无用功。改完之后再读一遍，不算；上下文压缩之后再读一遍，算压缩的账；中间什么都没发生就读了第二遍，这一条本身就是一条发现<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>prompts/<wbr>repeated-work.md:21-25</a>。</p>
+<p>还有一种重复：助手在记录里重新得出了前面已经说过的结论。它把这条单列出来，要求把两处都引出来<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>prompts/<wbr>repeated-work.md:26-30</a>。</p>
+<h3>能看出的行为，蓝本列了一张清单。</h3>
+<p>工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头（它举的词是 actually、let me instead、that was wrong）、人的纠正、权限被拒、上下文溢出<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/stumbles.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>prompts/<wbr>stumbles.md:8-23</a>。这张清单说明，日志能看出的是一串动作和它们的顺序，看不出的是动作背后的判断。</p>
+<h3>它还有两条自我约束。</h3>
+<p>一条是只读：会话文件永远不许修改、移动、删除<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/context-safety.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>references/<wbr>context-safety.md:22-22</a>。另一条是操作顺序：先量再读，一行记录可能有一兆字节，先数行数、字节数和最长行，再去取具体那几行，不要整份倒出来<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/context-safety.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>references/<wbr>context-safety.md:8-13</a>。</p>
+<h3>还有一条针对「我以为我认识这个会话」。</h3>
+<p>它要求先确认身份：会话 id、工作目录、时间戳、内容要对得上；最近不等于确认；要把它和它的子会话、无关的候选区分开<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/session-discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>references/<wbr>session-discovery.md:12-15</a>。同一份文件还写了另一条：不要拿别的工具的格式套过来，也不要把一个缺失的字段当成零<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/session-discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>diagnosing-superpowers/<wbr>references/<wbr>session-discovery.md:21-25</a>。</p>
+<p>它自己的设计文档把这条规矩说成了通则：有字段级细节的参考资料，只覆盖那些在磁盘上核对过的格式；其余的走一套发现流程，并且要明说哪些读到了、哪些没读到，不许编格式<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · docs/<wbr>superpowers/<wbr>specs/<wbr>2026-08-27-diagnosing-superpowers-design.md:25-30</a>。</p>
+<p>DSH 那边给出的是日志本身长什么样。</p>
+<h3>日志在磁盘上，一个会话一个目录。</h3>
+<p>配置里要写一个根目录，所有会话文件都在它下面；同一个工作目录的会话归到一个可读的项目目录里，再按会话 id 归到一个会话自己的目录，目录里是 <code>session.v3.jsonl</code> 这类文件<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session/<wbr>session-persistence-jsonl/<wbr>README.zh.md:57-75</a>。根目录是必填项，没有默认值，免得会话文件随着进程工作目录的变化散开<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session/<wbr>session-persistence-jsonl/<wbr>README.zh.md:43-49</a>。</p>
+<h3>默认是压缩的，想一行一行读得自己换一种存法。</h3>
+<p>物理编码默认是带校验和的压缩帧，也可以设成换行分隔的纯文本，写在同一张配置表里。这一条对读者有用：默认那一档直接 cat 是看不到东西的。</p>
+<h3>日志只增不删。</h3>
+<p>它写得很直白：会话文件不会被删除，日志在根目录下一直累积，直到外部自己移除，这个接口没有删除动作<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session/<wbr>session-persistence-jsonl/<wbr>README.zh.md:169-169</a>。</p>
+<h3>导出成人能读的样子时，有几样东西被省掉了。</h3>
+<p>复制会话为 Markdown 之后，人的提示词按时间顺序变成引用块，最后一条助手回复留在外面，工具活动折进折叠区；推理块、system 与 developer 消息、被注入的上下文、请求头，这些一律不出现在记录里<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-log-export/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session-query/<wbr>session-log-export/<wbr>README.zh.md:32-34</a>。</p>
+<p>这不是 bug，这是设计。推理不该出现在给人看的记录里。但对这一篇有直接后果：你能读到的记录里，没有「它当时为什么那么想」。</p>
+<p>还有一条容易忽略的：导出的 ZIP 里有会话本身、它的子会话和附件，但侧栏对话和普通 fork 是独立的对话，不在里面<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-log-export/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session-query/<wbr>session-log-export/<wbr>README.zh.md:12-12</a>。所以「日志里没有」和「没发生过」是两件事。</p>
+<h3>查历史的接口是现成的。</h3>
+<p>DSH 把列出、过滤、读取、搜索会话历史做成了一个服务：列会话、读完整日志、按字面文本过滤事件、读某个事件连同它周围的一小段上下文、搜索会话与事件，各有各的入口<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-query/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session-query/<wbr>session-query/<wbr>README.zh.md:34-46</a>。会话大纲那一层还专门规定：提示词只从带人类来源的事件里填，注入的上下文与工具结果绝不进导航，预览还有字数上限<a class="cite" href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-turn-outline/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/<wbr>session/<wbr>session-turn-outline/<wbr>README.zh.md:44-47</a>。</p>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">最小流程四步。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig11-1-title">
+  <title id="fig11-1-title">从会话日志到一条规则的四个步骤</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .chip { fill: #ffffff; stroke: #d9d9d9; stroke-width: 1; stroke-dasharray: 4 4; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="25" y="42">扫历史</text>
+  <rect class="box" x="25" y="58" width="170" height="96" rx="8"/>
+  <text class="body" x="43" y="92">日志在磁盘上</text>
+  <text class="body" x="43" y="118">先量再读</text>
+
+  <path class="arrow" d="M201 106 L239 106 M233 100 L240 106 L233 112"/>
+
+  <text class="label" x="245" y="42">找重复</text>
+  <rect class="box" x="245" y="58" width="170" height="96" rx="8"/>
+  <text class="body" x="263" y="92">同一动作过阈值</text>
+  <text class="body" x="263" y="118">给每次重复归因</text>
+
+  <path class="arrow" d="M421 106 L459 106 M453 100 L460 106 L453 112"/>
+
+  <text class="label" x="465" y="42">写成候选</text>
+  <rect class="box" x="465" y="58" width="170" height="96" rx="8"/>
+  <text class="body" x="483" y="92">一句话加一个场景</text>
+  <text class="body" x="483" y="118">证据指到行号</text>
+
+  <path class="arrow" d="M641 106 L679 106 M673 100 L680 106 L673 112"/>
+
+  <text class="label" x="685" y="42">验证落库</text>
+  <rect class="box" x="685" y="58" width="170" height="96" rx="8"/>
+  <text class="body" x="703" y="92">能被检查</text>
+  <text class="body" x="703" y="118">下次它自己发生吗</text>
+
+  <path class="rule" d="M330 154 L330 170"/>
+  <rect class="chip" x="235" y="170" width="190" height="30" rx="6"/>
+  <text class="note" x="330" y="190" text-anchor="middle">只出现一次就不进下一步</text>
+
+  <text class="said" x="25" y="226">门槛：同一个动作在三个不同的会话里出现过，才算候选规则</text>
+
+  <line class="rule" x1="25" y1="240" x2="855" y2="240"/>
+  <text class="note" x="25" y="260">日志留下你做了什么，不留下你当时为什么那么想</text>
+</svg><figcaption>图11-1 从会话日志到一条规则的四个步骤</figcaption></figure>
+<h3>第一步，扫历史。</h3>
+<p>找到日志在哪，问你用的工具它自己的会话存在哪，不套别的工具的路径。先量再读：这份记录多少行、多少字节、最长的一行多长。</p>
+<h3>第二步，找重复。</h3>
+<p>按工具加上对象分组，数次数，次数过阈值的进候选。找到重复还要归因：改完之后再读的不算，压缩之后再读的算压缩的账，中间什么都没变就读了第二遍的，本身就是一条发现。</p>
+<h3>第三步，写成候选规则。</h3>
+<p>一条候选规则有三样东西：一句话的规则，触发它的那个场景，证据（哪几个会话、第几行）。三样缺一不可。缺证据的只能留在候选那一栏；缺场景的没法变成围栏。</p>
+<h3>第四步，验证，再落进仓库。</h3>
+<p>验证有两个方向：它能不能变成一条可检查的东西，以及下一次同类任务它会不会自己发生。</p>
+<div class="grid two"><div class="card"><h3>落成围栏</h3>
+<p>一句「不许」或者「必须」，短、判断明确、能被检查。写进 AGENTS.md，第 5 篇讲那一层。</p></div><div class="card"><h3>落成技能（skill）</h3>
+<p>一段有顺序的流程。第 9 篇讲技能的三段结构，第 10 篇讲怎么把一次成功冻成一条技能。</p></div></div>
+<p>两条路都行，判据是那句话能不能被检查。判不了真假的规则，写进哪个文件都一样没用。</p>
+<div class="quote"><b>反例</b>：把一次性的行为当成规则。有个实习生回看自己上个月的一次会话，发现那天把一张表的小数位从两位改成四位，于是写下了一条规则：所有对外表格统一保留两位小数。他只有一次证据。那次改对了，是因为那张表的量级需要，不是因为他一直这么想。三个月后另一张表需要四位小数，他照规则改成两位，错了。<strong>一次出现的是经历，跨会话重复三次以上而且每次都留下行号的，才是候选规则。</strong></div>
+<p>日志还给你两个陷阱。</p>
+<h3>日志里没有，不等于没发生。</h3>
+<p>你导出的是一个会话，侧栏对话、fork 是别的对话，不在包里。你没敲的指令、你没说出口的意图，也不在记录里。所以扫历史只能证明有过这么多次，不能证明只有这么多次。</p>
+<h3>日志里有，不等于你当时是那么想的。</h3>
+<p>你在记录里写了一句「按上次那样做」，那是你的话，不是你的想法。上一次为什么那样做，日志不回答。想追问，只能去问人。</p>
+<p>还有一层：同一个会话里的重复，和跨会话的重复，不是一回事。一个会话里连读三次同一个文件，可能只是这次任务本身需要读三遍；三个不同的会话里都在同一个地方停下，那才像是一条属于你的规矩。<strong>我的判断是：跨会话重复三次以上，才够格叫候选规则；只在一个会话里出现过的重复，是一条线索。</strong></p>
+<p>这就是那条门槛的意思。<strong>日志能证明你做了什么，证明不了你当时为什么那么想。</strong></p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 11-1 ★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出一条写进仓库的规则，加一份三行的证据记录。</p><ol><li>找到你用的工具把会话记在哪。找不到就问它，或者翻它的配置。DSH 那套是配置里那个根目录。</li><li>挑三个同一类任务的会话，越多越好。同类指同一件活，比如每周出那张跟踪表。</li><li>每个会话先量再读：行数、字节数、最长行。整份倒出来的念头要压住。</li><li>按工具加对象分组，数重复。读和搜索三次以上、编辑两次以上、命令行两次以上、同样描述的派发两次以上，才进候选。状态检查和跑测试不算。</li><li>给每一条重复归因：改完之后再读的不算；压缩之后再读的另算；中间什么都没变的，本身就是一条发现。</li><li>在三个会话里找同一个动作。找不到就记下「没找到」，这不是失败，这是结论。</li><li>写成一条候选规则：一句话，一个触发场景，证据（会话 id 加行号）。</li><li>挑能检查的那条落进仓库：一句「不许」或「必须」写进 AGENTS.md，一段有顺序的流程写成技能。</li><li>下一次同类任务，留意它有没有自己发生，记下来。</li><li>产出：<code>notes/蒸馏记录.md</code>，三行——候选规则、证据、下一次有没有用上。</li></ol>
+<h3>没有会话日志的环境怎么办。</h3>
+<p>你手边的工单系统、聊天记录、提交记录都是日志。判据一样：同一个动作在三件不同的事上出现过，才算候选。</p>
+<h3>只读轨（10 分钟）</h3>
+<p>下面六条观察，哪些能变成一条写进仓库的规则？</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">同一个会话里，同一个文件被连着读了三次，中间什么都没改。</span><span class="why">不够。次数过了阈值，可它只在一个会话里出现过。读三次同一个文件，很可能就是这次任务本身需要读三遍，不一定是你改不掉的习惯。它是一条线索，值得接着往下查，不是能写进仓库的规则。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">连续六周，你都在交表前问组长同一个口径问题。</span><span class="why">同一类任务、连续六周、每次都要停下来问同一个问题，而且漏了这一步的代价看得见——表交上去被打回来。这正好是候选规则该有的样子：一句话规则、一个触发场景、一串证据。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">上个月某次会话里，你把一张表的小数位从两位改成了四位。</span><span class="why">一次性的修正。那次改对了是因为那张表的量级需要，不是因为你一直这么想。这类东西的正确去处是复盘笔记，不是 AGENTS.md。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">导出的记录里没有推理块，所以你看不出它当时为什么那么想。</span><span class="why">这是日志缺的那部分，不是你做过的行为。它是你这次蒸馏的边界，不是候选规则。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">三个不同的会话里，同一个没定义的指标名都被你纠正过。</span><span class="why">三个不同会话，同一个没定义的指标名，每次都被你纠正。这是跨会话的重复，而且指向的东西明确：那个指标名得在仓库里有定义。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">这周的记录里没出现「口径」两个字，于是你判断这周你遵守了口径。</span><span class="why">这是把「日志里没有」当成「没发生」。导出的是一个会话，侧栏对话和 fork 不在包里；记录里没有出现某个词，跟你做没做那件事是两回事。日志只能证明有过这么多次。</span></button></div>
+<p>答案是 (b)、(e)。</p>
+<h3>(b) 能。</h3>
+<p>同一类任务、连续六周、每次都要停下来问同一个问题，而且漏了这一步的代价看得见——表交上去被打回来。这正好是候选规则该有的样子：一句话规则、一个触发场景、一串证据。</p>
+<h3>(e) 能。</h3>
+<p>三个不同会话，同一个没定义的指标名，每次都被你纠正。这是跨会话的重复，而且指向的东西明确：那个指标名得在仓库里有定义。</p>
+<h3>(a) 不够。</h3>
+<p>次数过了阈值，可它只在一个会话里出现过。读三次同一个文件，很可能就是这次任务本身需要读三遍，不一定是你改不掉的习惯。它是一条线索，值得接着往下查，不是能写进仓库的规则。</p>
+<h3>(c) 不能。</h3>
+<p>一次性的修正。那次改对了是因为那张表的量级需要，不是因为你一直这么想。这类东西的正确去处是复盘笔记，不是 AGENTS.md。</p>
+<h3>(d) 不能。</h3>
+<p>这是日志缺的那部分，不是你做过的行为。它是你这次蒸馏的边界，不是候选规则。</p>
+<h3>(f) 不能。</h3>
+<p>这是把「日志里没有」当成「没发生」。导出的是一个会话，侧栏对话和 fork 不在包里；记录里没有出现某个词，跟你做没做那件事是两回事。日志只能证明有过这么多次。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我知道日志能证明什么、证明不了什么</span></label><label><input type="checkbox"><span>我能分清线索和候选规则：只在一个会话里出现过的重复，只是线索</span></label><label><input type="checkbox"><span>我知道一条候选规则要带三样东西：规则、场景、证据</span></label><label><input type="checkbox"><span>我给重复做过归因，而不是把「读了三次」直接当成三次返工</span></label><label><input type="checkbox"><span>我知道「日志里没有」不等于「没发生」</span></label><label><input type="checkbox"><span>我手头有一条候选规则，它能被检查</span></label><label><input type="checkbox"><span>我会先验证再落进仓库，不把候选直接当规矩</span></label><label><input type="checkbox"><span>我知道第 12 篇会讲给规则上质检：触发、误触发、失效</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你最近三次做同一类活的会话里，重复出现的那个动作是什么？它的证据能指到第几行？</div><div class="q-item"><span class="stars">★★</span>同一个会话里重复三次，和三个会话里各重复一次，哪个更可能是你的规矩？两个都成立时，规则该怎么写才不误伤？</div><div class="q-item"><span class="stars">★★★</span>日志里有一个你完全没印象做过的动作。先查什么，才能判断这是你的习惯、一次巧合，还是别的会话派生出来的？</div></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 3 部 · 技能 · 第 11 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="10-freeze-a-success-into-skill.html">上一篇：把一次成功冻成技能</a>
+<a href="12-skill-quality-gate.html">下一篇：技能的质检：触发、误触发、失效</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"11-distill-from-logs","quiz":{"a":{"ok":false,"why":"不够。次数过了阈值，可它只在一个会话里出现过。读三次同一个文件，很可能就是这次任务本身需要读三遍，不一定是你改不掉的习惯。它是一条线索，值得接着往下查，不是能写进仓库的规则。"},"b":{"ok":true,"why":"同一类任务、连续六周、每次都要停下来问同一个问题，而且漏了这一步的代价看得见——表交上去被打回来。这正好是候选规则该有的样子：一句话规则、一个触发场景、一串证据。"},"c":{"ok":false,"why":"一次性的修正。那次改对了是因为那张表的量级需要，不是因为你一直这么想。这类东西的正确去处是复盘笔记，不是 AGENTS.md。"},"d":{"ok":false,"why":"这是日志缺的那部分，不是你做过的行为。它是你这次蒸馏的边界，不是候选规则。"},"e":{"ok":true,"why":"三个不同会话，同一个没定义的指标名，每次都被你纠正。这是跨会话的重复，而且指向的东西明确：那个指标名得在仓库里有定义。"},"f":{"ok":false,"why":"这是把「日志里没有」当成「没发生」。导出的是一个会话，侧栏对话和 fork 不在包里；记录里没有出现某个词，跟你做没做那件事是两回事。日志只能证明有过这么多次。"}},"deck":{"kicker":"抽一条日志痕迹","intro":"抽到的这五条，是会话日志里常见的痕迹。哪几条能变成一条写进仓库的规则，先自己判一遍。","items":["同一个文件连着读了三次，中间什么都没改","同一个口径问题在六个会话里被问起","某次会话里把单位从万元改成亿元","导出的记录里没有推理块","三个会话里同一个没定义的指标名都被纠正"],"note":"只有跨会话重复出现的那几条能变成规则；同一个会话里重复的只是线索。"}};</script>
+<script>
+
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

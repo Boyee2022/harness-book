@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上下文是一笔预算 · 从许愿到插件</title>
+<meta name="description" content="你以为在保存信息，其实是在花钱。这一篇讲怎么判断什么该进上下文，以及会话开太长时怎么办。">
+<style>
+
+:root{
+  --ink:#18181B; --ink2:#444; --ink3:#71717A; --line:#E5E7EB; --soft:#F7F7F8; --soft2:#FBFBFC;
+  --coral:#E4657B; --peach:#EE8563;
+  --sans:MiSans,"PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --latin:Outfit,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Playfair Display",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --cn:"Alimama FangYuanTi VF",MiSans,"PingFang SC","Microsoft Yahei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:24px;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--peach));z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;
+  padding:16px 32px;color:rgba(255,255,255,.95);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);color:var(--ink);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-weight:600;letter-spacing:.06em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:24px;font-family:var(--latin);font-size:14px;font-weight:450;margin-left:auto}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.nav .cta{font-family:var(--latin);font-size:14px;line-height:20px;padding:7px 16px;border-radius:100px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+.nav.solid .cta{background:var(--coral);color:#fff}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;color:rgba(255,255,255,.95);padding:150px 24px 110px;
+  background:
+    radial-gradient(46% 58% at 32% 46%, rgba(58,30,74,.62), transparent 62%),
+    radial-gradient(38% 46% at 68% 58%, rgba(255,186,128,.55), transparent 60%),
+    radial-gradient(30% 34% at 52% 30%, rgba(120,40,110,.38), transparent 60%),
+    linear-gradient(118deg,#E4657B 0%,#E8726E 38%,#EE8563 74%,#F29B6B 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%, rgba(255,255,255,.10), transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,9vw,108px);line-height:1;letter-spacing:-.04em;margin:18px 0 0}
+.hero .sub{font-size:22px;line-height:30.8px;font-weight:500;margin:26px 0 0;max-width:660px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.pill{display:inline-block;padding:14px 26px;border-radius:12px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.95);
+  font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans)}
+.pill:hover{background:rgba(255,255,255,.24)}
+.hero .meta{margin-top:44px;font-size:14px;opacity:.78;font-family:var(--latin)}
+
+/* 正文 */
+main{padding:72px 0 40px}
+h2{font-family:var(--cn);font-size:28px;line-height:1.2;letter-spacing:-.4px;font-weight:600;margin:64px 0 18px}
+h3{font-size:18px;line-height:1.4;font-weight:600;margin:28px 0 10px}
+p{margin:14px 0}
+.lead{font-size:18px;line-height:28px;color:var(--ink2)}
+.card{background:var(--soft);border-radius:20px;padding:28px;margin:22px 0}
+.card.white{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-family:var(--latin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.tag{display:inline-block;font-family:var(--latin);font-size:12px;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.tag.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--cn);font-size:22px;line-height:1.5;font-weight:600;margin:30px 0;padding-left:18px;border-left:3px solid var(--coral)}
+.quote{background:var(--soft2);border-radius:20px;padding:24px 28px;margin:24px 0;color:var(--ink2)}
+.quote b{color:var(--coral)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;
+  text-decoration:none;color:var(--ink2);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--coral);color:var(--coral)}
+.card .cite{display:block}
+pre{background:#16161A;color:#EDEDEF;border-radius:16px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border-radius:6px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:26px 0}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.04em}
+.banner{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:16px 20px;margin:20px 0}
+.banner .en{font-family:var(--latin);font-size:15px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink3);margin-top:6px}
+
+/* 时间线 */
+.timeline{display:grid;gap:12px;margin:26px 0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:18px 20px}
+.step .n{font-family:var(--latin);font-size:13px;color:var(--ink3);padding-top:2px}
+.step .pin{font-family:var(--latin);font-size:12px;color:var(--coral);margin-top:6px}
+
+/* 抽卡演示 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;font-size:14px;color:var(--ink2);transition:all .2s}
+.card-slot.on{border-color:var(--coral);background:#FFF5F6;color:var(--coral);font-weight:600;transform:translateY(-2px)}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:15px;padding:10px 20px;border-radius:100px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--coral);color:var(--coral)}
+
+/* 对话 */
+.chat{display:grid;gap:10px;margin:22px 0}
+.msg{max-width:78%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:23px}
+.msg.q{background:var(--soft);color:var(--ink);justify-self:start;border-bottom-left-radius:6px}
+.msg.a{background:var(--coral);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.msg .who{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-family:var(--latin)}
+
+/* 测验 */
+.quiz{display:grid;gap:10px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--coral)}
+.opt .k{font-family:var(--latin);color:var(--ink3);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#16A34A;background:#F0FDF4}
+.opt.wrong{border-color:#DC2626;background:#FEF2F2}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:8px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--soft);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--coral);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink3);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:14px}
+.q-item{background:var(--soft);border-radius:16px;padding:20px 22px}
+.q-item .stars{font-family:var(--latin);color:var(--coral);font-size:14px;margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:120px;width:180px;font-size:13px;line-height:20px;color:var(--ink3);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
+.toc a.on{color:var(--coral);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
+.foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 1 部 · 许愿 · 第 2 篇</div>
+<h1>上下文是一笔预算</h1>
+<p class="sub">你以为在保存信息，其实是在花钱。这一篇讲怎么判断什么该进上下文，以及会话开太长时怎么办。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：一条判断进不进上下文的尺子、一份三行上下文清单，以及会话过长时的两个动作。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>如果你正遇到「我明明把该给它的都给了，它越做越不对」，读这一篇。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">陈默在一家券商的研究所实习，要做一份新能源产业链的跟踪报告。第一天的活是把手上散着的公开资料交给 AI，整理成一份能拿到周会上念的东西。</p>
+<p>他贴进去的是一份研报全文、某家公司的三份公告、一整个资料文件夹，外加一段他和同事的聊天记录——里面讨论过口径，含税还是不含税。</p>
+<p>第一版回来了。覆盖面很全，结构也像模像样。第三段那个数字，整个文件夹里都没有。</p>
+<p>他不明白自己哪里做错了。该给的他都给了。</p>
+<p>第二版他学乖了，把之前那整段聊天记录也贴上去，想让上下文更全。结果它开始重复三个小时前刚被否掉的做法。他又解释了一遍为什么不能用那个口径，它还是用了。</p>
+<div class="pull">为什么越多越不对。</div>
+<p>上下文有上限，而且是个硬数。超出的部分不是被存起来，是被挤掉或者被压扁。挤掉哪一块，不由你决定。</p>
+<p>模型每生成一步，条件是你这一轮窗口里的全部文字：系统提示、之前每一轮对话、工具返回的内容，还有你这次贴的那一大段。它们平摊在同一个池子里，谁离生成位置近，谁的份量就重。</p>
+<p>你贴进去的那份研报，不是被读了一遍就算，它每一轮都在那儿，每一轮都占着位置。</p>
+<p>最先被挤掉的，通常是最早定下的那几条。</p>
+<p>第 1 轮你说过「按不含税口径算」。到第 20 轮，中间贴进来二十份文档，那个约定被挤到了池子的边缘。你再问它要第三季度的数字，它按含税算了。</p>
+<p>这不是模型变笨了。你把第 1 轮那句话重新贴回去，它立刻就对了。</p>
+<div class="pull">上下文是一笔预算，不是一块硬盘。你以为在保存信息，其实是在花钱。</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig2-1-title">
+  <title id="fig2-1-title">一轮对话里什么进上下文，什么被稀释</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+
+  <text class="label" x="44" y="42">该进的三行</text>
+  <rect class="box" x="40" y="58" width="200" height="100" rx="8"/>
+  <text class="body" x="58" y="92">改哪个文件</text>
+  <text class="body" x="58" y="118">谁在调用它</text>
+  <text class="body" x="58" y="144">上次为什么出事</text>
+  <text class="said" x="44" y="182">能被当场验证的事实</text>
+
+  <path class="arrow" d="M 246 108 L 272 108 M 266 102 L 273 108 L 266 114"/>
+
+  <text class="label" x="284" y="42">不该进的</text>
+  <rect class="box" x="280" y="58" width="320" height="100" rx="8"/>
+  <text class="note" x="298" y="84">上下文窗口（预算）</text>
+  <rect x="298" y="94" width="284" height="52" rx="6" fill="#ececec"/>
+  <text class="body" x="314" y="116">整份资料、整个仓库</text>
+  <text class="body" x="314" y="138">整段历史对话</text>
+  <text class="said" x="284" y="182">过程与闲聊占的是同一个池子</text>
+
+  <path class="arrow" d="M 606 108 L 632 108 M 626 102 L 633 108 L 626 114"/>
+
+  <text class="label" x="644" y="42">结果</text>
+  <rect class="box" x="640" y="58" width="200" height="100" rx="8"/>
+  <text class="note" x="658" y="92">早先定下的口径</text>
+  <text class="note" x="658" y="118">被挤到角落</text>
+  <text class="body" x="658" y="144">结论开始跑偏</text>
+  <text class="said" x="644" y="182">它还在，只是变淡了</text>
+
+  <text class="note" x="40" y="238">预算就这么多。先被挤掉的，往往是最早定下的那几条。</text>
+</svg><figcaption>图2-1 一轮对话里什么进上下文、什么被稀释</figcaption></figure>
+<p>那这笔钱花在哪，怎么花才不亏。</p>
+<p>判断法只有一条：<strong>能被验证的事实进上下文，过程与闲聊不进。</strong></p>
+<p>这两样东西的区别在于，事实可以当场核对。</p>
+<div class="grid two"><div class="card"><h3>该进的</h3>
+<p>能被当场验证的事实。改哪个文件、谁在调用它、上一次为什么出事、口径是含税还是不含税。</p></div><div class="card"><h3>不该进的</h3>
+<p>过程与闲聊。试过什么、怎么想的、废弃的方案、上午那场闲谈。它们记录你走过哪，不告诉你现在该往哪走。</p></div></div>
+<p>过程不是没用，是不能放在上下文里。放进去，它花的钱跟你要它回答的问题不成比例。</p>
+<p>第 1 篇说过，问出来的东西别一股脑塞进去，三条就够：改哪个文件、谁在调用它、上一次为什么出事。这三条全是事实。</p>
+<p>判断的时候问自己一句：这条信息，我能不能当场验证它。</p>
+<p>能，它进。不能，但它影响下一步的，别贴，把它改写成一句可验证的问句。比如「上次为什么出事」你答不上来，就写「上次这里出过什么问题？我不确定，你查一下」。它去查，比你编一句塞进去划算。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">humanlayer 的做法分两半，一半在界面上，一半在他们自己的规矩里。</p>
+<p>界面上的提示是这样的。</p>
+<div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
+<p>做 agent 工具的团队，给用户留的话是换个会话。引证是 <a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/<wbr>riptide-ui/<wbr>src/<wbr>components/<wbr>ContextWarningBanner.tsx:9-14</a>。</p>
+<p>这句话值得抠一下。它没说「你太慢了」，也没说「请精简输入」。它给的是一个出口：另开一个会话。</p>
+<p>而且这条线是量出来的，不是感觉。humanlayer 把它写成两个常数：普通模型到十万个 token 就提醒，上下文有一百万的大模型到二十万个才提醒<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/lib/context-warning.ts" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/<wbr>riptide-ui/<wbr>src/<wbr>lib/<wbr>context-warning.ts:3-18</a>。</p>
+<h3>产品把上下文当成一笔有刻度的钱。</h3>
+<p>到线了，它不让你继续往上加，它让你换一个容器。</p>
+<p>规矩那半在他们自己给 AI 看的仓库说明里。humanlayer 写了一条：几千条 lint 警告一次性倒进上下文，会把上下文窗口淹掉；要查某个目录的警告，就只查那一个路径，让工具把输出落到文件里，你再去 grep<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/CLAUDE.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · CLAUDE.md:63-72</a>。</p>
+<p>这条规矩值钱在它给了具体做法。输出落在文件里，上下文里只留路径和检索方法。一万行警告不会进窗口，需要哪一行就取哪一行。</p>
+<p>同一件事，humanlayer 的技能（skill）里还有另一半：把事实和决策切开。</p>
+<p>第 1 篇引过 grill-me 的三条规则，第三条是能靠翻代码回答的问题就去翻代码，不要问人<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/<wbr>skills/<wbr>grill-me/<wbr>SKILL.md:5-9</a>。放到上下文这件事上，它的含义是：事实归它查，决策留给你。查出来的事实可以进上下文，因为它们可验证；你的决策不进，因为那是后面每一步都要重新问的东西。</p>
+<p>同族的 grind-research 把这一点做得更狠。它在读文档那一步，要求先把要读的东西完整读进来，再分头派子代理（subagent）去查<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grind-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/<wbr>skills/<wbr>grind-research/<wbr>SKILL.md:12-15</a>；给子代理的规矩只有一句：尽量高效，尽量少占上下文<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grind-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/<wbr>skills/<wbr>grind-research/<wbr>SKILL.md:108-112</a>。</p>
+<p>superpowers 走的是另一个说法，说的是同一件事。</p>
+<p>它给写技能的人留了一份最佳实践，第一句就把上下文窗口称作公共资源：技能和系统提示、对话历史、其他技能的元数据、你这次的请求，抢的是同一个池子<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/anthropic-best-practices.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>references/<wbr>anthropic-best-practices.md:13-20</a>。</p>
+<p>它更具体的一条在代码评审技能里。有人想自己看 diff，superpowers 把这个念头列成要劝阻的那一类，理由是：你自己看 diff，会烧掉你还要用来推进工作的那部分上下文；该派一个评审者出去，diff 和评判在它的上下文里，回到你这里的只有结论。紧跟着还有半句更狠的：交出去的是精心裁剪的上下文，绝不是你的整段会话历史<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>requesting-code-review/<wbr>SKILL.md:79-80</a>。</p>
+<p>第 1 篇那三条就够，在这里长成了同一句话的另一面：交出去的上下文是裁剪过的，不是整段历史。</p>
+<p>humanlayer 把这件事做成了机制。</p>
+<p>他们的 Claude Code 插件（plugin）在给模型的提示词（prompt）里带一段任务文件夹的地址。这段地址在会话首次关联时送一次，每次压缩之后的第一条提示再送一次<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-claude-code-plugin/README.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/<wbr>riptide-claude-code-plugin/<wbr>README.md:51-53</a>。代码里那一行注释写得很直白：这段地址随提示词走，关联一次送一次，压缩之后再送一次<a class="cite" href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-claude-code-plugin/hooks/mod.ts" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/<wbr>riptide-claude-code-plugin/<wbr>hooks/<wbr>mod.ts:238-241</a>。</p>
+<p>事实留在文件里，上下文里只留一个地址。压缩把对话历史压扁了，地址还在，下一轮它自己去读。</p>
+<p>会话开太长，有两条路。</p>
+<p>一条是压缩，把已经过去的对话压成一段摘要，腾出空间。对话还在，但细节没了。压完必须验一条：你第一轮定过的那个口径是什么，它答得上来吗。答不上来，说明那条本来就没在它手上。</p>
+<p>一条是另开一个会话，什么都不带过去，从头给三行。</p>
+<p>怎么选。口径、路径、参数这类必须一字不差的东西，带不过去就另开；「我们刚才聊到哪儿了」这种摘要能兜住的，压缩就行。</p>
+<div class="pull">让上下文变小的办法不是删字，是把事实搬到文件里，只留一个地址。</div>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">第一件，AGENTS.md 里加一段上下文纪律。</p>
+<pre><code class="language-md">## 上下文
+- 每次只带三行必要上下文：改哪个文件、谁在调用它、上一次为什么出事。
+- 不要把整个目录、整段历史对话、整份资料贴进来。要读就指路径，让它自己读。
+- 不知道的写「不知道」，别猜。猜出来的比查出来的贵。</code></pre>
+<p>第三行是这一段里最有用的一行。它把「不知道」从失职改成了一条明确的指令。</p>
+<p>第二件，给每个长任务留一个事实文件。</p>
+<pre><code class="language-md"># notes/facts.md
+2026-12-05 口径确认：所有金额用不含税，单位万元。
+2026-12-05 数据来源：Wind 导出，2026-12-04 收盘数据。
+2026-12-06 上次出错：并表口径与母公司口径混用，已复核。</code></pre>
+<p>这个文件跟第 1 篇那份一页纸不是一回事。那份是这次要做什么，这个文件是已经确定下来的事实，一行一条，随时追加。</p>
+<p>以后每次开新会话，只把这几行贴进去，或者直接告诉它读 <code>notes/facts.md</code> 的哪一段。事实一次落笔，反复引用。</p>
+<p>第三件，给自己定一条收线信号。不是定轮数，是定现象：它开始重复你刚否掉过的话，或者它把你第一轮说过的口径又问了一遍，就到线了。这时候压缩一次，验一条口径；验不过，另开。</p>
+<div class="quote"><b>反例</b>：把所有相关文件都贴进去以求稳妥。</div>
+<p>贴十个文件进去，看起来是给它更多信息，其实是让它在十份材料里找那三行真正要的。你多付了钱，拿到手的还是那三行，剩下的是噪声。稳妥不来自贴得多，来自事实齐。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 2-1 ★★</div><h3 style="margin-top:10px">同一件事做两遍，量一量上下文瘦身的收益</h3><p>50 分钟，产出是仓库里的一个文件。</p><ol><li>挑一件你真在做的事，比如给那份跟踪报告加一列环比增速。</li><li>第一遍：把相关的东西全贴进去，整个文件、整份资料、之前几轮对话。做完了存一份输出。</li><li>第二遍：另开一个会话，只带三行：改哪个文件、谁在调用它、上一次为什么出事。</li><li>记四个数：它做对了几件你没明说的、它编了几处不存在的东西、它动手前反问了你几次、你读它的输出花了多久。</li><li>再加一轮：把同一个会话拖过二十轮不另开，回头问它第一轮定过的那个口径，看它给的是不是同一套算法。记下来。</li><li>把两组数写进 <code>notes/context-ab.md</code>，每组四行。</li></ol>
+<p>第 5 步是这一篇的核心。如果它答不上来，或者答成另一套，说明被挤掉的是最早定下的那几条，这比第 4 步的任何数字都说明问题。</p>
+<h3>只读轨（10 分钟）</h3>
+<p>下面六段话，哪些该进上下文，哪些不该。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t"><code>src/api/orders.ts</code> 里那个函数，只被下单接口调用。</span><span class="why">是可验证的事实，一句话就能查：改哪个文件、谁在调用它。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">我先试着用正则匹配金额，后来发现字段是嵌套的，改成了按层级取。</span><span class="why">是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">上次这份表的数对不上，是因为把并表口径和母公司口径混了。</span><span class="why">上一次为什么出事，正是第 1 篇那三行里的一条。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">早上好，今天状态不错，我们先随便聊聊。</span><span class="why">闲聊。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">这是那家公司的全部公开资料，一共二百页。</span><span class="why">整份资料不该进。给一个地址，让它自己读需要的那几页。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">请用专业、有洞察、很全面的语气来写。</span><span class="why">最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。</span></button></div>
+<p>答案是 (a)(c) 进，其余不进。</p>
+<p>（a）是可验证的事实，一句话就能查。(c) 是上一次为什么出事，正是第 1 篇那三行里的一条。</p>
+<p>（b）是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。(d) 是闲聊。(e) 整份资料不该进，给一个地址，让它自己读需要的那几页。(f) 最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「上下文是预算不是硬盘」在我自己身上具体是什么后果</span></label><label><input type="checkbox"><span>我下一次请求只带三行必要上下文，不带整段历史</span></label><label><input type="checkbox"><span>我有一个地方专门存事实，上下文里只放地址</span></label><label><input type="checkbox"><span>我知道会话该在什么时候收线，信号是什么</span></label><label><input type="checkbox"><span>我在 AGENTS.md 里写了「不知道就问」</span></label><label><input type="checkbox"><span>我分得清哪一段是能被验证的事实，哪一段是过程与闲聊</span></label><label><input type="checkbox"><span>我知道我上一次贴进上下文的东西里，有多少是过程</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上正在做的一件事，如果只许贴三行进去，你贴哪三行，剩下的放哪儿</div><div class="q-item"><span class="stars">★★</span>你删掉一段「过程与闲聊」之前，怎么知道它真的不影响下一步</div><div class="q-item"><span class="stars">★★★</span>事实和决策的边界会移动吗：一条事实在你做完决定之后还算不算事实</div></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 1 部 · 许愿 · 第 2 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="01-wishful-three-minutes.html">上一篇：许愿的三分钟</a>
+<a href="03-make-done-judgeable.html">下一篇：把「做好」说成一句能判断的话</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"02-context-is-a-budget","quiz":{"a":{"ok":true,"why":"是可验证的事实，一句话就能查：改哪个文件、谁在调用它。"},"b":{"ok":false,"why":"是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。"},"c":{"ok":true,"why":"上一次为什么出事，正是第 1 篇那三行里的一条。"},"d":{"ok":false,"why":"闲聊。"},"e":{"ok":false,"why":"整份资料不该进。给一个地址，让它自己读需要的那几页。"},"f":{"ok":false,"why":"最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。"}},"deck":null};</script>
+<script>
+
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig2-1-title">
+  <title id="fig2-1-title">一轮对话里什么进上下文，什么被稀释</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+
+  <text class="label" x="44" y="42">该进的三行</text>
+  <rect class="box" x="40" y="58" width="200" height="100" rx="8"/>
+  <text class="body" x="58" y="92">改哪个文件</text>
+  <text class="body" x="58" y="118">谁在调用它</text>
+  <text class="body" x="58" y="144">上次为什么出事</text>
+  <text class="said" x="44" y="182">能被当场验证的事实</text>
+
+  <path class="arrow" d="M 246 108 L 272 108 M 266 102 L 273 108 L 266 114"/>
+
+  <text class="label" x="284" y="42">不该进的</text>
+  <rect class="box" x="280" y="58" width="320" height="100" rx="8"/>
+  <text class="note" x="298" y="84">上下文窗口（预算）</text>
+  <rect x="298" y="94" width="284" height="52" rx="6" fill="#ececec"/>
+  <text class="body" x="314" y="116">整份资料、整个仓库</text>
+  <text class="body" x="314" y="138">整段历史对话</text>
+  <text class="said" x="284" y="182">过程与闲聊占的是同一个池子</text>
+
+  <path class="arrow" d="M 606 108 L 632 108 M 626 102 L 633 108 L 626 114"/>
+
+  <text class="label" x="644" y="42">结果</text>
+  <rect class="box" x="640" y="58" width="200" height="100" rx="8"/>
+  <text class="note" x="658" y="92">早先定下的口径</text>
+  <text class="note" x="658" y="118">被挤到角落</text>
+  <text class="body" x="658" y="144">结论开始跑偏</text>
+  <text class="said" x="644" y="182">它还在，只是变淡了</text>
+
+  <text class="note" x="40" y="238">预算就这么多。先被挤掉的，往往是最早定下的那几条。</text>
+</svg>

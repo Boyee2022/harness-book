@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig7-1-title">
+  <title id="fig7-1-title">权限粒度阶梯</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .step { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="40" y="34">按资源</text>
+  <rect class="box" x="40" y="48" width="250" height="96" rx="8"/>
+  <text class="body" x="60" y="80">这个目录能读不能写</text>
+  <text class="said" x="60" y="106">Edit(data/raw/**)</text>
+  <text class="note" x="60" y="128">粒度最粗，绕过最容易</text>
+
+  <text class="label" x="315" y="34">按能力</text>
+  <rect class="box" x="315" y="48" width="250" height="96" rx="8"/>
+  <text class="body" x="335" y="80">不给写文件的工具</text>
+  <text class="said" x="335" y="106">deny: Write, Edit</text>
+  <text class="note" x="335" y="128">活儿只剩读和算</text>
+
+  <text class="label" x="590" y="34">按动作</text>
+  <rect class="box" x="590" y="48" width="250" height="96" rx="8"/>
+  <text class="body" x="610" y="80">这一条命令不许跑</text>
+  <text class="said" x="610" y="106">Bash(rm *)</text>
+  <text class="note" x="610" y="128">最细，要一条条写</text>
+
+  <path class="arrow" d="M290 96 L311 96 M305 90 L312 96 L305 102"/>
+  <path class="arrow" d="M565 96 L586 96 M580 90 L587 96 L580 102"/>
+
+  <path class="rule" d="M40 176 L840 176"/>
+
+  <text class="label" x="40" y="206">拦得住的形状</text>
+  <text class="said" x="40" y="228">某个东西被动了</text>
+  <text class="body" x="40" y="250">路径规则</text>
+
+  <text class="label" x="315" y="206">拦得住的形状</text>
+  <text class="said" x="315" y="228">某个能力被拿到了</text>
+  <text class="body" x="315" y="250">工具白名单</text>
+
+  <text class="label" x="590" y="206">拦得住的形状</text>
+  <text class="said" x="590" y="228">某个动作发生了</text>
+  <text class="body" x="590" y="250">命令拒绝</text>
+</svg>

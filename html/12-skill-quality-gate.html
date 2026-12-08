@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技能的质检：触发、误触发、失效 · 从许愿到插件</title>
+<meta name="description" content="技能写完不代表它管用。这一篇讲怎么给它上道质检：该触发时触发了吗，不该触发时触发了吗，触发之后做对了吗。">
+<style>
+
+:root{
+  --ink:#18181B; --ink2:#444; --ink3:#71717A; --line:#E5E7EB; --soft:#F7F7F8; --soft2:#FBFBFC;
+  --coral:#E4657B; --peach:#EE8563;
+  --sans:MiSans,"PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --latin:Outfit,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Playfair Display",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --cn:"Alimama FangYuanTi VF",MiSans,"PingFang SC","Microsoft Yahei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:24px;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--peach));z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;
+  padding:16px 32px;color:rgba(255,255,255,.95);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);color:var(--ink);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-weight:600;letter-spacing:.06em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:24px;font-family:var(--latin);font-size:14px;font-weight:450;margin-left:auto}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.nav .cta{font-family:var(--latin);font-size:14px;line-height:20px;padding:7px 16px;border-radius:100px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+.nav.solid .cta{background:var(--coral);color:#fff}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;color:rgba(255,255,255,.95);padding:150px 24px 110px;
+  background:
+    radial-gradient(46% 58% at 32% 46%, rgba(58,30,74,.62), transparent 62%),
+    radial-gradient(38% 46% at 68% 58%, rgba(255,186,128,.55), transparent 60%),
+    radial-gradient(30% 34% at 52% 30%, rgba(120,40,110,.38), transparent 60%),
+    linear-gradient(118deg,#E4657B 0%,#E8726E 38%,#EE8563 74%,#F29B6B 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%, rgba(255,255,255,.10), transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,9vw,108px);line-height:1;letter-spacing:-.04em;margin:18px 0 0}
+.hero .sub{font-size:22px;line-height:30.8px;font-weight:500;margin:26px 0 0;max-width:660px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.pill{display:inline-block;padding:14px 26px;border-radius:12px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.95);
+  font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans)}
+.pill:hover{background:rgba(255,255,255,.24)}
+.hero .meta{margin-top:44px;font-size:14px;opacity:.78;font-family:var(--latin)}
+
+/* 正文 */
+main{padding:72px 0 40px}
+h2{font-family:var(--cn);font-size:28px;line-height:1.2;letter-spacing:-.4px;font-weight:600;margin:64px 0 18px}
+h3{font-size:18px;line-height:1.4;font-weight:600;margin:28px 0 10px}
+p{margin:14px 0}
+.lead{font-size:18px;line-height:28px;color:var(--ink2)}
+.card{background:var(--soft);border-radius:20px;padding:28px;margin:22px 0}
+.card.white{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-family:var(--latin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.tag{display:inline-block;font-family:var(--latin);font-size:12px;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.tag.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--cn);font-size:22px;line-height:1.5;font-weight:600;margin:30px 0;padding-left:18px;border-left:3px solid var(--coral)}
+.quote{background:var(--soft2);border-radius:20px;padding:24px 28px;margin:24px 0;color:var(--ink2)}
+.quote b{color:var(--coral)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;
+  text-decoration:none;color:var(--ink2);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--coral);color:var(--coral)}
+.card .cite{display:block}
+pre{background:#16161A;color:#EDEDEF;border-radius:16px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border-radius:6px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:26px 0}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.04em}
+.banner{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:16px 20px;margin:20px 0}
+.banner .en{font-family:var(--latin);font-size:15px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink3);margin-top:6px}
+
+/* 时间线 */
+.timeline{display:grid;gap:12px;margin:26px 0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:18px 20px}
+.step .n{font-family:var(--latin);font-size:13px;color:var(--ink3);padding-top:2px}
+.step .pin{font-family:var(--latin);font-size:12px;color:var(--coral);margin-top:6px}
+
+/* 抽卡演示 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;font-size:14px;color:var(--ink2);transition:all .2s}
+.card-slot.on{border-color:var(--coral);background:#FFF5F6;color:var(--coral);font-weight:600;transform:translateY(-2px)}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:15px;padding:10px 20px;border-radius:100px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--coral);color:var(--coral)}
+
+/* 对话 */
+.chat{display:grid;gap:10px;margin:22px 0}
+.msg{max-width:78%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:23px}
+.msg.q{background:var(--soft);color:var(--ink);justify-self:start;border-bottom-left-radius:6px}
+.msg.a{background:var(--coral);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.msg .who{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-family:var(--latin)}
+
+/* 测验 */
+.quiz{display:grid;gap:10px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--coral)}
+.opt .k{font-family:var(--latin);color:var(--ink3);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#16A34A;background:#F0FDF4}
+.opt.wrong{border-color:#DC2626;background:#FEF2F2}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:8px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--soft);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--coral);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink3);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:14px}
+.q-item{background:var(--soft);border-radius:16px;padding:20px 22px}
+.q-item .stars{font-family:var(--latin);color:var(--coral);font-size:14px;margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:120px;width:180px;font-size:13px;line-height:20px;color:var(--ink3);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
+.toc a.on{color:var(--coral);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
+.foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+</span>
+<a class="cta" href="#p2">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 3 部 · 技能 · 第 12 篇</div>
+<h1>技能的质检：触发、误触发、失效</h1>
+<p class="sub">技能写完不代表它管用。这一篇讲怎么给它上道质检：该触发时触发了吗，不该触发时触发了吗，触发之后做对了吗。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+</div>
+<div class="meta">读完你会带走：技能质检的三道关，三条自己就能写的检查，以及蓝本自己承认「这一套测不了什么」的地方。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+</nav>
+<main class="wrap">
+<p>如果你正遇到「技能写了，行为却没变」，读这一篇。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">小周的行业跟踪表写成技能，已经两周了。</p>
+<p>触发、正文、边界三段，按第 9 篇那套写的。触发那句是：当用户要出行业跟踪表、要整理本周行业动态，或提到某份跟踪表文件时用。</p>
+<p>第一次用，没反应。她说「帮我出这周的行业跟踪表」，助手没加载技能，照旧先问了她两个问题，然后开始写，写出来的五条结论一条出处都没有。</p>
+<p>她改了触发句，加上「或提到行业动态」。第二次用，来了 —— 问题是它每次都来。</p>
+<p>她说「上周那份跟踪表第三行有个错别字，改一下」。技能加载了，整条流程走完，重新查了五个来源，重写了五条结论，文件也重新存了一份。她只想改一个字。</p>
+<p>第三次她学乖了，明说「请用行业跟踪表技能」。技能加载了，步骤也对，可最后写出来的结论里，有两条把上季度数据当成了本季度。</p>
+<p>这三个星期她一直在改触发句，改了五版，五版都没用。第二次那个毛病根本不在触发句上，在边界那一段；第三次在正文那一步的判据不够硬。改错地方，就一直不对。</p>
+<div class="timeline"><div class="step"><div class="n">第一种</div><div>该触发时它没加载，你说的活儿它照自己的理解做了。<div class="pin">先怀疑触发</div></div></div><div class="step"><div class="n">第二种</div><div>不该触发时它加载了，抢走整条流程，还把文件重写了一遍。<div class="pin">再怀疑边界</div></div></div><div class="step"><div class="n">第三种</div><div>加载了，步骤也对，可产出里有一处判据不够硬，错了没人拦。<div class="pin">最后怀疑正文</div></div></div></div>
+<div class="pull">一条技能出问题，可能是三件完全不同的事。你得先分清是哪一件，再动手。</div>
+<p>三件：没加载、加载了但不该加载、加载了但做错。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">superpowers 是这一篇的主蓝本。它对「怎么知道一条技能写对了」这件事，态度很直接：写技能就是写代码，测试驱动开发那套照搬。</p>
+<p>一句话的原则<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:10-16</a>：如果你没看着它在没有这条技能的时候失败过，你不知道这条技能教的是不是对的那件事。</p>
+<p>后面跟着一张对照表，把测试驱动开发的每个词换成了技能世界的说法<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:30-45</a>。测试用例是带子代理的压力场景，生产代码是技能文档，测试失败是助手在没有技能时违规，测试通过是助手在技能在场时照做。</p>
+<p>所以第一件事是反过来的：先造场景，看它怎么错。</p>
+<h3>铁律</h3>
+<p>技能写作指南里有一节叫铁律<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:163-182</a>：没有先失败的测试，不许写技能。</p>
+<pre><code class="language-md">NO SKILL WITHOUT A FAILING TEST FIRST</code></pre>
+<p>这一条对新技能和改旧技能一视同仁。指南自己列了不算例外的几种情况：只加一段、只补一节、文档更新、留着当参考、边测边改。全都算违规。写完再测，删掉重来。</p>
+<h3>四类技能，四种测法</h3>
+<p>指南按技能类型分了四类，每类的测法不一样，成功判据也不一样。</p>
+<p>纪律型（比如验收那道关）测压力：学术问题、压力场景、多重压力叠加，判据是「在最大压力下还守不守规矩」<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:184-198</a>。</p>
+<p>模式型多一条，测法里明写着：反例 —— 它知不知道什么时候不该用这条模式。这一条正好是误触发那一关<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:211-231</a>。</p>
+<h3>「不测」的那些理由，和微测怎么跑</h3>
+<p>指南还列了一张表，全是「为什么这条技能不用测」的说法<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:233-246</a>。「技能一看就清楚」「测试是过度」「我很有信心」「学术审阅就够了」。每一条后面跟着它自己的现实。</p>
+<p>真要跑的时候，微测那一节给了几条硬规矩<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/<wbr>writing-skills/<wbr>SKILL.md:295-305</a>：每次调用用一个全新的上下文；一定要带一个「不给指引」的对照组，对照组不犯这个错，说明没东西可修；每个变体至少五次；五条被标出来的命中要人工读一遍；五次给出五种解释，说明措辞没咬住。</p>
+<h3>蓝本那套脚本，到底测的是什么</h3>
+<p>现在说最要紧的一段。蓝本仓库里有个 <code>tests/</code> 目录，跟技能沾边的检查有三类，我把它拆开看。</p>
+<div class="grid three"><div class="card"><h3>布局</h3>
+<p>脚本名是 <code>test-no-dev-files-in-skills.sh</code>。它检查技能目录里不许出现开发用的文件。理由写在脚本自己的注释里<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-layout/test-no-dev-files-in-skills.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>skill-layout/<wbr>test-no-dev-files-in-skills.sh:2-8</a>：技能目录会跟 <code>SKILL.md</code> 一起装到用户机器上，助手干活的时候会去读和 grep 这些目录；而压力场景的开头写着「This is a real scenario. You must choose and act」这种句子，助手捡到了可能当成真的指令去执行。所以场景和创作日志得放 <code>tests/</code> 下面，不许放 <code>skills/</code> 下面。</p></div><div class="card"><h3>体量</h3>
+<p>脚本名是 <code>test-skill-size.sh</code>。它卡在两万字节。理由也在注释里<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-size/test-skill-size.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>skill-size/<wbr>test-skill-size.sh:2-11</a>：上下文压缩之后，助手会把调用过的技能重新贴回来，但截到两万字符为止；超出那段的部分，这一整场会话里就没了，除非它重新去读文件。所以只是偶尔才用到的内容，放 <code>references/</code> 里，到那一步再从磁盘读。</p></div><div class="card"><h3>命名和头字段</h3>
+<p>脚本名是 <code>test-skill-structure.sh</code>。它检查技能名字跟目录名对不对得上、描述是不是以 <code>Use when</code> 开头、有没有超过 1024 个字符、描述里有没有混进 dispatch、then、step 这几个流程词。最后这条跟第 9 篇那句「描述别概括流程」是同一件事，只不过这次写成了检查<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>diagnosing-superpowers/<wbr>test-skill-structure.sh:31-48</a>。</p></div></div>
+<p>这个脚本自己在开头写了一句话，是这一篇最该引的一句<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>diagnosing-superpowers/<wbr>test-skill-structure.sh:2-5</a>：行为由维护者另存的情景评测来测，这个脚本只检查 shell 能检查的东西。</p>
+<p><strong>蓝本那套脚本，测的是布局、体量、命名。测「行为」的评测在另一个仓库。</strong> 贡献指南里也是这么分的：插件的基础设施测试留在 <code>tests/</code> 里，技能行为的评测搬到另一个仓库去<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/AGENTS.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · AGENTS.md:99-110</a>。</p>
+<p>顺带说一句，目录名会骗人。<code>tests/writing-skills/</code> 下面那个测试，测的其实是画图脚本能不能把示意图渲染出来<a class="cite" href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/writing-skills/test-render-graphs.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/<wbr>writing-skills/<wbr>test-render-graphs.sh:85-108</a>，跟这条技能在真实请求里表现如何没关系。</p>
+<h3>有一处，是真的在测「加载」</h3>
+<pre><code class="language-`tests/explicit-skill-requests/` 下面那个脚本不一样。">
+它跑一次真会话：把插件挂上，让助手回一句，然后把流式输出存成日志。它从日志里找有没有那次技能调用 —— 找 `&quot;name&quot;:&quot;Skill&quot;` 加上技能名（`obra/superpowers@22f0b46 · tests/explicit-skill-requests/run-test.sh:81-95`）。它还会顺手列出这一轮实际触发了哪几条技能。
+
+而且它查一件更容易漏的事：有没有抢跑 —— 在技能加载之前，助手是不是已经动手调别的工具了（`obra/superpowers@22f0b46 · tests/explicit-skill-requests/run-test.sh:97-121`）。
+
+这一关考的是「该触发时触发」和「加载早于动手」。
+
+但它有个明确的边界：它测的是**点名**的请求。用户直接说了「请用某某技能」，它才去加载。用户没点名、只是描述了活儿，它会不会自己找对技能，这条测试管不了。
+
+蓝本自己知道这个边界在哪。它给新 harness 定的验收测试是这么写的（`obra/superpowers@22f0b46 · AGENTS.md:84-88`）：开一个干净会话，发过去一句「我们做个 react 待办列表」，一个接对了的集成，应该在写任何代码之前自动触发 brainstorming 技能。
+
+移植文档里有一句更实在的（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:596-599`）：自动化测试覆盖的是接线；真正能证明这个集成确实会触发技能的，是下一步的实跑。
+
+还有一种坏法，连报错都没有（`obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:575-576`）：接了个引导件，别的技能一条都不触发，也不吭声。
+
+### 「不该触发」这一关，别处有人做全了
+
+superpowers 那套脚本里没有「不该触发」的用例，那边测的是点名加载。BMAD 那套做法补上了这一块。
+
+它的判词写在一条「触发透镜」里（`bmad-code-org/BMAD-METHOD@5b9138e · skills/toolsmith/bmad-toolsmith/lenses/lens-trigger.md:3-15`）：模型只凭描述决定要不要加载一条技能，所以描述得在真实请求上响，在邻居请求上保持安静。
+
+它把「响」和「静」都写成了带标记的用例（`bmad-code-org/BMAD-METHOD@5b9138e · evals/toolsmith/bmad-toolsmith/triggers.json:58-92`）。不触发那一列里挑几条：「跑一下某个技能的评测，把基准给我看」不触发；「我装了哪些技能」不触发；「帮我想几个产品名字」不触发。
+
+注意这些近邻的特征：每一个都跟被测技能共享一批词。这就是「邻居」的意思 —— 不是不相干的请求，是差一个字、一个词的请求。
+
+透镜里还写着一条规矩：一条技能的用例清单里，必须放几条兄弟技能的近似反例，两边各八到十条。
+
+它那套校验也是分两层的：先过一遍确定性规则（`bmad-code-org/BMAD-METHOD@5b9138e · tools/validate_skills.py:13-29`），剩下的交给需要判断的部分。
+
+**一句话收住这一节**：蓝本把「这条技能对不对」拆成了两堆。一堆能机械查 —— 布局、体量、命名、点名的请求会不会加载，这些可以进流水线。另一堆只有真跑一遍才知道 —— 真实请求上会不会自己找对技能、压力下还守不守规矩、出来的结果对不对。你自己写技能时，先想清楚哪些能机械查，哪些必须真跑。
+
+## 落到你的仓库
+
+三份检查，每条在用的技能一份。
+
+
+&lt;!-- grid: three --&gt;
+
+
+**检查一 · 该触发时触发了吗**。一句话就够：一条你真的会说的请求，加一个能判真假的结果。判据别写「它加载了技能」，写你能看见的东西 —— 比如它先报了一句「我现在用行业跟踪表这条流程」。蓝本要求助手在调用技能之后先报一声用哪条做什么（`obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:24-24`），所以这件事在对话里直接看得见，不用翻日志。
+
+**检查二 · 不该触发时触发了吗**。三条里最容易漏的一条。关键是找「近邻」：跟你这条技能用词共享、但不是同一件事的请求。从你自己的历史里找：把最近说过的话里跟技能共享的词标出来，挑出那些「如果这条技能真被加载，我其实并不想它接手」的。小周那条技能的近邻就是「上周那份跟踪表第三行有个错别字，改一下」：共享了「跟踪表」，但她只想改一个字。
+
+**检查三 · 触发之后做对了吗**。判据要落在产出上，不是落在它自己的说法上。小周那条：五条结论、每条带出处、文件落在 `reports/` 下面且带周次 —— 这三样当场就能核对。蓝本那边对应的写法是按技能类型定判据：纪律型看「在最大压力下还守不守规矩」，模式型看「它能不能认出什么时候不该用」。
+
+
+&lt;!-- /grid --&gt;
+
+
+![图12-1 技能质检的三道关](images/fig12-1.svg)
+
+图12-1 技能质检的三道关
+
+三关不要合成一关。合成一关就等于只测了触发。
+
+&gt; **反例**：把「多写几条技能，总有一条能接上」当成质量。技能攒到十几条以后，一句「把上周的表改一下」来了，两条技能都像能接住，都接住了一半，产出是半张表半段文字。更麻烦的是下一件事：你想删一条旧技能，删不掉 —— 你没法证明它没被触发过。没有触发用例的技能，既证明不了它活着，也证明不了它死了，仓库就只会越长越厚。
+
+**没有 harness 也能测。** 前面说 DSH 不是必需品，这一篇更是：三条检查里没有一条需要 DSH，只需要一个能开新会话的助手，和一个愿意重开窗口的你。蓝本那边的评测要占额度、要跑真会话、还要有人读输出；你自己这套不需要，因为你测的是自己那一条技能。
+
+## 你的最小版本
+
+**实验 12-1 ★★** 40 分钟。产出是三份检查，加一条记录。
+
+1. 挑一条你现在真在用的技能。别挑刚写的那条，挑一条跑了至少两周的。
+2. 写检查一：一句你上周真说过的话，后面写下你期望看到什么 —— 一个能判真假的现象。
+3. 写检查二：一句近邻话，共享关键词，但不是同一件事。写下你期望看到什么。
+4. 写检查三：三个产出上的判据，能当场核对的，别写「它做对了」。
+5. 开一个全新会话，把检查一那句发进去。记三件事：加载了没有、加载的时机对不对、产出过没过检查三。
+6. 再开一个全新会话，把检查二那句发进去。记：它有没有被拽进来。
+7. 有一条没过，就改那一条技能 —— 触发句、边界段、正文判据，只改一处 —— 然后重跑那一条检查。
+8. 产出：一个文件，三份检查，加一行记录：这次过了几条。
+
+**只读轨（10 分钟）**。下面六件事，哪些是真给技能做的质检？
+
+(a) 给一条技能写一条「该触发时触发」的用例，然后在一个全新会话里真发一次
+
+(b) 给一条技能写一条「不该触发时触发」的近邻用例
+
+(c) 把技能正文通读一遍，改掉所有读起来别扭的句子
+
+(d) 用一条真压力场景压它一次，看它还守不守那条规矩
+
+(e) 同一条请求连跑五次，看结果稳不稳
+
+(f) 只测「该触发时触发」这一关，过了就算这条技能合格
+
+答案是 (a)、(b)、(d)、(e)。
+
+**(a) 是。** 第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。
+
+**(b) 是。** 第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。
+
+**(c) 不是。** 通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。
+
+**(d) 是。** 纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。
+
+**(e) 是。** 蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。
+
+**(f) 不是。** 三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— 小周第三周那个坏法，一条触发用例全过。
+
+## 自检清单
+
+- [ ] 我能说出技能质检的三道关：触发、误触发、结果
+- [ ] 我手头每条在用的技能，都有一条「该触发时触发」的用例
+- [ ] 我手头每条在用的技能，都有一条「不该触发时触发」的近邻用例
+- [ ] 我知道蓝本仓库里那套脚本测的是布局、体量和命名，测行为的那套在另一个仓库
+- [ ] 我知道判断「做对没有」要落在产出上，不是落在它自己的说法上
+- [ ] 我有一条能当场核对的产出判据，不是一句「它做对了」
+- [ ] 我知道一条技能要删之前，得先有用例证明它没被触发过
+- [ ] 我知道三条检查里没有一条需要 DSH
+
+## 思考题
+
+1. ★★ 你手上那条技能，最可能烂在哪一关？你打算用哪两次新会话分辨出来？
+2. ★★ 你的技能目录里有几条从来没被触发过的技能？你打算怎么在不冒风险的前提下，确认它们可以删？
+3. ★★★ 三道关里，哪一道最难在流水线里自动跑？为什么？这一条决定了你该把多少力气放在写脚本上。
+</code></pre>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 3 部 · 技能 · 第 12 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="11-distill-from-logs.html">上一篇：蒸馏：从会话日志里长出规则</a>
+<a href="13-connect-mcp.html">下一篇：接一个：MCP 不改代码就扩能力</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"12-skill-quality-gate","quiz":{"a":{"ok":true,"why":"第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。"},"b":{"ok":true,"why":"第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。"},"c":{"ok":false,"why":"通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。"},"d":{"ok":true,"why":"纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。"},"e":{"ok":true,"why":"蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。"},"f":{"ok":false,"why":"三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— 小周第三周那个坏法，一条触发用例全过。"}},"deck":null};</script>
+<script>
+
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

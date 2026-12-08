@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
+  <title id="fig4-1-title">装的那套东西是怎么叠起来的</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <text class="label" x="40" y="20">宿主层</text>
+  <rect class="box" x="40" y="28" width="596" height="52" rx="8"/>
+  <text class="body" x="60" y="60">harness：模型接入、会话日志、工具注册表、agent 循环</text>
+
+  <path class="arrow" d="M110 108 L110 92 M104 98 L110 90 L116 98"/>
+  <text class="note" x="126" y="102">挂上去</text>
+
+  <text class="label" x="40" y="100">能力层</text>
+  <rect class="box" x="40" y="108" width="596" height="52" rx="8"/>
+  <text class="body" x="60" y="140">插件（plugin）：一个能力单元，改的是工具、命令或界面</text>
+
+  <path class="arrow" d="M110 188 L110 172 M104 178 L110 170 L116 178"/>
+  <text class="note" x="126" y="182">拉起来</text>
+
+  <text class="label" x="40" y="180">配置层</text>
+  <rect class="box" x="40" y="188" width="596" height="52" rx="8"/>
+  <text class="body" x="60" y="220">包（bundle）、预设（preset）：决定拉起哪些插件、怎么配</text>
+
+  <text class="label" x="676" y="100">入口</text>
+  <rect class="box" x="676" y="108" width="164" height="52" rx="8"/>
+  <text class="body" x="692" y="134">MCP：接口</text>
+  <text class="note" x="692" y="153">外部工具来源</text>
+  <path class="arrow" d="M676 134 L652 134 M658 128 L650 134 L658 140"/>
+
+  <text class="note" x="40" y="258">认路的回报：出问题的时候，你知道该动哪一层</text>
+</svg>

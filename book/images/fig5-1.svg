@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig5-1-title">
+  <title id="fig5-1-title">软围栏的生效路径</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .soft { fill: #fbfbfb; stroke: #b3b3b3; stroke-width: 1; stroke-dasharray: 4 3; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .weak { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 4; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+
+  <text class="label" x="44" y="42">第一步</text>
+  <rect class="box" x="40" y="58" width="180" height="92" rx="8"/>
+  <text class="body" x="60" y="94">规则写在仓库</text>
+  <text class="body" x="60" y="120">AGENTS.md</text>
+  <text class="said" x="44" y="180">跟着 clone 走</text>
+
+  <path class="arrow" d="M228 104 L244 104 M238 98 L245 104 L238 110"/>
+
+  <text class="label" x="254" y="42">第二步</text>
+  <rect class="box" x="250" y="58" width="180" height="92" rx="8"/>
+  <text class="body" x="270" y="94">被读到</text>
+  <text class="body" x="270" y="120">进了上下文</text>
+  <text class="said" x="254" y="180">会话一换可能重读</text>
+
+  <path class="arrow" d="M438 104 L454 104 M448 98 L455 104 L448 110"/>
+
+  <text class="label" x="464" y="42">第三步</text>
+  <rect class="box" x="460" y="58" width="180" height="92" rx="8"/>
+  <text class="body" x="480" y="94">被理解</text>
+  <text class="body" x="480" y="120">知道规矩的意思</text>
+  <text class="said" x="464" y="180">只在这一步成立</text>
+
+  <path class="weak" d="M648 104 L664 104 M658 98 L665 104 L658 110"/>
+
+  <text class="label" x="674" y="42">第四步</text>
+  <rect class="soft" x="670" y="58" width="180" height="92" rx="8"/>
+  <text class="body" x="690" y="94">照做，或者</text>
+  <text class="body" x="690" y="120">被忽略</text>
+  <text class="said" x="674" y="180">这一步没人管</text>
+
+  <text class="note" x="40" y="238">前三步是因果，第四步是意愿：软围栏的全部力量到第三步就用完了</text>
+</svg>

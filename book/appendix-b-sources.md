@@ -3,64 +3,231 @@ kind: appendix
 order: 102
 part: 附录
 title: 引用源清单
+author: Boyee
+generated: true
 ---
 
-# 引用源清单
+这本书只引七个公开仓库，全部绑 commit。每一行是一处引证：仓库、commit、路径、行区间、用在哪几篇、为什么引它、什么时候核对的。
 
-## 本书怎么引
+核对方式：把 commit 换成全长，用 `raw.githubusercontent.com/<仓库>/<全长>/<路径>` 打开，核对那几行是不是正文说的那件事。七个仓库的全长 commit 在 `evidence/commits.json`。
 
-格式是一行：`<仓库>@<七位 commit> · <路径>:<起>-<止>`。看一个真的：
-
-`obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-33`
-
-三条规矩，缺一条就不算合格引证。
-
-第一，只引七个蓝本仓库，白名单之外一律不引。这条看着死板，但它保证你半年后顺着链接还能找回原文。
-
-第二，单条连续引用不超过四十行。超了就改成结构描述，再附原文链接。别人的十万星仓库不是本书的资料库，读者不需要在你的书里读第二遍原文。
-
-第三，每条正文引证都要登记进 `evidence/sources.md`，键是仓库、commit、路径、起、止五项。正文里写的行区间必须落在某条已登记的区间之内，只对上路径不算命中。这一条由 `scripts/check-evidence.mjs` 守着，登记漏了，CI 直接红。
-
-为什么绑 commit 而不绑分支：这些仓库半个月一版，绑分支的话，半年后读者照着书里的行号翻主分支，看到的完全是另一段内容，而且没有任何地方会报错。commit 是不可变的，这一点比「最新版」值钱得多。
-
-还有一条没写进检查器的约定：引机制，不引宣传语。仓库首页那句「效率提升十倍」对我们没有用，配置文件和技能文件里写的步骤才有用。宣传语会变，机制不会。
-
-为什么按行区间登记而不只记文件：只记文件的话，正文写一个 1 到 200 行的区间也能过检查，四十行上限在正文那边就失效了。按区间包含来判，上限才真的被执行。
-
-## 七个蓝本
-
-| 仓库 | 它给这本书什么 | 它缺什么 |
-|---|---|---|
-| obra/superpowers | 方法论主干：把流程做成会自动触发的技能 | 英文技能文件，没有「按顺序给新人讲一遍」的入口 |
-| anthropics/claude-code | hooks、权限、设置的权威事实来源 | 是产品文档，不是方法论 |
-| github/spec-kit | 规格驱动：先写规格，再拆任务，最后实现 | 只覆盖「已经有规格」那一段 |
-| bmad-code-org/BMAD-METHOD | 角色分工与流程分档：快速通道与全深度 | 体系较重，新人容易只抄角色不抄判断 |
-| agentsmd/agents.md | AGENTS.md 这个约定的源头 | 只给格式，不给写法 |
-| humanlayer/humanlayer | 上下文工程：什么该进上下文 | 偏概念，缺落到笔头的步骤 |
-| deepseek-ai/deepseek-harness | 「一切皆插件」的公开实现：包、预设、工具注册 | 开发者预览，接口会破坏性变更 |
-
-## 已经登记的三条
-
-| 仓库 | commit | 路径 | 起 | 止 |
-|---|---|---|---|---|
-| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1 | 33 |
-| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10 | 38 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9 | 14 |
-
-三条都在 2026-12-07 用下面这条命令逐行核过，不是凭记忆写的。
-
-## 你自己怎么核
-
-随便挑一条，把仓库、commit、路径换成表里的值：
-
-```bash
-curl -s https://raw.githubusercontent.com/obra/superpowers/22f0b46/skills/brainstorming/SKILL.md | sed -n '1,33p'
-```
-
-拉下来的三十三行，和你手边那本书里引的语义对不对得上，一眼就知道。对不上，就说明这本书错了，或者这个仓库在自己头上动过手。两种都值得在仓库里提一个 issue。
-
-## 复核节奏
-
-半年一次，按当时的 commit 把每条重新拉一遍，核对语义有没有变。结果记进 `evidence/CHANGELOG.md`，不记等于没核。
-
-复核不是仪式。这些蓝本里有三个在十万星量级，改动频率高，一篇写完放三个月，引证大概率要重挑。
+| 仓库 | commit | 路径 | 行区间 | 用在 | 为什么引 | 核对日期 |
+|---|---|---|---|---|---|---|
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-33 | 1 许愿的三分钟 | 技能自述「你建的是你以为对方想要的东西」，以及动手前的四步门槛 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 114-119 | 1 许愿的三分钟 | 要求开放式提问、不带示例答案：对方自己的话带着意图，选项给不了 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 1 许愿的三分钟、3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、2 上下文是一笔预算 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | 1 许愿的三分钟、2 上下文是一笔预算 | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | 2 上下文是一笔预算 | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文是一笔预算 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 12-15 | 2 上下文是一笔预算 | 事实要完整读进来再分头查，说明事实与决策可以分层 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 108-112 | 2 上下文是一笔预算 | 派子代理分头查，尽量少占上下文，是少占位置的直接做法 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/README.md` | 51-53 | 2 上下文是一笔预算 | 任务文件夹的地址随提示词送进来、压缩之后再送一次，压缩命令也在同一段 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/hooks/mod.ts` | 238-241 | 2 上下文是一笔预算 | 代码层证据：提示词里补一段指针，压缩之后重发，指针代替全文 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 13-20 | 2 上下文是一笔预算 | 上下文窗口是公共资源，技能与系统提示、历史、元数据、请求抢同一个池子 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 79-80 | 2 上下文是一笔预算 | 自己看 diff 会烧掉推进工作要用的上下文；交出去的是精确裁剪的上下文，不是整段历史 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `docs/quickstart.md` | 42-52 | 3 把「做好」说成一句能判断的话 | 完整路径里 clarify、checklist、analyze 被列为质量关卡，说明尺子定在动手之前 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 106-118 | 3 把「做好」说成一句能判断的话 | 成功标准是必填段，注释要求与技术无关且可度量；SC-001 到 SC-004 的写法 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话 | 功能要求带编号，FR-006 把「没定」写成 NEEDS CLARIFICATION 而不是猜一个 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 180-190 | 3 把「做好」说成一句能判断的话 | 强制用待澄清标记标出歧义、最多三个、只问会改变做法的决定 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/plan-template.md` | 33-37 | 3 把「做好」说成一句能判断的话 | 计划层的性能目标、约束、规模三个字段，每个例子尾巴上都缀着待澄清出口 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 194-204 | 3 把「做好」说成一句能判断的话 | 把规格自检清单称作需求的单元测试，含「要求可测」「成功标准可度量」两条 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/checklist-template.md` | 8-9 | 3 把「做好」说成一句能判断的话 | 打勾只表示要求的质量被复核通过，不表示实现做完了 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 79-84 | 3 把「做好」说成一句能判断的话 | 实现前读清单状态当闸门，有未勾项就停下来问人 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 56-60 | 3 把「做好」说成一句能判断的话 | 澄清流程预期在出计划之前跑完，尺子写在动手之前 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 322-343 | 3 把「做好」说成一句能判断的话 | 成功标准指南把「API 响应时间低于 200 毫秒」列为反面例子 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 109-146 | 3 把「做好」说成一句能判断的话 | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 38-48 | 3 把「做好」说成一句能判断的话 | 常见失败表最后一行：需求被满足需要逐行对清单，光测试通过不够 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 一切皆插件：插件贡献服务与副作用，没有需要打补丁的特权内核，用于解释「插件」的字面含义 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | ToolDefinition 是一条注册进去的工具定义，注册表持有这些定义，用于说明工具从哪来 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 17-21 | 4 你每天在用的那个东西是什么 | profile 是具名组装，组合包是配置项与挂载代码的分发格式，两者用 package.json 的 dsh 字段声明 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 23-25 | 4 你每天在用的那个东西是什么 | dsh-base 是共享第一层，以及各层 patch 的叠放顺序与「按 id 定位、替换整条 config」的规则 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 86-86 | 4 你每天在用的那个东西是什么 | 组合包是一份应用到空 profile 根之上的 insert 列表，不挂服务、不发事件、不持有状态 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/cordis.patch.yml` | 15-25 | 4 你每天在用的那个东西是什么 | 组合包实体的真实配置样例：一行一个插件 id 与名字 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 88-90 | 4 你每天在用的那个东西是什么 | 组合机制：patch 替换目标行整个 config，后面的层按 id 覆盖行，最后一次写入生效 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么 | 最小自定义 profile：一个 package.json，在 dsh.profile.bundles 里列出组合包 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么 | 树外组合包通过 dsh plugin --profile &lt;name&gt; add &lt;package&gt; 装进 profile | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/preset/agent-preset/README.zh.md` | 29-37 | 4 你每天在用的那个东西是什么 | 预设的声明方式：在 Cordis YAML 里写死 Agent 的子插件列表，可同时声明多个由会话选 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | MCP 最小配置：每台服务器一条配置项，工具随即进入模型工具列表 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 86-86 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | 工具名带服务器前缀 mcp__&lt;serverName&gt;__&lt;tool&gt;，名称稳定所以会话历史与权限规则重启后仍有效 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 31-37 | 4 你每天在用的那个东西是什么 | dsh --profile web --dump-config 打印本机真正启动的配置树，任何一条都可用自己的 patch 替换 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 13-15 | 5 软围栏：AGENTS.md 到底该写什么 | AGENTS.md 没有必填字段，标题随你写，agent 只是解析文本：软围栏「不被强制」的第一手依据 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/WhySection.tsx` | 18-26 | 5 软围栏：AGENTS.md 到底该写什么 | README 给人看，AGENTS.md 装 agent 需要但会弄脏 README 的构建步骤、测试与约定：解释为什么放在仓库里 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 23-25 | 5 软围栏：AGENTS.md 到底该写什么 | FAQ 答「会尝试执行相关的程序化检查」：软围栏会被忽略的原文 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 18-20 | 5 软围栏：AGENTS.md 到底该写什么 | FAQ 答规则冲突时最近的文件赢、聊天里的话压过一切：软围栏会被绕过的原文 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 131-139 | 5 软围栏：AGENTS.md 到底该写什么 | 嵌套文件只随文本读取附上、压缩后不恢复、中途改动不再通报：软围栏换会话就忘与规则过时的原文 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 28-29 | 5 软围栏：AGENTS.md 到底该写什么 | FAQ 答「把 AGENTS.md 当活文档」：规则过时需要人养的原文 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/WhySection.tsx` | 57-59 | 5 软围栏：AGENTS.md 到底该写什么 | 不引入专有文件、选一个谁都能用的名字和格式：开放格式的原文 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/HowToUseSection.tsx` | 35-38 | 5 软围栏：AGENTS.md 到底该写什么 | 子包各放一份、最近的优先：落点位置二的原文 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `AGENTS.md` | 8-15 | 5 软围栏：AGENTS.md 到底该写什么 | 蓝本自己的 AGENTS.md：用 npm run dev 而不是 npm run build，并给出理由 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `AGENTS.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么 | 蓝本自己的 AGENTS.md：命令与用途两列的命令表 | 2026-12-07 |
+| agentsmd/agents.md | d001185 | `components/HowToUseSection.tsx` | 16-26 | 5 软围栏：AGENTS.md 到底该写什么 | 推荐写的五类内容：项目概览、构建与测试命令、代码风格、测试说明、安全注意事项 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 3-19 | 5 软围栏：AGENTS.md 到底该写什么 | claude-code 把 AGENTS.md 当 CLAUDE.md 读，四档模式、默认档的判定 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 30-41 | 5 软围栏：AGENTS.md 到底该写什么 | 文件由引擎渲染进上下文并按名字报出：软围栏的机制底牌 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 5-8 | 5 软围栏：AGENTS.md 到底该写什么 | 仓库自己的 CLAUDE.md 写「三条防护别破坏」 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么 | 让那条文字不塌的是 workflow-hardening.yml 这个会失败的检查 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 3-7 | 6 硬围栏：hooks 与拒绝 | 蓝本自带的 hook 样例开头：PreToolUse 钩子、给 Bash 工具用、在执行之前按规则检查命令 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 13-27 | 6 硬围栏：hooks 与拒绝 | hook 的注册写法：hooks 对象、PreToolUse 数组、matcher 写 Bash、command 类型指向脚本 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 56-79 | 6 硬围栏：hooks 与拒绝 | 硬围栏的机制原文：从标准输入读 JSON 取 command，正则命中后退出码 2 挡住工具调用并把理由回给模型 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-lax.json` | 2-5 | 6 硬围栏：hooks 与拒绝 | 宽松档：permissions 里只有 disableBypassPermissionsMode 一条 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 2-13 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 严格档：ask 放 Bash、deny 放 WebSearch 与 WebFetch，加上 allowManagedPermissionRulesOnly 与 allowManagedHooksOnly | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 13-21 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 蓝本自列的两档对照表：挡权限规则、挡钩子、禁联网、命令先批准 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 27-27 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | sandbox 只作用于 Bash 工具，不作用于 Read、Write、WebSearch、WebFetch、MCP、hooks 与内部命令：钩子管不到 harness 之外 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/README.md` | 3-6 | 6 硬围栏：hooks 与拒绝 | mod 的定义：住在 hooks 模块里的 Claude Code 插件，一个 register 入口把引擎事件挂成函数 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/README.md` | 10-10 | 6 硬围栏：hooks 与拒绝 | sec-default 坐在最外层，不让别人装的插件抢在权限检查之前跑掉模型的调用 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/README.md` | 253-257 | 6 硬围栏：hooks 与拒绝 | Deny rules hold 一节：插件只能收紧拒绝，不能放松，拒绝本身也可以被拒绝 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 11672-11672 | 6 硬围栏：hooks 与拒绝 | Bash 权限规则支持在任意位置放通配符，例子 Bash(npm *)、Bash(* install)、Bash(git * main) | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 10083-10084 | 6 硬围栏：hooks 与拒绝 | 权限规则匹配有 bug：管道命令里混 cd 时 deny 规则会被降级成一次询问 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9832-9834 | 6 硬围栏：hooks 与拒绝 | 三条连着的修补：危险删除路径、外壳包装命令、find -exec 与 -delete：围栏与模型是长跑 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `hooks/hooks.json` | 1-18 | 6 硬围栏：hooks 与拒绝 | superpowers 唯一的 hook：SessionStart 注一段引导文字，不拦任何动作 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 245-251 | 6 硬围栏：hooks 与拒绝 | 「A hook system is not a session-start event.」提醒先确认要的那个事件真的存在 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/experimental/hook-protocol/README.zh.md` | 34-40 | 6 硬围栏：hooks 与拒绝 | 退出码语义：2 阻塞提示词或工具调用并展示原因，其余退出码是非阻塞失败 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/experimental/hooks-claude-code/README.zh.md` | 34-34 | 6 硬围栏：hooks 与拒绝 | settings 文件里的 hooks 键同样会被读到：钩子可以注册在 settings 里 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/experimental/hooks-claude-code/README.zh.md` | 58-66 | 6 硬围栏：hooks 与拒绝 | 七个 hook 事件各能做什么：SessionStart 到 SubagentStop 的完整表 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-lax.json` | 1-6 | 7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 最松的一档：只关掉跳过权限模式并堵住插件市场 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 2-13 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 严格的一档：Bash 每次都要问、联网工具直接拒、用户与项目自写的权限规则不生效 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-bash-sandbox.json` | 1-18 | 7 只读与最小权限：让「不能」替代「别」 | 沙箱的一档：命令关进受限环境跑，且不留逃出口 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 5-5 | 7 只读与最小权限：让「不能」替代「别」 | 设置文件可以放在层级里的任一层：权限配置的三个落点 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 13-21 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 三档设置的对照表：问、拒、关是三种做法不是三个强度 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-hipaa.json` | 18-47 | 7 只读与最小权限：让「不能」替代「别」 | deny 列表里 Read 与 Edit 成对出现：读和写是两种能力，凭据要同拒 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 46-47 | 7 只读与最小权限：让「不能」替代「别」 | denyWrite 只管沙箱里的命令，不管 Claude 自己的文件编辑，所以要补 Edit 规则 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/permission-policy-set.ts` | 13-22 | 7 只读与最小权限：让「不能」替代「别」 | 权限策略的判定只看键在不在不看值：让「不能」比「别」更硬的第一手依据 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/deny-rules-hold.ts` | 6-19 | 7 只读与最小权限：让「不能」替代「别」 | deny 规则默认压得住用户装的插件，写错的值放松不了任何东西 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/hipaa-default/README.md` | 41-42 | 7 只读与最小权限：让「不能」替代「别」 | 一条 Read 规则罩住的目录，Grep 与 Glob 整个算不可读：覆盖面比想象中宽 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/hipaa-default/README.md` | 64-68 | 7 只读与最小权限：让「不能」替代「别」 | 内容规则只管命令的表面写法，管不住程序跑起来之后做的事：机制本身的边界 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `.claude/commands/commit-push-pr.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 列出具体子命令的命令白名单写法 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `.claude/commands/triage-issue.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 只准一个脚本的命令白名单写法 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 17-24 | 7 只读与最小权限：让「不能」替代「别」 | 蓝本给自己写的规矩：只给这次活需要的工具，保留 disallowedTools 列表 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `plugins/README.md` | 25-25 | 7 只读与最小权限：让「不能」替代「别」 | 项目级设置放在 .claude/settings.json：落点一的依据 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/sandbox.md` | 9-11 | 7 只读与最小权限：让「不能」替代「别」 | 另一套 harness 的三档沙箱模式：read-only、workspace-write、danger-full-access | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/sandbox.md` | 30-30 | 7 只读与最小权限：让「不能」替代「别」 | 执行力度是报告出来的事实，full 与 partial 要说清：只写「已开启沙箱」不算数 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-lax.json` | 1-6 | 7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 松档配置只有两行：分档而不是一刀切的实物 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 1-28 | 8 围栏的代价：拦太死也会坏事 | 严档配置共二十八行：围栏加重的规模是可以数的 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/settings-strict.json` | 2-13 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 严档多出的三件事：Bash 全要问、拒绝 WebSearch 与 WebFetch、屏蔽用户与项目自写的 allow/ask/deny | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 3-3 | 8 围栏的代价：拦太死也会坏事 | 「当起点，按需要调」：蓝本对围栏松紧的态度 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 10-11 | 8 围栏的代价：拦太死也会坏事 | 警告：这些片段可能不受支持或不正确，配置的正确性由使用者负责 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 13-21 | 6 硬围栏：hooks 与拒绝、7 只读与最小权限：让「不能」替代「别」、8 围栏的代价：拦太死也会坏事 | 三档配置的对照表：给的是分档，不是一份最严配置 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 24-24 | 8 围栏的代价：拦太死也会坏事 | 「合并片段以达到你想要的配置」：目标是想要什么，不是拦住什么 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 27-27 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | sandbox 只作用于 Bash，不覆盖 Read/Write/WebSearch/WebFetch/MCP/hooks：围栏的覆盖面必须写出来 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 36-45 | 8 围栏的代价：拦太死也会坏事 | 两条按命令字符串匹配的正则：第二类误伤（挡住字面、放过真正的风险）的实物 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 74-79 | 8 围栏的代价：拦太死也会坏事 | 命中后以退出码 2 拒绝这次工具调用：硬围栏的动作本身 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 5632-5632 | 8 围栏的代价：拦太死也会坏事 | 危险的 rm 等两分钟再答、然后拒绝并给改写提示，让无人值守会话继续：蓝本给硬拒绝加的兜底 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 1844-1844 | 8 围栏的代价：拦太死也会坏事 | ExitWorktree 在没人能回答时拒绝：清理工作树被挡的原文 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 10084-10084 | 8 围栏的代价：拦太死也会坏事 | deny 规则在混了 cd 的管道命令里被降级成提示：字符串判断不可靠的原文 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 8738-8738 | 8 围栏的代价：拦太死也会坏事 | hook 的 if 条件在每一条含 $() 或 $VAR 的命令上都触发：同一类问题 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 10-12 | 8 围栏的代价：拦太死也会坏事 | 「永远不要跟 harness 较劲」：不跟围栏硬碰的原则 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 100-100 | 8 围栏的代价：拦太死也会坏事 | 沙箱拒绝时的 fallback：告诉用户被挡了并在原地干活 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 155-155 | 8 围栏的代价：拦太死也会坏事 | 速查表里的「创建时权限错误 → 沙箱退路，就在原地干」 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 629-634 | 8 围栏的代价：拦太死也会坏事 | 权限门会让 detached 的 tmux 会话静默卡住、不报任何错：围栏的第三种代价 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 720-731 | 8 围栏的代价：拦太死也会坏事 | 打包方剥掉可执行位，解法是改调用形式而不是 chmod：改调用形式不改权限 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 12-18 | 8 围栏的代价：拦太死也会坏事 | 微测结果：禁止式 4.4 差于不给指导的 3.6，正面配方 3.0 且零方差 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 20-33 | 8 围栏的代价：拦太死也会坏事 | 五条判据：禁止句何时反噬、细化条款会让配方变差、每次重读都付费 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 35-47 | 8 围栏的代价：拦太死也会坏事 | 三十来个技能与提示词模板的审计结果：政策型禁令留、塑形型禁令降级 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` | 148-158 | 8 围栏的代价：拦太死也会坏事 | 结论是不动它，因为「反事实不可测」：你没法总知道一条规则是否在挣自己的饭 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 330-330 | 8 围栏的代价：拦太死也会坏事 | 「没有你的人类伙伴的许可，不许有例外」：越权型禁令留着的原文 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/stumbles.md` | 22-23 | 8 围栏的代价：拦太死也会坏事 | 权限拒绝与 hook 失败被列为会话的「踉跄」：误伤要记账 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 1-4 | 9 一段按需加载的指令 | 技能头部长什么样：描述只写「什么时候用」，一个字不说「怎么用」 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 18-24 | 9 一段按需加载的指令 | 规矩是动手之前先调用技能并宣布用哪一条：加载发生在动作之前 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 33-50 | 9 一段按需加载的指令 | 红旗表：不加载技能的理由，几乎都是自己给自己找的 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 12-12 | 9 一段按需加载的指令 | 个人技能放在 harness 的技能目录里：落点位置三的原文 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 22-28 | 9 一段按需加载的指令 | 技能是已经验证过的技术的参考手册，不是一次经历：正文该写什么 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 47-59 | 9 一段按需加载的指令 | 什么时候不要建技能：一次性解法、项目专属约定、机械约束该自动化 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 61-70 | 9 一段按需加载的指令 | 技能分技术、模式、参考三类，参考型放 API 文档与语法指南：只读轨选项 (e) 的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 93-98 | 9 一段按需加载的指令 | 描述只写触发条件，绝不概括流程：概括了 agent 会照概括做而不读技能 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 248-263 | 9 一段按需加载的指令 | 写法要跟基线失败类型对上；条件挂在可观察的判据上而不是附例外条款 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 313-320 | 9 一段按需加载的指令 | 叙事型反例：把一次经历写成技能，太具体，不能复用 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/discovery.md` | 12-16 | 9 一段按需加载的指令 | 描述字段的规矩：第三人称、只写什么时候用、尽量不超过五百字符 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/discovery.md` | 63-71 | 9 一段按需加载的指令 | 可复现现象：描述里概括流程，agent 只做一次评审，跳过正文里的流程图 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/discovery.md` | 95-110 | 9 一段按需加载的指令 | 触发句的好坏对照：太抽象、第一人称、误报技术、说症状 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/discovery.md` | 126-134 | 9 一段按需加载的指令 | 词数预算：按需加载省的是上下文，每一个 token 都要算 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 49-55 | 9 一段按需加载的指令 | 引导件是整个集成：没有它，技能文件在磁盘上却永远不被调用 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `hooks/session-start` | 48-49 | 9 一段按需加载的指令 | 会话开始时注入的那段话：其余技能用技能工具去调 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 1-4 | 9 一段按需加载的指令 | 触发写坏的反例：描述概括了流程，触发条件只认「用户点名」 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill/src/index.ts` | 60-78 | 9 一段按需加载的指令 | 注册表只对外露摘要：名字、路由用的描述、额外路由指引 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill/src/index.ts` | 90-96 | 9 一段按需加载的指令 | 完整正文另走一个接口才拿得到：按需加载在代码里的样子 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-18 | 10 把一次成功冻成技能 | 写技能就是给流程文档做测试驱动开发，加上「必须先懂测试驱动」的前提：方法论总纲 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 163-182 | 10 把一次成功冻成技能、12 技能的质检：触发、误触发、失效 | 铁律：没有先失败的测试就不许写技能，先写了再测就删掉重来 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 186-209 | 10 把一次成功冻成技能 | 技能分类型，测法不同：纪律型用压力场景，技术型用应用场景——决定这条技能该从失败里冻还是从做对里冻 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 272-293 | 10 把一次成功冻成技能 | 技能版 RED-GREEN-REFACTOR：不带技能跑一次并逐字记下借口，只写针对这些借口的最小技能 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 313-332 | 10 把一次成功冻成技能 | 四个反例：叙事型反例（太具体不能复用）、多语言稀释、流程图里塞代码、泛化标签——反例框的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 334-345 | 10 把一次成功冻成技能 | 一条一条来：写完任何一条技能都要停下完成验证，不许批量写 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 72-80 | 10 把一次成功冻成技能 | 技能是一个目录，主文件叫 SKILL.md，辅助文件只在需要时放——放哪的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 762-768 | 10 把一次成功冻成技能 | 先不带技能把活做完一遍，找出你反复补充的可复用模式，再让 AI 写成技能：做对里冻那条路的原文 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 774-780 | 10 把一次成功冻成技能 | 后续三步：删掉多余解释、把长内容挪进单独文件、在相近的活上试一遍 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 549-578 | 10 把一次成功冻成技能 | 不要写会过时的时间敏感信息，旧做法收进折叠的小节：剔掉一次性的与过时的内容的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能 | 测试驱动的核心原则：没看着它失败，就不知道这条测试测的是不是对的东西 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 115-123 | 10 把一次成功冻成技能 | 会话记忆扛不过上下文压缩，台账才是记录，待办只是活视图——为什么要当场留证据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 32-37 | 10 把一次成功冻成技能 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `tools/skill-authoring.md` | 20-24 | 10 把一次成功冻成技能 | 写给只看见当前文件的人看，别抄工单来龙去脉和改动历史：变更历史不该进技能 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md` | 20-21 | 10 把一次成功冻成技能 | 模型自己翻得到的内容不要复制进技能：只读轨 (d) 的依据 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/README.zh.md` | 36-38 | 10 把一次成功冻成技能 | 技能可以是目录也可以是平铺文件，frontmatter 必填名字与描述，另有几个可选开关管谁能调用 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/SKILL.md` | 23-28 | 11 蒸馏：从会话日志里长出规则 | 钉住问题优先于扫历史：「它太慢了」是抱怨，不是问题陈述 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/SKILL.md` | 10-17 | 11 蒸馏：从会话日志里长出规则 | 读磁盘上的会话记录并带证据汇报；核心原则是每条结论标出路径与行号，数字不能来自记忆 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/repeated-work.md` | 8-20 | 11 蒸馏：从会话日志里长出规则 | 工具调用拆成行号、轮次、工具、键四元组并按键分组；重复的阈值表：读与搜索三次、编辑两次、命令行两次、派子代理两次且描述相同 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/repeated-work.md` | 21-25 | 11 蒸馏：从会话日志里长出规则 | 给重复归因：改完之后再读不算，压缩之后再读算压缩的账，中间什么都没变就重读本身就是发现 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/repeated-work.md` | 26-30 | 11 蒸馏：从会话日志里长出规则 | 重新得出前面已经说过的结论也算重复，两处都要引出来 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/prompts/stumbles.md` | 8-23 | 11 蒸馏：从会话日志里长出规则 | 日志能看出的行为清单：工具报错、失败命令、重试、改了又改回去、助手文本里的回头、人的纠正、权限拒绝、上下文溢出 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/references/context-safety.md` | 22-22 | 11 蒸馏：从会话日志里长出规则 | 只读：会话文件永远不许修改、移动、删除 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/references/context-safety.md` | 8-13 | 11 蒸馏：从会话日志里长出规则 | 先量再读：一行记录可能有一兆字节，先数行数、字节数与最长行 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/references/session-discovery.md` | 12-15 | 11 蒸馏：从会话日志里长出规则 | 确认会话身份：最近不等于确认，要把它和它的子会话、无关候选区分开 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/references/session-discovery.md` | 21-25 | 11 蒸馏：从会话日志里长出规则 | 不许拿别的 harness 的格式套过来，也不许把缺失的字段当成零 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md` | 25-30 | 11 蒸馏：从会话日志里长出规则 | 有字段级细节的参考资料只覆盖在磁盘上核对过的格式，其余走发现流程，并且要明说哪些读到、哪些没读到 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session/session-persistence-jsonl/README.zh.md` | 57-75 | 11 蒸馏：从会话日志里长出规则 | 会话日志的磁盘布局：按工作目录分项目目录、按会话 id 分会话目录，目录里是 session.vN.jsonl | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session/session-persistence-jsonl/README.zh.md` | 43-49 | 11 蒸馏：从会话日志里长出规则 | 根目录必填且无默认值；物理编码可设为换行分隔的纯文本，方便逐行读日志 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session/session-persistence-jsonl/README.zh.md` | 169-169 | 11 蒸馏：从会话日志里长出规则 | 会话文件不删除，日志在根目录下累积，这个接口没有删除动作 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session-query/session-log-export/README.zh.md` | 32-34 | 11 蒸馏：从会话日志里长出规则 | 导出 Markdown 时推理块、system 与 developer 消息、被注入的上下文、请求头都被省略：日志看不出动机的直接依据 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session-query/session-log-export/README.zh.md` | 12-12 | 11 蒸馏：从会话日志里长出规则 | 导出的 ZIP 不含侧栏对话与普通 fork：日志里没有不等于没发生 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session-query/session-query/README.zh.md` | 34-46 | 11 蒸馏：从会话日志里长出规则 | 查询服务的入口：列会话、读完整日志、过滤事件、读事件连同上下文、搜索会话与事件 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/session/session-turn-outline/README.zh.md` | 44-47 | 11 蒸馏：从会话日志里长出规则 | 提示词只从带人类来源的事件里填，注入的上下文与工具结果绝不进导航，预览有字数上限 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效 | 写技能即测试驱动开发；核心原则：没看着它在没有技能时失败，就不知道技能教得对不对 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 30-45 | 12 技能的质检：触发、误触发、失效 | TDD 映射表：测试用例=压力场景，生产代码=技能文档，RED=违规，GREEN=照做 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 163-182 | 10 把一次成功冻成技能、12 技能的质检：触发、误触发、失效 | 铁律：没有先失败的测试不许写技能；改旧技能同样算，例外清单 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 184-198 | 12 技能的质检：触发、误触发、失效 | 纪律型技能的测法：学术问题、压力场景、多重压力；判据是最大压力下仍守规矩 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 211-231 | 12 技能的质检：触发、误触发、失效 | 模式型技能要测反例（知不知道何时不该用）；参考型测检索与应用 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 233-246 | 12 技能的质检：触发、误触发、失效 | 不测的常见借口与现实：一看就清楚、测试过度、学术审阅够 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 295-305 | 12 技能的质检：触发、误触发、失效 | 微测规矩：新上下文、不给指引的对照组、至少五次、五次五种解释说明措辞没咬住 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 24-24 | 12 技能的质检：触发、误触发、失效 | 加载后要宣布用哪条技能做什么：让「有没有加载」在对话里看得见 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/skill-layout/test-no-dev-files-in-skills.sh` | 2-8 | 12 技能的质检：触发、误触发、失效 | 布局测试的理由：助手会读和 grep 技能目录，压力场景可能被当成活指令 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/skill-size/test-skill-size.sh` | 2-11 | 12 技能的质检：触发、误触发、失效 | 体量测试的理由：压缩后技能被截到两万字符，偶尔才用的内容应放 references | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/diagnosing-superpowers/test-skill-structure.sh` | 2-5 | 12 技能的质检：触发、误触发、失效 | 该脚本自述：行为由另存的情景评测来测，此脚本只查 shell 能查的东西 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/diagnosing-superpowers/test-skill-structure.sh` | 31-48 | 12 技能的质检：触发、误触发、失效 | 命名与头字段检查：描述须以 Use when 开头、不超 1024 字符、不含流程词 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/explicit-skill-requests/run-test.sh` | 81-95 | 12 技能的质检：触发、误触发、失效 | 真的在测加载：从流式日志里找 Skill 工具调用，并列出实际触发了哪几条 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/explicit-skill-requests/run-test.sh` | 97-121 | 12 技能的质检：触发、误触发、失效 | 抢跑检测：技能加载之前就调了别的工具 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `tests/writing-skills/test-render-graphs.sh` | 85-108 | 12 技能的质检：触发、误触发、失效 | 目录名会骗人：这个测试测的是画图脚本能否渲染，不是技能表现 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `AGENTS.md` | 84-88 | 12 技能的质检：触发、误触发、失效 | 新 harness 的验收测试：干净会话发一句 react 待办列表，须自动触发 brainstorming | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `AGENTS.md` | 99-110 | 12 技能的质检：触发、误触发、失效 | 技能行为评测在另一个仓库；tests/ 里放的是插件基础设施测试 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 575-576 | 12 技能的质检：触发、误触发、失效 | 静默失效：接了引导件却永远不触发别的技能，也不报错 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `docs/porting-to-a-new-harness.md` | 596-599 | 12 技能的质检：触发、误触发、失效 | 自动化测试覆盖接线，真正证明会触发的是下一步实跑 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `skills/toolsmith/bmad-toolsmith/lenses/lens-trigger.md` | 3-15 | 12 技能的质检：触发、误触发、失效 | 触发透镜：要在真请求上响、在邻居请求上保持安静；近邻反例各八到十条 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `evals/toolsmith/bmad-toolsmith/triggers.json` | 58-92 | 12 技能的质检：触发、误触发、失效 | 不触发那一列的真实近邻用例：共享词汇但不是同一件事 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `tools/validate_skills.py` | 13-29 | 12 技能的质检：触发、误触发、失效 | 确定性规则先行、其余交给判断：校验分两层的做法 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/guide/mcp-memory.zh.md` | 11-11 | 13 接一个：MCP 不改代码就扩能力 | DSH 负责什么、不负责什么：不下载服务器、不初始化数据库、不监管独立 HTTP 服务，上游必须已经在跑——「接进来的是别人的服务」这条地基 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 28-28 | 13 接一个：MCP 不改代码就扩能力 | 传输方式：本地程序走 stdio、远端服务走 Streamable HTTP，SDK 优先选可用协议并回退旧版 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 88-92 | 13 接一个：MCP 不改代码就扩能力 | 同名工具共存于各自 namespace；重复 serverName 后加载的那条以明确错误失败；工具列表冲突整体拒绝而非部分可用 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 290-290 | 13 接一个：MCP 不改代码就扩能力 | 公开名称算法是被测试固定的 v1 约定，发布后更改会破坏会话历史与权限规则——命名稳定这件事的代价 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 76-76 | 13 接一个：MCP 不改代码就扩能力 | 初始连接失败时 harness 仍会启动，但该服务器的工具不会出现并记录一条错误 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 61-61 | 13 接一个：MCP 不改代码就扩能力 | toolCallTimeoutMs 默认 60000：每次调用或资源请求的超时 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 96-98 | 13 接一个：MCP 不改代码就扩能力 | 调用可取消；服务器报错则调用明确失败，模型不会看到虚假的成功；图片支持与诊断行为 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 104-104 | 13 接一个：MCP 不改代码就扩能力 | 断线后从 500 毫秒起翻倍重连、上限 30 秒；中断期间工具仍列出但调用失败；连续失败十次后工具被移除 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/mcp.zh.md` | 58-58 | 13 接一个：MCP 不改代码就扩能力 | 失败有结构：McpToolError 的 code 告诉调用方这次请求的结果知不知道（MCP_TOOL_ERROR / MCP_CONNECTION_CLOSED / MCP_TIMEOUT） | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 66-66 | 13 接一个：MCP 不改代码就扩能力 | failOnStartupError 默认 false：启动失败不拒绝插件激活，是默认宽容策略的原文 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 187-187 | 13 接一个：MCP 不改代码就扩能力 | stdio 子进程环境清洗：启动前删除凭据类变量与所有 DSH_* 变量，再合并配置里的 env | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/guide/mcp-memory.zh.md` | 13-13 | 13 接一个：MCP 不改代码就扩能力 | 密钥写进配置项的 config.env，不要直接写进 YAML | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 217-217 | 13 接一个：MCP 不改代码就扩能力 | 工具描述与输入 schema 会进入每一次请求：工具列表撑大上下文的账 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 109-109 | 13 接一个：MCP 不改代码就扩能力 | toolLoading: on-demand 的机制：工具不进列表，系统提示词只列名字与描述首行，模型用 load_tools 按需加载 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-manager/README.zh.md` | 116-116 | 13 接一个：MCP 不改代码就扩能力 | 有问题的服务器行只让自己失败，宿主给一条警告，其他服务器照常启动 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-manager/README.zh.md` | 243-243 | 13 接一个：MCP 不改代码就扩能力 | 反例：servers 字典整体校验，一个条目不合法会让所有服务器都不启动 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 293-293 | 13 接一个：MCP 不改代码就扩能力 | 固定的 MCP SDK 仍在演化，上游破坏性变更需要更新桥接：诚实交代接口会变 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `docs/overview/mcp.md` | 11-16 | 13 接一个：MCP 不改代码就扩能力 | 真实的 MCP 服务器只走 stdio；stdout 被协议帧占着，所以不打印横幅、富输出、启动消息、警告和日志 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `docs/overview/mcp.md` | 18-21 | 13 接一个：MCP 不改代码就扩能力 | 工具全部只读、只在本地、不联网，并拒绝多余参数 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `docs/overview/mcp.md` | 53-54 | 13 接一个：MCP 不改代码就扩能力 | 不暴露修改类操作、安装更新、工作流执行与确认 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `docs/overview/mcp.md` | 3-5 | 13 接一个：MCP 不改代码就扩能力 | 实验性警告：命令清单与工具契约在接口稳定之前都可能变 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/managed-mcp-hipaa.json` | 1-3 | 13 接一个：MCP 不改代码就扩能力 | 组织可以把 MCP 整个关掉：文件只有一个空的 mcpServers 字典 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 43-45 | 13 接一个：MCP 不改代码就扩能力 | 把审过的 MCP 服务器加进 allowedMcpServers；出厂三个列表全空，空的 allowedMcpServers 挡掉一切 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/hooks/policy/has-mcp-allowlist.ts` | 3-11 | 13 接一个：MCP 不改代码就扩能力 | 白名单的代码证据：有没有设 allowedMcpServers（空数组也算），有就是组织在决定哪些服务器能加工具 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `examples/settings/README-hipaa.md` | 142-143 | 13 接一个：MCP 不改代码就扩能力 | 被批准的 MCP 服务器跑在沙箱外面：宿主自己的围栏管不到接进来的那一段 | 2026-12-07 |

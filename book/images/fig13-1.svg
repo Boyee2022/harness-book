@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig13-1-title">
+  <title id="fig13-1-title">工具来源的接入路径</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="40" y="18">接进来的路径</text>
+
+  <rect class="box" x="40" y="26" width="136" height="70" rx="8"/>
+  <text class="body" x="56" y="54">配置一行</text>
+  <text class="said" x="56" y="78">名字加启动方式</text>
+
+  <path class="arrow" d="M182 61 L198 61 M192 55 L199 61 L192 67"/>
+
+  <rect class="box" x="206" y="26" width="136" height="70" rx="8"/>
+  <text class="body" x="222" y="54">宿主去连</text>
+  <text class="said" x="222" y="78">本地进程或远端</text>
+
+  <path class="arrow" d="M348 61 L364 61 M358 55 L365 61 L358 67"/>
+
+  <rect class="box" x="372" y="26" width="136" height="70" rx="8"/>
+  <text class="body" x="388" y="54">服务器报清单</text>
+  <text class="said" x="388" y="78">发现并命名</text>
+
+  <path class="arrow" d="M514 61 L530 61 M524 55 L531 61 L524 67"/>
+
+  <rect class="box" x="538" y="26" width="136" height="70" rx="8"/>
+  <text class="body" x="554" y="54">工具进列表</text>
+  <text class="said" x="554" y="78">名字带前缀</text>
+
+  <path class="arrow" d="M680 61 L696 61 M690 55 L697 61 L690 67"/>
+
+  <rect class="box" x="704" y="26" width="136" height="70" rx="8"/>
+  <text class="body" x="720" y="54">模型调用</text>
+  <text class="said" x="720" y="78">超时或明确失败</text>
+
+  <path class="rule" d="M206 108 L840 108"/>
+  <text class="note" x="206" y="126">这四步都可能失败，而且都不在你的代码里</text>
+
+  <line class="rule" x1="40" y1="144" x2="840" y2="144"/>
+
+  <text class="label" x="40" y="168">自己写工具</text>
+  <text class="body" x="176" y="168">代码在你仓库里，坏了你自己改</text>
+
+  <text class="label" x="40" y="198">跑一条命令</text>
+  <text class="body" x="176" y="198">命令在你机器上，参数得模型自己拼</text>
+
+  <text class="label" x="40" y="228">接一个服务器</text>
+  <text class="body" x="176" y="228">服务在别人那里，挂了只能等重连</text>
+
+  <text class="note" x="40" y="256">接一个换来的是第三行。前两行你都能自己修好</text>
+</svg>

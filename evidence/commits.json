@@ -1,0 +1,30 @@
+{
+  "obra/superpowers": {
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "branch": "main"
+  },
+  "anthropics/claude-code": {
+    "sha": "2bc9f90a9b120b87be901fc32c371b59728655ce",
+    "branch": "main"
+  },
+  "github/spec-kit": {
+    "sha": "be0c8d65066b576ddf734ea7a58db0b45c0e0b0f",
+    "branch": "main"
+  },
+  "bmad-code-org/BMAD-METHOD": {
+    "sha": "5b9138e610fb5f9d16e302b4be3f5f031f440864",
+    "branch": "main"
+  },
+  "agentsmd/agents.md": {
+    "sha": "d001185d792eb6402a58e4cbef1c228b309ec25d",
+    "branch": "main"
+  },
+  "humanlayer/humanlayer": {
+    "sha": "08f6748f390ce95281da36eb2e568ae04f55b09f",
+    "branch": "main"
+  },
+  "deepseek-ai/deepseek-harness": {
+    "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+    "branch": "master"
+  }
+}

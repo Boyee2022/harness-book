@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig12-1-title">
+  <title id="fig12-1-title">技能质检的三道关</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+
+  <text class="label" x="40" y="42">关一 · 触发</text>
+  <rect class="box" x="40" y="58" width="240" height="96" rx="8"/>
+  <text class="body" x="60" y="94">一句具体的请求</text>
+  <text class="body" x="60" y="120">它加载了没有</text>
+
+  <path class="arrow" d="M286 106 L312 106 M306 100 L313 106 L306 112"/>
+
+  <text class="label" x="320" y="42">关二 · 不触发</text>
+  <rect class="box" x="320" y="58" width="240" height="96" rx="8"/>
+  <text class="body" x="340" y="94">一句近邻的请求</text>
+  <text class="body" x="340" y="120">它有没有乱加载</text>
+
+  <path class="arrow" d="M566 106 L592 106 M586 100 L593 106 L586 112"/>
+
+  <text class="label" x="600" y="42">关三 · 做对</text>
+  <rect class="box" x="600" y="58" width="240" height="96" rx="8"/>
+  <text class="body" x="620" y="94">加载之后的产出</text>
+  <text class="body" x="620" y="120">对不对看得出吗</text>
+
+  <text class="said" x="40" y="186">少这条，它就是一条死文件</text>
+  <text class="said" x="320" y="186">少这条，它到处乱加载</text>
+  <text class="said" x="600" y="186">少这条，它加载了也白加载</text>
+
+  <text class="note" x="40" y="238">三关都过，这条技能才算立住；缺一关，它就在某类场合里悄悄坏掉</text>
+</svg>

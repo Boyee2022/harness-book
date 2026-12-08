@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig6-1-title">
+  <title id="fig6-1-title">软围栏与硬围栏的时机差</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .soft { fill: #fbfbfb; stroke: #b3b3b3; stroke-width: 1; stroke-dasharray: 4 3; }
+    .gate { fill: #f4f4f4; stroke: #8a8a8a; stroke-width: 1.5; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .weak { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 4; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="232" x2="840" y2="232"/>
+
+  <text class="label" x="60" y="30">软围栏：事后道歉</text>
+  <rect class="soft" x="60" y="44" width="350" height="44" rx="8"/>
+  <text class="body" x="80" y="62">危险动作</text>
+  <text class="said" x="80" y="80">它打算删掉原始数据</text>
+
+  <path class="weak" d="M235 88 L235 96 M229 91 L235 97 L241 91"/>
+
+  <rect class="soft" x="60" y="102" width="350" height="44" rx="8"/>
+  <text class="body" x="80" y="120">照做了</text>
+  <text class="said" x="80" y="138">规则被读到、被理解</text>
+
+  <path class="weak" d="M235 146 L235 154 M229 149 L235 155 L241 149"/>
+
+  <rect class="soft" x="60" y="160" width="350" height="44" rx="8"/>
+  <text class="body" x="80" y="178">你发现</text>
+  <text class="said" x="80" y="196">它道歉，代价已经付了</text>
+
+  <text class="said" x="60" y="220">拦的是模型想做什么</text>
+
+  <text class="label" x="470" y="30">硬围栏：事前拒绝</text>
+  <rect class="box" x="470" y="44" width="350" height="44" rx="8"/>
+  <text class="body" x="490" y="62">危险动作</text>
+  <text class="said" x="490" y="80">它打算删掉原始数据</text>
+
+  <path class="arrow" d="M645 88 L645 96 M639 91 L645 97 L651 91"/>
+
+  <rect class="gate" x="470" y="102" width="350" height="44" rx="8"/>
+  <text class="body" x="490" y="120">机制检查</text>
+  <text class="said" x="490" y="138">退出码 2，这一步被挡下</text>
+
+  <path class="arrow" d="M645 146 L645 154 M639 149 L645 155 L651 149"/>
+
+  <rect class="box" x="470" y="160" width="350" height="44" rx="8"/>
+  <text class="body" x="490" y="178">没有发生</text>
+  <text class="said" x="490" y="196">理由回到模型，它换做法</text>
+
+  <text class="said" x="470" y="220">拦的是它做得到做不到</text>
+
+  <text class="note" x="40" y="254">软围栏那一行的力量到「被理解」就用完了；硬围栏那一行，答案由机器给出</text>
+</svg>

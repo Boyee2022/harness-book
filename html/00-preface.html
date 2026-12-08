@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么你说了它不听 · 从许愿到插件</title>
+<meta name="description" content="为什么你说了它不听">
+<style>
+
+:root{
+  --ink:#18181B; --ink2:#444; --ink3:#71717A; --line:#E5E7EB; --soft:#F7F7F8; --soft2:#FBFBFC;
+  --coral:#E4657B; --peach:#EE8563;
+  --sans:MiSans,"PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --latin:Outfit,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Playfair Display",Didot,"Bodoni 72",Georgia,"Times New Roman",serif;
+  --cn:"Alimama FangYuanTi VF",MiSans,"PingFang SC","Microsoft Yahei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:24px;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--peach));z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;
+  padding:16px 32px;color:rgba(255,255,255,.95);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);color:var(--ink);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-weight:600;letter-spacing:.06em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:24px;font-family:var(--latin);font-size:14px;font-weight:450;margin-left:auto}
+.nav .links a{text-decoration:none;opacity:.85}
+.nav .links a:hover{opacity:1}
+.nav .cta{font-family:var(--latin);font-size:14px;line-height:20px;padding:7px 16px;border-radius:100px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+.nav.solid .cta{background:var(--coral);color:#fff}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;color:rgba(255,255,255,.95);padding:150px 24px 110px;
+  background:
+    radial-gradient(46% 58% at 32% 46%, rgba(58,30,74,.62), transparent 62%),
+    radial-gradient(38% 46% at 68% 58%, rgba(255,186,128,.55), transparent 60%),
+    radial-gradient(30% 34% at 52% 30%, rgba(120,40,110,.38), transparent 60%),
+    linear-gradient(118deg,#E4657B 0%,#E8726E 38%,#EE8563 74%,#F29B6B 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%, rgba(255,255,255,.10), transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,9vw,108px);line-height:1;letter-spacing:-.04em;margin:18px 0 0}
+.hero .sub{font-size:22px;line-height:30.8px;font-weight:500;margin:26px 0 0;max-width:660px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.pill{display:inline-block;padding:14px 26px;border-radius:12px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.95);
+  font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans)}
+.pill:hover{background:rgba(255,255,255,.24)}
+.hero .meta{margin-top:44px;font-size:14px;opacity:.78;font-family:var(--latin)}
+
+/* 正文 */
+main{padding:72px 0 40px}
+h2{font-family:var(--cn);font-size:28px;line-height:1.2;letter-spacing:-.4px;font-weight:600;margin:64px 0 18px}
+h3{font-size:18px;line-height:1.4;font-weight:600;margin:28px 0 10px}
+p{margin:14px 0}
+.lead{font-size:18px;line-height:28px;color:var(--ink2)}
+.card{background:var(--soft);border-radius:20px;padding:28px;margin:22px 0}
+.card.white{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-family:var(--latin);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.tag{display:inline-block;font-family:var(--latin);font-size:12px;padding:4px 10px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.tag.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--cn);font-size:22px;line-height:1.5;font-weight:600;margin:30px 0;padding-left:18px;border-left:3px solid var(--coral)}
+.quote{background:var(--soft2);border-radius:20px;padding:24px 28px;margin:24px 0;color:var(--ink2)}
+.quote b{color:var(--coral)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;
+  text-decoration:none;color:var(--ink2);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--coral);color:var(--coral)}
+.card .cite{display:block}
+pre{background:#16161A;color:#EDEDEF;border-radius:16px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border-radius:6px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:26px 0}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.04em}
+.banner{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:16px 20px;margin:20px 0}
+.banner .en{font-family:var(--latin);font-size:15px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink3);margin-top:6px}
+
+/* 时间线 */
+.timeline{display:grid;gap:12px;margin:26px 0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:18px 20px}
+.step .n{font-family:var(--latin);font-size:13px;color:var(--ink3);padding-top:2px}
+.step .pin{font-family:var(--latin);font-size:12px;color:var(--coral);margin-top:6px}
+
+/* 抽卡演示 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;font-size:14px;color:var(--ink2);transition:all .2s}
+.card-slot.on{border-color:var(--coral);background:#FFF5F6;color:var(--coral);font-weight:600;transform:translateY(-2px)}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:15px;padding:10px 20px;border-radius:100px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--coral);color:var(--coral)}
+
+/* 对话 */
+.chat{display:grid;gap:10px;margin:22px 0}
+.msg{max-width:78%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:23px}
+.msg.q{background:var(--soft);color:var(--ink);justify-self:start;border-bottom-left-radius:6px}
+.msg.a{background:var(--coral);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.msg .who{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-family:var(--latin)}
+
+/* 测验 */
+.quiz{display:grid;gap:10px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--coral)}
+.opt .k{font-family:var(--latin);color:var(--ink3);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#16A34A;background:#F0FDF4}
+.opt.wrong{border-color:#DC2626;background:#FEF2F2}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:8px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--soft);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--coral);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink3);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:14px}
+.q-item{background:var(--soft);border-radius:16px;padding:20px 22px}
+.q-item .stars{font-family:var(--latin);color:var(--coral);font-size:14px;margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:120px;width:180px;font-size:13px;line-height:20px;color:var(--ink3);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink3)}
+.toc a.on{color:var(--coral);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
+.foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">这本书不解决什么</a>
+<a href="#p2">七级地图</a>
+<a href="#p3">三种读法</a>
+<a href="#p4">最后</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">序</div>
+<h1>为什么你说了它不听</h1>
+<div class="pills">
+<a class="pill" href="#p1">这本书不解决什么</a>
+<a class="pill" href="#p2">七级地图</a>
+<a class="pill" href="#p3">三种读法</a>
+</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">这本书不解决什么</a>
+<a href="#p2">七级地图</a>
+<a href="#p3">三种读法</a>
+<a href="#p4">最后</a>
+</nav>
+<main class="wrap">
+<p>同一句「帮我加个通知」，第一版能跑，第二版改崩，第三版你把改动全退回去。中间隔了不到三分钟。工具没换，模型没换，只换了三句说法。</p>
+<p>这本书讲的就是那三分钟。它是一本实用手册，写给已经把 harness 用起来的人，讲的是一百步以后的事。第一步不用教。</p>
+<h2 id="p1">这本书不解决什么</h2>
+<p class="lead">先说三件它不做的事，省得你读到一半才发现不对。</p>
+<ol><li>它不教提示词技巧。那些「加上这句话，效果翻倍」的清单，换个模型就废，抄不走。</li><li>它不解释某个工具的全部功能。功能看官方文档更快，也更准。</li><li>它不承诺提效倍数。有人写效率提升 300%，我也见过同一套流程搬到另一个仓库，一步都推不动。这两件事都是真的，但也都不是你明天会遇到的。</li></ol>
+<p>它做的事只有一件，把「从许愿到工程」这条路按依赖顺序铺一遍。每一篇讲四样东西，卡在哪、别人怎么解、你怎么落在自己仓库里、怎么验。</p>
+<h2 id="p2">七级地图</h2>
+<p class="lead">七级排的是你现在能做到的事，一级多一样东西，跟装了几个工具没关系。</p>
+<table><thead><tr><th>级</th><th>你现在能做到的事</th><th>在哪一部</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>0 许愿</td><td>说一句想要什么，拿到一段能跑的代码</td><td>第 1 部</td></tr><tr><td>1 围栏</td><td>让它不能做某件事，而不是求它别做</td><td>第 2 部</td></tr><tr><td>2 技能</td><td>把一次成功冻成一段按需加载的指令</td><td>第 3 部</td></tr><tr><td>3 工具</td><td>接一个、改一个、造一个</td><td>第 4 部</td></tr><tr><td>4 工作流</td><td>先问、写规格、拆任务、设验收门</td><td>第 5 部</td></tr><tr><td>5 编排</td><td>一个脑子不够用时，派子代理、设评分器</td><td>第 6 部</td></tr><tr><td>6 插件</td><td>打包成别人装一次就有一套</td><td>第 7 部</td></tr></tbody></table>
+<p>第二级叫围栏，英文是 guardrail。这个词原来指公路边那道防撞护栏，车跑偏了撞上去，人还在。搬到 harness 里，它指的是在它伸手之前就把它拦下来的那些东西，权限规则、hook、只读目录都算。是谁第一个把它用到 AI 上的，我找不到可靠出处，就不在这儿编一个名字。它在 AI 圈流行起来也就是 2022 年以后的事。</p>
+<h3>大多数人卡在 1 级和 2 级之间。</h3>
+<p>他们已经在写 AGENTS.md，也会让 agent 先复述需求。可仓库里没有一条东西会在它伸手的时候把它拦住，也没有一段指令会在对的时候自己加载。写的时候记得，换个会话就忘。</p>
+<p>围栏放在技能前面，就是这个道理。先学会让它不能，比先学会让它记得省事，也更难被它绕过去。</p>
+<h2 id="p3">三种读法</h2>
+<ol><li>从头读。序，然后第 1 部一路到第 7 部。顺序是按依赖排的，前一级的产物是后一级的原料。</li><li>按卡点跳读。每篇开头有一行「如果你正遇到什么，读这一篇」，对上了就进去。</li><li>只读轨。跳过动手的部分，只做每篇末尾的判断题和自检清单。断网，只用 Git 和 Markdown，也能读完全书。</li></ol>
+<p class="lead">如果你只有 30 分钟，读第 3 篇和第 5 篇。第 3 篇讲怎么把「做好」说成一句能判断的话，第 5 篇讲 AGENTS.md 该写什么。这两篇是同一个坑的两半，补上，下一次那三分钟才可能不必再演一遍。</p>
+<h2 id="p4">最后</h2>
+<p class="lead">这本书的仓库自己也带一份 AGENTS.md，写的是写作约定，引证格式、字数、术语、五段结构。它会被第 5 篇当活例子拆开讲。书自己都不守规则，读者没理由信它。</p>
+<p>至于明天做什么，我只建议一件，把下一次请求写成一句能判真假的话。不说「优化一下性能」，说「这个接口在 500 条数据下单次响应不超过 200 毫秒，改完把测出来的数贴出来」。</p>
+<p>写不出来的时候，就是第 3 篇开始的地方。</p>
+<p>—— Boyee</p>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 序 · Boyee</div>
+<div class="foot-nav">
+<a href="01-wishful-three-minutes.html">下一篇：许愿的三分钟</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"00-preface","quiz":null,"deck":null};</script>
+<script>
+
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

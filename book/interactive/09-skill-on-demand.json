@@ -1,0 +1,41 @@
+{
+  "deck": {
+    "kicker": "触发句",
+    "intro": "这六句都想当一条技能的描述。抽一句，判断它会不会被对上。",
+    "items": [
+      "Use when reviewing code before merging",
+      "Use when executing implementation plans - dispatches subagent per task with code review between tasks",
+      "当用户要出「行业跟踪表」时用",
+      "这个技能用来生成周报：先读清单，再查两个来源，然后写五条结论",
+      "Use when tests have race conditions, timing dependencies, or pass/fail inconsistently",
+      "每周五之前交的行业跟踪表"
+    ],
+    "note": "写得越像流程，越不会被加载。描述只回答「现在该用哪一条」。"
+  },
+  "quiz": {
+    "a": {
+      "ok": true,
+      "why": "是。它满足那三个判据：讲过不止三次，漏一步的后果看得见，步骤每次一样。"
+    },
+    "b": {
+      "ok": false,
+      "why": "不是。它是围栏，一条「不许」，该写进 AGENTS.md，或者更硬一点，变成一条会失败的检查。"
+    },
+    "c": {
+      "ok": false,
+      "why": "不是。一条命令、一条能被动作验证的规则，写进 AGENTS.md 就够。真要靠得住，靠的是那个会失败的检查，不是技能。"
+    },
+    "d": {
+      "ok": false,
+      "why": "不是。这是一次性的经历，写成技能就成了叙事型反例：太具体，不能复用。它的正确去处是写进复盘，或者干脆不写。"
+    },
+    "e": {
+      "ok": true,
+      "why": "是。参考型的技能，正文不用是步骤，可以是一张表加一段指引，只要查得到、拿得走就行。"
+    },
+    "f": {
+      "ok": false,
+      "why": "不是。项目自己的约定，蓝本写得很直白：项目专属的约定放进指令文件，不是技能。"
+    }
+  }
+}

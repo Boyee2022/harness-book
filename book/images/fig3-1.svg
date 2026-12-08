@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig3-1-title">
+  <title id="fig3-1-title">从一句模糊要求到一句能判断的话</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <line class="rule" x1="40" y1="214" x2="840" y2="214"/>
+
+  <text class="label" x="44" y="40">你写的</text>
+  <rect class="box" x="40" y="52" width="240" height="136" rx="8"/>
+  <text class="body" x="60" y="88">「优化一下这个查询」</text>
+  <text class="said" x="60" y="120">快多少？</text>
+  <text class="said" x="60" y="144">哪条查询？</text>
+  <text class="said" x="60" y="168">谁来判？</text>
+
+  <path class="arrow" d="M290 120 L316 120 M310 114 L317 120 L310 126"/>
+
+  <text class="label" x="324" y="40">补上四样</text>
+  <rect class="box" x="320" y="52" width="240" height="136" rx="8"/>
+  <text class="body" x="340" y="88">对象：搜索接口</text>
+  <text class="body" x="340" y="114">条件：500 条记录</text>
+  <text class="body" x="340" y="140">阈值：≤ 200 毫秒</text>
+  <text class="body" x="340" y="166">证据：贴出实测数</text>
+
+  <path class="arrow" d="M570 120 L596 120 M590 114 L597 120 L590 126"/>
+
+  <text class="label" x="604" y="40">能判断的一句话</text>
+  <rect class="box" x="600" y="52" width="240" height="136" rx="8"/>
+  <text class="body" x="620" y="88">500 条记录下，这个</text>
+  <text class="body" x="620" y="112">接口单次响应不超过</text>
+  <text class="body" x="620" y="136">200 毫秒，改完把实测</text>
+  <text class="body" x="620" y="160">数字贴出来</text>
+
+  <text class="note" x="40" y="240">同一件事，前者交完还要吵，后者交完就能结账</text>
+</svg>

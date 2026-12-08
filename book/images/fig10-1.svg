@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig10-1-title">
+  <title id="fig10-1-title">一次成功如何被冻成可复用的技能</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
+    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .drop { fill: #ffffff; stroke: #c9c9c9; stroke-width: 1; stroke-dasharray: 4 4; }
+    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="30" y="42">一次真发生过</text>
+  <rect class="box" x="30" y="58" width="190" height="96" rx="8"/>
+  <text class="body" x="48" y="92">做对一次</text>
+  <text class="body" x="48" y="118">或者看它失败一次</text>
+
+  <path class="arrow" d="M226 106 L254 106 M248 100 L255 106 L248 112"/>
+
+  <text class="label" x="260" y="42">捞出三样</text>
+  <rect class="box" x="260" y="58" width="190" height="96" rx="8"/>
+  <text class="body" x="278" y="92">反复交代的</text>
+  <text class="body" x="278" y="118">当场决定的、纠正的</text>
+
+  <path class="arrow" d="M456 106 L484 106 M478 100 L485 106 L478 112"/>
+
+  <text class="label" x="490" y="42">剔掉一次性的</text>
+  <rect class="drop" x="490" y="58" width="190" height="96" rx="8"/>
+  <text class="body" x="508" y="92">日期、临时文件名</text>
+  <text class="body" x="508" y="118">模型自己翻得到的</text>
+
+  <path class="arrow" d="M686 106 L714 106 M708 100 L715 106 L708 112"/>
+
+  <text class="label" x="720" y="42">写成三段</text>
+  <rect class="box" x="720" y="58" width="130" height="96" rx="8"/>
+  <text class="body" x="738" y="92">先写正文</text>
+  <text class="body" x="738" y="118">再回头写触发</text>
+
+  <line class="rule" x1="30" y1="186" x2="850" y2="186"/>
+
+  <text class="said" x="30" y="212">捞出来的是素材，剔掉的那些不是这次就该留着</text>
+  <text class="note" x="30" y="238">没有一次真的发生过，就没有东西可冻</text>
+</svg>
