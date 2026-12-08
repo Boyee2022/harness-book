@@ -39,12 +39,13 @@
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
+- [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 <!-- toc:end -->
 
 ## 进度
 
 <!-- status:start -->
-已发布（16 / 32）
+已发布（17 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -62,8 +63,9 @@
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
+- [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 
-未发布（16）
+未发布（15）
 
 - 14. 改一个：覆盖工具的描述与默认行为
 - 15. 造一个：给 harness 加自己的工具
@@ -79,7 +81,6 @@
 - 25. 做你自己的第一个 bundle
 - 26. 发布、版本、别人装坏了怎么办
 - 附录 C 蓝本对照表
-- 附录 D 给导师的 8 周计划
 - 附录 E 自查表总汇
 <!-- status:end -->
 
