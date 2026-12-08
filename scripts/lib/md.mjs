@@ -18,6 +18,7 @@ export function parseFrontMatter(text) {
     order: Number.parseInt(fields.order ?? '0', 10) || 0,
     title: fields.title ?? '',
     part: fields.part ?? '',
+    fields,
     body: text.slice(m[0].length)
   }
 }
@@ -52,8 +53,12 @@ export function splitFences(text) {
   return { outside: outside.join('\n'), blocks }
 }
 
+export function stripComments(text) {
+  return text.replace(/<!--[\s\S]*?-->/g, (m) => ' '.repeat(m.length))
+}
+
 export function stripInline(text) {
-  return text
+  return stripComments(text)
     .replace(/`[^`\n]*`/g, (m) => ' '.repeat(m.length))
     .replace(/\]\([^)\n]*\)/g, (m) => ' '.repeat(m.length))
 }

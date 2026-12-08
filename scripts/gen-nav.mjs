@@ -134,6 +134,8 @@ function main() {
 
   const nav = buildNav(entries)
   for (const w of nav.warnings) console.error(w)
+  const manifest = JSON.parse(readFileSync('book/manifest.json', 'utf8'))
+  nav.author = manifest.author || ''
   const navText = JSON.stringify(nav, null, 2) + '\n'
 
   const readmePath = resolve('README.md')

@@ -2,8 +2,12 @@
   "name": "harness-book",
   "private": true,
   "type": "module",
+  "description": "《从许愿到插件》——一个人怎么带一支工程队",
+  "author": "Boyee",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Boyee2022/harness-book.git" },
   "scripts": {
-    "check": "node --test \"tests/**/*.test.mjs\" && node scripts/check-chapters.mjs book/ && node scripts/check-terms.mjs book/ && node scripts/check-evidence.mjs && node scripts/check-links.mjs && node scripts/gen-nav.mjs --check",
+    "check": "node --test \"tests/**/*.test.mjs\" && node scripts/check-chapters.mjs book/ && node scripts/check-structure.mjs book/ && node scripts/check-terms.mjs book/ && node scripts/check-evidence.mjs && node scripts/check-links.mjs && node scripts/gen-nav.mjs --check && node scripts/build-html.mjs --check",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build"
   },

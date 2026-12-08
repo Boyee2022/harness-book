@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { collectChapters, splitFences, stripInline } from './lib/md.mjs'
+import { collectChapters, parseFrontMatter, splitFences, stripInline } from './lib/md.mjs'
 
 export const MAX_GLOSSARY_ENTRIES = 40
 
@@ -47,7 +47,11 @@ function main() {
   const glossaryPath = resolve('book/appendix-a-glossary.md')
   const glossary = parseGlossary(readFileSync(glossaryPath, 'utf8'))
   const problems = checkGlossarySize(glossary)
-  const files = collectChapters(dir).filter((f) => resolve(f) !== glossaryPath)
+  const files = collectChapters(dir).filter((f) => {
+    if (resolve(f) === glossaryPath) return false
+    const fm = parseFrontMatter(readFileSync(f, 'utf8'))
+    return fm.fields?.generated !== 'true'
+  })
   for (const file of files) {
     const label = relative(process.cwd(), file)
     for (const problem of checkTerms(readFileSync(file, 'utf8'), glossary)) {
