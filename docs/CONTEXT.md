@@ -76,9 +76,13 @@
 
 ## 下一步
 
-计划里的 Task 1–8 已跑完（2026-12-07）：骨架、五个脚本、34 个测试、站点、CI 都在，`npm run check` 全绿；序、第 1 篇、附录 A、附录 B 已发布。
-接着写第 2–8 篇（P1 余下部分）。开写前先按 commit 现核两处待登记引证：claude-code 的 hooks 配置、agents.md 的最小段落结构。
-Task 9 发布没做，缺 GitHub 凭据，需要人贴一次。
+正文已发布到第 13 篇（序 + 第 1–13 篇 + 附录 A、附录 B），218 条引证全部登记并逐条核过。剩第 14–26 篇与附录 C/D/E。
+
+形态已改成「md 是源，HTML 是产物」：正文只写一遍 Markdown，HTML 由 `scripts/build-html.mjs` 生成到 `html/`，每篇一个单文件（样式、脚本、SVG 全内联）。版式约定见 `docs/HTML-RENDER.md`；引证写成行内代码后自动变成指向该 commit 原文的可点标签。CI 现在有九道闸，`scripts/verify-citations.mjs` 会把每条引证拿去本地克隆的对应 commit 上核对行区间是否真实存在。
+
+写章流水线：七个蓝本浅克隆在本地 → 写稿 agent 找证据、起草正文、配图、交互文件 → 待登记引证落到 `evidence/pending/` → 主控合并进 `evidence/sources.md` 并重建 HTML → 逐屏目视核对。
+
+Task 9 发布：SSH 公钥已在 GitHub 登记（账号 Boyee2022），仓库尚未创建，仓库名 `harness-book`，站点 `base` 跟仓库名走。
 
 ## 环境事实
 

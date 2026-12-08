@@ -8,13 +8,15 @@
 
 **Tech Stack:** Node 22（内置 `node --test`、`node:fs`）、VitePress 1.x（唯一 npm 依赖，仅站点用）、GitHub Actions + GitHub Pages。
 
-**Spec:** `docs/superpowers/specs/2026-12-07-harness-workflow-book-design.md`（v4）
+**修订（2026-12-07，v5）：** 本计划执行完之后，按第 1 篇试写反馈取消了两条判据——字数上下限、段式强制。Task 1 里关于五段结构与字数的实现要点与对应测试已失效，检查器以 `scripts/check-chapters.mjs` 的现状为准：只守配图、代码块长度与语言标识、标点、感叹号、术语双写。
+
+**Spec:** `docs/superpowers/specs/2026-12-07-harness-workflow-book-design.md`（v5）
 
 ## Global Constraints
 
 - 正文：CC BY-SA 4.0；代码与示例：MIT。两个许可证文件都要有。
-- 章节不设下限、上限 4000 个中文字（`[\u4e00-\u9fff]` 计数）；序与附录上限 6000；代码块每块 ≤30 行且必须带语言标识。
-- 每章六个二级标题，顺序固定：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`、`## 思考题`；另需一张 `图N-M` 与一处带星级的 `实验 N-M`。与 spec §6.2、AGENTS.md 一致，不要用别的叫法。
+- 不设字数上下限，写够就停；代码块每块 ≤30 行且必须带语言标识。
+- 每章建议按六段写（卡点、蓝本怎么解、落到你的仓库、你的最小版本、自检清单、思考题），不强制，检查器不查段式；另需一张 `图N-M` 与一处带星级的 `实验 N-M`。
 - 术语表 ≤40 条；只有标「双写 = 是」的术语要求首次出现写成 `中文（english）`。
 - 引证格式：`<repo>@<7位commit> · <路径>:<起>-<止>`；repo 只能是七个蓝本之一（六个方法论蓝本加 `deepseek-ai/deepseek-harness`）；单条连续引用 ≤40 行；每个引证必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
 - 中文简体、全角标点、中英文之间一个空格、正文不出现感叹号。
@@ -97,7 +99,7 @@
 
 - [ ] **Step 2: 写六个 fixture**
 
-`ok.md` — 一份最小合格章（front matter `kind: chapter`、五个二级标题齐、五个 `- [ ]` 自检项、一小段带语言标识的代码块）。正文用 300 字左右的中文占位内容；字数检查在测试里传入 `{ minCjk: 50, maxCjk: 4000 }` 收紧，生产调用不设下限。
+`ok.md` — 一份最小合格章（front matter `kind: chapter`、五个二级标题齐、五个 `- [ ]` 自检项、一小段带语言标识的代码块）。正文用 300 字左右的中文占位内容。检查器不查字数，这里只是让 fixture 短一点。
 
 `missing-section.md` — 删掉 `## 你的最小版本` 一节。
 `long-code-block.md` — 一个 31 行的 ```js 代码块。

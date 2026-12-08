@@ -9,9 +9,9 @@
 
 ## 现在在哪一步
 
-- 设计：**已定稿 v4**（七部二十七篇）。见 `docs/superpowers/specs/2026-12-07-harness-workflow-book-design.md`。
+- 设计：**已定稿 v6**（七部二十七篇）。见 `docs/superpowers/specs/2026-12-07-harness-workflow-book-design.md`。
 - 计划：**已写**。见 `docs/superpowers/plans/2026-12-07-harness-book-skeleton-and-pilot.md`（9 个任务）。
-- 骨架与检查器：**已完成**（Task 1–4、7、8）。五个脚本（`check-chapters`、`check-terms`、`check-evidence`、`check-links`、`gen-nav`）、34 个测试、站点配置、两套 CI 都在，`npm run check` 全绿。
+- 骨架与检查器：**已完成**（Task 1–4、7、8）。六个脚本（`check-chapters`、`check-terms`、`check-evidence`、`check-links`、`gen-nav`、`build-html`）、53 个测试、站点配置、两套 CI 都在，`npm run check` 全绿。
 - 正文：**已发布序、第 1 篇、附录 A、附录 B**。第 2–26 篇与附录 C–E 仍是 `planned`；进度只看 `book/manifest.json`，不看记忆。
 - 发布：**未做**（Task 9）。本机没有 `gh` CLI 与 token，建远端要人贴一次凭据。
 
@@ -24,11 +24,12 @@
 ## 硬规则
 
 - **Markdown 是唯一内容源。** 站点只是渲染层；断网 clone 后不装任何东西也要能读全。
+- **HTML 是产物，不是第二份稿子。** 正文只写一遍 md，`html/` 由 `node scripts/build-html.mjs` 生成；改完 md 必须重跑脚本，CI 用 `--check` 守住。版式约定见 `docs/HTML-RENDER.md`（时间线、卡片网格、对话、提示条、抽卡都是 md 里的行内注释）。
 - **引证格式**：`<repo>@<7位commit> · <path>:<起>-<止>`；单条 ≤40 行；每条必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
 - **七个蓝本之外不引**：`obra/superpowers`、`anthropics/claude-code`、`github/spec-kit`、`bmad-code-org/BMAD-METHOD`、`agentsmd/agents.md`、`humanlayer/humanlayer`、`deepseek-ai/deepseek-harness`。
 - **不使用 `bettercallzaal/ZAOOS`**，任何形式都不引。
-- **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；每篇上限 6000 字，不设下限，写够就停。
-- **每篇六个二级标题**，顺序固定：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`、`## 思考题`；另配一张图、一处带星级的实验（spec §6.2）。
+- **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；不设字数上下限，写够就停。
+- **每篇建议按六段写**：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`、`## 思考题`。这是建议骨架，不强制，顺序和取舍由文章自己定；检查器只守配图、代码块、标点与术语，不查段式，也不查字数。至少配一张图、一处带星级的实验（spec §6.2）。
 - **DSH 不是必需品**：动手轨需要它的地方，必须另给一条"无 harness 替代轨"。
 - **不承诺提效倍数**；可以批评蓝本，但只写可复现的现象。
 
@@ -36,6 +37,7 @@
 
 - 检查器脚本一律用 `node --test` + fixture 驱动，不引入测试框架；除 VitePress 外不加依赖。
 - 目录与侧边栏只能由 `scripts/gen-nav.mjs` 从 `book/manifest.json` 生成，禁止手改生成块；CI 用 `node scripts/gen-nav.mjs --check` 守住。
+- HTML 只能由 `scripts/build-html.mjs` 从 md 生成，禁止手改 `html/` 里的文件；CI 用 `node scripts/build-html.mjs --check` 守住。
 - 提交前缀：`chore:` 骨架与配置、`feat:` 检查器、`ci:` 流水线、`docs:` 正文。
 - **改设计要先改 spec，再改计划**。不按记忆写章节。
 
