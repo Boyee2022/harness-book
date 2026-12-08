@@ -1,0 +1,1 @@
+import{_ as a,o as t,c as s,a0 as r}from"./chunks/framework.DMwByuMz.js";const _=JSON.parse('{"title":"测试","description":"","frontmatter":{},"headers":[],"relativePath":"src/test.md","filePath":"src/test.md"}'),i={name:"src/test.md"};function l(o,e,n,d,h,p){return t(),s("div",null,[...e[0]||(e[0]=[r("",8)])])}const m=a(i,[["render",l]]);export{_ as __pageData,m as default};

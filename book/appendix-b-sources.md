@@ -114,10 +114,10 @@ generated: true
 | anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 27-27 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | sandbox 只作用于 Bash，不覆盖 Read/Write/WebSearch/WebFetch/MCP/hooks：围栏的覆盖面必须写出来 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 36-45 | 8 围栏的代价：拦太死也会坏事 | 两条按命令字符串匹配的正则：第二类误伤（挡住字面、放过真正的风险）的实物 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 74-79 | 8 围栏的代价：拦太死也会坏事 | 命中后以退出码 2 拒绝这次工具调用：硬围栏的动作本身 | 2026-12-07 |
-| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 5632-5632 | 8 围栏的代价：拦太死也会坏事 | 危险的 rm 等两分钟再答、然后拒绝并给改写提示，让无人值守会话继续：蓝本给硬拒绝加的兜底 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 1844-1844 | 8 围栏的代价：拦太死也会坏事 | ExitWorktree 在没人能回答时拒绝：清理工作树被挡的原文 | 2026-12-07 |
-| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 10084-10084 | 8 围栏的代价：拦太死也会坏事 | deny 规则在混了 cd 的管道命令里被降级成提示：字符串判断不可靠的原文 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 8738-8738 | 8 围栏的代价：拦太死也会坏事 | hook 的 if 条件在每一条含 $() 或 $VAR 的命令上都触发：同一类问题 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 10-12 | 8 围栏的代价：拦太死也会坏事 | 「永远不要跟 harness 较劲」：不跟围栏硬碰的原则 | 2026-12-07 |
@@ -258,10 +258,10 @@ generated: true
 | anthropics/claude-code | 2bc9f90 | `examples/settings/README.md` | 27-27 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | sandbox 只作用于 Bash，不覆盖 Read/Write/WebSearch/WebFetch/MCP/hooks：围栏的覆盖面必须写出来 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 36-45 | 8 围栏的代价：拦太死也会坏事 | 两条按命令字符串匹配的正则：第二类误伤（挡住字面、放过真正的风险）的实物 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 74-79 | 8 围栏的代价：拦太死也会坏事 | 命中后以退出码 2 拒绝这次工具调用：硬围栏的动作本身 | 2026-12-08 |
-| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 2200-2200 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 5632-5632 | 8 围栏的代价：拦太死也会坏事 | 危险的 rm 等两分钟再答、然后拒绝并给改写提示，让无人值守会话继续：蓝本给硬拒绝加的兜底 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 1844-1844 | 8 围栏的代价：拦太死也会坏事 | ExitWorktree 在没人能回答时拒绝：清理工作树被挡的原文 | 2026-12-08 |
-| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 9540-9540 | 6 硬围栏：hooks 与拒绝、8 围栏的代价：拦太死也会坏事 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 10084-10084 | 8 围栏的代价：拦太死也会坏事 | deny 规则在混了 cd 的管道命令里被降级成提示：字符串判断不可靠的原文 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `CHANGELOG.md` | 8738-8738 | 8 围栏的代价：拦太死也会坏事 | hook 的 if 条件在每一条含 $() 或 $VAR 的命令上都触发：同一类问题 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/using-git-worktrees/SKILL.md` | 10-12 | 8 围栏的代价：拦太死也会坏事 | 「永远不要跟 harness 较劲」：不跟围栏硬碰的原则 | 2026-12-08 |

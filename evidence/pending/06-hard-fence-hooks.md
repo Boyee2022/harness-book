@@ -20,6 +20,8 @@
 | anthropics/claude-code | 2bc9f90 | CHANGELOG.md | 11672 | 11672 | Bash 权限规则支持在任意位置放通配符，例子 Bash(npm *)、Bash(* install)、Bash(git * main) | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | CHANGELOG.md | 10083 | 10084 | 权限规则匹配有 bug：管道命令里混 cd 时 deny 规则会被降级成一次询问 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | CHANGELOG.md | 9832 | 9834 | 三条连着的修补：危险删除路径、外壳包装命令、find -exec 与 -delete：围栏与模型是长跑 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | CHANGELOG.md | 9540 | 9540 | bypass 模式绕过对 .claude/、.git/、.vscode/ 与 shell 配置的写入提示：逃生舱边界在往回收 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | CHANGELOG.md | 2200 | 2200 | 没人能问的时候直接拒绝：误伤在无人值守时最贵 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | hooks/hooks.json | 1 | 18 | superpowers 唯一的 hook：SessionStart 注一段引导文字，不拦任何动作 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | docs/porting-to-a-new-harness.md | 245 | 251 | 「A hook system is not a session-start event.」提醒先确认要的那个事件真的存在 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | packages/experimental/hook-protocol/README.zh.md | 34 | 40 | 退出码语义：2 阻塞提示词或工具调用并展示原因，其余退出码是非阻塞失败 | 2026-12-07 |
