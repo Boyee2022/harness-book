@@ -35,9 +35,9 @@ function initQuiz() {
 }
 
 function initCheck() {
-  const wrap = document.getElementById('check')
-  if (!wrap) return
-  const boxes = Array.prototype.slice.call(wrap.querySelectorAll('input[type=checkbox]'))
+  // 一页可能有多张清单（附录 E 有 26 张），要按类取全部容器。
+  // 用 getElementById 只会拿到第一张，其余的复选框全是死的。
+  const boxes = Array.prototype.slice.call(document.querySelectorAll('.check input[type=checkbox]'))
   if (!boxes.length) return
   const key = 'harness-book-check:' + (location.pathname || 'unknown')
   let saved = []

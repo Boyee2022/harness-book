@@ -452,7 +452,7 @@ Happy Coding
 <p>（e）错。DSH 的 <code>remove</code> 同时移除依赖和层；退不回去的包，别人不敢装第二次。</p>
 <p>（f）错。spec-kit 把命令行工具和项目文件分开升级，工具升了，项目文件还要单独更新。</p></div>
 <h2 id="p5">自检清单</h2>
-<div class="check" id="check"><label><input type="checkbox"><span>我的包清单里有版本号，也写清了能配的宿主范围</span></label><label><input type="checkbox"><span>我的 README 第一屏写了装哪一版，不是「最新版」</span></label><label><input type="checkbox"><span>我有一条卸载命令，并且自己完整跑过一次</span></label><label><input type="checkbox"><span>我的变更说明写了旧版本会看到什么报错</span></label><label><input type="checkbox"><span>别人报错时，我先要版本和报错原文，不先说重装</span></label><label><input type="checkbox"><span>我留了一个能回去的 tag，知道上一个版本是哪一版</span></label><label><input type="checkbox"><span>我让别人照 README 装过一次，中间没有开口补充</span></label></div>
+<div class="check"><label><input type="checkbox"><span>我的包清单里有版本号，也写清了能配的宿主范围</span></label><label><input type="checkbox"><span>我的 README 第一屏写了装哪一版，不是「最新版」</span></label><label><input type="checkbox"><span>我有一条卸载命令，并且自己完整跑过一次</span></label><label><input type="checkbox"><span>我的变更说明写了旧版本会看到什么报错</span></label><label><input type="checkbox"><span>别人报错时，我先要版本和报错原文，不先说重装</span></label><label><input type="checkbox"><span>我留了一个能回去的 tag，知道上一个版本是哪一版</span></label><label><input type="checkbox"><span>我让别人照 README 装过一次，中间没有开口补充</span></label></div>
 <h2 id="p6">思考题</h2>
 <div class="q-list"><div class="q-item"><span class="stars">★★</span>你上一次交给别人的东西，如果对方明天把宿主升了一个小版本，它还能跑吗？你手上有什么证据。</div><div class="q-item"><span class="stars">★★</span>你的 README 里，哪一句告诉别人「装不上时该怎么办」？如果找不到，补一句要写什么。</div><div class="q-item"><span class="stars">★★★</span>发布之后，谁负责接住别人的环境问题？如果团队里没有这个人，问题会压到谁头上。</div></div>
 <p class="lead">第 1 篇那三分钟，我改的是说法。三句话，三次钉死，才让一台机器跑对。</p>
@@ -509,7 +509,7 @@ Happy Coding
   });
 
   var KEY = 'harness-book-check:' + (B.id || 'unknown');
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
   var saved = [];
   try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
   boxes.forEach(function (box, i) {

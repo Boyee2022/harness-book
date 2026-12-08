@@ -26,3 +26,7 @@ jobs:
         run: node scripts/gen-nav.mjs --check
       - name: HTML 与 md 一致
         run: node scripts/build-html.mjs --check
+      - name: 构建站点
+        run: npx vitepress build
+      - name: 交互元素齐全
+        run: node scripts/check-interactive.mjs

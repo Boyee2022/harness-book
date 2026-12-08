@@ -336,7 +336,7 @@ Happy Coding
   });
 
   var KEY = 'harness-book-check:' + (B.id || 'unknown');
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
   var saved = [];
   try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
   boxes.forEach(function (box, i) {

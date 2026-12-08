@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/Boyee2022/harness-book.git" },
   "scripts": {
-    "check": "node --test \"tests/**/*.test.mjs\" && node scripts/check-chapters.mjs book/ && node scripts/check-structure.mjs book/ && node scripts/check-terms.mjs book/ && node scripts/check-evidence.mjs && node scripts/check-links.mjs && node scripts/gen-nav.mjs --check && node scripts/build-html.mjs --check",
+    "check": "node --test \"tests/**/*.test.mjs\" && node scripts/check-chapters.mjs book/ && node scripts/check-structure.mjs book/ && node scripts/check-terms.mjs book/ && node scripts/check-evidence.mjs && node scripts/check-links.mjs && node scripts/gen-nav.mjs --check && node scripts/build-html.mjs --check && node scripts/check-interactive.mjs",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build"
   },

@@ -265,7 +265,8 @@ function renderQuote(block, ctx) {
 function renderList(block, ctx, section) {
   const isCheck = block.items.length > 0 && block.items.every((t) => /^\[ \]\s/.test(t))
   if (isCheck) {
-    const out = ['<div class="check" id="check">']
+    // 不写死 id：一页可能有多张清单，重复 id 是无效 HTML。脚本按 class 取。
+    const out = ['<div class="check">']
     for (const item of block.items) {
       out.push('<label><input type="checkbox"><span>' + inline(item.replace(/^\[ \]\s*/, ''), ctx) + '</span></label>')
     }
