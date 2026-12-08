@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝本对照表 · 从许愿到插件</title>
+<meta name="description" content="同一件事，七家怎么做：四十九格逐项对照，每格一句话，句末指回一段能打开核对的原文件。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">怎么读这张表</a>
+<a href="#p2">先问</a>
+<a href="#p3">围栏</a>
+<a href="#p4">技能</a>
+</span>
+<a class="cta" href="#p11">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">附录 C</div>
+<h1>蓝本对照表</h1>
+<p class="sub">同一件事，七家怎么做：四十九格逐项对照，每格一句话，句末指回一段能打开核对的原文件。</p>
+<div class="pills">
+<a class="pill" href="#p1">怎么读这张表</a>
+<a class="pill" href="#p2">先问</a>
+<a class="pill" href="#p3">围栏</a>
+</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">怎么读这张表</a>
+<a href="#p2">先问</a>
+<a href="#p3">围栏</a>
+<a href="#p4">技能</a>
+<a href="#p5">工具</a>
+<a href="#p6">工作流</a>
+<a href="#p7">编排</a>
+<a href="#p8">插件</a>
+<a href="#p9">谁走到了相反的方向</a>
+<a href="#p10">最容易犯的错</a>
+<a href="#p11">这张表怎么维护</a>
+</nav>
+<main class="wrap">
+<p># 蓝本对照表</p>
+<p>全书用到的七个蓝本，各锁在一个 commit 上。</p>
+<table><thead><tr><th>蓝本</th><th>commit</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>22f0b46</td></tr><tr><td>anthropics/claude-code</td><td>2bc9f90</td></tr><tr><td>github/spec-kit</td><td>be0c8d6</td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>5b9138e</td></tr><tr><td>agentsmd/agents.md</td><td>d001185</td></tr><tr><td>humanlayer/humanlayer</td><td>08f6748</td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>da0d984</td></tr></tbody></table>
+<h2 id="p1">怎么读这张表</h2>
+<p class="lead">这张表按维度切成七块，每块七行。为什么不做成一张七乘七的大表：四十九格挤进一个屏幕，每格只剩四个字，谁也没法核对。切成小表，你只要找自己在的那一行。</p>
+<p>表里的写法跟术语表：技能（skill）、插件（plugin）、子代理（subagent）、包（bundle）、预设（preset）、验收门（gate）。格子内只用中文，英文留给引证。</p>
+<p>「无对应做法」是有信息的一格。七家解决的问题不一样，agents.md 只规定一份文件的格式，它没有插件这一层，是应该的，不是没想到。硬凑一格比空着更坏，因为那会让你以为它是可以抄的。</p>
+<p>每格句末的上标指向篇末一行引证：仓库、commit、路径、起止行。表会过期，commit 不会。</p>
+<h2 id="p2">先问</h2>
+<p class="lead">这一维度问的是：动手之前，它逼不逼你先说清。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>创意活开工前有四步要走：摆出几条方案让你挑、写设计文档、等你批准，再调用写计划那条技能。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>无对应做法：这个仓库管的是动作前后的拦截，不管开工前该问什么。</td></tr><tr><td>github/spec-kit</td><td>有一条单独的命令专找没说清的地方，最多问五个问题，答案写回规格文件。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>分析师这个角色负责「项目承诺之前」那一段，包括头脑风暴、市场与竞品调研。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法：它只规定 agent 读哪个文件，不规定什么时候该停下来问。</td></tr><tr><td>humanlayer/humanlayer</td><td>任务表单把「问题」列为 RPI 的第一相，四档流程里有三档从提问开始。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>有计划模式，文档里却写明它只是软性指引，只往请求里加一段提示，不读写审批状态。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></td></tr></tbody></table>
+<h2 id="p3">围栏</h2>
+<p class="lead">这一维度问的是：约束发生在动作之前，还是发生在一句道歉里。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>围栏写在技能正文里，用一句硬话收口：没有当场跑过的验证输出，就不许说完成。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>权限档位能 ask、能 deny、能关掉绕过模式，另有一条会失败的 CI 检查守着三项防护。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></td></tr><tr><td>github/spec-kit</td><td>命令执行前先读扩展配置，标成必跑的 hook 要真的跑完，才允许往下走。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>规矩写成仓库里的 policy，报告完成之前必须跑一遍 <code>quality.py</code>，跑不过就不算完。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>明文写着离被改文件最近的那份规则赢，聊天里说的话压过一切，这是软围栏的定义。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></td></tr><tr><td>humanlayer/humanlayer</td><td>权限提示被接到网页端，人可以在另一个窗口里点同意或拒绝，不必守在终端前。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>审批单独一层：结果只有「允许一次」放行，其余一律拒绝。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></td></tr></tbody></table>
+<h2 id="p4">技能</h2>
+<p class="lead">这一维度问的是：一段规矩怎么在需要的时候才出现。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>技能写成文件，触发写进描述，正文讲顺序；作者的要求是先看见 agent 失败，再动手写。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>技能是插件里的一个可选目录，和命令、专门化代理、hook 并列。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></td></tr><tr><td>github/spec-kit</td><td>没有技能这个词，最接近的是命令模板；同一份文件在技能模式下被装成斜杠命令，仍靠人敲。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>每个角色和每道工序都是一条技能，描述里写清什么时候用、什么时候该跳过。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法。</td></tr><tr><td>humanlayer/humanlayer</td><td>技能按 <code>/rpi:</code> 前缀排成命令，create 系列写新件，iterate 系列原地改。<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>技能是「可选的指令」，由提供方注册进目录，不进会话事件。<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup></td></tr></tbody></table>
+<h2 id="p5">工具</h2>
+<p class="lead">这一维度问的是：能力从哪里来，是接一个、改一个，还是自己造一个。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>不新增工具：<code>package.json</code> 里只声明技能目录和一个扩展入口。<sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>工具面靠权限清单收窄，写进 deny 的工具直接不可用。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></td></tr><tr><td>github/spec-kit</td><td>命令头部可以声明三条脚本，sh、ps、py 各一条，执行命令前先跑它们做检查。<sup class="fnref"><a href="#fn-21" id="fnref-21">20</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>造工具本身是一门技能，Toolsmith 负责建、改、评、瘦身技能与模块。<sup class="fnref"><a href="#fn-22" id="fnref-22">21</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法。</td></tr><tr><td>humanlayer/humanlayer</td><td>无对应做法：它站在会话这一层，工具由被托管的编码 Agent 提供。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>工具是注册表里的一个定义，执行走一条带把关的流水线。<sup class="fnref"><a href="#fn-24" id="fnref-24">22</a></sup></td></tr></tbody></table>
+<h2 id="p6">工作流</h2>
+<p class="lead">这一维度问的是：从一句话到一道验收门，中间有没有固定路径。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>头脑风暴、写计划、执行、完成前验证，四步各是一条独立技能。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup><sup class="fnref"><a href="#fn-25" id="fnref-25">23</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>无完整路径：命令目录里只有几个零散动作，这一条负责提交、推送、开 PR。<sup class="fnref"><a href="#fn-26" id="fnref-26">24</a></sup></td></tr><tr><td>github/spec-kit</td><td>一份 <code>workflow.yml</code> 把「规格、计划、任务、实现」串起来，中间带评审门。<sup class="fnref"><a href="#fn-27" id="fnref-27">25</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>一条构建技能包办计划、编码、评审、验证，还写明哪类活该跳过。<sup class="fnref"><a href="#fn-28" id="fnref-28">26</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法。</td></tr><tr><td>humanlayer/humanlayer</td><td>四档流程可选，RPI 从问题一路走到 PR，每一相都有对应命令。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>无对应做法：它有的是一个持久的完成目标，只记完成状态，不排步骤，路径留给你。<sup class="fnref"><a href="#fn-30" id="fnref-30">27</a></sup></td></tr></tbody></table>
+<h2 id="p7">编排</h2>
+<p class="lead">这一维度问的是：活分给几个人，谁先谁后，谁看谁的产出。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>一个独立问题派一个子代理，各自带干净上下文，同时开跑。<sup class="fnref"><a href="#fn-31" id="fnref-31">28</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>插件里可以带专门化代理；市场里的代码评审插件就用多个代理打分，过滤误报。<sup class="fnref"><a href="#fn-32" id="fnref-32">29</a></sup></td></tr><tr><td>github/spec-kit</td><td>没有派活机制：并行只写在任务清单的 <code>[P]</code> 标记上，由人来分。<sup class="fnref"><a href="#fn-33" id="fnref-33">30</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>一份 <code>roster.toml</code> 列出它提供的人和这些人组成的组，派对模式按这张表选人。<sup class="fnref"><a href="#fn-34" id="fnref-34">31</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法。</td></tr><tr><td>humanlayer/humanlayer</td><td>RPI 的技能会为聚焦任务起子代理，每个子代理用哪个模型、多少力气有单独规则。<sup class="fnref"><a href="#fn-35" id="fnref-35">32</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>一个 <code>subagent_oar</code> 工具为每个任务选一个配好的外部运行时，各用独立上下文。<sup class="fnref"><a href="#fn-36" id="fnref-36">33</a></sup></td></tr></tbody></table>
+<h2 id="p8">插件</h2>
+<p class="lead">这一维度问的是：一次安装能带进来多少东西。</p>
+<table><thead><tr><th>蓝本</th><th>做法</th></tr></thead><tbody><tr><td>---</td><td>---</td></tr><tr><td>obra/superpowers</td><td>它以插件形式发布，从市场里装进来。<sup class="fnref"><a href="#fn-37" id="fnref-37">34</a></sup></td></tr><tr><td>anthropics/claude-code</td><td>仓库里挂着一份插件市场清单；一个插件能带命令、专门化代理、技能、hook 与 MCP。<sup class="fnref"><a href="#fn-38" id="fnref-38">35</a></sup><sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></td></tr><tr><td>github/spec-kit</td><td>包把扩展和工作流打成一件事，一条命令装进去。<sup class="fnref"><a href="#fn-40" id="fnref-40">36</a></sup></td></tr><tr><td>bmad-code-org/BMAD-METHOD</td><td>无插件包：它的分发单位是技能集合，前提是你的工具读得懂技能。<sup class="fnref"><a href="#fn-41" id="fnref-41">37</a></sup></td></tr><tr><td>agentsmd/agents.md</td><td>无对应做法。</td></tr><tr><td>humanlayer/humanlayer</td><td>插件把你自己开的会话镜像到网页端，另有一个技能包可以选装。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></td></tr><tr><td>deepseek-ai/deepseek-harness</td><td>每一部分都是插件；组合包决定装什么，预设决定默认行为。<sup class="fnref"><a href="#fn-43" id="fnref-43">38</a></sup><sup class="fnref"><a href="#fn-44" id="fnref-44">39</a></sup></td></tr></tbody></table>
+<h2 id="p9">谁走到了相反的方向</h2>
+<p class="lead">围栏这一格，两家给出了相反的答案。claude-code 把「不能」写成权限清单里的一行，deny 里的工具调用直接不可用<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>；agents.md 在自己的 FAQ 里写，离被改文件最近的那份规则赢，聊天里说的话压过一切<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。同一个问题，约束放在哪，一个放进机制，一个放进文本。前者会被误伤，后者会被绕过，两种代价都真实存在。</p>
+<p>先问这一格也一样。humanlayer 把「问题」列为流程的第一相<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>；DSH 把计划模式写成软性指引，文档里主动声明它不读写审批状态<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。一个把提问当流程的一站，一个把计划当提示词（prompt）的一段。前者的代价是慢，后者的代价是可能被跳过。</p>
+<p>编排这一格，两边连方向都不同。superpowers 遇到两个互不相关的问题，派两个子代理，各自的上下文从零开始<sup class="fnref"><a href="#fn-31" id="fnref-31">28</a></sup>；BMAD 先定一份名单，谁上场、谁成组写死在文件里<sup class="fnref"><a href="#fn-34" id="fnref-34">31</a></sup>。一个用隔离换干净，一个用固定班底换熟悉。前者每派一次都要把背景重讲一遍，后者一次只能有一个主角。</p>
+<h2 id="p10">最容易犯的错</h2>
+<p class="lead">最常见的一种，是把这张表当排行榜，数谁的格子多。格子多只说明那家把这件事写成了文件，不说明它做得好。agents.md 只有一个格子有内容，因为它的全部主张就是「一份文件，谁都能读」<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
+<p>更常见的错是横着抄一格。七家的每一格都嵌在它自己的加载方式里。你把 superpowers 那条「开工前先摆方案」抄进仓库，却没装那个在会话启动时注入提醒的 hook，模型根本不会去读它。<sup class="fnref"><a href="#fn-45" id="fnref-45">40</a></sup>表格能告诉你别人怎么解，告诉不了你把它接在哪。</p>
+<p>还有一个错，是把「无对应做法」读成缺陷。一家没有某个东西，往往是它选了别的东西。spec-kit 不派活，因为它的任务清单默认由人来分<sup class="fnref"><a href="#fn-33" id="fnref-33">30</a></sup>；BMAD 不做插件包，是因为它把技能当成分发单位<sup class="fnref"><a href="#fn-41" id="fnref-41">37</a></sup>。读到那一格，该问的是「它拿什么替代」，不是「它怎么连这个都没有」。</p>
+<h2 id="p11">这张表怎么维护</h2>
+<p class="lead">七个 commit 是锁死的。蓝本往前走了以后，表里的句子可能还对，行号一定不对，引证得重核一遍，术语表里管这叫版本复核。</p>
+<p>加一格的门槛很低：找得到一个文件、一段话，就写；找不到，就写「无对应做法」。这条规矩反过来也管用，它挡住的是那种「感觉它应该有」的格子。</p>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-32</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:1-2</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmad-agent-analyst/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmad-agent-analyst/SKILL.md:5-7</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/docs/reference/skills-workflows.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/docs/reference/skills-workflows.md:9-16</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/plan.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/plan.zh.md:1-5</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-20</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-strict.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:1-14</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:21-31</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/AGENTS.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · AGENTS.md:20-22</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:13-20</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-claude-code-plugin/README.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/README.md:1-13</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/approval.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/approval.zh.md:1-5</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:10-16</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/plugins/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · plugins/README.md:29-43</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:48-53</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmad-agent-analyst/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmad-agent-analyst/SKILL.md:1-3</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/docs/reference/skills-workflows.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/docs/reference/skills-workflows.md:22-31</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/skills.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/skills.zh.md:5-5</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/package.json" target="_blank" rel="noopener">obra/superpowers@22f0b46 · package.json:15-22</a> <a class="fnback" href="#fnref-19">↩</a></li><li id="fn-21"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:7-10</a> <a class="fnback" href="#fnref-21">↩</a></li><li id="fn-22"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/toolsmith/bmad-toolsmith/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/toolsmith/bmad-toolsmith/SKILL.md:1-3</a> <a class="fnback" href="#fnref-22">↩</a></li><li id="fn-24"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:9-11</a> <a class="fnback" href="#fnref-24">↩</a></li><li id="fn-25"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/executing-plans/SKILL.md:8-10</a> <a class="fnback" href="#fnref-25">↩</a></li><li id="fn-26"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/commit-push-pr.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/commands/commit-push-pr.md:1-3</a> <a class="fnback" href="#fnref-26">↩</a></li><li id="fn-27"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/workflows/speckit/workflow.yml" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · workflows/speckit/workflow.yml:1-7</a> <a class="fnback" href="#fnref-27">↩</a></li><li id="fn-28"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmad-build/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmad-build/SKILL.md:1-3</a> <a class="fnback" href="#fnref-28">↩</a></li><li id="fn-30"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/goal/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/goal/README.zh.md:10-12</a> <a class="fnback" href="#fnref-30">↩</a></li><li id="fn-31"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:8-14</a> <a class="fnback" href="#fnref-31">↩</a></li><li id="fn-32"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude-plugin/marketplace.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude-plugin/marketplace.json:22-25</a> <a class="fnback" href="#fnref-32">↩</a></li><li id="fn-33"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/tasks-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/tasks-template.md:18-18</a> <a class="fnback" href="#fnref-33">↩</a></li><li id="fn-34"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmod-method/roster.toml" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmod-method/roster.toml:1-6</a> <a class="fnback" href="#fnref-34">↩</a></li><li id="fn-35"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/docs/reference/subagent-models.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/docs/reference/subagent-models.md:3-12</a> <a class="fnback" href="#fnref-35">↩</a></li><li id="fn-36"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/tool-subagent-oar/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/experimental/tool-subagent-oar/README.zh.md:10-12</a> <a class="fnback" href="#fnref-36">↩</a></li><li id="fn-37"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/README.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · README.md:58-81</a> <a class="fnback" href="#fnref-37">↩</a></li><li id="fn-38"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude-plugin/marketplace.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude-plugin/marketplace.json:1-10</a> <a class="fnback" href="#fnref-38">↩</a></li><li id="fn-40"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/bundles/assess/bundle.yml" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · bundles/assess/bundle.yml:1-20</a> <a class="fnback" href="#fnref-40">↩</a></li><li id="fn-41"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/README.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · README.md:35-35</a> <a class="fnback" href="#fnref-41">↩</a></li><li id="fn-43"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:9-9</a> <a class="fnback" href="#fnref-43">↩</a></li><li id="fn-44"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:23-23</a> <a class="fnback" href="#fnref-44">↩</a></li><li id="fn-45"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/hooks.json" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/hooks.json:1-17</a> <a class="fnback" href="#fnref-45">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 附录 C · Boyee</div>
+<div class="foot-nav">
+<a href="appendix-b-sources.html">上一篇：引用源清单</a>
+<a href="appendix-d-mentor-8-weeks.html">下一篇：给导师的 8 周计划</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"appendix-c-comparison","quiz":null,"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

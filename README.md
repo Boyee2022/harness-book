@@ -52,13 +52,15 @@
 - [26. 发布、版本、别人装坏了怎么办](book/26-publish-version-broken-install.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
+- [附录 C 蓝本对照表](book/appendix-c-comparison.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
+- [附录 E 自查表总汇](book/appendix-e-checklists.md)
 <!-- toc:end -->
 
 ## 进度
 
 <!-- status:start -->
-已发布（30 / 32）
+已发布（32 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -89,12 +91,13 @@
 - [26. 发布、版本、别人装坏了怎么办](book/26-publish-version-broken-install.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
+- [附录 C 蓝本对照表](book/appendix-c-comparison.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
+- [附录 E 自查表总汇](book/appendix-e-checklists.md)
 
-未发布（2）
+未发布（0）
 
-- 附录 C 蓝本对照表
-- 附录 E 自查表总汇
+- 无
 <!-- status:end -->
 
 ## 检查

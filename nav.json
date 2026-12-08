@@ -161,14 +161,16 @@
           "link": "/appendix-b-sources"
         },
         {
-          "text": "附录 C 蓝本对照表（未发布）"
+          "text": "附录 C 蓝本对照表",
+          "link": "/appendix-c-comparison"
         },
         {
           "text": "附录 D 给导师的 8 周计划",
           "link": "/appendix-d-mentor-8-weeks"
         },
         {
-          "text": "附录 E 自查表总汇（未发布）"
+          "text": "附录 E 自查表总汇",
+          "link": "/appendix-e-checklists"
         }
       ]
     }

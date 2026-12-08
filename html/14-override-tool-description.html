@@ -340,8 +340,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>DSH 把参数上的注解分成四类，description、title、default、examples。其中 default 和 examples 明确标着「非校验注解」<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
 <p>翻译成人话：写在 schema 里的默认值，系统不会替你把参数填上。它只是模型能读到的一句话。</p>
 <div class="compare"><div class="side"><h4>写在 schema 里的默认值</h4>description: Execute the implementation plan by processing and executing all tasks defined in tasks.md
-```
-模型靠这一句挑命令，命令自己怎么执行，它不问<sup class="fnref"><a href="#fn-17" id="fnref-17">15</a></sup>。
+``<code>
+模型看到的就是这一句。真正怎么跑，写在同一个文件的 </code>scripts` 里，不写在描述里<sup class="fnref"><a href="#fn-17" id="fnref-17">15</a></sup>。
 <strong>这三种做法有一个共同点。</strong> 它们都不要求模型变聪明。它们改的是模型读到的那几句话。
 今天就能改的有四处，前两处最要紧。
 <strong>一、名字。</strong> 名字是模型的第一眼。把领域词写进去，别用缩写。

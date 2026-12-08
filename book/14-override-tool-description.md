@@ -129,7 +129,7 @@ spec-kit 那边的做法最省。每个命令的描述就一句话，说清这�
 description: Execute the implementation plan by processing and executing all tasks defined in tasks.md
 ```
 
-模型靠这一句挑命令，命令自己怎么执行，它不问[^17]。
+模型看到的就是这一句。真正怎么跑，写在同一个文件的 `scripts` 里，不写在描述里[^17]。
 
 **这三种做法有一个共同点。** 它们都不要求模型变聪明。它们改的是模型读到的那几句话。
 
