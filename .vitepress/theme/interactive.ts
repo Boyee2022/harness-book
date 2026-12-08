@@ -1,0 +1,70 @@
+// 站点侧的交互行为：抽卡、测验判定、自检清单勾选。
+// 单文件版在 scripts/lib/html-theme.mjs 的 THEME_JS 里做同样的事。
+
+function initDeck() {
+  const deck = document.getElementById('deck')
+  if (!deck) return
+  const slots = Array.prototype.slice.call(deck.querySelectorAll('.card-slot'))
+  if (!slots.length) return
+  const pick = () => {
+    slots.forEach((s) => s.classList.remove('on'))
+    slots[Math.floor(Math.random() * slots.length)].classList.add('on')
+  }
+  pick()
+  const draw = document.getElementById('draw')
+  if (draw && !draw.dataset.bound) {
+    draw.dataset.bound = '1'
+    draw.addEventListener('click', pick)
+  }
+}
+
+function initQuiz() {
+  const quiz = document.getElementById('quiz')
+  if (!quiz) return
+  quiz.querySelectorAll('.opt').forEach((btn) => {
+    if (btn.dataset.bound) return
+    btn.dataset.bound = '1'
+    btn.addEventListener('click', () => {
+      const ok = btn.dataset.ok === '1'
+      btn.classList.remove('right', 'wrong')
+      btn.classList.add(ok ? 'right' : 'wrong')
+      const why = btn.querySelector('.why')
+      if (why) why.classList.add('show')
+    })
+  })
+}
+
+function initCheck() {
+  const wrap = document.getElementById('check')
+  if (!wrap) return
+  const boxes = Array.prototype.slice.call(wrap.querySelectorAll('input[type=checkbox]'))
+  if (!boxes.length) return
+  const key = 'harness-book-check:' + (location.pathname || 'unknown')
+  let saved = []
+  try {
+    saved = JSON.parse(localStorage.getItem(key) || '[]')
+  } catch (e) {
+    saved = []
+  }
+  boxes.forEach((box, i) => {
+    box.checked = saved[i] === true
+    if (box.checked) box.parentNode.classList.add('done')
+    if (box.dataset.bound) return
+    box.dataset.bound = '1'
+    box.addEventListener('change', () => {
+      box.parentNode.classList.toggle('done', box.checked)
+      const now = boxes.map((b) => b.checked)
+      try {
+        localStorage.setItem(key, JSON.stringify(now))
+      } catch (e) {
+        // 隐私模式下写不进去，勾选状态这次会话内仍然有效
+      }
+    })
+  })
+}
+
+export function initInteractive() {
+  initDeck()
+  initQuiz()
+  initCheck()
+}

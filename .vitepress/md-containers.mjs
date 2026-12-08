@@ -91,7 +91,7 @@ function deckHtml(sidecar) {
   return out.join('')
 }
 
-function sidecarFor(state) {
+export function sidecarFor(state) {
   const env = state.env || {}
   const candidates = [env.relativePath, env.path, env.filePath].filter(Boolean)
   for (const c of candidates) {
@@ -130,8 +130,21 @@ export function bookQuoteChat(md) {
   })
 }
 
+// 闭合标记单独占一行时，markdown-it 解析成 html_block；有时又被包进段落。两种都要认。
+function isCloseMarker(token, name) {
+  const want = '<!-- /' + name + ' -->'
+  if (token.type === 'html_block') return token.content.trim() === want
+  if (token.type === 'paragraph_open') {
+    const inline = token.content && token.content.trim()
+    return inline === want
+  }
+  return false
+}
+
 export function bookContainers(md) {
   md.core.ruler.push('book_containers', (state) => {
+    // 交互插件要读 sidecar，这里挂到 state 上共用一份
+    state.__bookSidecar = sidecarFor(state)
     const tokens = state.tokens
     const out = []
     for (let i = 0; i < tokens.length; i += 1) {
@@ -146,9 +159,13 @@ export function bookContainers(md) {
       let k = i + 1
       if (spec.name !== 'deck') {
         for (; k < tokens.length; k += 1) {
-          if (tokens[k].type === 'html_block' && tokens[k].content.trim() === '<!-- /' + spec.name + ' -->') { k += 1; break }
+          if (isCloseMarker(tokens[k], spec.name)) { k += 1; break }
           inner.push(tokens[k])
         }
+      } else {
+        // deck 没有闭合标记，它的内容来自 sidecar，不占后面的 token。
+        // k 必须停在 i+1，后面循环靠 i = k - 1 继续；这里不能让它往后跑。
+        k = i + 1
       }
 
       const blocks = splitBlocks(inner)

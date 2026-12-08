@@ -425,9 +425,8 @@ if ! git merge-base --is-ancestor &quot;$remote_ref&quot; &quot;$local_ref&quot;
 fi
 exit 0</code></pre>
 <p>这一段我本地建了个裸仓库当远端验过：快进推送放行，退出码 0；<code>git push --force</code> 被拦下，git 报 <code>failed to push some refs</code>。</p>
-<pre><code class="language-`.git/hooks/` 不跟着 clone 走。要让这条规则跟着仓库走，用 git 的 `core.hooksPath` 指到一个进版本控制的目录："></code></pre>
-<p>git config core.hooksPath .githooks
-```</p>
+<p><code>.git/hooks/</code> 不跟着 clone 走。要让这条规则跟着仓库走，用 git 的 <code>core.hooksPath</code> 指到一个进版本控制的目录：</p>
+<pre><code class="language-sh">git config core.hooksPath .githooks</code></pre>
 <p>然后把脚本放进 <code>.githooks/pre-push</code> 提交上去。同事 clone 下来跑一次这条命令，围栏就在了。我本地也验过：设完 <code>core.hooksPath</code> 之后，强推照样被拦。</p>
 <p>这条路比 harness 钩子窄，它只管推送。但它有一个 harness 钩子没有的好处：它拦的是 git 本身，不是 agent。谁 push 都一样。</p>
 <h2 id="p4">你的最小版本</h2>

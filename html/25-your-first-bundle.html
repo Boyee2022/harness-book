@@ -417,30 +417,29 @@ lina 说这周的跟踪表要更新时。
 
 ## 不要做
 不要改 data/ 里的原文件。不要自己猜财年。</code></pre>
-<pre><code class="language-`description` 写「什么时候用」，不写「这是什么」。它决定这个技能会不会在对的时候被想起来。">
-正文里的「不要做」比「步骤」更值钱。步骤漏了，它会问你；边界漏了，它会替你做主。
-
-**四、写清单。** 一个 patch 文件，一条 insert，里面装一条预设。工具只列这项活要用的。
-</code></pre>
-<ul><li>insert:</li><li>id: preset-weekly</li></ul>
-<p>      name: '@deepseek-ai/dsh-agent-preset'
+<p><code>description</code> 写「什么时候用」，不写「这是什么」。它决定这个技能会不会在对的时候被想起来。</p>
+<p>正文里的「不要做」比「步骤」更值钱。步骤漏了，它会问你；边界漏了，它会替你做主。</p>
+<h3>四、写清单。</h3>
+<p>一个 patch 文件，一条 insert，里面装一条预设。工具只列这项活要用的。</p>
+<pre><code class="language-yaml">- insert:
+    - id: preset-weekly
+      name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: weekly
         name: 周跟踪表
-        plugins:</p>
-<ul><li>id: persona</li></ul>
-<p>            name: '@deepseek-ai/dsh-persona'
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
             config:
-              prefix: 你在维护投研部的周度行业跟踪表。</p>
-<ul><li>id: skill-filesystem</li></ul>
-<p>            name: '@deepseek-ai/dsh-skill-filesystem'</p>
-<ul><li>id: tool-skill</li></ul>
-<p>            name: '@deepseek-ai/dsh-tool-skill'</p>
-<ul><li>id: tool-fs</li></ul>
-<p>            name: '@deepseek-ai/dsh-tool-fs'</p>
-<ul><li>id: tool-bash</li></ul>
-<p>            name: '@deepseek-ai/dsh-tool-bash'
-```</p>
+              prefix: 你在维护投研部的周度行业跟踪表。
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'</code></pre>
 <p>五项：一句角色、一个技能来源、三个工具。这就是一项活的全部装备。</p>
 <p>不要从 base 的清单里往下抄。抄得越多，你越说不清哪一行在起作用。</p>
 <h3>五、写声明。</h3>

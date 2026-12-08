@@ -230,8 +230,10 @@ Happy Coding
 <span class="links">
 <a href="#p1">卡点</a>
 <a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
 </span>
-<a class="cta" href="#p2">做实验</a>
+<a class="cta" href="#p4">做实验</a>
 </nav>
 <header class="hero">
 <div class="wrap">
@@ -241,6 +243,7 @@ Happy Coding
 <div class="pills">
 <a class="pill" href="#p1">卡点</a>
 <a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
 </div>
 <div class="meta">读完你会带走：一个工具的五样东西，一张能直接填的工具身份证，三次故意失败的实验，和一条不用 harness 也能做完的路。</div>
 </div>
@@ -248,6 +251,10 @@ Happy Coding
 <nav class="toc" id="toc">
 <a href="#p1">卡点</a>
 <a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
 <p>lina 每天收盘后要做一件事：把行情导出的表里那列北向资金从万元换成亿元，留两位小数，再贴回跟踪表。</p>
@@ -393,52 +400,113 @@ export function apply(ctx: Context) {
 <p>schema 会校验类型、必填键、字面量约束和嵌套值。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> 校验不过的输入不会进到你的函数里，它变成一次普通的错误结果。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup> 有几样 schema 表达不了：这个字符串不能是空的，这个数必须大于零，这两个字段不能同时给。这几样要你自己查，查出来抛一个专门的参数错误。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
 <p>到这里都还顺。卡人的是第五样。</p>
 <div class="pull">抛出去的东西，决定了这次失败有多有用。</div>
-<div class="compare"><div class="side"><h4>抛一个普通错误</h4># 工具：units_to_yi
+<div class="compare"><div class="side"><h4>抛一个普通错误</h4><code>throw new Error('出错了')</code>
+结果里只剩这段文字。重试策略不知道该不该重试，界面不知道该不该弹窗，统计分不出是哪一类问题。</div><div class="divider"></div><div class="side"><h4>抛一个带名字的错误</h4><code>throw new FsError('...', 'FS_STALE_VERSION')</code>
+结果里保住 error.name 和 error.code。同一个 code，在三个地方用同一套判断。</div></div>
+<p>DSH 的规矩是：每一种预期中的失败，从工具体里抛出去的时候，都抛一个 HarnessError 的子类，带一个稳定的 code。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup> 注册表会用这个 name 和 code 给结果分类。其它任何抛出来的值，都只留下一段文字，重试策略、界面和分析都没法按它分流。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<div class="chain"><span class="node">抛出带 code 的错误</span><span class="arrow">→</span><span class="node">注册表捕获</span><span class="arrow">→</span><span class="node">收敛成一次失败</span><span class="arrow">→</span><span class="node">保住 name 和 code</span><span class="arrow">→</span><span class="node">模型与策略都能按它分支</span></div>
+<h3>反过来，不是所有不顺利都该算失败。</h3>
+<p>这是这一篇里我最想让你记住的技术细节。</p>
+<p>DSH 的 bash 工具在那段渲染代码的注释里写得毫不含糊：非零退出是报告出来，不是错误，模型自己决定怎么反应；只有起进程失败、被取消这种基础设施问题，才作为失败返回。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<div class="banner"><div class="en">Non-zero exits are reported, not errored.</div><div class="zh">退出码不是零，是报告给你看，不当成失败。</div></div>
+<p>这句话背后的判断是：什么算失败，由工具作者定。同一个非零退出，你可以写成一次失败，也可以写成一条信息。你定了哪一种，模型就按哪一种反应。</p>
+<p>lina 那个脚本的毛病正好在这条线的另一边。它把「单位不对」写成了成功：数字除完了，退出码 0。失败在她的代码里根本不成立。</p>
+<h3>失败还要给一条路。</h3>
+<p>DSH 写文件的工具有一条硬规矩：没读过的文件不许直接改。这条检查失败的时候，工具没有把操作系统的原始错误原样抛出去，而是换了一句话，同时把原错误挂在 cause 上，错误码一个字不改。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<blockquote class="bigquote">file has not been read — read the file, then retry<span class="who">DSH 写文件工具在文件没被读过时给模型的原文<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></span></blockquote>
+<p>第 14 篇说过「失败时给模型一条路」要写进描述。那是事前。这一条写在工具里，是事中。事前的说明告诉模型什么时候该用它，事中的失败告诉模型用坏了怎么办。</p>
+<h3>声明出来的边界，不等于生效的边界。</h3>
+<p>DSH 的工具定义里能写 timeoutMs，README 明说它只作声明，注册表绝不会因此掐断调用；要真生效，得在外面挂一层超时策略。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<div class="note"><p>写进定义的东西分两半：一半给模型看，一半给注册表用。分不清这两半，就会以为写上了等于管住了。</p></div>
+<h3>加工具不是免费的。</h3>
+<p>每次请求的固定成本，跟可见定义的数量成正比。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> 注册、注销或者收紧作用域，都可能让前缀缓存从第一个变化的 schema token 起失效，下一次请求全部重算。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<details class="reveal"><summary>多一个工具，到底多付了什么</summary><div class="reveal-body"><p>每多一个可见定义，每一次请求就多带一份名字、描述和参数结构。三样都不长，加起来是固定成本，跟你这一轮问什么无关。</p>
+<p>注册或注销还会改前缀。缓存从第一个变化的 token 起失效，后面全重算。</p>
+<p>所以工具的数量是一件要算账的事。它换来的必须是「模型每次都能用对」，不是「我觉得这样更整齐」。</p></div></details>
+<h3>别家怎么做。</h3>
+<p>spec-kit 那个 MCP 服务器里的列产物工具，做了一件值得抄的小事：给自己的返回画了一条线，一兆字节。超了就返回一个错误，错误里带着上限、你这次要了多少，以及一个 retryable 标记。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup><sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup></p>
+<p>它的描述里还写清了下一次怎么接着要：truncated 为真的时候，把 next_cursor 原样传回 cursor。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
+<p>输入那一头更硬：参数模型上写着 extra=&quot;forbid&quot;，多传一个字段直接拒。<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></p>
+<p>两边看着像两件事，其实是一件事：契约要写在工具里，不能写在文档里。文档里的人不看，工具里的模型一定看。</p>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">不用先写代码。先填一张表。填不满的那一栏，就是你还没想清楚的那件事。</p>
+<div class="numbers"><div class="number"><div class="number-v">1 个</div><div class="number-l">名字</div><div class="number-d">模型看到的第一行，用领域词</div></div><div class="number"><div class="number-v">3 个以内</div><div class="number-l">参数</div><div class="number-d">超过三个，先问自己是不是塞了两件事</div></div><div class="number"><div class="number-v">至少 3 条</div><div class="number-l">失败</div><div class="number-d">每条都要能说出哪一行、什么值、下一步看什么</div></div></div>
+<pre><code class="language-md"># 工具：units_to_yi
+
 名字：units_to_yi
 什么时候用：当一张行情表的一列是万元、而你要按亿元汇报时
 参数：
-src     输入 CSV 的路径
-dst     输出 CSV 的路径
-column  要换的那一列，只接受一个列名
+  src     输入 CSV 的路径
+  dst     输出 CSV 的路径
+  column  要换的那一列，只接受一个列名
 返回：
-换了几行、缺值几行、输出文件的路径
+  换了几行、缺值几行、输出文件的路径
 失败：
-NO_SUCH_COLUMN    表里没有这一列 —— 报出现有的列名
-NOT_A_NUMBER      某一行不是数字 —— 报第几行、原值是什么
-SUSPICIOUS_SCALE  换成亿元之后超出合理范围 —— 停下来，先确认单位
-```
-第三条失败，就是 lina 缺的那一条。
-她那张表正常的时候，最大的一行是一万二，换成亿元是 1.2。单位一换，同一行变成一亿二，除以一万是 12000，一个看着完全正常的四位数。脚本没法只凭一个数判断对错，但它有办法判断「同一列换成亿元之后不该出现 12000」。
-<strong>这条规则的形状比它的内容更值得抄</strong>：给一个输入划一个合理范围，出了范围就停下来，别猜。
-<strong>没有 harness 时的替代做法。</strong> 工具不一定非得注册进某个宿主。一段脚本加一份说明书，就是同一个工具。
-然后在 AGENTS.md 里写三行，让助手照这条路走。
-这条替代做法省掉的是注册那一段，和宿主顺手替你做的参数校验。换来的是同一套失败契约：脚本自己检查，不过就非零退出，把原因写到标准错误。助手看到的不是「没有这个工具」，是一次带原因的失败。
-第 4 部到这里收尾：接一个、改一个、造一个。下一篇进第 5 部，从「动手之前先问什么」讲起。
-<strong>实验 15-1 ★★</strong> 40 分钟。产出是一张填满的工具身份证，加三次故意失败。
-&lt;!-- steps --&gt;
-挑一个你每周至少做三遍的三行动作｜把现在的手工步骤逐条写下来，包括你每次会瞟一眼的那个地方
-填五栏｜失败那栏先写三条，其中一条必须是「输入看着正常其实不对」
-写最小实现｜先只写通成功那条路，二十到四十行够了
-故意喂三个坏输入｜少一列、某行是文字、数量级不对。看它报什么，报的话里有没有行号
-把失败原文贴给模型｜问它下一步该干什么。它要是开始猜，说明你的失败信息还缺一条路
-记三个数｜成功一次几秒；三个坏输入里它一眼认出几个；模型第一次调用时参数传对了几次
-&lt;!-- /steps --&gt;
-<strong>替代做法（没有 harness，25 分钟）</strong>。只做第 1、2、3、4、6 步，工具就是上面那段脚本加三行说明。第五步照样做：把脚本打出来的那行贴给助手，看它认不认得出这是哪一种失败。
-<strong>只读部分（10 分钟）</strong>。下面六句话，判断对错。答案在后面。
-(a) 参数在进入工具的函数体之前已经按 schema 校验过，所以函数里一行检查都不用写。
-(b) 工具抛一个普通错误，和抛一个带 code 的错误，进到结果里是一样的。
-(c) 命令的退出码不是零，这次工具调用就算失败。
-(d) 工具定义里写了 timeoutMs，注册表到点就会掐断这次调用。
-(e) 工具一注册，它的参数结构就进了提示词，每次请求都要带上这一段。
-(f) 一个功能拆成五个工具，模型更容易挑对，而且不会增加每次请求的成本。
-答案是（d）、（e）对，（a）、（b）、（c）、（f）错。
-（a）错。类型、必填、字面量约束和嵌套值会被校验；非空字符串、正数、两个字段之间的关系，schema 表达不了，得你在函数里查，查出来抛专门的参数错误。
-（b）错。只有带稳定 code 的错误会把 name 和 code 留在结果里，普通错误只剩一段文字，重试策略、界面和分析都没法按它分流。
-（c）错。bash 工具把非零退出报告出来，不当成失败，模型自己决定怎么反应；只有起进程失败和取消这类基础设施问题才算失败。
-（d）对。timeoutMs 只作声明，注册表不会强制执行，要生效得在外面挂一层超时策略。
-（e）对。注册即可见，每次请求的固定成本跟可见定义的数量成正比。
-（f）错。每多一个定义就多带一份 schema，注册还会让前缀缓存从第一个变化的地方失效。拆细的账记在你这边，不在模型那边。</div><div class="divider"></div><div class="side"><h4>抛一个带名字的错误</h4></div></div>
-<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:11-34</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:36-36</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:39-39</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:43-43</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:35-35</a> <a class="fnback" href="#fnref-6">↩</a></li></ol></div>
+  NO_SUCH_COLUMN    表里没有这一列 —— 报出现有的列名
+  NOT_A_NUMBER      某一行不是数字 —— 报第几行、原值是什么
+  SUSPICIOUS_SCALE  换成亿元之后超出合理范围 —— 停下来，先确认单位</code></pre>
+<p>第三条失败，就是 lina 缺的那一条。</p>
+<p>她那张表正常的时候，最大的一行是一万二，换成亿元是 1.2。单位一换，同一行变成一亿二，除以一万是 12000，一个看着完全正常的四位数。脚本没法只凭一个数判断对错，但它有办法判断「同一列换成亿元之后不该出现 12000」。</p>
+<h3>这条规则的形状比它的内容更值得抄</h3>
+<p>给一个输入划一个合理范围，出了范围就停下来，别猜。</p>
+<h3>没有 harness 时的替代做法。</h3>
+<p>工具不一定非得注册进某个宿主。一段脚本加一份说明书，就是同一个工具。</p>
+<pre><code class="language-python"># tools/units_to_yi.py —— 读表、查范围、换单位、写回
+import csv, sys
+
+MAX_YI = 2000  # 这一列换成亿元之后的合理上限，和工具身份证里一致
+src, dst, col = sys.argv[1], sys.argv[2], sys.argv[3]
+rows = list(csv.DictReader(open(src, encoding=&quot;utf-8&quot;)))
+if not rows or col not in rows[0]:
+    have = &quot;, &quot;.join(rows[0]) if rows else &quot;空表&quot;
+    sys.exit(&quot;NO_SUCH_COLUMN: 没有 %s，现有列：%s&quot; % (col, have))
+
+out, skipped = [], 0
+for i, row in enumerate(rows, start=2):
+    raw = row[col].strip()
+    if raw in (&quot;&quot;, &quot;-&quot;):
+        skipped += 1
+        continue
+    try:
+        yi = float(raw) / 10000
+    except ValueError:
+        sys.exit(&quot;NOT_A_NUMBER: 第 %d 行是 %s&quot; % (i, raw))
+    if abs(yi) &gt; MAX_YI:
+        sys.exit(&quot;SUSPICIOUS_SCALE: 第 %d 行换成亿元是 %.2f&quot; % (i, yi))
+    row[col] = &quot;%.2f&quot; % yi
+    out.append(row)
+
+with open(dst, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+    writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+    writer.writeheader()
+    writer.writerows(out)
+print(&quot;%d 行换好了，%d 行缺值跳过&quot; % (len(out), skipped))</code></pre>
+<p>然后在 AGENTS.md 里写三行，让助手照这条路走。</p>
+<pre><code class="language-md">## 换单位（万元换亿元）
+- 要把一列万元换成亿元，跑 `python tools/units_to_yi.py 输入.csv 输出.csv 列名`，不要自己算。
+- 它退出码不是 0 时，把它打出来的那一行原样贴给我，不要重试，也不要猜。</code></pre>
+<p>这条替代做法省掉的是注册那一段，和宿主顺手替你做的参数校验。换来的是同一套失败契约：脚本自己检查，不过就非零退出，把原因写到标准错误。助手看到的不是「没有这个工具」，是一次带原因的失败。</p>
+<div class="quote"><b>反例</b>：把一个功能拆成五个工具。lina 一开始想把换单位拆成五个：读表、找列、判断单位、换算、写回。五个工具，模型要连调五次。中间任何一次参数传错，后面四次都白跑；而且每多一个定义，每次请求就多带一份 schema，注册一次还会让前缀缓存从第一个变化的地方失效。拆的粒度是「一件事」，不是「一步操作」。一件事的全程在一个工具里收口，失败也在里面收口。模型只需要知道一件事从哪儿开始，坏了长什么样。</div>
+<p>第 4 部到这里收尾：接一个、改一个、造一个。下一篇进第 5 部，从「动手之前先问什么」讲起。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 15-1 ★★</div><h3 style="margin-top:10px">40 分钟</h3><p>产出是一张填满的工具身份证，加三次故意失败。</p><ol class="steps"><li class="step"><span class="step-t">挑一个你每周至少做三遍的三行动作</span><span class="step-d">把现在的手工步骤逐条写下来，包括你每次会瞟一眼的那个地方</span></li><li class="step"><span class="step-t">填五栏</span><span class="step-d">失败那栏先写三条，其中一条必须是「输入看着正常其实不对」</span></li><li class="step"><span class="step-t">写最小实现</span><span class="step-d">先只写通成功那条路，二十到四十行够了</span></li><li class="step"><span class="step-t">故意喂三个坏输入</span><span class="step-d">少一列、某行是文字、数量级不对。看它报什么，报的话里有没有行号</span></li><li class="step"><span class="step-t">把失败原文贴给模型</span><span class="step-d">问它下一步该干什么。它要是开始猜，说明你的失败信息还缺一条路</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">成功一次几秒；三个坏输入里它一眼认出几个；模型第一次调用时参数传对了几次</span></li></ol>
+<h3>替代做法（没有 harness，25 分钟）</h3>
+<p>只做第 1、2、3、4、6 步，工具就是上面那段脚本加三行说明。第五步照样做：把脚本打出来的那行贴给助手，看它认不认得出这是哪一种失败。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">参数在进入工具的函数体之前已经按 schema 校验过，所以函数里一行检查都不用写。</span><span class="why">错。类型、必填、字面量约束和嵌套值会被校验；非空字符串、正数、两个字段之间的关系，schema 表达不了，得你在函数里查，查出来抛专门的参数错误。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">工具抛一个普通错误，和抛一个带 code 的错误，进到结果里是一样的。</span><span class="why">错。只有带稳定 code 的错误会把 name 和 code 留在结果里，普通错误只剩一段文字，重试策略、界面和分析都没法按它分流。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">命令的退出码不是零，这次工具调用就算失败。</span><span class="why">错。bash 工具把非零退出报告出来，不当成失败，模型自己决定怎么反应；只有起进程失败和取消这类基础设施问题才算失败。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">工具定义里写了 timeoutMs，注册表到点就会掐断这次调用。</span><span class="why">对。timeoutMs 只作声明，注册表不会强制执行，要生效得在外面挂一层超时策略。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">工具一注册，它的参数结构就进了提示词，每次请求都要带上这一段。</span><span class="why">对。注册即可见，每次请求的固定成本跟可见定义的数量成正比。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">一个功能拆成五个工具，模型更容易挑对，而且不会增加每次请求的成本。</span><span class="why">错。每多一个定义就多带一份 schema，注册还会让前缀缓存从第一个变化的地方失效。拆细的账记在你这边，不在模型那边。</span></button></div>
+<p>答案是（d）、（e）对，（a）、（b）、（c）、（f）错。</p>
+<p>（a）错。类型、必填、字面量约束和嵌套值会被校验；非空字符串、正数、两个字段之间的关系，schema 表达不了，得你在函数里查，查出来抛专门的参数错误。</p>
+<p>（b）错。只有带稳定 code 的错误会把 name 和 code 留在结果里，普通错误只剩一段文字，重试策略、界面和分析都没法按它分流。</p>
+<p>（c）错。bash 工具把非零退出报告出来，不当成失败，模型自己决定怎么反应；只有起进程失败和取消这类基础设施问题才算失败。</p>
+<p>（d）对。timeoutMs 只作声明，注册表不会强制执行，要生效得在外面挂一层超时策略。</p>
+<p>（e）对。注册即可见，每次请求的固定成本跟可见定义的数量成正比。</p>
+<p>（f）错。每多一个定义就多带一份 schema，注册还会让前缀缓存从第一个变化的地方失效。拆细的账记在你这边，不在模型那边。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出手上这个工具的五样东西，一样不缺</span></label><label><input type="checkbox"><span>我的工具在「输入看着正常其实不对」的时候会停下来</span></label><label><input type="checkbox"><span>我的失败信息里带着行号或者原值，不只是「出错了」</span></label><label><input type="checkbox"><span>我知道我抛的错误有没有名字，宿主能不能按它分流</span></label><label><input type="checkbox"><span>我分得清哪些不顺利该报成值，哪些该报成失败</span></label><label><input type="checkbox"><span>我知道多加一个工具要付的固定成本是什么</span></label><label><input type="checkbox"><span>我有一条不用 harness 也能做完的路</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你每天手做三遍的那个动作，如果它错了一次而你以为对了，代价是什么？</div><div class="q-item"><span class="stars">★★</span>你的工具里哪一条失败现在还只是「出错了」四个字？把它改成一个能说出「哪一行」的句子。</div><div class="q-item"><span class="stars">★★★</span>一个工具拆成五个，省下的是谁的时间，多付的是谁的账？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:11-34</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:36-36</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:39-39</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:43-43</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:35-35</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:47-47</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-error-handling/SKILL.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · .agents/skills/dsh-error-handling/SKILL.md:20-20</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/shell/tool-bash/src/render.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/shell/tool-bash/src/render.ts:18-22</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/fs/tool-fs/src/error.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/fs/tool-fs/src/error.ts:29-42</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:211-211</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:181-181</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:185-185</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/src/specify_cli/artifacts/mcp_list.py" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · src/specify_cli/artifacts/mcp_list.py:243-252</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/src/specify_cli/artifacts/mcp_list.py" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · src/specify_cli/artifacts/mcp_list.py:227-241</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/src/specify_cli/artifacts/mcp_list.py" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · src/specify_cli/artifacts/mcp_list.py:35-38</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/src/specify_cli/artifacts/mcp_list.py" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · src/specify_cli/artifacts/mcp_list.py:55-62</a> <a class="fnback" href="#fnref-17">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>Happy Coding · 第 4 部 · 工具 · 第 15 篇 · Boyee</div>

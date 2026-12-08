@@ -231,8 +231,9 @@ Happy Coding
 <a href="#p1">卡点</a>
 <a href="#p2">蓝本怎么解</a>
 <a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
 </span>
-<a class="cta" href="#p3">做实验</a>
+<a class="cta" href="#p4">做实验</a>
 </nav>
 <header class="hero">
 <div class="wrap">
@@ -251,6 +252,9 @@ Happy Coding
 <a href="#p1">卡点</a>
 <a href="#p2">蓝本怎么解</a>
 <a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
 <p>lina 的行业跟踪表每周更新一次。那天她说，2023 年那一行要拆成四个季度分别看。</p>
@@ -387,123 +391,41 @@ set -o pipefail
 pnpm test                # 全套，不接过滤
 pnpm run typecheck       # 那个你最怕坏的东西
 node scripts/replay.mjs  # 拿一份真数据跑一次，看输出对不对</code></pre>
-<pre><code class="language-`set -o pipefail` 那一行别省。没有它，一个被管道吃掉的失败会变成退出码 0。">
-**二、门要有判据，不只是命令。** 三个数。
-
-
-&lt;!-- numbers --&gt;
-
-退出码｜0｜不是 1，也不是被管道吃掉的 0
-失败条数｜0｜不是「大部分过了」
-输出｜读到最后｜不是只看最后一行
-
-&lt;!-- /numbers --&gt;
-
-
-**三、不通过时说什么。** 一句话，把失败原样贴上去，别总结。
-
-
-&lt;!-- compare: 通过时｜不通过时 --&gt;
-
-跑了 `./check.sh`，退出码 0，失败 0 条。这次改的三处都在里面。
-
-&lt;!-- side --&gt;
-跑了 `./check.sh`，退出码 1，失败 3 条。这三条我还没修，输出贴在下面。现在不能说做完了。
-
-&lt;!-- /compare --&gt;
-
-
-右栏那句话比左栏值钱。它把「没完成」说成了一件可以继续推进的事，而不是一次需要遮住的失误。
-
-**四、把这条命令写进三个地方。**
-
-
-&lt;!-- steps --&gt;
-
-AGENTS.md 一行｜「说完成之前，先跑 ./check.sh，把完整输出贴出来」
-收尾那一处｜有钩子就挂钩子；没有就写 pre-push，推不出去就是一道路障
-PR 描述模板｜第一栏就是「本次跑的验收命令」和输出
-
-&lt;!-- /steps --&gt;
-
-
-**五、输出太长时的活路。** 去看落盘的那一份，别截断。humanlayer 那段钩子的拒绝信息里给的就是这条路。[^13]
-
-&gt; **反例**：我确认过了。这句话我听过很多次，自己也说过。它的问题不是撒谎，是它把「我记得我做过」换成了「我刚做过」。记忆会挑对自己有利的那一版，赶时间的时候尤其如此。遇上这句话，问一句就够：哪条命令，输出在哪。答不上来，这句话就不成立。
-
-**没有 harness 时的替代做法。** 普通的 AI 编程工具也能守住这条门，只是要人来当那一段机制。
-
-开对话之前，先在终端里自己跑一遍那条命令，把完整输出粘进对话，问一句：这段输出能支撑哪些话，不能支撑哪些。
-
-再往上一层，在仓库根放一份 `DONE.md`，三行：这条命令是什么，通过长什么样，不通过时先说什么。每次开新会话，第一件事是把它贴给模型。
-
-自动拒绝那一层你没有，退出码也不会替你说话。但判据和话术是一样的，缺的只是「不用人盯」这一点。
-
-## 你的最小版本
-
-**实验 18-1 ★★** 30 分钟。产出是一条命令、一份验收记录、一句你能背下来的不通过话术。
-
-
-&lt;!-- steps --&gt;
-
-挑一件你上周说过「好了」的事｜把当时那句话原样写下来，别修词
-找出能证明它的那条命令｜找不到就说明这件事还没有门，先补一个能跑的检查
-跑完整的那一遍｜别接管道，把输出存到文件
-读输出｜退出码、失败条数、有没有你没想到的失败
-写两句话｜通过时说什么，不通过时说什么。两句都带命令名和数字
-
-&lt;!-- /steps --&gt;
-
-
-第五步是这个小实验里唯一的新东西。它把你以后每一次「完成」变成一句可以核对的话。
-
-**只读部分（10 分钟）**。下面六句话，判断对错。答案在后面。
-
-(a) 它说「测试都过了，我确认过了」，这句话本身就是一条证据。
-
-(b) 上周跑过同一条命令、当时是绿的，可以拿来支撑今天这句「做完了」。
-
-(c) 把测试输出接给 `tail -20`，只要最后一行是 passed，就算读过了。
-
-(d) 一个从来没有失败过的测试，通过了也不能说明它测的是对的。
-
-(e) 退出码是 0，但输出里写着 3 failed，这句话仍然不能说。
-
-(f) 门只挡得住它看得见的东西，看不见的那部分还得人看。
-
-答案是（a）、（b）、（c）错，（d）、（e）、（f）对。
-
-（a）错。「我确认过了」是一个结论，不是证据。证据是命令、输出、退出码这三样东西。
-
-（b）错。一次绿的运行只证明它跑过的那棵树。文件动过，那句话就得重跑。
-
-（c）错。截断的输出不算读完。中间那几条失败正好在你截掉的那一段里。
-
-（d）对。没红过的测试，你不知道它能抓到什么。先让它失败一次再谈通过。
-
-（e）对。退出码和输出打架的时候，不能挑对自己有利的那一个。
-
-（f）对。那道 workflow 检查自己就写着，它看不见用别的方式调模型的任务。
-
-## 自检清单
-
-- [ ] 我能说出「完成」这句话需要哪条命令来支撑
-- [ ] 那条命令我跑的是完整的一遍，不是上一次的残留
-- [ ] 我读了完整输出，看的是失败条数，不是最后一行
-- [ ] 我知道自己有没有把输出接过 `tail` 或者 `grep`
-- [ ] 我有一句「不通过时说什么」，里面带命令名和数字
-- [ ] 我知道这道门看不见哪一部分，那部分我打算怎么补
-- [ ] 别人说完成的时候，我会先看差异，再自己验一遍
-
-## 思考题
-
-1. ★★ 你手上最近一次说「好了」的事，能证明它的那条命令是什么？找不到的话，这件事现在算什么状态？
-2. ★★ 为什么「先让测试红一次」比「测试绿了」更能说明问题？用你自己的话讲一遍。
-3. ★★★ 你的门有没有可能被自己绕过？列出三条你说服自己跳过的理由，每条配一句怎么堵。
-
-&lt;!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 --&gt;
-
-</code></pre>
+<p class="lead"><code>set -o pipefail</code> 那一行别省。没有它，一个被管道吃掉的失败会变成退出码 0。</p>
+<h3>二、门要有判据，不只是命令。</h3>
+<p>三个数。</p>
+<div class="numbers"><div class="number"><div class="number-v">0</div><div class="number-l">退出码</div><div class="number-d">不是 1，也不是被管道吃掉的 0</div></div><div class="number"><div class="number-v">0</div><div class="number-l">失败条数</div><div class="number-d">不是「大部分过了」</div></div><div class="number"><div class="number-v">读到最后</div><div class="number-l">输出</div><div class="number-d">不是只看最后一行</div></div></div>
+<h3>三、不通过时说什么。</h3>
+<p>一句话，把失败原样贴上去，别总结。</p>
+<div class="compare"><div class="side"><h4>通过时</h4>跑了 <code>./check.sh</code>，退出码 0，失败 0 条。这次改的三处都在里面。</div><div class="divider"></div><div class="side"><h4>不通过时</h4>跑了 <code>./check.sh</code>，退出码 1，失败 3 条。这三条我还没修，输出贴在下面。现在不能说做完了。</div></div>
+<p>右栏那句话比左栏值钱。它把「没完成」说成了一件可以继续推进的事，而不是一次需要遮住的失误。</p>
+<div class="pull">四、把这条命令写进三个地方。</div>
+<ol class="steps"><li class="step"><span class="step-t">AGENTS.md 一行</span><span class="step-d">「说完成之前，先跑 ./check.sh，把完整输出贴出来」</span></li><li class="step"><span class="step-t">收尾那一处</span><span class="step-d">有钩子就挂钩子；没有就写 pre-push，推不出去就是一道路障</span></li><li class="step"><span class="step-t">PR 描述模板</span><span class="step-d">第一栏就是「本次跑的验收命令」和输出</span></li></ol>
+<h3>五、输出太长时的活路。</h3>
+<p>去看落盘的那一份，别截断。humanlayer 那段钩子的拒绝信息里给的就是这条路。<sup class="fnref"><a href="#fn-13" id="fnref-13">14</a></sup></p>
+<div class="quote"><b>反例</b>：我确认过了。这句话我听过很多次，自己也说过。它的问题不是撒谎，是它把「我记得我做过」换成了「我刚做过」。记忆会挑对自己有利的那一版，赶时间的时候尤其如此。遇上这句话，问一句就够：哪条命令，输出在哪。答不上来，这句话就不成立。</div>
+<h3>没有 harness 时的替代做法。</h3>
+<p>普通的 AI 编程工具也能守住这条门，只是要人来当那一段机制。</p>
+<p>开对话之前，先在终端里自己跑一遍那条命令，把完整输出粘进对话，问一句：这段输出能支撑哪些话，不能支撑哪些。</p>
+<p>再往上一层，在仓库根放一份 <code>DONE.md</code>，三行：这条命令是什么，通过长什么样，不通过时先说什么。每次开新会话，第一件事是把它贴给模型。</p>
+<p>自动拒绝那一层你没有，退出码也不会替你说话。但判据和话术是一样的，缺的只是「不用人盯」这一点。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 18-1 ★★</div><h3 style="margin-top:10px">30 分钟</h3><p>产出是一条命令、一份验收记录、一句你能背下来的不通过话术。</p><ol class="steps"><li class="step"><span class="step-t">挑一件你上周说过「好了」的事</span><span class="step-d">把当时那句话原样写下来，别修词</span></li><li class="step"><span class="step-t">找出能证明它的那条命令</span><span class="step-d">找不到就说明这件事还没有门，先补一个能跑的检查</span></li><li class="step"><span class="step-t">跑完整的那一遍</span><span class="step-d">别接管道，把输出存到文件</span></li><li class="step"><span class="step-t">读输出</span><span class="step-d">退出码、失败条数、有没有你没想到的失败</span></li><li class="step"><span class="step-t">写两句话</span><span class="step-d">通过时说什么，不通过时说什么。两句都带命令名和数字</span></li></ol>
+<p>第五步是这个小实验里唯一的新东西。它把你以后每一次「完成」变成一句可以核对的话。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">它说「测试都过了，我确认过了」，这句话本身就是一条证据。</span><span class="why">「我确认过了」是一个结论，不是证据。证据是命令、输出、退出码这三样东西。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">上周跑过同一条命令、当时是绿的，可以拿来支撑今天这句「做完了」。</span><span class="why">一次绿的运行只证明它跑过的那棵树。文件动过，那句话就得重跑。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">把测试输出接给 <code>tail -20</code>，只要最后一行是 passed，就算读过了。</span><span class="why">截断的输出不算读完。中间那几条失败正好在你截掉的那一段里。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">一个从来没有失败过的测试，通过了也不能说明它测的是对的。</span><span class="why">没红过的测试，你不知道它能抓到什么。先让它失败一次再谈通过。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">退出码是 0，但输出里写着 3 failed，这句话仍然不能说。</span><span class="why">退出码和输出打架的时候，不能挑对自己有利的那一个。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">门只挡得住它看得见的东西，看不见的那部分还得人看。</span><span class="why">那道 workflow 检查自己就写着，它看不见用别的方式调模型的任务。</span></button></div>
+<p>答案是（a）、（b）、（c）错，（d）、（e）、（f）对。</p>
+<p>（a）错。「我确认过了」是一个结论，不是证据。证据是命令、输出、退出码这三样东西。</p>
+<p>（b）错。一次绿的运行只证明它跑过的那棵树。文件动过，那句话就得重跑。</p>
+<p>（c）错。截断的输出不算读完。中间那几条失败正好在你截掉的那一段里。</p>
+<p>（d）对。没红过的测试，你不知道它能抓到什么。先让它失败一次再谈通过。</p>
+<p>（e）对。退出码和输出打架的时候，不能挑对自己有利的那一个。</p>
+<p>（f）对。那道 workflow 检查自己就写着，它看不见用别的方式调模型的任务。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出「完成」这句话需要哪条命令来支撑</span></label><label><input type="checkbox"><span>那条命令我跑的是完整的一遍，不是上一次的残留</span></label><label><input type="checkbox"><span>我读了完整输出，看的是失败条数，不是最后一行</span></label><label><input type="checkbox"><span>我知道自己有没有把输出接过 <code>tail</code> 或者 <code>grep</code></span></label><label><input type="checkbox"><span>我有一句「不通过时说什么」，里面带命令名和数字</span></label><label><input type="checkbox"><span>我知道这道门看不见哪一部分，那部分我打算怎么补</span></label><label><input type="checkbox"><span>别人说完成的时候，我会先看差异，再自己验一遍</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上最近一次说「好了」的事，能证明它的那条命令是什么？找不到的话，这件事现在算什么状态？</div><div class="q-item"><span class="stars">★★</span>为什么「先让测试红一次」比「测试绿了」更能说明问题？用你自己的话讲一遍。</div><div class="q-item"><span class="stars">★★★</span>你的门有没有可能被自己绕过？列出三条你说服自己跳过的理由，每条配一句怎么堵。</div></div>
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:1-4</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:16-20</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-12</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:24-36</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:40-48</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:52-59</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:63-72</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:100-104</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:14-26</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:216-216</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:10-12</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:8-10</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/stop-checks.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/stop-checks.sh:10-25</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/block-test-output-filtering.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/block-test-output-filtering.sh:34-43</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
 </main>
 <footer class="wrap">

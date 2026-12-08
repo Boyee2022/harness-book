@@ -40,7 +40,9 @@ export function parseBlocks(body) {
   while (i < lines.length) {
     const line = lines[i]
     if (!line.trim()) { i += 1; continue }
-    if (/^\s*`/.test(line)) {
+    // 代码围栏要三个反引号。单反引号开头的是行内代码，
+    // 误判成围栏会一路吞到文末，容器随之失守。
+    if (/^\s*```/.test(line)) {
       const lang = line.replace(/^\s*```/, '').trim()
       const buf = []
       i += 1
@@ -105,10 +107,37 @@ const CONTAINERS = {
   ladder: /^<!--\s*ladder\s*-->$/
 }
 
-const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars)(?::[ \t]*[^\n]*?)?)[ \t]*-->[ \t]*$/gm
+const MARKER_LINE_ONLY = /^[ \t]*<!--[ \t]*\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars|ladder|side)(?::[ \t]*[^\n]*?)?[ \t]*-->[ \t]*(?:\[\^[^\]]+\])*[ \t]*$/
 
 export function normalizeMarkers(body) {
-  return String(body).replace(MARKER_LINE, (m) => '\n' + m.trim() + '\n')
+  // 逐行处理：容器标记单独占一行时，前后补空行。
+  // markdown 只靠空行断段，标记紧跟内容行会被并进上一段，容器就收不到边界。
+  const lines = String(body).split('\n')
+  const out = []
+  for (const line of lines) {
+    if (MARKER_LINE_ONLY.test(line)) {
+      if (out.length && out[out.length - 1].trim() !== '') out.push('')
+      out.push(line.trim())
+      out.push('')
+      continue
+    }
+    out.push(line)
+  }
+  return out.join('\n')
+}
+
+// 闭合标记可能被并进段落，所以按行文本找：段落里只要有一行正好是标记，就在那里断开。
+// 标记后面可能还挂着脚注引用，判定时要把脚注去掉。
+// 返回它在段落里的行号，找不到返回 -1。
+export function closeMarkerAt(block, name) {
+  const want = '<!-- /' + name + ' -->'
+  const text = block.type === 'p' ? block.text : (block.content || '')
+  const lines = String(text).split('\n')
+  for (let i = 0; i < lines.length; i += 1) {
+    const bare = lines[i].trim().replace(/(?:\[\^[^\]]+\])+$/, '').trim()
+    if (bare === want) return i
+  }
+  return -1
 }
 
 export function groupBlocks(blocks) {
@@ -126,14 +155,31 @@ export function groupBlocks(blocks) {
       if (matched) {
         const inner = []
         let k = i + 1
+        let cut = null
         while (k < blocks.length) {
           const ib = blocks[k]
-          if (ib.type === 'p' && ib.text.trim() === '<!-- /' + matched.name + ' -->') break
+          // 闭合标记可能被并进段落。段落里含标记时，把标记之前的内容留下，标记之后的内容继续用。
+          const at = closeMarkerAt(ib, matched.name)
+          if (at >= 0) {
+            // 闭合标记那一行本身不进容器；标记之前的内容留下。
+            const lines = String(ib.text).split('\n')
+            const head = lines.slice(0, at).join('\n').trim()
+            if (head) inner.push({ type: 'p', text: head })
+            cut = { block: ib, at }
+            break
+          }
           inner.push(ib)
           k += 1
         }
         out.push({ type: 'container', name: matched.name, arg: matched.arg, blocks: inner })
-        i = k + 1
+        if (cut) {
+          // 闭合标记之后如果还有内容，把它作为独立的段落放回去，别丢了。
+          const rest = cut.block.text.split('\n').slice(cut.at + 1).join('\n').trim()
+          if (rest) out.push({ type: 'p', text: rest })
+          i = k + 1
+        } else {
+          i = k + 1
+        }
         continue
       }
     }
