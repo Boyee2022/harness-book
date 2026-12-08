@@ -121,6 +121,13 @@ zoey要把投研部的三个系统接进来：工单、文档库、行情快照�
 
 所以这一篇讲的接法，是 DSH 在这个 commit 上的一种接法，不是 MCP 的唯一标准做法。MCP 本身是协议，协议只管握手和消息长什么样；配置写在哪儿、叫什么名字、工具怎么命名，各家宿主自己定。
 
+<!-- compare: spec-kit 的做法 | Claude Code 的做法 -->
+<!-- side -->
+spec-kit 仓库里有一个真的 MCP 服务器，命令叫 `specify mcp`。它只走 stdio，不提供 HTTP，也不提供 SSE 这种服务器主动推送的方式，更不做守护进程管理。
+<!-- side -->
+Claude Code 那边看的是组织视角：受管配置文件整个内容就是一件事，把 MCP 关掉。你审过的服务器加进 allowedMcpServers，出厂状态下这三个列表都是空的，空的 allowedMcpServers 挡掉一切。
+<!-- /compare -->
+
 **别家怎么做。** spec-kit 仓库里有一个真的 MCP 服务器，命令叫 `specify mcp`。它只走 stdio，不提供 HTTP，也不提供 SSE 这种服务器主动推送的方式，更不做守护进程管理；因为标准输出（stdout）被协议帧占着，这个服务器不打印横幅、富输出、启动消息、警告和日志。[^21]。它暴露的工具全部只读、只在本地、不联网，多余的参数会被拒绝。[^22]。它也不暴露修改类操作，不装东西、不更新、不跑工作流。[^23]。它自己还标着实验性：命令清单和工具契约在接口稳定之前都会变。[^24]。
 
 Claude Code 那边看的是组织视角。有个受管配置文件整个内容就是一件事：把 MCP 关掉。
@@ -142,17 +149,15 @@ Claude Code 那边看的是组织视角。有个受管配置文件整个内容�
 
 接之前先过四道问。
 
-<!-- grid: two -->
+<!-- steps -->
+第一问，这件事你一个月做几次｜少于三次，用命令行或者直接粘给它。别为了一次性的事接一个服务
 
-**第一问，这件事你一个月做几次。** 少于三次，用命令行或者直接粘给它。别为了一次性的事接一个服务。
+第二问，主要是读还是写｜读要授权，写真要审批、要有回滚、要有人担责。这两件事的代价不是一个量级
 
-**第二问，主要是读还是写。** 读要授权，写真要审批、要有回滚、要有人担责。这两件事的代价不是一个量级。
+第三问，有没有等价的命令行｜有，就别接。这是最省事的一条判断
 
-**第三问，有没有等价的命令行。** 有，就别接。这是最省事的一条判断。
-
-**第四问，它挂了会怎样。** 如果答案是「整个助手都用不了」，先别接，等你能只关掉它。
-
-<!-- /grid -->
+第四问，它挂了会怎样｜如果答案是「整个助手都用不了」，先别接，等你能只关掉它
+<!-- /steps -->
 
 第三问为什么最省事：命令行是自己写的，出错你自己改，挂了不影响别的。接一个服务是把自己的一部分可用性外包出去，而这笔账在接之前很难估。
 
@@ -214,12 +219,19 @@ esac
 
 **实验 13-1 ★★** 40 分钟。产出是一份服务器清单，加上四个数。
 
-1. 挑一个你真的天天碰的内部系统。写下三行：干什么、谁维护、挂了怎么办。
-2. 先写一条等价的命令行脚本，跑通，把输出贴下来。
-3. 再接一个服务器。DSH 用上面那一段 YAML；没有 DSH 的话，找一个支持 MCP 的宿主，或者用 spec-kit 仓库里那个 `specify mcp` 试试手（它只读、只在本地，适合当玩具）。
-4. 开一个新会话，让助手用两种方式做同一件事，各做一次。
-5. 记四个数：工具列表里多了几个名字；一次请求多了多少字；失败的时候你能不能一眼看出是哪个服务器挂了；命令行那条路是不是其实更省事。
-6. 把结论写进 `notes/mcp-servers.md`。那份清单以后还要用。
+<!-- steps -->
+挑一个你真的天天碰的内部系统｜写下三行：干什么、谁维护、挂了怎么办
+
+先写一条等价的命令行脚本｜跑通，把输出贴下来
+
+再接一个服务器｜DSH 用上面那一段 YAML；没有 DSH 的话，找一个支持 MCP 的宿主，或者用 spec-kit 仓库里那个 `specify mcp` 试试手，它只读、只在本地，适合当玩具
+
+开一个新会话做同一件事｜两种方式各做一次
+
+记四个数｜工具列表里多了几个名字；一次请求多了多少字；失败的时候你能不能一眼看出是哪个服务器挂了；命令行那条路是不是其实更省事
+
+把结论写进 notes/mcp-servers.md｜那份清单以后还要用
+<!-- /steps -->
 
 **替代做法（没有 MCP 宿主，25 分钟）**。只做第 1、2、4、5 步，不接服务器，只跑脚本。四个数照样记，最后多记一个：少了「服务会挂」这一项之后，你的工作量少了几成。
 
@@ -271,9 +283,9 @@ esac
 
 <!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
 
-[^1]: ``deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:11-11``
+[^1]: `deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:11-11`
 
-[^2]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:28-28``
+[^2]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:28-28`
 
 [^3]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43`
 
@@ -281,9 +293,9 @@ esac
 
 [^5]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86`
 
-[^6]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:290-290``
+[^6]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:290-290`
 
-[^7]: ``deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/mcp.zh.md:58-58``
+[^7]: `deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/mcp.zh.md:58-58`
 
 [^8]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:61-61`
 
@@ -293,36 +305,36 @@ esac
 
 [^11]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:76-76`
 
-[^12]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:66-66``
+[^12]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:66-66`
 
-[^13]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:187-187``
+[^13]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:187-187`
 
-[^14]: ``deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:13-13``
+[^14]: `deepseek-ai/deepseek-harness@da0d984 · docs/user/guide/mcp-memory.zh.md:13-13`
 
-[^15]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217``
+[^15]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217`
 
-[^16]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109``
+[^16]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109`
 
-[^17]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:116-116``
+[^17]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:116-116`
 
-[^18]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:243-243``
+[^18]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-manager/README.zh.md:243-243`
 
-[^19]: ``deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13``
+[^19]: `deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13`
 
-[^20]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:293-293``
+[^20]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:293-293`
 
-[^21]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:11-16``
+[^21]: `github/spec-kit@be0c8d6 · docs/overview/mcp.md:11-16`
 
-[^22]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:18-21``
+[^22]: `github/spec-kit@be0c8d6 · docs/overview/mcp.md:18-21`
 
-[^23]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:53-54``
+[^23]: `github/spec-kit@be0c8d6 · docs/overview/mcp.md:53-54`
 
-[^24]: ``github/spec-kit@be0c8d6 · docs/overview/mcp.md:3-5``
+[^24]: `github/spec-kit@be0c8d6 · docs/overview/mcp.md:3-5`
 
-[^25]: ``anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:43-45``
+[^25]: `anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:43-45`
 
-[^26]: ``anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/has-mcp-allowlist.ts:3-11``
+[^26]: `anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/has-mcp-allowlist.ts:3-11`
 
 [^27]: `anthropics/claude-code@2bc9f90 · examples/settings/managed-mcp-hipaa.json:1-3`
 
-[^28]: ``anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:142-143``
+[^28]: `anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:142-143`

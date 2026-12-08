@@ -249,30 +249,30 @@ dsh --profile web --dump-config
 
 <!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 -->
 
-[^1]: ``deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:9-11``
+[^1]: `deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:9-11`
 
-[^2]: ``deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:9-11``
+[^2]: `deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:9-11`
 
-[^3]: ``deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:17-21``
+[^3]: `deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:17-21`
 
-[^4]: ``deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:23-25``
+[^4]: `deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:23-25`
 
-[^5]: ``deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:86-86``
+[^5]: `deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:86-86`
 
-[^6]: ``deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/cordis.patch.yml:15-25``
+[^6]: `deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/cordis.patch.yml:15-25`
 
-[^7]: ``deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:88-90``
+[^7]: `deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:88-90`
 
-[^8]: ``deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32``
+[^8]: `deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32`
 
 [^9]: `deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:35-43`
 
-[^10]: ``deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/README.zh.md:29-37``
+[^10]: `deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/README.zh.md:29-37`
 
-[^11]: ``deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86``
+[^11]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86`
 
 [^12]: `deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43`
 
-[^13]: ``deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13``
+[^13]: `deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13`
 
-[^14]: ``deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:31-37``
+[^14]: `deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:31-37`
