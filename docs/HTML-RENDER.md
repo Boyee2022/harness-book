@@ -130,3 +130,19 @@ superpowers 的 brainstorming 技能，开头就把话说死了。[^1]
 - 正文里不要留「引证是」这类过渡句，上标自己会说话。
 
 站点侧由 `.vitepress/md-footnotes.mjs` 插件实现（VitePress 自带的 markdown-it 没开脚注插件），单文件侧由 `scripts/build-html.mjs` 实现，两边产出同一套结构。
+
+
+## 对照容器（compare）
+
+```markdown
+<!-- compare: 压缩｜另开一个会话 -->
+左边这一栏的内容。
+
+<!-- side -->
+右边这一栏的内容。
+<!-- /compare -->
+```
+
+- 标题用全角竖线 ```｜``` 分开两边。
+- **一行 ```<!-- side -->``` 分左右**：标记之前是左栏，之后是右栏。标记与内容之间留空行。
+- 站点与单文件两条链路都按这个规则渲染，已验证。

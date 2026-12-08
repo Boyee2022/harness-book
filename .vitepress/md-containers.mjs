@@ -167,8 +167,15 @@ export function bookContainers(md) {
       else if (spec.name === 'chain') html = chain(miniMd(text))
       else if (spec.name === 'bars') html = bars(miniMd(text))
       else if (spec.name === 'compare') {
-        const [before, after] = splitSides(blocks.map((b) => inlineContent(b)))
-        html = compare(before.join('\n'), after.join('\n'), spec.arg ? spec.arg(spec.re.exec(content)) : '')
+        let cut = -1
+        for (let j = 0; j < inner.length; j += 1) {
+          if (inner[j].type === 'html_block' && inner[j].content.trim() === '<!-- side -->') { cut = j; break }
+        }
+        const leftTokens = cut >= 0 ? inner.slice(0, cut) : inner
+        const rightTokens = cut >= 0 ? inner.slice(cut + 1) : []
+        const left = md.renderer.render(leftTokens, md.options, state.env)
+        const right = md.renderer.render(rightTokens, md.options, state.env)
+        html = compare(left, right, spec.arg ? spec.arg(spec.re.exec(content)) : '')
       }
 
       const token = new state.Token('html_block', '', 0)

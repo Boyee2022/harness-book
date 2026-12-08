@@ -115,7 +115,7 @@ export function bars(body) {
 
 // 左右两栏：内文里用一行 <!-- side --> 分开
 export function compare(before, after, arg) {
-  const [lt, rt] = String(arg || '｜').split('｜')
+  const [lt, rt] = String(arg || '｜').split(/[｜|]/).map((s) => s.trim())
   return (
     '<div class="compare">' +
     '<div class="side"><h4>' + (lt || '') + '</h4>' + before + '</div>' +
@@ -130,8 +130,12 @@ export function splitSides(parts) {
   const after = []
   let seen = false
   for (const p of parts) {
-    if (String(p).trim() === '<!-- side -->') { seen = true; continue }
-    ;(seen ? after : before).push(p)
+    for (const line of String(p).split(/\r?\n/)) {
+      const t = line.trim()
+      if (!t) continue
+      if (t === '<!-- side -->') { seen = true; continue }
+      ;(seen ? after : before).push(t)
+    }
   }
   return [before, after]
 }

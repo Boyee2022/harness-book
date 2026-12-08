@@ -245,97 +245,90 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「我明明把该给它的都给了，它越做越不对」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">我在一家券商的研究所实习，要做一份新能源产业链的跟踪报告。第一天的活是把手上散着的公开资料交给 AI，整理成一份能拿到周会上念的东西。</p>
-<p>他贴进去的是一份研报全文、某家公司的三份公告、一整个资料文件夹，外加一段他和同事的聊天记录——里面讨论过口径，含税还是不含税。</p>
-<p>第一版回来了。覆盖面很全，结构也像模像样。第三段那个数字，整个文件夹里都没有。</p>
-<p>他不明白自己哪里做错了。该给的他都给了。</p>
-<p>第二版他学乖了，把之前那整段聊天记录也贴上去，想让上下文更全。结果它开始重复三个小时前刚被否掉的做法。他又解释了一遍为什么不能用那个口径，它还是用了。</p>
-<div class="pull">为什么越多越不对。</div>
-<p>上下文有上限，而且是个硬数。超出的部分不是被存起来，是被挤掉或者被压扁。挤掉哪一块，不由你决定。</p>
-<p>模型每生成一步，条件是你这一轮窗口里的全部文字：系统提示、之前每一轮对话、工具返回的内容，还有你这次贴的那一大段。它们平摊在同一个池子里，谁离生成位置近，谁的份量就重。</p>
-<p>你贴进去的那份研报，不是被读了一遍就算，它每一轮都在那儿，每一轮都占着位置。</p>
-<p>最先被挤掉的，通常是最早定下的那几条。</p>
-<p>第 1 轮你说过「按不含税口径算」。到第 20 轮，中间贴进来二十份文档，那个约定被挤到了池子的边缘。你再问它要第三季度的数字，它按含税算了。</p>
-<p>这不是模型变笨了。你把第 1 轮那句话重新贴回去，它立刻就对了。</p>
-<div class="pull">上下文是一笔预算，不是一块硬盘。你以为在保存信息，其实是在花钱。</div>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig2-1-title">
-  <title id="fig2-1-title">一轮对话里什么进上下文，什么被稀释</title>
+<p class="lead">zoey 这次做的是一份新能源产业链的跟踪报告。手上散着一堆公开资料：一个文件夹，二十几份研报、公告、表格，外加一段她和同事的聊天记录——里面讨论过口径，含税还是不含税。</p>
+<p>她把整个文件夹贴进去，加一句：帮我整理成一份周会上能念的东西。</p>
+<div class="timeline"><div class="step"><div class="n">第一版</div><div>结构像模像样，覆盖面很全。第三段那个数字，整个文件夹里都没有。<div class="pin">钉死了：它没读那段聊天记录</div></div></div><div class="step"><div class="n">第二版</div><div>怕它漏，把文件夹重新贴一遍，还加了口径讨论。它开始重复三个小时前刚被否掉的做法。<div class="pin">钉死了：哪些是真约定</div></div></div><div class="step"><div class="n">第三版</div><div>只留三行，其余全指路径。它一次就对了。<div class="pin">钉死了：改动范围</div></div></div></div>
+<p>她不明白自己错在哪。该给的她都给了。</p>
+<p>我看着她第二版那个做法，想起自己第 1 篇里干过的蠢事：说了一堆，没说清。区别是，这次她说得够清楚了，是给多了。</p>
+<details class="reveal"><summary>为什么越多越不对</summary><div class="reveal-body"><p>上下文有上限，是个硬数。超出的部分不是被存起来，是被挤掉或者被压扁。挤掉哪一块，不由你决定。</p>
+<p>模型每生成一步，条件是你这一轮窗口里的全部文字：系统提示、之前每一轮对话、工具返回的内容，还有你这次贴的那一大段。它们平摊在同一个池子里，谁离生成的位置近，谁的份量就重。</p>
+<p>你贴进去的那份研报，不是被读一遍就算，它每一轮都在那儿，每一轮都占着位置。</p></div></details>
+<p>最早定下的那几条最先被挤掉。第 1 轮她说过按不含税口径算，到第 20 轮，那个约定已经被挤到池子的边缘。你再问它要第三季度的数，它按含税算了。</p>
+<p>这不是它变笨了。把第 1 轮那句话重新贴回去，它立刻就对了。</p>
+<div class="chat"><div class="msg q"><span class="who">我</span>第 1 轮定的口径是含税还是不含税？</div><div class="msg a"><span class="who">它</span>含税。</div><div class="msg q"><span class="who">我</span>我写的是不含税。</div></div>
+<div class="pull">上下文是一笔预算，不是一块硬盘。</div>
+<p>第 1 篇讲你说不清，它替你猜。这里反过来：说清楚了，塞太多，它一样会变笨。挤掉一块就空出一块，空出来的地方，它只能按训练里最高频的样子填。</p>
+<div class="pull">最贵的不是说不清，是塞太多。</div>
+<p>判断只有一条：能被验证的事实进上下文，过程与闲聊不进。</p>
+<div class="grid two"><div class="card"><h3>该进的</h3>
+<p>能被当场验证的事实。改哪个文件、谁在调用它、上一次为什么出事、口径含税还是不含税。</p></div><div class="card"><h3>不该进的</h3>
+<p>过程与闲聊。试过什么、怎么想的、废弃的方案、上午那场闲谈。它们记录你走过哪，不告诉你现在该往哪走。</p></div></div>
+<p>过程不是没用，是不该占位置。放进去，它花的钱跟你要它回答的问题不成比例。</p>
+<p>判断的时候问自己一句：这条信息，我能不能当场验证它。</p>
+<p>能，它进。不能，但它影响下一步，别贴，改写成一句可验证的问句。比如「上次为什么出事」你答不上来，就写「上次这里出过什么问题？我不确定，你查一下」。它去查，比你编一句塞进去划算。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig2-1-title">
+  <title id="fig2-1-title">上下文窗口是一块固定预算</title>
   <style>
-    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
-    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
-    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
-    .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+    .f2-label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
+    .f2-body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .f2-said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5E5D59; }
+    .f2-note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #87847F; }
+    .f2-chip { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #FFFFFF; }
+    .f2-mark { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .f2-box { fill: #FFFFFF; stroke: #E8E6DC; stroke-width: 1; }
+    .f2-soft { fill: #F5F4ED; stroke: #E8E6DC; stroke-width: 1; }
+    .f2-clay { fill: #CC785C; }
+    .f2-arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .f2-rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
   </style>
 
-  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+  <rect x="0" y="0" width="880" height="330" fill="#FAF9F5"/>
 
-  <text class="label" x="44" y="42">该进的三行</text>
-  <rect class="box" x="40" y="58" width="200" height="100" rx="8"/>
-  <text class="body" x="58" y="92">改哪个文件</text>
-  <text class="body" x="58" y="118">谁在调用它</text>
-  <text class="body" x="58" y="144">上次为什么出事</text>
-  <text class="said" x="44" y="182">能被当场验证的事实</text>
+  <text class="f2-label" x="40" y="76">第 1 轮</text>
+  <rect class="f2-box" x="110" y="56" width="720" height="44" rx="8"/>
+  <rect class="f2-clay" x="114" y="60" width="112" height="36" rx="5"/>
+  <text class="f2-chip" x="170" y="83" text-anchor="middle">口径：不含税</text>
+  <text class="f2-said" x="248" y="83">窗口还空着</text>
 
-  <path class="arrow" d="M 246 108 L 272 108 M 266 102 L 273 108 L 266 114"/>
+  <text class="f2-label" x="40" y="196">第 20 轮</text>
+  <rect class="f2-box" x="110" y="176" width="720" height="44" rx="8"/>
+  <rect class="f2-soft" x="114" y="180" width="70" height="36" rx="5"/>
+  <text class="f2-note" x="149" y="203" text-anchor="middle">系统提示</text>
+  <rect class="f2-soft" x="188" y="180" width="86" height="36" rx="5"/>
+  <text class="f2-note" x="231" y="203" text-anchor="middle">工具返回</text>
+  <rect class="f2-soft" x="278" y="180" width="156" height="36" rx="5"/>
+  <text class="f2-note" x="356" y="203" text-anchor="middle">对话历史</text>
+  <rect class="f2-soft" x="438" y="180" width="358" height="36" rx="5"/>
+  <text class="f2-note" x="617" y="203" text-anchor="middle">你这次贴进来的资料</text>
+  <rect class="f2-clay" x="800" y="180" width="26" height="36" rx="5"/>
+  <path class="f2-arrow" d="M 813 220 L 813 246"/>
+  <text class="f2-mark" x="830" y="264" text-anchor="end">最早定下的那几条被挤到边缘</text>
 
-  <text class="label" x="284" y="42">不该进的</text>
-  <rect class="box" x="280" y="58" width="320" height="100" rx="8"/>
-  <text class="note" x="298" y="84">上下文窗口（预算）</text>
-  <rect x="298" y="94" width="284" height="52" rx="6" fill="#ececec"/>
-  <text class="body" x="314" y="116">整份资料、整个仓库</text>
-  <text class="body" x="314" y="138">整段历史对话</text>
-  <text class="said" x="284" y="182">过程与闲聊占的是同一个池子</text>
-
-  <path class="arrow" d="M 606 108 L 632 108 M 626 102 L 633 108 L 626 114"/>
-
-  <text class="label" x="644" y="42">结果</text>
-  <rect class="box" x="640" y="58" width="200" height="100" rx="8"/>
-  <text class="note" x="658" y="92">早先定下的口径</text>
-  <text class="note" x="658" y="118">被挤到角落</text>
-  <text class="body" x="658" y="144">结论开始跑偏</text>
-  <text class="said" x="644" y="182">它还在，只是变淡了</text>
-
-  <text class="note" x="40" y="238">预算就这么多。先被挤掉的，往往是最早定下的那几条。</text>
-</svg><figcaption>图2-1 一轮对话里什么进上下文、什么被稀释</figcaption></figure>
-<p>那这笔钱花在哪，怎么花才不亏。</p>
-<p>判断法只有一条：<strong>能被验证的事实进上下文，过程与闲聊不进。</strong></p>
-<p>这两样东西的区别在于，事实可以当场核对。</p>
-<div class="grid two"><div class="card"><h3>该进的</h3>
-<p>能被当场验证的事实。改哪个文件、谁在调用它、上一次为什么出事、口径是含税还是不含税。</p></div><div class="card"><h3>不该进的</h3>
-<p>过程与闲聊。试过什么、怎么想的、废弃的方案、上午那场闲谈。它们记录你走过哪，不告诉你现在该往哪走。</p></div></div>
-<p>过程不是没用，是不能放在上下文里。放进去，它花的钱跟你要它回答的问题不成比例。</p>
-<p>第 1 篇说过，问出来的东西别一股脑塞进去，三条就够：改哪个文件、谁在调用它、上一次为什么出事。这三条全是事实。</p>
-<p>判断的时候问自己一句：这条信息，我能不能当场验证它。</p>
-<p>能，它进。不能，但它影响下一步的，别贴，把它改写成一句可验证的问句。比如「上次为什么出事」你答不上来，就写「上次这里出过什么问题？我不确定，你查一下」。它去查，比你编一句塞进去划算。</p>
+  <line class="f2-rule" x1="40" y1="286" x2="840" y2="286"/>
+  <text class="f2-note" x="40" y="312">同一块预算。第 1 轮离生成位置最近，第 20 轮离它最远。</text>
+</svg><figcaption>图2-1 上下文窗口是一块固定预算</figcaption></figure>
 <h2 id="p2">蓝本怎么解</h2>
 <p class="lead">humanlayer 的做法分两半，一半在界面上，一半在他们自己的规矩里。</p>
 <p>界面上的提示是这样的。</p>
 <div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
-<p>做 agent 工具的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
-<p>这句话值得抠一下。它没说「你太慢了」，也没说「请精简输入」。它给的是一个出口：另开一个会话。</p>
-<p>而且这条线是量出来的，不是感觉。humanlayer 把它写成两个常数：普通模型到十万个 token 就提醒，上下文有一百万的大模型到二十万个才提醒<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
+<p>做 agent 工具的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<p>值得抠一下的是后半句。它没说「你太慢了」，也没说「请精简输入」，它给的是一个出口：另开一个会话。</p>
+<p>而且这条线是量出来的，不是感觉。humanlayer 把它写成两个常数。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<div class="numbers"><div class="number"><div class="number-v">100k token</div><div class="number-l">普通模型</div><div class="number-d">上下文到十万就提醒你另开会话</div></div><div class="number"><div class="number-v">200k token</div><div class="number-l">大上下文模型</div><div class="number-d">窗口更大的一类，提醒线按自己的窗口另算</div></div></div>
 <h3>产品把上下文当成一笔有刻度的钱。</h3>
 <p>到线了，它不让你继续往上加，它让你换一个容器。</p>
-<p>规矩那半在他们自己给 AI 看的仓库说明里。humanlayer 写了一条：几千条 lint 警告一次性倒进上下文，会把上下文窗口淹掉；要查某个目录的警告，就只查那一个路径，让工具把输出落到文件里，你再去 grep<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
-<p>这条规矩值钱在它给了具体做法。输出落在文件里，上下文里只留路径和检索方法。一万行警告不会进窗口，需要哪一行就取哪一行。</p>
+<p>规矩那半在他们自己给 AI 看的仓库说明里。humanlayer 写了一条：几千条 lint 警告一次性倒进上下文，会把上下文窗口淹掉；要查某个目录的警告，就只查那一个路径，让工具把输出落到文件里，你再去 grep。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<div class="chain"><span class="node">输出落到文件</span><span class="arrow">→</span><span class="node">上下文里只留路径</span><span class="arrow">→</span><span class="node">要哪一行就 grep 哪一行</span></div>
+<p>这条规矩值钱在它给了具体做法。一万行警告不会进窗口，需要哪一行就取哪一行。</p>
 <p>同一件事，humanlayer 的技能（skill）里还有另一半：把事实和决策切开。</p>
-<p>第 1 篇引过 grill-me 的三条规则，第三条是能靠翻代码回答的问题就去翻代码，不要问人<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。放到上下文这件事上，它的含义是：事实归它查，决策留给你。查出来的事实可以进上下文，因为它们可验证；你的决策不进，因为那是后面每一步都要重新问的东西。</p>
-<p>同族的 grind-research 把这一点做得更狠。它在读文档那一步，要求先把要读的东西完整读进来，再分头派子代理（subagent）去查<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>；给子代理的规矩只有一句：尽量高效，尽量少占上下文<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
-<p>superpowers 走的是另一个说法，说的是同一件事。</p>
-<p>它给写技能的人留了一份最佳实践，第一句就把上下文窗口称作公共资源：技能和系统提示、对话历史、其他技能的元数据、你这次的请求，抢的是同一个池子<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
-<p>它更具体的一条在代码评审技能里。有人想自己看 diff，superpowers 把这个念头列成要劝阻的那一类，理由是：你自己看 diff，会烧掉你还要用来推进工作的那部分上下文；该派一个评审者出去，diff 和评判在它的上下文里，回到你这里的只有结论。紧跟着还有半句更狠的：交出去的是精心裁剪的上下文，绝不是你的整段会话历史<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
-<p>第 1 篇那三条就够，在这里长成了同一句话的另一面：交出去的上下文是裁剪过的，不是整段历史。</p>
-<p>humanlayer 把这件事做成了机制。</p>
-<p>他们的 Claude Code 插件（plugin）在给模型的提示词（prompt）里带一段任务文件夹的地址。这段地址在会话首次关联时送一次，每次压缩之后的第一条提示再送一次<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。代码里那一行注释写得很直白：这段地址随提示词走，关联一次送一次，压缩之后再送一次<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
+<p>第 1 篇引过 grill-me 的三条规则，第三条是能靠翻代码回答的问题就去翻代码，不要问人。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup> 放到上下文这件事上，含义是：事实归它查，决策留给你。查出来的事实可以进上下文，因为它们可验证；你的决策不进，因为那是后面每一步都要重新问的东西。</p>
+<p>同族的 grind-research 把这一点做得更狠。它在读文档那一步，要求先把要读的东西完整读进来，再分头派子代理（subagent）去查；<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> 给子代理的规矩只有一句：尽量高效，尽量少占上下文。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>superpowers 走的是另一个说法，说的是同一件事。它给写技能的人留了一份最佳实践，第一句就把上下文窗口称作公共资源：技能和系统提示、对话历史、其他技能的元数据、你这次的请求，抢的是同一个池子。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>更具体的一条在代码评审技能里。有人想自己看 diff，superpowers 把这个念头列成要劝阻的那一类，理由是：你自己看 diff，会烧掉你还要用来推进工作的那部分上下文；该派一个评审者出去，diff 和评判在它的上下文里，回到你这里的只有结论。紧跟着还有半句更狠的：交出去的是精心裁剪的上下文，绝不是你的整段会话历史。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<p>humanlayer 把这件事做成了机制。他们的 Claude Code 插件（plugin）在给模型的提示词（prompt）里带一段任务文件夹的地址。这段地址在会话首次关联时送一次，每次压缩之后的第一条提示再送一次。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup> 代码里那一行注释写得很直白：这段地址随提示词走，关联一次送一次，压缩之后再送一次。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
 <p>事实留在文件里，上下文里只留一个地址。压缩把对话历史压扁了，地址还在，下一轮它自己去读。</p>
 <p>会话开太长，有两条路。</p>
-<p>一条是压缩，把已经过去的对话压成一段摘要，腾出空间。对话还在，但细节没了。压完必须验一条：你第一轮定过的那个口径是什么，它答得上来吗。答不上来，说明那条本来就没在它手上。</p>
-<p>一条是另开一个会话，什么都不带过去，从头给三行。</p>
-<p>怎么选。口径、路径、参数这类必须一字不差的东西，带不过去就另开；「我们刚才聊到哪儿了」这种摘要能兜住的，压缩就行。</p>
-<div class="pull">让上下文变小的办法不是删字，是把事实搬到文件里，只留一个地址。</div>
+<div class="compare"><div class="side"><h4>压缩</h4>把已经过去的对话压成一段摘要，腾出空间。对话还在，细节没了。压完必须验一条：你第一轮定过的那个口径是什么，它答得上来吗。答不上来，说明那条本来就没在它手上。</div><div class="divider"></div><div class="side"><h4>另开一个会话</h4>什么都不带过去，从头给三行。口径、路径、参数这类必须一字不差的东西，带不过去就另开；「我们刚才聊到哪儿了」这种摘要能兜住的，压缩就行。</div></div>
 <h2 id="p3">落到你的仓库</h2>
 <p class="lead">第一件，AGENTS.md 里加一段上下文纪律。</p>
 <pre><code class="language-md">## 上下文
@@ -351,17 +344,28 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>这个文件跟第 1 篇那份一页纸不是一回事。那份是这次要做什么，这个文件是已经确定下来的事实，一行一条，随时追加。</p>
 <p>以后每次开新会话，只把这几行贴进去，或者直接告诉它读 <code>notes/facts.md</code> 的哪一段。事实一次落笔，反复引用。</p>
 <p>第三件，给自己定一条收线信号。不是定轮数，是定现象：它开始重复你刚否掉过的话，或者它把你第一轮说过的口径又问了一遍，就到线了。这时候压缩一次，验一条口径；验不过，另开。</p>
+<div class="note"><p>没有 harness 也一样：把事实写进一个 md 文件，让它自己去读那一个文件，路径留在提示里。这条在任何能读文件的对话工具上都成立，不挑工具。</p></div>
 <div class="quote"><b>反例</b>：把所有相关文件都贴进去以求稳妥。</div>
 <p>贴十个文件进去，看起来是给它更多信息，其实是让它在十份材料里找那三行真正要的。你多付了钱，拿到手的还是那三行，剩下的是噪声。稳妥不来自贴得多，来自事实齐。</p>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 2-1 ★★</div><h3 style="margin-top:10px">同一件事做两遍，量一量上下文瘦身的收益</h3><p>50 分钟，产出是仓库里的一个文件。</p><ol><li>挑一件你真在做的事，比如给那份跟踪报告加一列环比增速。</li><li>第一遍：把相关的东西全贴进去，整个文件、整份资料、之前几轮对话。做完了存一份输出。</li><li>第二遍：另开一个会话，只带三行：改哪个文件、谁在调用它、上一次为什么出事。</li><li>记四个数：它做对了几件你没明说的、它编了几处不存在的东西、它动手前反问了你几次、你读它的输出花了多久。</li><li>再加一轮：把同一个会话拖过二十轮不另开，回头问它第一轮定过的那个口径，看它给的是不是同一套算法。记下来。</li><li>把两组数写进 <code>notes/context-ab.md</code>，每组四行。</li></ol>
-<p>第 5 步是这一篇的核心。如果它答不上来，或者答成另一套，说明被挤掉的是最早定下的那几条，这比第 4 步的任何数字都说明问题。</p>
+<div class="card white"><div class="kicker">实验 2-1 ★★</div><h3 style="margin-top:10px">同一件事做两遍，量一量上下文瘦身的收益</h3><p>50 分钟，产出是仓库里的一个文件。</p><ol class="steps"><li class="step"><span class="step-t">挑一件事</span><span class="step-d">你真在做的事，比如给那份跟踪报告加一列环比增速</span></li><li class="step"><span class="step-t">第一遍</span><span class="step-d">把相关的东西全贴进去：整个文件、整份资料、之前几轮对话。做完了存一份输出</span></li><li class="step"><span class="step-t">第二遍</span><span class="step-d">另开一个会话，只带三行：改哪个文件、谁在调用它、上一次为什么出事</span></li><li class="step"><span class="step-t">再拖二十轮</span><span class="step-d">同一个会话不另开，回头问它第一轮定过的那个口径，看它给的是不是同一套算法</span></li><li class="step"><span class="step-t">两组数并排看</span><span class="step-d">写进 notes/context-ab.md</span></li></ol>
+<p>两遍做完，把四个数填进同一张表。</p>
+<pre><code class="language-md"># notes/context-ab.md
+| 记什么 | 第一遍（全贴） | 第二遍（三行） |
+|---|---|---|
+| 做对了几件你没明说的 | | |
+| 编了几处不存在的东西 | | |
+| 动手前反问了你几次 | | |
+| 读它的输出花了多久 | | |
+| 第 1 轮那个口径还对吗 | | |</code></pre>
+<p>第 4 步是这一篇的核心。它答不上来，或者答成另一套，说明被挤掉的是最早定下的那几条，比表里任何数字都说明问题。</p>
 <h3>只读部分（10 分钟）</h3>
 <p>下面六段话，哪些该进上下文，哪些不该。</p>
 <div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t"><code>src/api/orders.ts</code> 里那个函数，只被下单接口调用。</span><span class="why">是可验证的事实，一句话就能查：改哪个文件、谁在调用它。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">我先试着用正则匹配金额，后来发现字段是嵌套的，改成了按层级取。</span><span class="why">是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">上次这份表的数对不上，是因为把并表口径和母公司口径混了。</span><span class="why">上一次为什么出事，正是第 1 篇那三行里的一条。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">早上好，今天状态不错，我们先随便聊聊。</span><span class="why">闲聊。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">这是那家公司的全部公开资料，一共二百页。</span><span class="why">整份资料不该进。给一个地址，让它自己读需要的那几页。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">请用专业、有洞察、很全面的语气来写。</span><span class="why">最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。</span></button></div>
-<p>答案是 (a)(c) 进，其余不进。</p>
-<p>（a）是可验证的事实，一句话就能查。(c) 是上一次为什么出事，正是第 1 篇那三行里的一条。</p>
-<p>（b）是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。(d) 是闲聊。(e) 整份资料不该进，给一个地址，让它自己读需要的那几页。(f) 最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。</p></div>
+<p>答案是 (a)、(c) 进，其余不进。</p>
+<p>（a）是可验证的事实，一句话就能查。（c）是上一次为什么出事，正是第 1 篇那三行里的一条。</p>
+<p>（b）是过程。除非你已经定了「不再用正则」，那就把结论抽出来单独写成一句事实，过程本身仍然不进。（d）是闲聊。（e）整份资料不该进，给一个地址，让它自己读需要的那几页。</p>
+<p>（f）最容易搞混：它不是上下文问题，是第 1 篇说的许愿。语气写清楚就够，贴「很全面」三个字只是占位置。</p></div>
 <h2 id="p5">自检清单</h2>
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出「上下文是预算不是硬盘」在我自己身上具体是什么后果</span></label><label><input type="checkbox"><span>我下一次请求只带三行必要上下文，不带整段历史</span></label><label><input type="checkbox"><span>我有一个地方专门存事实，上下文里只放地址</span></label><label><input type="checkbox"><span>我知道会话该在什么时候收线，信号是什么</span></label><label><input type="checkbox"><span>我在 AGENTS.md 里写了「不知道就问」</span></label><label><input type="checkbox"><span>我分得清哪一段是能被验证的事实，哪一段是过程与闲聊</span></label><label><input type="checkbox"><span>我知道我上一次贴进上下文的东西里，有多少是过程</span></label></div>
 <h2 id="p6">思考题</h2>
