@@ -18,13 +18,16 @@
           "link": "/01-wishful-three-minutes"
         },
         {
-          "text": "2. 上下文是一笔预算（未发布）"
+          "text": "2. 上下文是一笔预算",
+          "link": "/02-context-is-a-budget"
         },
         {
-          "text": "3. 把「做好」说成一句能判断的话（未发布）"
+          "text": "3. 把「做好」说成一句能判断的话",
+          "link": "/03-make-done-judgeable"
         },
         {
-          "text": "4. 你每天在用的那个东西是什么（未发布）"
+          "text": "4. 你每天在用的那个东西是什么",
+          "link": "/04-what-you-installed"
         }
       ]
     },
@@ -32,16 +35,20 @@
       "text": "第2部 围栏",
       "items": [
         {
-          "text": "5. 软围栏：AGENTS.md 到底该写什么（未发布）"
+          "text": "5. 软围栏：AGENTS.md 到底该写什么",
+          "link": "/05-soft-fence-agents-md"
         },
         {
-          "text": "6. 硬围栏：hooks 与拒绝（未发布）"
+          "text": "6. 硬围栏：hooks 与拒绝",
+          "link": "/06-hard-fence-hooks"
         },
         {
-          "text": "7. 只读与最小权限：让「不能」替代「别」（未发布）"
+          "text": "7. 只读与最小权限：让「不能」替代「别」",
+          "link": "/07-readonly-least-privilege"
         },
         {
-          "text": "8. 围栏的代价：拦太死也会坏事（未发布）"
+          "text": "8. 围栏的代价：拦太死也会坏事",
+          "link": "/08-cost-of-fences"
         }
       ]
     },
@@ -49,16 +56,20 @@
       "text": "第3部 技能",
       "items": [
         {
-          "text": "9. 一段按需加载的指令（未发布）"
+          "text": "9. 一段按需加载的指令",
+          "link": "/09-skill-on-demand"
         },
         {
-          "text": "10. 把一次成功冻成技能（未发布）"
+          "text": "10. 把一次成功冻成技能",
+          "link": "/10-freeze-a-success-into-skill"
         },
         {
-          "text": "11. 蒸馏：从会话日志里长出规则（未发布）"
+          "text": "11. 蒸馏：从会话日志里长出规则",
+          "link": "/11-distill-from-logs"
         },
         {
-          "text": "12. 技能的质检：触发、误触发、失效（未发布）"
+          "text": "12. 技能的质检：触发、误触发、失效",
+          "link": "/12-skill-quality-gate"
         }
       ]
     },
@@ -66,7 +77,8 @@
       "text": "第4部 工具",
       "items": [
         {
-          "text": "13. 接一个：MCP 不改代码就扩能力（未发布）"
+          "text": "13. 接一个：MCP 不改代码就扩能力",
+          "link": "/13-connect-mcp"
         },
         {
           "text": "14. 改一个：覆盖工具的描述与默认行为（未发布）"
@@ -161,9 +173,22 @@
       "link": "/01-wishful-three-minutes"
     },
     {
+      "text": "第2部 围栏",
+      "link": "/05-soft-fence-agents-md"
+    },
+    {
+      "text": "第3部 技能",
+      "link": "/09-skill-on-demand"
+    },
+    {
+      "text": "第4部 工具",
+      "link": "/13-connect-mcp"
+    },
+    {
       "text": "附录",
       "link": "/appendix-a-glossary"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "author": "Boyee"
 }

@@ -1,5 +1,7 @@
 # 从许愿到插件：一个人怎么带一支工程队
 
+> 作者：**Boyee**（[@Boyee2022](https://github.com/Boyee2022)）
+
 用 AI 写软件，卡住新人的不是模型能力，是流程：你说了它不听、它写了但不对、一个脑子不够用、同样的坑踩三遍。
 
 这本中文开源书按七部二十七篇，把「许愿 → 围栏 → 技能 → 工具 → 工作流 → 编排 → 插件」这条路走一遍。练手不要求付费 API，断网 clone 下来，只用 Git 和 Markdown 也能读全。
@@ -17,6 +19,18 @@
 <!-- toc:start -->
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
+- [2. 上下文是一笔预算](book/02-context-is-a-budget.md)
+- [3. 把「做好」说成一句能判断的话](book/03-make-done-judgeable.md)
+- [4. 你每天在用的那个东西是什么](book/04-what-you-installed.md)
+- [5. 软围栏：AGENTS.md 到底该写什么](book/05-soft-fence-agents-md.md)
+- [6. 硬围栏：hooks 与拒绝](book/06-hard-fence-hooks.md)
+- [7. 只读与最小权限：让「不能」替代「别」](book/07-readonly-least-privilege.md)
+- [8. 围栏的代价：拦太死也会坏事](book/08-cost-of-fences.md)
+- [9. 一段按需加载的指令](book/09-skill-on-demand.md)
+- [10. 把一次成功冻成技能](book/10-freeze-a-success-into-skill.md)
+- [11. 蒸馏：从会话日志里长出规则](book/11-distill-from-logs.md)
+- [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
+- [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 <!-- toc:end -->
@@ -24,27 +38,27 @@
 ## 进度
 
 <!-- status:start -->
-已发布（4 / 32）
+已发布（16 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
+- [2. 上下文是一笔预算](book/02-context-is-a-budget.md)
+- [3. 把「做好」说成一句能判断的话](book/03-make-done-judgeable.md)
+- [4. 你每天在用的那个东西是什么](book/04-what-you-installed.md)
+- [5. 软围栏：AGENTS.md 到底该写什么](book/05-soft-fence-agents-md.md)
+- [6. 硬围栏：hooks 与拒绝](book/06-hard-fence-hooks.md)
+- [7. 只读与最小权限：让「不能」替代「别」](book/07-readonly-least-privilege.md)
+- [8. 围栏的代价：拦太死也会坏事](book/08-cost-of-fences.md)
+- [9. 一段按需加载的指令](book/09-skill-on-demand.md)
+- [10. 把一次成功冻成技能](book/10-freeze-a-success-into-skill.md)
+- [11. 蒸馏：从会话日志里长出规则](book/11-distill-from-logs.md)
+- [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
+- [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 
-未发布（28）
+未发布（16）
 
-- 2. 上下文是一笔预算
-- 3. 把「做好」说成一句能判断的话
-- 4. 你每天在用的那个东西是什么
-- 5. 软围栏：AGENTS.md 到底该写什么
-- 6. 硬围栏：hooks 与拒绝
-- 7. 只读与最小权限：让「不能」替代「别」
-- 8. 围栏的代价：拦太死也会坏事
-- 9. 一段按需加载的指令
-- 10. 把一次成功冻成技能
-- 11. 蒸馏：从会话日志里长出规则
-- 12. 技能的质检：触发、误触发、失效
-- 13. 接一个：MCP 不改代码就扩能力
 - 14. 改一个：覆盖工具的描述与默认行为
 - 15. 造一个：给 harness 加自己的工具
 - 16. 先问再写：五道闸
@@ -65,15 +79,25 @@
 
 ## 检查
 
-本仓库的格式与引证由四个零依赖的 Node 脚本守着，`npm run check` 一次跑完：
+本仓库的格式与引证由八个零依赖的 Node 脚本守着，`npm run check` 一次跑完：
 
-- `scripts/check-chapters.mjs`：六段结构、配图、字数上限、代码块长度、标点
+- `scripts/check-chapters.mjs`：配图、代码块长度与语言标识、标点、感叹号、自检清单项数
+- `scripts/check-structure.mjs`：每篇的结构件（实验、记忆锚、反例框、只读轨、图号、lead/takeaway）
 - `scripts/check-terms.mjs`：术语双写，只查术语表里标「是」的那十条
 - `scripts/check-evidence.mjs`：引证格式、白名单、四十行上限、区间登记
-- `scripts/check-links.mjs` 与 `scripts/gen-nav.mjs --check`：站内链接可达，导航与清单一致
+- `scripts/check-links.mjs`：站内相对链接可达
+- `scripts/gen-nav.mjs --check`：导航与清单一致
+- `scripts/build-html.mjs --check`：`html/` 里的每份 HTML 与当前 md 一致
+- `scripts/gen-evidence.mjs --check`：待登记的引证都已并入登记表
+
+另外 `scripts/verify-citations.mjs` 会把每条引证拿去本地克隆的对应 commit 上核对行区间是否真实存在。
+
+## 作者
+
+作者 Boyee 负责判断与定稿：卡点真不真、结论站不站得住、哪些话该删。初稿、引证核对、版式与检查器由 agent 起草，逐条对着原文核过。
 
 ## 许可
 
 正文按 CC BY-SA 4.0 授权，代码与示例按 MIT 授权，见 `LICENSE-CONTENT` 与 `LICENSE`。
 
-本书不是任何仓库或产品的官方产物。
+© 2026 Boyee。本书不是任何仓库或产品的官方产物。

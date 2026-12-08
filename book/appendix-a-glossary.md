@@ -3,6 +3,7 @@ kind: appendix
 order: 101
 part: 附录
 title: 术语表
+author: Boyee
 ---
 
 # 术语表

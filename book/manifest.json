@@ -1,5 +1,6 @@
 {
   "title": "从许愿到插件",
+  "author": "Boyee",
   "entries": [
     {
       "order": 0,
@@ -23,7 +24,7 @@
       "kind": "chapter",
       "part": "第1部 许愿",
       "title": "上下文是一笔预算",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 3,
@@ -31,7 +32,7 @@
       "kind": "chapter",
       "part": "第1部 许愿",
       "title": "把「做好」说成一句能判断的话",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 4,
@@ -39,7 +40,7 @@
       "kind": "chapter",
       "part": "第1部 许愿",
       "title": "你每天在用的那个东西是什么",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 5,
@@ -47,7 +48,7 @@
       "kind": "chapter",
       "part": "第2部 围栏",
       "title": "软围栏：AGENTS.md 到底该写什么",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 6,
@@ -55,7 +56,7 @@
       "kind": "chapter",
       "part": "第2部 围栏",
       "title": "硬围栏：hooks 与拒绝",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 7,
@@ -63,7 +64,7 @@
       "kind": "chapter",
       "part": "第2部 围栏",
       "title": "只读与最小权限：让「不能」替代「别」",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 8,
@@ -71,7 +72,7 @@
       "kind": "chapter",
       "part": "第2部 围栏",
       "title": "围栏的代价：拦太死也会坏事",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 9,
@@ -79,7 +80,7 @@
       "kind": "chapter",
       "part": "第3部 技能",
       "title": "一段按需加载的指令",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 10,
@@ -87,7 +88,7 @@
       "kind": "chapter",
       "part": "第3部 技能",
       "title": "把一次成功冻成技能",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 11,
@@ -95,7 +96,7 @@
       "kind": "chapter",
       "part": "第3部 技能",
       "title": "蒸馏：从会话日志里长出规则",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 12,
@@ -103,7 +104,7 @@
       "kind": "chapter",
       "part": "第3部 技能",
       "title": "技能的质检：触发、误触发、失效",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 13,
@@ -111,7 +112,7 @@
       "kind": "chapter",
       "part": "第4部 工具",
       "title": "接一个：MCP 不改代码就扩能力",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 14,
