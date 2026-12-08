@@ -28,6 +28,7 @@ jobs:
       - run: npx vitepress build
       - name: 把单文件 HTML 一起发布
         run: cp -R html .vitepress/dist/html
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
