@@ -16,7 +16,7 @@
 
 1. 从头读。序，然后第 1 部一路到第 7 部。顺序是按依赖排的。
 2. 按卡点跳读。每篇开头一行「如果你正遇到什么，读这篇」。
-3. 只读轨。跳过动手部分，只做每篇末尾的判断题和自检清单。
+3. 只读部分。跳过动手部分，只做每篇末尾的判断题和自检清单。
 
 如果你只有 30 分钟，读第 3 篇（把「做好」说成一句能判断的话）和第 5 篇（AGENTS.md 到底该写什么）。
 
@@ -88,7 +88,7 @@
 本仓库的格式与引证由八个零依赖的 Node 脚本守着，`npm run check` 一次跑完：
 
 - `scripts/check-chapters.mjs`：配图、代码块长度与语言标识、标点、感叹号、自检清单项数
-- `scripts/check-structure.mjs`：每篇的结构件（实验、记忆锚、反例框、只读轨、图号、lead/takeaway）
+- `scripts/check-structure.mjs`：每篇的结构件（实验、记忆锚、反例框、只读部分、图号、lead/takeaway）
 - `scripts/check-terms.mjs`：术语双写，只查术语表里标「是」的那十条
 - `scripts/check-evidence.mjs`：引证格式、白名单、四十行上限、区间登记
 - `scripts/check-links.mjs`：站内相对链接可达

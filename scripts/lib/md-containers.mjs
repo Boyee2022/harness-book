@@ -42,18 +42,11 @@ export function numbers(body) {
 export function timeline(body) {
   const items = splitLines(body).map((line) => {
     const parts = line.split('｜')
-    return {
-      label: (parts[0] || '').trim(),
-      text: (parts[1] || '').trim(),
-      pin: (parts[2] || '').trim()
-    }
+    return { label: (parts[0] || '').trim(), text: (parts[1] || '').trim(), pin: (parts[2] || '').trim() }
   })
   const out = ['<div class="timeline">']
   for (const it of items) {
-    out.push(
-      '<div class="step"><div class="n">' + it.label + '</div><div>' + it.text +
-      (it.pin ? '<div class="pin">' + it.pin + '</div>' : '') + '</div></div>'
-    )
+    out.push('<div class="step"><div class="n">' + it.label + '</div><div>' + it.text + (it.pin ? '<div class="pin">' + it.pin + '</div>' : '') + '</div></div>')
   }
   out.push('</div>')
   return out.join('')
@@ -68,6 +61,79 @@ export function banner(body) {
 
 export function reveal(body, title) {
   return '<details class="reveal"><summary>' + title + '</summary><div class="reveal-body">' + body + '</div></details>'
+}
+
+export function note(body) {
+  return '<div class="note">' + body + '</div>'
+}
+
+export function bigquote(body) {
+  const lines = splitLines(body)
+  const text = lines[0] || ''
+  const who = lines[1] || ''
+  return '<blockquote class="bigquote">' + text + (who ? '<span class="who">' + who + '</span>' : '') + '</blockquote>'
+}
+
+export function chain(body) {
+  const chains = splitLines(body).map((line) =>
+    line.split('｜').map((s) => s.trim()).filter(Boolean)
+  )
+  const out = ['<div class="chain">']
+  chains.forEach((nodes, ci) => {
+    if (ci > 0) out.push('<span class="arrow">·</span>')
+    nodes.forEach((n, i) => {
+      if (i > 0) out.push('<span class="arrow">→</span>')
+      out.push('<span class="node">' + n + '</span>')
+    })
+  })
+  out.push('</div>')
+  return out.join('')
+}
+
+export function bars(body) {
+  const items = splitLines(body).map((line) => {
+    const parts = line.split('｜')
+    return {
+      label: (parts[0] || '').trim(),
+      value: Number.parseFloat(parts[1] ?? '0') || 0,
+      desc: (parts[2] || '').trim()
+    }
+  })
+  const max = items.reduce((m, i) => Math.max(m, i.value), 0) || 100
+  const out = ['<div class="bars">']
+  for (const it of items) {
+    const pct = Math.max(2, Math.round((it.value / max) * 100))
+    out.push(
+      '<div class="bar"><div class="bar-l">' + it.label + '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+      (it.desc ? '<div class="bar-d">' + it.desc + '</div>' : '') + '</div>'
+    )
+  }
+  out.push('</div>')
+  return out.join('')
+}
+
+// 左右两栏：内文里用一行 <!-- side --> 分开
+export function compare(before, after, arg) {
+  const [lt, rt] = String(arg || '｜').split('｜')
+  return (
+    '<div class="compare">' +
+    '<div class="side"><h4>' + (lt || '') + '</h4>' + before + '</div>' +
+    '<div class="divider"></div>' +
+    '<div class="side"><h4>' + (rt || '') + '</h4>' + after + '</div>' +
+    '</div>'
+  )
+}
+
+export function splitSides(parts) {
+  const before = []
+  const after = []
+  let seen = false
+  for (const p of parts) {
+    if (String(p).trim() === '<!-- side -->') { seen = true; continue }
+    ;(seen ? after : before).push(p)
+  }
+  return [before, after]
 }
 
 export function splitLines(body) {

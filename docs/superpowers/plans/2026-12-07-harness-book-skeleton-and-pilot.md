@@ -486,7 +486,7 @@ front matter：`kind: chapter`、`order: 1`、`part: 第1部 许愿`、`title: �
 - `## 卡点`：把序章那个三分钟场景拆成三个断点——没说清要什么、没给够上下文、没定什么叫完成。每个断点配一句读者真说过的话。结尾一句：这三个断点后面七级各修一个。
 - `## 蓝本怎么解`：讲 humanlayer 的上下文工程主张——给 agent 的是够用的最小上下文，不是最多的上下文；以及 superpowers 的「先问再写」作为对照。**这一段必须带 2–3 条已登记引证**（从 Task 3 Step 5 那三条里挑），写成 ``humanlayer@<commit> · <path>:<起>-<止>`` 的形式并配一句语义说明。只给仓库链接不给行号，等于这一段没被检查器压过。
 - `## 落到你的仓库`：三个可执行动作（一次只做一件时先写验收标准 / 把上次的成功请求存成模板 / 把无关文件排除出上下文），每个动作给「在哪个文件里写什么」。
-- `## 你的最小版本`：动手轨（30 分钟，产出一张「三分钟清单」：要什么、给什么、怎么算完成，写进读者自己仓库的 `AGENTS.md` 旁边）+ 只读轨（10 分钟判断题：四个请求里哪几个会因为缺上下文必然返工，附答案与理由）。
+- `## 你的最小版本`：动手部分（30 分钟，产出一张「三分钟清单」：要什么、给什么、怎么算完成，写进读者自己仓库的 `AGENTS.md` 旁边）+ 只读部分（10 分钟判断题：四个请求里哪几个会因为缺上下文必然返工，附答案与理由）。
 - `## 自检清单`：≥5 条 `- [ ]`。
 
 上限 4000 字、不设下限；至少一个 `> **反例**：` 框。
@@ -549,7 +549,7 @@ export default defineConfig({
 
 - [ ] **Step 2: 写 `book/index.md`**
 
-站点首页，带 front matter `kind: index`、`title: 首页`（它不在 manifest 里，`validateBook` 与 `check-chapters` 都按 `index.md` 特例处理）。内容：书名、一句话定位、三个入口（从头读 / 按卡点 / 只读轨）、当前版本与「已发布 N 章 / 计划 27 篇」。
+站点首页，带 front matter `kind: index`、`title: 首页`（它不在 manifest 里，`validateBook` 与 `check-chapters` 都按 `index.md` 特例处理）。内容：书名、一句话定位、三个入口（从头读 / 按卡点 / 只读部分）、当前版本与「已发布 N 章 / 计划 27 篇」。
 
 - [ ] **Step 3: 生成导航并构建**
 
@@ -661,7 +661,7 @@ git tag v0.0.1-skeleton && git push origin v0.0.1-skeleton
 
 ## 自检记录（写完计划后执行）
 
-- **Spec 覆盖**：§7.1 目录结构（Task 1/2/3/4/8，含 `book/manifest.json` 与 `scripts/lib/md.mjs`）、§7.2 双通道（Task 7/8）、§7.3 许可（Task 1）、§7.4 五道闸（Task 1/2/3/4/8）、§6.2 五段模板（Task 1/6）、§6.3 双轨（Task 6；示例仓库 `exercises/starter/` **不在 P0**，第 1 章的动手轨写在读者自己仓库里）、§6.4 多源引证（Task 3）、§6.5 术语双写（Task 2）、§8 P0（Task 1–9）、§9 验收 1–6（Task 6 Step 3、Task 8、Task 9）。第 2–7 部与 P1–P4 不在本计划内，另出计划。
+- **Spec 覆盖**：§7.1 目录结构（Task 1/2/3/4/8，含 `book/manifest.json` 与 `scripts/lib/md.mjs`）、§7.2 双通道（Task 7/8）、§7.3 许可（Task 1）、§7.4 五道闸（Task 1/2/3/4/8）、§6.2 五段模板（Task 1/6）、§6.3 两种练法（Task 6；示例仓库 `exercises/starter/` **不在 P0**，第 1 章的动手部分写在读者自己仓库里）、§6.4 多源引证（Task 3）、§6.5 术语双写（Task 2）、§8 P0（Task 1–9）、§9 验收 1–6（Task 6 Step 3、Task 8、Task 9）。第 2–7 部与 P1–P4 不在本计划内，另出计划。
 - **类型一致性**：`parseFrontMatter`/`splitFences`/`stripInline`/`collectChapters` 在 Task 1 的 `scripts/lib/md.mjs` 定义，Task 2/3/4/8 消费；`nav.json` 的 `{nav, sidebar, warnings}` 形状在 Task 4 产出、Task 7 消费；`book/manifest.json` 的条目形状在 Task 1 定义、Task 2/4/5/6/8 消费。
 - **Review Focus 落点**：1→Task 1 Step 5（先剥代码块与行内代码）+ `inline-code-punct.md`；2→Task 1 Step 5 与 Task 4 的 front matter 一致性校验；3→Task 3 的白名单与区间包含校验；4→Task 4 用 `path.posix`、Task 8 用 `path`；5→Task 4 的未发布条目与 Task 8 的生成块；6→Task 4 的 `--check` 与 Task 8 Step 5。
 - **比例**：本计划约 450 行，spec 约 340 行，同量级；代码块只出现在测试与配置里，章节正文只给结构与要求，不代写。

@@ -51,9 +51,9 @@ export function checkStructure(text, file, bookDir) {
   const bigRuns = optionRuns.filter((r) => r.length >= 3)
   if (fm.kind === 'chapter') {
     const first = optionRuns[0]
-    if (!first || first.length < 4) push('只读轨的选项少于 4 条')
-    else if (!/^\(a\)/.test(first[0])) push('只读轨的第一组选项没有从 (a) 开始')
-    if (bigRuns.length > 1) push('只读轨出现了 ' + bigRuns.length + ' 组选项，答案段要用全角括号「（a）」')
+    if (!first || first.length < 4) push('只读部分的选项少于 4 条')
+    else if (!/^\(a\)/.test(first[0])) push('只读部分的第一组选项没有从 (a) 开始')
+    if (bigRuns.length > 1) push('只读部分出现了 ' + bigRuns.length + ' 组选项，答案段要用全角括号「（a）」')
   }
 
   const at = outside.indexOf('## 思考题')

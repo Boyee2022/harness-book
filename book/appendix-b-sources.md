@@ -137,7 +137,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 12-12 | 9 一段按需加载的指令 | 个人技能放在 harness 的技能目录里：落点位置三的原文 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 22-28 | 9 一段按需加载的指令 | 技能是已经验证过的技术的参考手册，不是一次经历：正文该写什么 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 47-59 | 9 一段按需加载的指令 | 什么时候不要建技能：一次性解法、项目专属约定、机械约束该自动化 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 61-70 | 9 一段按需加载的指令 | 技能分技术、模式、参考三类，参考型放 API 文档与语法指南：只读轨选项 (e) 的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 61-70 | 9 一段按需加载的指令 | 技能分技术、模式、参考三类，参考型放 API 文档与语法指南：只读部分选项 (e) 的依据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 93-98 | 9 一段按需加载的指令 | 描述只写触发条件，绝不概括流程：概括了 agent 会照概括做而不读技能 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 248-263 | 9 一段按需加载的指令 | 写法要跟基线失败类型对上；条件挂在可观察的判据上而不是附例外条款 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 313-320 | 9 一段按需加载的指令 | 叙事型反例：把一次经历写成技能，太具体，不能复用 | 2026-12-07 |
@@ -164,7 +164,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 115-123 | 10 把一次成功冻成技能 | 会话记忆扛不过上下文压缩，台账才是记录，待办只是活视图——为什么要当场留证据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 32-37 | 10 把一次成功冻成技能 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | `tools/skill-authoring.md` | 20-24 | 10 把一次成功冻成技能 | 写给只看见当前文件的人看，别抄工单来龙去脉和改动历史：变更历史不该进技能 | 2026-12-07 |
-| bmad-code-org/BMAD-METHOD | 5b9138e | `skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md` | 20-21 | 10 把一次成功冻成技能 | 模型自己翻得到的内容不要复制进技能：只读轨 (d) 的依据 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md` | 20-21 | 10 把一次成功冻成技能 | 模型自己翻得到的内容不要复制进技能：只读部分 (d) 的依据 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/README.zh.md` | 36-38 | 10 把一次成功冻成技能 | 技能可以是目录也可以是平铺文件，frontmatter 必填名字与描述，另有几个可选开关管谁能调用 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/SKILL.md` | 23-28 | 11 蒸馏：从会话日志里长出规则 | 钉住问题优先于扫历史：「它太慢了」是抱怨，不是问题陈述 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/diagnosing-superpowers/SKILL.md` | 10-17 | 11 蒸馏：从会话日志里长出规则 | 读磁盘上的会话记录并带证据汇报；核心原则是每条结论标出路径与行号，数字不能来自记忆 | 2026-12-07 |

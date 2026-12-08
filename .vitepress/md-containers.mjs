@@ -1,7 +1,7 @@
 // 容器：把 md 里的成对注释变成块面，和单文件版共用 scripts/lib/md-containers.mjs 的写法。
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { grid, steps, numbers, timeline, banner, reveal } from '../scripts/lib/md-containers.mjs'
+import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, splitSides } from '../scripts/lib/md-containers.mjs'
 
 const OPENERS = [
   { name: 'grid', re: /^<!--\s*grid:\s*(two|three)\s*-->$/, arg: (m) => m[1] },
@@ -11,7 +11,12 @@ const OPENERS = [
   { name: 'banner', re: /^<!--\s*banner\s*-->$/ },
   { name: 'reveal', re: /^<!--\s*reveal:\s*(.+?)\s*-->$/, arg: (m) => m[1] },
   { name: 'chat', re: /^<!--\s*chat\s*-->$/ },
-  { name: 'deck', re: /^<!--\s*deck\s*-->$/ }
+  { name: 'deck', re: /^<!--\s*deck\s*-->$/ },
+  { name: 'note', re: /^<!--\s*note\s*-->$/ },
+  { name: 'bigquote', re: /^<!--\s*bigquote\s*-->$/ },
+  { name: 'chain', re: /^<!--\s*chain\s*-->$/ },
+  { name: 'bars', re: /^<!--\s*bars\s*-->$/ },
+  { name: 'compare', re: /^<!--\s*compare:\s*(.+?)\s*-->$/, arg: (m) => m[1] }
 ]
 
 function esc(s) {
@@ -157,6 +162,14 @@ export function bookContainers(md) {
       else if (spec.name === 'reveal') html = reveal(rendered.join(''), spec.arg ? spec.arg(spec.re.exec(content)) : '')
       else if (spec.name === 'chat') html = chatHtml(blocks, md)
       else if (spec.name === 'deck') html = deckHtml(sidecarFor(state))
+      else if (spec.name === 'note') html = note(rendered.join(''))
+      else if (spec.name === 'bigquote') html = bigquote(miniMd(text))
+      else if (spec.name === 'chain') html = chain(miniMd(text))
+      else if (spec.name === 'bars') html = bars(miniMd(text))
+      else if (spec.name === 'compare') {
+        const [before, after] = splitSides(blocks.map((b) => inlineContent(b)))
+        html = compare(before.join('\n'), after.join('\n'), spec.arg ? spec.arg(spec.re.exec(content)) : '')
+      }
 
       const token = new state.Token('html_block', '', 0)
       token.content = html

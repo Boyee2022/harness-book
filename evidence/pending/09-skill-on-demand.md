@@ -8,7 +8,7 @@
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 12 | 12 | 个人技能放在 harness 的技能目录里：落点位置三的原文 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 22 | 28 | 技能是已经验证过的技术的参考手册，不是一次经历：正文该写什么 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 47 | 59 | 什么时候不要建技能：一次性解法、项目专属约定、机械约束该自动化 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 61 | 70 | 技能分技术、模式、参考三类，参考型放 API 文档与语法指南：只读轨选项 (e) 的依据 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 61 | 70 | 技能分技术、模式、参考三类，参考型放 API 文档与语法指南：只读部分选项 (e) 的依据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 93 | 98 | 描述只写触发条件，绝不概括流程：概括了 agent 会照概括做而不读技能 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 248 | 263 | 写法要跟基线失败类型对上；条件挂在可观察的判据上而不是附例外条款 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 313 | 320 | 叙事型反例：把一次经历写成技能，太具体，不能复用 | 2026-12-07 |

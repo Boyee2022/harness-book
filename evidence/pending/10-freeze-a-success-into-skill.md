@@ -16,5 +16,5 @@
 | obra/superpowers | 22f0b46 | skills/executing-plans/SKILL.md | 115 | 123 | 会话记忆扛不过上下文压缩，台账才是记录，待办只是活视图——为什么要当场留证据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | skills/executing-plans/SKILL.md | 32 | 37 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | tools/skill-authoring.md | 20 | 24 | 写给只看见当前文件的人看，别抄工单来龙去脉和改动历史：变更历史不该进技能 | 2026-12-07 |
-| bmad-code-org/BMAD-METHOD | 5b9138e | skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md | 20 | 21 | 模型自己翻得到的内容不要复制进技能：只读轨 (d) 的依据 | 2026-12-07 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md | 20 | 21 | 模型自己翻得到的内容不要复制进技能：只读部分 (d) 的依据 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | packages/skill/skill-filesystem/README.zh.md | 36 | 38 | 技能可以是目录也可以是平铺文件，frontmatter 必填名字与描述，另有几个可选开关管谁能调用 | 2026-12-07 |

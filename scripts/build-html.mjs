@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseFrontMatter } from './lib/md.mjs'
 import { THEME_CSS, THEME_JS } from './lib/html-theme.mjs'
-import { grid, steps, numbers, timeline, banner, reveal, splitLines } from './lib/md-containers.mjs'
+import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, splitSides, splitLines } from './lib/md-containers.mjs'
 
 const CITE_RE = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([0-9a-f]{7}) · (.+):(\d+)-(\d+)$/
 const OPTION_RE = /^\(([a-f])\)\s+(.+)$/
@@ -96,10 +96,15 @@ const CONTAINERS = {
   banner: /^<!--\s*banner\s*-->$/,
   steps: /^<!--\s*steps\s*-->$/,
   numbers: /^<!--\s*numbers\s*-->$/,
-  reveal: /^<!--\s*reveal:\s*(.+?)\s*-->$/
+  reveal: /^<!--\s*reveal:\s*(.+?)\s*-->$/,
+  compare: /^<!--\s*compare:\s*(.+?)\s*-->$/,
+  chain: /^<!--\s*chain\s*-->$/,
+  note: /^<!--\s*note\s*-->$/,
+  bigquote: /^<!--\s*bigquote\s*-->$/,
+  bars: /^<!--\s*bars\s*-->$/
 }
 
-const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck)(?::[ \t]*[^\n]*?)?)[ \t]*-->[ \t]*$/gm
+const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars)(?::[ \t]*[^\n]*?)?)[ \t]*-->[ \t]*$/gm
 
 export function normalizeMarkers(body) {
   return String(body).replace(MARKER_LINE, (m) => '\n' + m.trim() + '\n')
@@ -284,6 +289,14 @@ function renderContainer(block, ctx) {
   if (block.name === 'timeline') return timeline(inline(raw, ctx))
   if (block.name === 'banner') return banner(inline(raw, ctx))
   if (block.name === 'reveal') return reveal(renderBody(block.blocks, ctx), escapeHtml(block.arg))
+  if (block.name === 'note') return note(renderBody(block.blocks, ctx))
+  if (block.name === 'bigquote') return bigquote(inline(raw, ctx))
+  if (block.name === 'chain') return chain(inline(raw, ctx))
+  if (block.name === 'bars') return bars(inline(raw, ctx))
+  if (block.name === 'compare') {
+    const [before, after] = splitSides(block.blocks.map((b) => (b.type === 'p' ? b.text : '')))
+    return compare(inline(before.join('\n'), ctx), inline(after.join('\n'), ctx), block.arg)
+  }
   if (block.name === 'chat') {
     const out = ['<div class="chat">']
     for (const inner of block.blocks) {

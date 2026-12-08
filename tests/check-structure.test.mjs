@@ -84,9 +84,9 @@ test('配图文件不存在会被指出', () => {
   assert.ok(checkStructure(md, 'x.md', 'book').some((p) => p.includes('配图文件不存在')))
 })
 
-test('只读轨选项太少会被指出', () => {
+test('只读部分选项太少会被指出', () => {
   const md = good.replace('(d) 丁。\n', '')
-  assert.ok(checkStructure(md, 'x.md', 'book').some((p) => p.includes('只读轨')))
+  assert.ok(checkStructure(md, 'x.md', 'book').some((p) => p.includes('只读部分')))
 })
 
 test('出现第二组选项会被指出', () => {
