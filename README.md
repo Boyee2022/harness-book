@@ -1,6 +1,8 @@
 # 从许愿到插件：一个人怎么带一支工程队
 
 > 作者：**Boyee**（[@Boyee2022](https://github.com/Boyee2022)）
+>
+> 在线阅读：<https://boyee2022.github.io/harness-book/>
 
 用 AI 写软件，卡住新人的不是模型能力，是流程：你说了它不听、它写了但不对、一个脑子不够用、同样的坑踩三遍。
 
