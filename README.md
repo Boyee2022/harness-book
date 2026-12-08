@@ -42,6 +42,10 @@
 - [16. 先问再写：五道闸](book/16-ask-before-writing.md)
 - [17. 规格驱动：从一句话到可执行的任务](book/17-spec-driven.md)
 - [18. 验收门：声称完成前必须跑的那一遍](book/18-acceptance-gate.md)
+- [19. 如果让你重写一遍](book/19-rewrite-superpowers-backwards.md)
+- [20. 子代理：隔离的上下文](book/20-subagent-isolated-context.md)
+- [21. 只读评分器：默认 FAIL](book/21-readonly-grader-default-fail.md)
+- [22. 按价格与角色分工](book/22-price-and-role-division.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
@@ -50,7 +54,7 @@
 ## 进度
 
 <!-- status:start -->
-已发布（22 / 32）
+已发布（26 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -71,16 +75,16 @@
 - [16. 先问再写：五道闸](book/16-ask-before-writing.md)
 - [17. 规格驱动：从一句话到可执行的任务](book/17-spec-driven.md)
 - [18. 验收门：声称完成前必须跑的那一遍](book/18-acceptance-gate.md)
+- [19. 如果让你重写一遍](book/19-rewrite-superpowers-backwards.md)
+- [20. 子代理：隔离的上下文](book/20-subagent-isolated-context.md)
+- [21. 只读评分器：默认 FAIL](book/21-readonly-grader-default-fail.md)
+- [22. 按价格与角色分工](book/22-price-and-role-division.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 
-未发布（10）
+未发布（6）
 
-- 19. 如果让你重写一遍
-- 20. 子代理：隔离的上下文
-- 21. 只读评分器：默认 FAIL
-- 22. 按价格与角色分工
 - 23. 扇出、并行与合并顺序
 - 24. 什么是 bundle：装的那一层，拆开长什么样
 - 25. 做你自己的第一个 bundle

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子代理：隔离的上下文 · 从许愿到插件</title>
+<meta name="description" content="它查得比你干净，不是因为它更聪明，是因为它没听过你前面那三个小时。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 6 部 · 编排 · 第 20 篇</div>
+<h1>子代理：隔离的上下文</h1>
+<p class="sub">它查得比你干净，不是因为它更聪明，是因为它没听过你前面那三个小时。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：一条派单的六行字、一条判断该不该派出去的界线，和一条不装任何东西也能做的替代做法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>那天下午，我在一个已经跑了三个小时的会话里查一个数。</p>
+<p>zoey 的行业跟踪表，2023 年那一段只有一行。四个季度该有四行。</p>
+<p>我先说了我的猜测：大概是缓存。它顺着我去查缓存，清掉，重跑，还是一行。</p>
+<p>又绕了四十分钟。它给出来的每个答案，都长得很像我的上一句话。</p>
+<p>晚上我换了个做法。新开一个窗口，两行字：读 <code>tools/track/quarter.py</code>，找出 2023 年为什么只有一行；只改那一处，改完贴差异。</p>
+<p>十二分钟，它回来了，指着一处日期解析：格式认不出来的时候，它默认返回一月一日，四个季度折成同一个季度。</p>
+<p>那个函数，我们三个小时里一次都没打开过。</p>
+<p>因为一开始我就说了「大概是缓存」。</p>
+<div class="timeline"><div class="step"><div class="n">第一小时</div><div>我猜是缓存，它顺着缓存查<div class="pin">钉死了：往下查的方向</div></div></div><div class="step"><div class="n">第三小时</div><div>缓存清了，重跑，还是一行<div class="pin">钉死了：什么都没钉住</div></div></div><div class="step"><div class="n">晚上</div><div>新窗口，两行派单，只给路径和判据<div class="pin">钉死了：这一次查什么</div></div></div></div>
+<p>它不笨。是我把三个小时的噪声一起递了过去。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">子代理（subagent）这个词，听起来像「更便宜的那个助手」。</p>
+<p>我一开始也这么用：主会话干不动了，派一个去跑腿，回来替我分担一点。</p>
+<p>后来发现最值钱的不是便宜，是那张白纸。</p>
+<p>子代理是一段独立的执行，带自己的上下文，看不见你这次会话说过什么。你递过去什么，它手上就只有什么。</p>
+<div class="grid three"><div class="card"><h3>它听不到你的猜测</h3>
+<p>你在主会话里说过的那句「大概是缓存」，不会跟着它走。它只读你写进派单的那几行。</p></div><div class="card"><h3>它看不到你否掉的方案</h3>
+<p>两小时前被你否掉的三条路，它一条都不知道，所以会重走一遍。这是隔离的账单。</p></div><div class="card"><h3>它读过的东西不留在你这里</h3>
+<p>它翻了二十个文件，回到你面前的只有几行结论、一处差异、一条跑过的测试。</p></div></div>
+<p>中间那一格是这篇里最容易被跳过的一格。隔离不是白拿的好处，它同时也切断了交接。</p>
+<p>你省下的是噪声，丢掉的是默契。</p>
+<div class="pull">隔离不是让它知道得更少，是让你能决定它知道什么。</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 366" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig20-1-title">
+  <title id="fig20-1-title">主会话和子代理之间那道窄口子</title>
+  <defs>
+    <marker id="fig20-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#CC785C"/>
+    </marker>
+  </defs>
+  <style>
+    .panel { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .gate { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .wall { stroke: #CC785C; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    .body { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .label { font: 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .arrow { stroke: #CC785C; stroke-width: 1.4; fill: none; }
+    .dash { stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+  </style>
+
+  <text class="label" x="40" y="24">主会话里的一切，只有派单这一条窄路能过去</text>
+
+  <rect class="panel" x="40" y="48" width="330" height="212" rx="8"/>
+  <text class="label" x="58" y="74">主会话 · 已经三个小时</text>
+  <circle cx="60" cy="104" r="2.5" fill="#B9B3A6"/>
+  <text class="body" x="74" y="108">你的猜测：大概是缓存</text>
+  <circle cx="60" cy="136" r="2.5" fill="#B9B3A6"/>
+  <text class="body" x="74" y="140">两小时前否掉的三个方案</text>
+  <circle cx="60" cy="168" r="2.5" fill="#B9B3A6"/>
+  <text class="body" x="74" y="172">几十页看不懂的工具输出</text>
+  <circle cx="60" cy="200" r="2.5" fill="#B9B3A6"/>
+  <text class="body" x="74" y="204">你对自己的说服</text>
+  <text class="note" x="58" y="240">这些东西递不出去，只能留下</text>
+
+  <line class="wall" x1="396" y1="44" x2="396" y2="138"/>
+  <line class="wall" x1="396" y1="188" x2="396" y2="264"/>
+  <rect class="gate" x="390" y="138" width="12" height="50" rx="3"/>
+  <text class="label" x="410" y="66">隔离</text>
+  <text class="label" x="410" y="124">派单</text>
+  <line class="arrow" x1="352" y1="163" x2="482" y2="163" marker-end="url(#fig20-arrow)"/>
+
+  <rect class="panel" x="490" y="48" width="350" height="212" rx="8"/>
+  <text class="label" x="508" y="74">子代理 · 一张白纸</text>
+  <rect x="508" y="88" width="314" height="104" rx="6" fill="#FFFFFF" stroke="#CC785C" stroke-width="1"/>
+  <text class="body" x="522" y="112">任务：修好 2023 只出一行的拆分</text>
+  <text class="body" x="522" y="138">读：tools/track/quarter.py</text>
+  <text class="body" x="522" y="164">判据：那条测试全绿，输出四行</text>
+  <rect class="dash" x="508" y="204" width="314" height="40" rx="6"/>
+  <text class="note" x="522" y="229">其余是空的：它自己的上下文从零开始</text>
+
+  <line class="arrow" x1="820" y1="300" x2="60" y2="300" marker-end="url(#fig20-arrow)"/>
+  <text class="note" x="288" y="288">回来的是这几样：结论、改了哪几处、怎么验的</text>
+
+  <text class="label" x="40" y="344">口子只有派单那么窄。宽一点，噪声就跟着进去</text>
+</svg><figcaption>图20-1 主会话和子代理之间那道窄口子</figcaption></figure>
+<p>左边是三个小时里堆起来的一切，右边是一张白纸。中间那道窄口子就是派单：宽一点，噪声跟着进去；窄到只有任务和判据，它才干净。</p>
+<div class="compare"><div class="side"><h4>在主会话里问</h4>它已经看过你三个小时的对话、你说过的猜测、你否掉的方案。你问一句「为什么只有一行」，它从这堆东西里挑一个最像的解释，而最像的那个，往往是你自己先说过的。</div><div class="divider"></div><div class="side"><h4>派一个子代理</h4>它只看到一张派单：要查的文件、不许碰的地方、交回来的格式、判据。它没有别的路可走，只能去打开那个函数。</div></div>
+<p>这一篇是第 6 部的第一篇。前五部一直在给一个人加东西：判据、围栏、技能、工具、工作流。</p>
+<p>从这一部开始，一个人手上不止一个执行者。这一部讲编排（orchestration）：把几个执行者排进同一条流水，决定谁先谁后、谁看谁的产出。这一篇只讲其中一件事：怎么让它们各看各的。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本是 superpowers。它有一个技能专门管这件事，名字就叫子代理驱动开发。</p>
+<p>技能的第一段不是流程，是理由。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<blockquote class="bigquote">They should never inherit your session's context or history — you construct exactly what they need.<span class="who">superpowers · subagent-driven-development</span></blockquote>
+<p>译过来是：它们永远不该继承你这次会话的上下文和历史；你需要的东西，得自己构造。</p>
+<p>同一句话，在它派发并行代理的那个技能里又出现了一次，一字不差。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>两处放在一起看，我才明白这不是一句口号。它是整套流程的地基，底下每一条规矩都是从这句推出来的。</p>
+<h3>第一条，派单里只放一个任务，不放会话的历史。</h3>
+<p>原文写得很硬：派单描述的是一个任务，不是你这次会话的历史。不要把前面任务的摘要攒起来，往后面的派单里粘。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>它还给了一个真实会话里的数：有一次派单写到 42k 字符，其中 99% 是粘上去的历史。新鲜的子代理只需要三样：它的任务、它会碰到的接口、全局约束。别的都不要。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<p>这个数出自他们自己的文档，不是我的测量。但它指的那件事，我认。</p>
+<h3>第二条，派单里放什么，原文列了五样。</h3>
+<p>我把它们抄成一张表。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<ol class="steps"><li class="step"><span class="step-t">这件事的位置</span><span class="step-d">一行，够它知道自己在哪一段</span></li><li class="step"><span class="step-t">任务书路径</span><span class="step-d">一份只含这一条任务的文件，派单里写明「先读这个，这是你的需求，里面的确切数值照抄」</span></li><li class="step"><span class="step-t">前面的接口与决定</span><span class="step-d">任务书里没有、它一碰就会踩到的那几条</span></li><li class="step"><span class="step-t">歧义怎么处理</span><span class="step-d">你已经拿定的那一种，写出来</span></li><li class="step"><span class="step-t">交回来的格式</span><span class="step-d">报告写进哪个文件，回来只报哪几行</span></li></ol>
+<p>收尾一句是：永远不要让子代理读整份计划。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<h3>第三条，回来的东西要小。</h3>
+<p>它要求把完整报告写进文件，回来只带四样：状态、提交、一行测试摘要、顾虑。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>理由在另一段：你粘进派单的每一样东西，和子代理打回来的每一样东西，都会留在你的上下文里，之后每一轮都要重读一遍。产物用文件交接。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>我读到这里停了一下。这句话把隔离补全了：它不只发生在子代理那一头，也发生在你这一头。</p>
+<h3>第四条，评审拿到的也不是你的会话。</h3>
+<p>评审包是把这一段差异打成的一个文件。生成它的那条命令，输出直接进文件，不经过你的上下文。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>评审拿到三条路径：任务书、报告、评审包。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<h3>第五条，并行有边界。</h3>
+<p>原文一句：永远不要并行派多个实现子代理，会冲突。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<p>并行是给独立问题的，不是给同一片代码的。另一个技能里列了四种不该并行的情况：失败彼此相关、需要看整个系统、还在探路、共享同一份状态。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<h3>换一个蓝本，看机器那一头。</h3>
+<p>在 claude-code 里，派一个子代理的输入长这样：提示词、描述、子代理类型、父级模型、权限模式、是不是后台。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<p>这不是「另一个你」，是一张派工单。你在填表，不是在复制自己。</p>
+<div class="note"><p>fork 是另一种形状。带 fork 起的子代理共享父级的提示词前缀，父级已经交付给它的文件会复制过去，不再附一次；没有工具调用起的 fork 从空集开始，因为它手上那份记录可能比父级的旧。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p></div>
+<p>非 fork 的子代理不走这条路。它有自己的指令集：父级早就拿到过的那份目录说明，它还是要等到自己第一次读那个目录才拿到；引擎也不会把同一份再递一遍。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>还有一种更彻底的隔离：有些代理干脆不拿项目指令，比如 Explore、Plan，或者一个自己声明不要的自定义代理。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<p>权限那条线不一样。原文写的是：这些规则是会话的，不是子代理自己的。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup></p>
+<p>我第一次读这句有点意外。上下文可以隔离，权限不跟着隔离，它拿的是你这次会话的规矩。</p>
+<div class="banner"><div class="en">A subagent starts with no history. What it needs, you hand it.</div><div class="zh">子代理从零开始。它需要的每一样，都得你递过去。</div></div>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">故事里那两行是最小的版本。完整的一条派单，六行，每行管一件事。写在纸上，或者一个文本文件里，别写在对话里。</p>
+<pre><code class="language-text">位置：行业跟踪表的季度拆分，2023 那一段。
+任务：修好 2023 年只出一行的季度拆分。
+读：tools/track/quarter.py、tools/track/test_quarter.py。
+不碰：report.py，以及任何提交历史。
+交回：改了哪几行、为什么、跑了哪条测试、结果。
+判据：test_quarter.py 全绿，且 2023 输出四行。</code></pre>
+<p>「不碰」那一行是我加的，蓝本里叫约束。它最常被违反，因为子代理最容易犯的错不是做不到，是顺手多做了。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
+<div class="numbers"><div class="number"><div class="number-v">0</div><div class="number-l">它继承的会话轮次</div><div class="number-d">隔离的意思就是零</div></div><div class="number"><div class="number-v">1</div><div class="number-l">一次派单里的事</div><div class="number-d">两件就会各做一半</div></div><div class="number"><div class="number-v">3</div><div class="number-l">回来必须带的东西</div><div class="number-d">改了哪几处、怎么验的、还剩什么没解决</div></div></div>
+<div class="compare"><div class="side"><h4>坏派单</h4>帮我看下季度拆分为什么不生效。前面试过缓存、时区、还有 merge 那一步，都不对，你顺着查。</div><div class="divider"></div><div class="side"><h4>好派单</h4>读 tools/track/quarter.py 第 40 到 90 行，找出 2023 输出只有一行的原因。只改那一处。交回：改了哪几行、跑了哪条测试。</div></div>
+<p>左边那段看起来更贴心，信息更全。问题在「都不对」三个字：这既是一个结论，也是一个暗示，让它绕开三段路，却没说清为什么绕。</p>
+<p>右边那段没有一条否定。它只说了去哪看、改哪里、交什么。</p>
+<details class="reveal"><summary>为什么「顺手把会话贴过去」最省事，也最贵</summary><div class="reveal-body"><p>贴一段会话要十秒，写一条派单要十分钟。</p>
+<p>省下的十分钟，后面用一次重走来还。更麻烦的是，贴过去的版本里，你的猜测和事实混在同一段话里，它没有依据分清哪句是哪句，会把你最响的那句当成事实。</p>
+<p>写派单的那十分钟，其实是在替你自己的判断做一次整理：哪一句是事实，哪一句是猜测，哪一条是我试过并且已经否掉的。</p></div></details>
+<div class="chain"><span class="node">一件事</span><span class="arrow">→</span><span class="node">一条派单</span><span class="arrow">→</span><span class="node">它自己读文件</span><span class="arrow">→</span><span class="node">一行结论加一处差异</span><span class="arrow">→</span><span class="node">你看差异再决定信不信</span></div>
+<p>链子中间任何一格塞进你的会话，前面那格就白隔离了。</p>
+<div class="quote"><b>反例</b>：我把三个小时的会话整段贴给一个子代理，末尾加一句「你看着办」。它回来第一句是「我先清一下缓存」。我盯着那行字看了几秒，关掉窗口，把同一件事重写成了六行。</div>
+<h3>没有 harness 时的替代做法。</h3>
+<p>你手上只有几个聊天窗口，也做得到大部分。</p>
+<ol class="steps"><li class="step"><span class="step-t">新开一个窗口</span><span class="step-d">那就是你的隔离。不要在旧窗口里「换个话题」，它还记得</span></li><li class="step"><span class="step-t">派单先写在记事本里</span><span class="step-d">写完自己读一遍，数数有几个「我猜」「大概」「可能是」</span></li><li class="step"><span class="step-t">只给路径和判据</span><span class="step-d">文件路径、要改的地方、跑哪条命令算过</span></li><li class="step"><span class="step-t">回来先要差异</span><span class="step-d">不看它的总结，先让它把改过的几行贴出来</span></li><li class="step"><span class="step-t">一件事一个窗口</span><span class="step-d">做完关掉，下一件重开，别在同一个窗口里接着派</span></li></ol>
+<p>这套做法少了自动划出来的边界，多了几次复制粘贴。它挡不住你在新窗口里又把会话贴一遍，但至少把「从头开始」变成了默认动作。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 20-1 ★★</div><h3 style="margin-top:10px">30 分钟</h3><p>产出是两份答案，一份来自吵闹的会话，一份来自干净的派单。</p><ol class="steps"><li class="step"><span class="step-t">挑一件在长会话里问过没问出来的事</span><span class="step-d">把当时的问法原样抄下来，别修词</span></li><li class="step"><span class="step-t">新开一个窗口</span><span class="step-d">只写任务、读哪几个文件、判据，不超过六行</span></li><li class="step"><span class="step-t">派单里不许出现「我觉得」</span><span class="step-d">出现一次就删掉，换成一条判据</span></li><li class="step"><span class="step-t">先让它复述任务</span><span class="step-d">复述得不对，说明派单有歧义，改派单，不改它</span></li><li class="step"><span class="step-t">两份答案摆一起</span><span class="step-d">看它指到的是不是同一处；不是，哪一份离证据更近</span></li></ol>
+<p>第四步是我后来才养成的习惯。子代理复述错了，几乎都是派单写得像许愿。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">子代理最值钱的地方，是它比主会话便宜。</span><span class="why">隔离给的是干净，不是便宜；省不省钱要看它跑几轮，本书不给这个数。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">主会话里你说过的猜测，会跟着子代理一起过去，因为它能读到会话历史。</span><span class="why">它看不见你的会话，你写进派单的它才知道，没写的它不知道。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">派单里只写「缓存、时区都试过了，都不对」，不给理由，也能帮子代理少走弯路。</span><span class="why">它只说了走过，没说为什么不通；没有理由的否定，它要么顺着再走一遍，要么当成结论绕开。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">子代理读过的文件会原样留在你的上下文里，所以派它读得越多，你越省。</span><span class="why">它读的东西留在它那一头，回到你面前的只有它写的那几行，这也是报告要写成文件的原因。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">非 fork 的子代理有自己的指令集，父级已经拿到过的那一份，不会自动再递一次。</span><span class="why">非 fork 的子代理，自己第一次读那个目录时才拿到那份说明，引擎不会因为父级有就再递一次。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">隔离是有代价的：它不知道你否掉过什么，可能把你走过的路再走一遍。</span><span class="why">这是隔离的账单，派单里写清哪些路走过、为什么不通，就是在付这笔账。</span></button></div>
+<p>答案是（a）、（b）、（c）、（d）错，（e）、（f）对。</p>
+<p>（a）错。隔离给的是干净，不是便宜；省不省钱要看它跑几轮，本书不给这个数。</p>
+<p>（b）错。它看不见你的会话，你写进派单的它才知道，没写的它不知道。</p>
+<p>（c）错。它只说了走过，没说为什么不通；没有理由的否定，它要么顺着再走一遍，要么当成结论绕开。</p>
+<p>（d）错。它读的东西留在它那一头，回到你面前的只有它写的那几行，这也是报告要写成文件的原因。</p>
+<p>（e）对。非 fork 的子代理，自己第一次读那个目录时才拿到那份说明，引擎不会因为父级有就再递一次。</p>
+<p>（f）对。这是隔离的账单，派单里写清哪些路走过、为什么不通，就是在付这笔账。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出子代理和「另一个我」的差别</span></label><label><input type="checkbox"><span>我最近一次派单里，没有「我猜」「大概是」这类词</span></label><label><input type="checkbox"><span>我知道这次它该读哪几个文件，而不是把整份计划丢过去</span></label><label><input type="checkbox"><span>我要求它交回结论、改动和验证，而不是一段总结</span></label><label><input type="checkbox"><span>它回来以后，我先看差异，再决定信不信</span></label><label><input type="checkbox"><span>我知道哪些活不该派出去，因为它需要看我全部的上下文</span></label><label><input type="checkbox"><span>我有一条不装任何东西也能走的路：新开一个窗口</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那件活，如果只允许给子代理三行字，你会写哪三行？写完读一遍，里面有几个「我觉得」？</div><div class="q-item"><span class="stars">★★</span>什么样的活不该派出去？举一个你手上的例子，说清它为什么需要你的全部上下文。</div><div class="q-item"><span class="stars">★★★</span>子代理不知道你否掉过什么。你会把「已否掉的路」写进派单，还是让它自己重走一遍？两种做法各要付什么代价？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:10-10</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:10-10</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:220-224</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:203-215</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:216-219</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:183-185</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:261-267</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:271-274</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:235-235</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:131-134</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/tests/fixtures/agent-spawned.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/tests/fixtures/agent-spawned.ts:12-19</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:95-95</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:155-158</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:36-37</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/README.md:462-463</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:123-124</a> <a class="fnback" href="#fnref-16">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 6 部 · 编排 · 第 20 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="19-rewrite-superpowers-backwards.html">上一篇：如果让你重写一遍</a>
+<a href="21-readonly-grader-default-fail.html">下一篇：只读评分器：默认 FAIL</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"20-subagent-isolated-context","quiz":{"a":{"ok":false,"why":"隔离给的是干净，不是便宜；省不省钱要看它跑几轮，本书不给这个数。"},"b":{"ok":false,"why":"它看不见你的会话，你写进派单的它才知道，没写的它不知道。"},"c":{"ok":false,"why":"它只说了走过，没说为什么不通；没有理由的否定，它要么顺着再走一遍，要么当成结论绕开。"},"d":{"ok":false,"why":"它读的东西留在它那一头，回到你面前的只有它写的那几行，这也是报告要写成文件的原因。"},"e":{"ok":true,"why":"非 fork 的子代理，自己第一次读那个目录时才拿到那份说明，引擎不会因为父级有就再递一次。"},"f":{"ok":true,"why":"这是隔离的账单，派单里写清哪些路走过、为什么不通，就是在付这笔账。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

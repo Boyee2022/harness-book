@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按价格与角色分工 · 从许愿到插件</title>
+<meta name="description" content="同一批活里，有的只要格式统一，有的要定口径。这一篇讲怎么按判断密度和价钱把活分出去，不按谁有空。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 6 部 · 编排 · 第 22 篇</div>
+<h1>按价格与角色分工</h1>
+<p class="sub">同一批活里，有的只要格式统一，有的要定口径。这一篇讲怎么按判断密度和价钱把活分出去，不按谁有空。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：三个给活分类的问题、一份三行的角色说明书，和一条不派子代理也能照做的分法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>zoey 拿来二十四个国家的行业跟踪表，要按投研部的新模板重排一遍。</p>
+<p>表头、日期格式、编号补齐，同样三件事重复二十四遍。这是机械活。</p>
+<p>有一列不一样：日本和印度的财年在三月结，折算成自然年得按规则挪一格。这是判断活。</p>
+<p>我第一次把两件活一起交给最贵的模型，一次过。账单出来那天，我盯着屏幕看了半分钟。</p>
+<p>第二周我学乖了，全换最便宜的。格式一条不差，三个国家的财年折算错了。zoey 没说什么，只把那三行圈出来发给我。</p>
+<p>返工花了半天。省下的那点钱，不够这半天。</p>
+<div class="timeline"><div class="step"><div class="n">第一版</div><div>两件活一起交给最贵的模型，二十四张表一次过，格式和口径都对<div class="pin">钉死了：质量</div></div></div><div class="step"><div class="n">第二版</div><div>全换最便宜的，格式一条不差，三个国家的财年折算错了<div class="pin">钉死了：单价</div></div></div><div class="step"><div class="n">第三版</div><div>格式给便宜档，财年折算单独留给贵的那档<div class="pin">钉死了：哪件活归谁</div></div></div></div>
+<p>第三版做完，我才发现自己前两次都没在分工。我只是换了一个总价。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">编排（orchestration）听起来像排班，其实先要回答两个问题：活怎么切开，切开的那块交给谁。</p>
+<p>dk 听完问了一句：你怎么知道哪件活便宜模型干不了。</p>
+<p>我卡住了。我说不上来。前两版我用的都是同一个办法：把整批活交出去，然后换模型。</p>
+<div class="grid three"><div class="card"><h3>全用贵的</h3>
+<p>｜质量对，账单难看。大部分钱花在重复格式化上，那部分谁做都一样。</p></div><div class="card"><h3>全用便宜的</h3>
+<p>｜省下来的钱，一次返工就还回去。错的不是格式，是口径。</p></div><div class="card"><h3>按人头分</h3>
+<p>｜谁有空谁做。看起来最公平，其实完全没看这件事要多少判断。</p></div></div>
+<p>前两种错在同一个地方：我在按总价分，没按判断分。第三种错得更早：我连「这件事要多少判断」都没问。</p>
+<div class="pull">分工不是按人头分，是按「这件事要多少判断」和「要付多少钱」分。</div>
+<div class="compare"><div class="side"><h4>机械活</h4>输入格式固定，步骤能写成一张清单。做完之后，别人看一眼结果就知道对不对。
+错了会当场报错，或者下一行就崩。改一处，不会牵动别处。</div><div class="divider"></div><div class="side"><h4>判断活</h4>要在两个都说得通的答案里挑一个。挑错了不会报错，只会在两周后被人发现。
+改一处，另外三处跟着变。对错要靠人对着口径表一条条核。</div></div>
+<p>两条判据里，第二条最有用：<strong>错了会不会当场报错。</strong> 会报错的，可以放心交给便宜的那一档。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig22-1-title">
+  <title id="fig22-1-title">按价格与判断密度分工</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .cheap { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 4 3; }
+    .mid { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .axis { stroke: #E8E6DC; stroke-width: 1; }
+    .split { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+    .cost { stroke: #CC785C; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #CC785C; }
+  </style>
+
+  <text class="label" x="40" y="26">同一批活，两个价格</text>
+  <text class="note" x="840" y="26" text-anchor="end">单价看档位，总价看轮次</text>
+
+  <text class="label" x="40" y="60">单价</text>
+
+  <line class="axis" x1="90" y1="250" x2="840" y2="250"/>
+
+  <rect class="cheap" x="150" y="190" width="150" height="60" rx="6"/>
+  <text class="body" x="168" y="216">机械活</text>
+  <text class="said" x="168" y="236">一行一条规则</text>
+
+  <rect class="mid" x="370" y="140" width="150" height="110" rx="6"/>
+  <text class="body" x="388" y="166">整合活</text>
+  <text class="said" x="388" y="186">几处联动</text>
+  <text class="said" x="388" y="206">要互相对齐</text>
+
+  <rect class="hot" x="590" y="65" width="150" height="185" rx="6"/>
+  <text class="body" x="608" y="92">判断活</text>
+  <text class="said" x="608" y="112">定结构、定口径</text>
+  <text class="said" x="608" y="132">错了不报错</text>
+
+  <text class="label" x="225" y="272" text-anchor="middle">便宜档</text>
+  <text class="label" x="445" y="272" text-anchor="middle">标准档</text>
+  <text class="label" x="665" y="272" text-anchor="middle">最强档</text>
+
+  <line class="split" x1="40" y1="300" x2="840" y2="300"/>
+
+  <text class="label" x="40" y="330">总成本</text>
+
+  <polyline class="cost" points="225,352 445,400 665,356"/>
+
+  <circle class="dot" cx="225" cy="352" r="4"/>
+  <circle class="dot" cx="445" cy="400" r="4"/>
+  <circle class="dot" cx="665" cy="356" r="4"/>
+
+  <text class="said" x="225" y="338" text-anchor="middle">多跑两三倍轮次</text>
+  <text class="said" x="445" y="386" text-anchor="middle">多数活的最低点</text>
+  <text class="said" x="665" y="342" text-anchor="middle">只用在判断活</text>
+
+  <line class="axis" x1="90" y1="420" x2="840" y2="420"/>
+  <text class="note" x="840" y="440" text-anchor="end">形状是示意，不是实测曲线</text>
+</svg><figcaption>图22-1 按价格与判断密度分工</figcaption></figure>
+<p>上半段是单价，从便宜到最强排成三级台阶。下半段是总成本，形状不是一个台阶，是一个 U。最便宜那格要多跑几轮，最强那格单价压不下来，多数活的最低点在中间。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本是 superpowers 的一份技能（skill），讲怎么派子代理（subagent）。</p>
+<p>它把模型选择单列成一节。</p>
+<h3>原则一句话：用能胜任这个角色的最弱模型。</h3>
+<p>省成本，也更快。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<h3>再往下是三档。</h3>
+<p>机械实现、整合与判断、架构与设计，各配一档。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<blockquote class="bigquote">Use the least powerful model that can handle each role.<span class="who">superpowers · subagent-driven-development</span></blockquote>
+<p>三档对应得很直白：</p>
+<ol class="steps"><li class="step"><span class="step-t">机械实现</span><span class="step-d">独立的函数、规格写清楚、一到两个文件</span></li><li class="step"><span class="step-t">整合与判断</span><span class="step-d">多文件协调、模式匹配、调试</span></li><li class="step"><span class="step-t">架构与设计</span><span class="step-d">定结构、定口径、整条分支的终审</span></li></ol>
+<h3>反直觉的一条在下面。</h3>
+<p>它说轮次比单价重要：最便宜的模型在多步活上常常要跑两到三倍轮次，整体反而更贵。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
+<div class="numbers"><div class="number"><div class="number-v">档位</div><div class="number-l">3</div><div class="number-d">便宜、标准、最强，按判断密度对上去</div></div><div class="number"><div class="number-v">轮次</div><div class="number-l">2 到 3 倍</div><div class="number-d">便宜档在多步活上常多跑这么多，总价反而更高<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></div></div><div class="number"><div class="number-v">文件数</div><div class="number-l">1 到 2 个</div><div class="number-d">机械活的判据之一，前提是规格已经写全<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></div></div></div>
+<div class="note"><p>便宜档有一条地板：计划里已经把代码写全，实现只剩抄写加跑测试；或者单文件的机械修改。低于这条地板，省下的单价会被轮次吃回去。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p></div>
+<h3>还有一句最容易漏。</h3>
+<p>派子代理的时候，永远把模型写出来。不写，它就继承你会话的模型，通常是最强也最贵的那一档。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>原文说得很不客气：这一条被漏掉，整节就白写了。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<div class="banner"><div class="en">Always specify the model explicitly when dispatching a subagent.</div><div class="zh">派子代理时，把模型写出来。不写，它就用你会话里最贵的那一档。</div></div>
+<details class="reveal"><summary>为什么默认值总往上滑</summary><div class="reveal-body"><p>你会话里的模型，是你为「最难的那件事」选的。派活的那一刻，你脑子里想的还是那件事，于是顺手把默认带了下去。</p>
+<p>写一行就够。省的是事后对账那半小时。</p></div></details>
+<h3>角色的那一半，BMAD 写得更细。</h3>
+<p>它给了六个专门角色，外加一个总调度。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>每个角色一份说明书。说明书不是简历，是一张路由表：她是谁、什么时候找她、她交什么。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>它自己的表就长这样，三列：角色、你想干什么的时候找她、她通常交出什么。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>我先翻开的是开发那一份。第一行是名字，后面全是你会在什么情况下说出哪句话。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<div class="grid three"><div class="card"><h3>名字与一句话身份</h3>
+<p>｜Amelia，开发。把变更做完、评审、验收。</p></div><div class="card"><h3>什么时候找她</h3>
+<p>｜「我该怎么建」「这次要多少评审」「为什么卡住了」「我不在的时候把待办跑完」。</p></div><div class="card"><h3>她交什么</h3>
+<p>｜能跑的代码与测试、构建计划、评审发现。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p></div></div>
+<p>第二列是整份说明书里最值钱的一列。它把「什么时候该找谁」写成了一句能被匹配的话。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<h3>流程也按判断分档，不只模型分档。</h3>
+<p>小的、清楚的改动直接找开发；大的产品或团队，才走研究、产品、设计、架构、切片这一串。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>Amelia 自己那句更直接：从一个人做一个快功能，到团队跑一个计划过的 epic，她按这次改动的风险，配上相应档次的计划与评审。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<div class="compare"><div class="side"><h4>快的一档</h4>一个清楚的改动。直接进开发，写完就验，不补研究也不补设计。
+判断密度低，但结果仍然要能验。</div><div class="divider"></div><div class="side"><h4>全的一档</h4>想法还不清楚，或者要好几个角色对齐。先研究，再定产品，再设计、架构、切片，然后才进开发。
+判断密度高，每一段都要有人做决定。</div></div>
+<h3>它连「不用找人」也写进去了。</h3>
+<p>明显的错字、一行的改动，你自己看一眼就行，不需要任何技能。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup> 这句话把分档管到了底：不只决定用哪一档，也决定哪件活根本不该派出去。</p>
+<div class="chain"><span class="node">这件事要多少判断</span><span class="arrow">→</span><span class="node">配哪个角色</span><span class="arrow">→</span><span class="node">用哪一档模型</span><span class="arrow">→</span><span class="node">派活时写出来</span></div>
+<h3>价格不是唯一的轴，能力也是。</h3>
+<p>claude-code 的仓库规矩里有一条：跑 Claude 的 workflow 必须用 claude-opus-4-6 或更新的模型。旧模型上，它会退回默认的权限模式。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<p>这一条我读了两遍。它说的不是贵一点更好，是<strong>有些档位不是价格档，是能力档</strong>。掉下去，你配的那一档就不作数了。</p>
+<p>所以「最弱」有一个下限：能胜任。胜任不了的那一档，再便宜也不是选项。</p>
+<h3>它还写了没有子代理时怎么办。</h3>
+<p>每个角色一个一个串着跑，并且明确告诉用户，这次退回了串行。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
+<h2 id="p3">落到你的仓库</h2>
+<div class="pull">一、给活分类，只问三个问题。</div>
+<ol class="steps"><li class="step"><span class="step-t">错了会当场报错吗</span><span class="step-d">会，机械活。不会，往下问</span></li><li class="step"><span class="step-t">别人只看结果，能判对错吗</span><span class="step-d">能，机械活或整合活。不能，往下问</span></li><li class="step"><span class="step-t">两个答案都说得通，选错要两周后才被发现吗</span><span class="step-d">是，判断活</span></li></ol>
+<p class="lead">三个问题问完，大部分活会落到前两档。落到第三档的，通常是定口径、定结构、定优先级那几件。</p>
+<h3>二、给这批活打一遍分。</h3>
+<p>下面四个数是我给自己那批活打的粗分，不来自任何测量。你按自己的活重打一遍。</p>
+<div class="bars"><div class="bar"><div class="bar-l">格式重排</div><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><div class="bar-d">列名、日期、编号，规则能写成一页</div></div><div class="bar"><div class="bar-l">多文件对齐</div><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div><div class="bar-d">几处联动，改一处要顺手改三处</div></div><div class="bar"><div class="bar-l">口径折算</div><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><div class="bar-d">财年、汇率、口径，选错不报错</div></div><div class="bar"><div class="bar-l">定这批表怎么用</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-d">决定给谁看、看哪几列</div></div></div>
+<p>我自己的经验是：四十分以下交给便宜档，八十分以上留给最强档，中间那档最容易判错。判错的代价不是钱，是你以为自己在省钱。</p>
+<p>具体单价我不写。各家定价页改得比我写得快，按你自己的账单算。</p>
+<h3>三、写一份三行的角色说明书。</h3>
+<p>不写名字也可以，写「格式重排」这个岗位就行。</p>
+<div class="grid three"><div class="card"><h3>它管什么</h3>
+<p>｜把二十四张表按新模板重排，输出到 out/</p></div><div class="card"><h3>它不管什么</h3>
+<p>｜财年折算、口径判断。遇到就停下，把那一列留空</p></div><div class="card"><h3>怎么算做完</h3>
+<p>｜跑一次检查脚本，零错误，再抽三张表人工看一眼</p></div></div>
+<p>第二行最容易被省掉，也最能省钱。<strong>边界不写，便宜档就会顺手把判断活也做了。</strong></p>
+<h3>四、派活时把四样写全。</h3>
+<p>模型只是其中一样。</p>
+<pre><code class="language-text">角色：格式重排
+模型：便宜档，写具体型号，不写「默认」
+输入：tables/ 下 24 个 csv，列名照 templates/header.csv
+输出：同名文件写到 out/，日期一律 YYYY-MM-DD
+不要做：财年折算，那一列留空
+验收：node scripts/check-tables.mjs 零错误</code></pre>
+<p>「不写默认」这四个字，是我从那份技能里抄来的。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> 默认值不会替你省钱。</p>
+<div class="quote"><b>反例</b>：所有活都用同一个模型。我有一阵子全用最贵那档，理由是稳。稳了两周，账单逼着我改；改成全便宜，又错在口径上。两次错在同一个地方：我按总价分，没按判断分。判断活用便宜档，省下的是单价，赔进去的是返工；机械活用最贵档，买到的是心安，付掉的是重复。</div>
+<h3>没有 harness 时的替代做法。</h3>
+<p>没有子代理，你就自己当那个调度。</p>
+<ol class="steps"><li class="step"><span class="step-t">先切活</span><span class="step-d">把一批活按上面三个问题切成机械、整合、判断三堆</span></li><li class="step"><span class="step-t">分三次开</span><span class="step-d">一个会话只做一堆，做完落成文件，不靠复制对话</span></li><li class="step"><span class="step-t">每次换模型</span><span class="step-d">机械那堆选最快的一档，判断那堆选最强的一档</span></li><li class="step"><span class="step-t">判断活自己盯</span><span class="step-d">它给两个答案时，你选一个，并写下为什么不选另一个</span></li><li class="step"><span class="step-t">收尾对一次</span><span class="step-d">三堆的产物合到一起，跑一遍检查，看有没有互相踩脚</span></li></ol>
+<p>BMAD 的兜底写法也是这个：每个角色串着跑，跑完告诉你这次退回了串行。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> 少了并行，分法本身没变。</p>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 22-1 ★★</div><h3 style="margin-top:10px">30 分钟</h3><p>产出是一张活的分类表，和一次「便宜档到底行不行」的实测。</p><ol class="steps"><li class="step"><span class="step-t">拿上周做过的一批活</span><span class="step-d">越大越好，八条以上，最好是你重复过好几遍的那种</span></li><li class="step"><span class="step-t">每条回一句</span><span class="step-d">错了会当场报错吗。把答案写在旁边</span></li><li class="step"><span class="step-t">标三档</span><span class="step-d">机械、整合、判断。拿不准的标判断，先按贵的算</span></li><li class="step"><span class="step-t">只跑机械那几条</span><span class="step-d">用你能选到的最便宜一档，一次跑完</span></li><li class="step"><span class="step-t">数两个数</span><span class="step-d">返工几条，你亲手改了几处</span></li><li class="step"><span class="step-t">判断那几条单独跑</span><span class="step-d">用最强那档，只给那几条，看它有没有问你想不到的问题</span></li></ol>
+<p>第五步那两个数最要紧。返工条数是零，说明这一档可以往下放；不是零，把那一档往上提一级再跑一次。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">最便宜的模型总是更省钱。</span><span class="why">错。便宜档在多步活上常要多跑两到三倍轮次，总价可能更高。单价低不等于总价低。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">派子代理时不写模型，它会继承你会话的模型，通常是最强也最贵的那一档。</span><span class="why">对。不写模型就继承会话模型，通常是最强也最贵的那一档，整节模型选择就白写了。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">机械活的判据之一是「一到两个文件、规格已经写全」。</span><span class="why">对。原文把「一到两个文件、规格写全」列为机械活的信号，配最便宜那一档。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">角色说明书只要写清「她是谁」就够了，什么时候找她由主会话临场判断。</span><span class="why">错。说明书里要写清什么时候找她。BMAD 把「你说哪句话时找我」直接写进了角色的自述里。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">小的、清楚的改动可以直接进开发，大的项目才走研究和设计。</span><span class="why">对。小的清楚改动直接找开发，大的才走研究、产品、设计、架构、切片这一串。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">模型版本选旧了，你配的权限模式仍然照原样执行。</span><span class="why">错。旧模型上会自动退回默认权限模式，你配的那一档就不作数了。</span></button></div>
+<p>答案是 (b)、(c)、(e) 对，(a)、(d)、(f) 错。</p>
+<p>（a）错。便宜档在多步活上常要多跑两到三倍轮次，总价可能更高。</p>
+<p>（b）对。不写就继承会话模型，这一条被漏掉，整节模型选择就白写了。</p>
+<p>（c）对。原文把「一到两个文件、规格写全」列为机械活的信号，配最便宜那一档。</p>
+<p>（d）错。说明书里要写清什么时候找她。BMAD 把「你说哪句话时找我」直接写进了角色的自述里。</p>
+<p>（e）对。小的清楚改动直接找开发，大的才走研究、产品、设计、架构、切片这一串。</p>
+<p>（f）错。旧模型上会自动退回默认权限模式，你配的那一档就不作数了。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出这批活里哪几条是机械活，判据是「错了会当场报错」</span></label><label><input type="checkbox"><span>我给判断活单独留了一档模型，没有让它跟着机械活一起跑</span></label><label><input type="checkbox"><span>我派活时写了具体模型，没有留空让它继承会话默认</span></label><label><input type="checkbox"><span>我的角色说明书里写了「它不管什么」</span></label><label><input type="checkbox"><span>我知道便宜档在我这里的地板在哪，试过一次返工条数</span></label><label><input type="checkbox"><span>我能指出哪件活根本不该派出去</span></label><label><input type="checkbox"><span>我算过总价，不只看单价</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那批活里，哪一条的判据是「错了不会报错，两周后才被发现」？它现在配的是哪一档？</div><div class="q-item"><span class="stars">★★</span>如果只允许你为一个角色写一句话，你会写「她是谁」还是「什么时候找她」？为什么。</div><div class="q-item"><span class="stars">★★★</span>你所在的团队按人头分工，还是按判断分工？举一个按人头分导致返工的例子，再说清换成按判断分该怎么切。</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:140-142</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:144-150</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:164-170</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:172-175</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:160-162</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/agents.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/agents.md:8-10</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/agents.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/agents.md:18-25</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmad-agent-dev/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmad-agent-dev/SKILL.md:1-3</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/amelia-dev.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/amelia-dev.md:8-8</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/amelia-dev.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/amelia-dev.md:50-51</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:17-23</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/toolsmith/subagent-patterns.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/toolsmith/subagent-patterns.md:45-47</a> <a class="fnback" href="#fnref-12">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 6 部 · 编排 · 第 22 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="21-readonly-grader-default-fail.html">上一篇：只读评分器：默认 FAIL</a>
+<a href="appendix-a-glossary.html">下一篇：术语表</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"22-price-and-role-division","quiz":{"a":{"ok":false,"why":"错。便宜档在多步活上常要多跑两到三倍轮次，总价可能更高。单价低不等于总价低。"},"b":{"ok":true,"why":"对。不写模型就继承会话模型，通常是最强也最贵的那一档，整节模型选择就白写了。"},"c":{"ok":true,"why":"对。原文把「一到两个文件、规格写全」列为机械活的信号，配最便宜那一档。"},"d":{"ok":false,"why":"错。说明书里要写清什么时候找她。BMAD 把「你说哪句话时找我」直接写进了角色的自述里。"},"e":{"ok":true,"why":"对。小的清楚改动直接找开发，大的才走研究、产品、设计、架构、切片这一串。"},"f":{"ok":false,"why":"错。旧模型上会自动退回默认权限模式，你配的那一档就不作数了。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

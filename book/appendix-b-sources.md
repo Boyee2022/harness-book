@@ -160,7 +160,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 762-768 | 10 把一次成功冻成技能 | 先不带技能把活做完一遍，找出你反复补充的可复用模式，再让 AI 写成技能：做对里冻那条路的原文 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 774-780 | 10 把一次成功冻成技能 | 后续三步：删掉多余解释、把长内容挪进单独文件、在相近的活上试一遍 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 549-578 | 10 把一次成功冻成技能 | 不要写会过时的时间敏感信息，旧做法收进折叠的小节：剔掉一次性的与过时的内容的依据 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能 | 测试驱动的核心原则：没看着它失败，就不知道这条测试测的是不是对的东西 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能、19 如果让你重写一遍 | 测试驱动的核心原则：没看着它失败，就不知道这条测试测的是不是对的东西 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 115-123 | 10 把一次成功冻成技能 | 会话记忆扛不过上下文压缩，台账才是记录，待办只是活视图——为什么要当场留证据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 32-37 | 10 把一次成功冻成技能、16 先问再写：五道闸 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | `tools/skill-authoring.md` | 20-24 | 10 把一次成功冻成技能 | 写给只看见当前文件的人看，别抄工单来龙去脉和改动历史：变更历史不该进技能 | 2026-12-07 |
@@ -184,7 +184,7 @@ generated: true
 | deepseek-ai/deepseek-harness | da0d984 | `packages/session-query/session-log-export/README.zh.md` | 12-12 | 11 蒸馏：从会话日志里长出规则 | 导出的 ZIP 不含侧栏对话与普通 fork：日志里没有不等于没发生 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/session-query/session-query/README.zh.md` | 34-46 | 11 蒸馏：从会话日志里长出规则 | 查询服务的入口：列会话、读完整日志、过滤事件、读事件连同上下文、搜索会话与事件 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/session/session-turn-outline/README.zh.md` | 44-47 | 11 蒸馏：从会话日志里长出规则 | 提示词只从带人类来源的事件里填，注入的上下文与工具结果绝不进导航，预览有字数上限 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效 | 写技能即测试驱动开发；核心原则：没看着它在没有技能时失败，就不知道技能教得对不对 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效、19 如果让你重写一遍 | 写技能即测试驱动开发；核心原则：没看着它在没有技能时失败，就不知道技能教得对不对 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 30-45 | 12 技能的质检：触发、误触发、失效 | TDD 映射表：测试用例=压力场景，生产代码=技能文档，RED=违规，GREEN=照做 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 163-182 | 10 把一次成功冻成技能、12 技能的质检：触发、误触发、失效 | 铁律：没有先失败的测试不许写技能；改旧技能同样算，例外清单 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 184-198 | 12 技能的质检：触发、误触发、失效 | 纪律型技能的测法：学术问题、压力场景、多重压力；判据是最大压力下仍守规矩 | 2026-12-07 |
@@ -296,7 +296,7 @@ generated: true
 | github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 2-2 | 14 改一个：覆盖工具的描述与默认行为 | 命令描述就一句话，说清这条命令会干什么：模型靠这一句挑命令 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 101-105 | 16 先问再写：五道闸 | 闸一的边界：只在答案会改变「建什么」时才问，流程上的事自己定并说出来——闸不是无限提问 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 156-167 | 16 先问再写：五道闸 | 闸二的原文：把几种做法单独放一条消息，去掉弱的，留两三个，写清代价，推荐一个，问对方走哪条；只有一种做法说得通时直说 | 2026-12-08 |
-| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务 | 闸四的判据：计划写给没见过这个代码库、也没读过规格的人；他猜不到的是你做的那些决定 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务、19 如果让你重写一遍 | 闸四的判据：计划写给没见过这个代码库、也没读过规格的人；他猜不到的是你做的那些决定 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 45-50 | 16 先问再写：五道闸 | 每一步是一个动作、一个可检验的结果：写失败的测试、跑一遍看它失败、最小实现、再跑、提交 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 157-158 | 16 先问再写：五道闸 | 计划是执行者自己定不了的那些决定；比代码还长的计划是把代码先写了一遍 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 179-185 | 16 先问再写：五道闸 | 计划写完后请人看一遍、确认它抓到想要的东西，再进入实现 | 2026-12-08 |
@@ -328,7 +328,7 @@ generated: true
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 29-29 | 17 规格驱动：从一句话到可执行的任务 | 规格不必完整就能开始生成；故事会变成接口，验收场景会变成测试 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 1-4 | 18 验收门：声称完成前必须跑的那一遍 | 技能的触发条件写在 description：当你要声称完成、修好、通过，在提交和开 PR 之前——触发决定它会不会被加载 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-12 | 18 验收门：声称完成前必须跑的那一遍 | 核心原则：证据在声明之前；违反这条规则的字面就是违反它的精神，用来挡抠字眼 | 2026-12-08 |
-| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 16-20 | 18 验收门：声称完成前必须跑的那一遍 | 铁律原文：没有这一次的验证证据不许有完成声明；在「这条消息」里没跑过就不能说通过 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 16-20 | 18 验收门：声称完成前必须跑的那一遍、19 如果让你重写一遍 | 铁律原文：没有这一次的验证证据不许有完成声明；在「这条消息」里没跑过就不能说通过 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 24-36 | 18 验收门：声称完成前必须跑的那一遍 | 五步验证法（Gate Function）：认出命令、跑完整、读完整、对一下、才开口；跳步等于撒谎 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 40-48 | 18 验收门：声称完成前必须跑的那一遍 | 什么算证据的对照表：测试通过要这一次的输出零失败；上一次跑过、假定修好、子代理说成功都不算 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 52-59 | 18 验收门：声称完成前必须跑的那一遍 | 红旗清单：应该、大概、看起来，以及验证之前先表达满意 | 2026-12-08 |
@@ -357,5 +357,65 @@ generated: true
 | github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 35-38 | 15 造一个：给 harness 加自己的工具 | 工具描述里写清分页的接续协议：truncated 为真时把 next_cursor 传回 cursor | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 55-62 | 15 造一个：给 harness 加自己的工具 | 工具输入模型 extra="forbid"：多传一个字段直接拒 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话、17 规格驱动：从一句话到可执行的任务 | 需求用 MUST 一条一个能力；拿不准的写成待澄清，不许当需求写 | 2026-12-08 |
-| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务 | 计划写给没见过这个仓库、也没看过这份规格的工程师：接手的人不问也能做完 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务、19 如果让你重写一遍 | 计划写给没见过这个仓库、也没看过这份规格的工程师：接手的人不问也能做完 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么、18 验收门：声称完成前必须跑的那一遍 | 门自己也有边界：workflow 检查看不见用别的方式调模型的任务，所以还要人看；且不许跳过或改弱 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `README.md` | 342-365 | 19 如果让你重写一遍 | 技能库分四组共十五条：测试、调试、协作、元。用来数出「15」和「四组」 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `README.md` | 308-324 | 19 如果让你重写一遍 | 主线七步的原文。用来对照主线之外还有七个技能，并说明七步里点到八个名字 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 163-167 | 19 如果让你重写一遍 | 铁律：没有一次失败的测试，不许写技能 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 55-59 | 19 如果让你重写一遍 | 四种不该写技能的情况：仓库约定进指令文件、机械约束做成自动检查 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `hooks/hooks.json` | 3-15 | 19 如果让你重写一遍 | 全仓只有一条钩子：会话开始、清空、压缩时跑一次脚本 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `hooks/session-start` | 49-49 | 19 如果让你重写一遍 | 加载器由钩子整段注入上下文，所以「让技能活过来的不是技能」 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 11-15 | 19 如果让你重写一遍 | 提示条英文原句：不能商量，也没法靠说服自己绕过去 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/using-superpowers/SKILL.md` | 33-45 | 19 如果让你重写一遍 | 十二行借口表，含「先自己翻翻代码」那一行，用来说明自我说服要逐条堵 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 12-14 | 19 如果让你重写一遍 | 子代理路线与串行路线的成本账：任务少时串行更便宜，这是能砍的依据 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `tests/skill-layout/test-no-dev-files-in-skills.sh` | 1-10 | 19 如果让你重写一遍 | 技能目录会被模型读写，压力剧本会被当成活指令，所以有一条测试守着 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 8-15 | 19 如果让你重写一遍 | 你以为他要的东西比你以为的薄：先问再写的理由 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/systematic-debugging/SKILL.md` | 10-18 | 19 如果让你重写一遍 | 没有查清原因不许改：调试那条铁律 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/finishing-a-development-branch/SKILL.md` | 10-10 | 19 如果让你重写一遍 | 收尾的核心原则：先验测试，再给合并与开 PR 的选项 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 3-3 | 19 如果让你重写一遍 | 触发行自带门槛：两件以上互不依赖的活才轮到并行派发 | 2026-12-08 |
+| agentsmd/agents.md | d001185 | `README.md` | 7-8 | 19 如果让你重写一遍 | AGENTS.md 是给 agent 看的 README：只属于这个仓库的约定写在这里 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 10-10 | 20 子代理：隔离的上下文 | 为什么要派子代理：带隔离上下文的专门代理，永远不继承会话历史，需要的东西由你构造 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 10-10 | 20 子代理：隔离的上下文 | 同一句话在并行派发技能里重复出现，说明它是两个技能共同的地基 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 220-224 | 20 子代理：隔离的上下文 | 派单只描述一个任务、不粘会话历史；真实会话里一次派单 42k 字符、99% 是粘贴的历史；新鲜子代理只需要任务、接口、全局约束 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 203-215 | 20 子代理：隔离的上下文 | 派单该有的五样东西（位置、任务书路径、前面的接口与决定、歧义处理、报告格式），以及永远不要让子代理读整份计划 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 216-219 | 20 子代理：隔离的上下文 | 报告写进文件，回来只带状态、提交、一行测试摘要、顾虑 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 183-185 | 20 子代理：隔离的上下文 | 粘进派单的和子代理打回来的都留在你的上下文里，产物用文件交接 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 261-267 | 20 子代理：隔离的上下文 | 评审包打成文件、输出不经过你的上下文，评审看的是差异而不是会话 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 271-274 | 20 子代理：隔离的上下文 | 任务评审拿到三条路径：任务书、报告、评审包，外加约束 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 235-235 | 20 子代理：隔离的上下文 | 永远不要并行派多个实现子代理，会冲突 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 131-134 | 20 子代理：隔离的上下文 | 四种不该并行的情况：失败相关、需要看整个系统、还在探路、共享状态 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/tests/fixtures/agent-spawned.ts` | 12-19 | 20 子代理：隔离的上下文 | 派子代理的真实输入形状：提示词、描述、子代理类型、父级模型、权限模式、后台与否、是否 fork | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 95-95 | 20 子代理：隔离的上下文 | fork 共享父级提示词前缀、已交付的文件复制过去；没有工具调用起的 fork 从空集开始 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 155-158 | 20 子代理：隔离的上下文 | 非 fork 的子代理有自己的指令集：自己第一次读该目录时才拿到，引擎不会因为父级有就再递一次 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 36-37 | 20 子代理：隔离的上下文 | 有些代理不拿项目指令：Explore、Plan，或声明 omitClaudeMd 的自定义代理 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/sec-default/README.md` | 462-463 | 20 子代理：隔离的上下文 | 上下文可以隔离，权限不隔离：被问到的规则是会话的，不是子代理自己的 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 123-124 | 20 子代理：隔离的上下文 | 派单不写约束的后果：它可能顺手重构一切；约束就是「只改这里，别的别碰」 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 8-8 | 21 只读评分器：默认 FAIL | 评审拿到的是为评审专门拼的上下文，永远不是主会话历史：评的是产物 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 80-80 | 21 只读评分器：默认 FAIL | 预判「评审需要整段会话」这个借口：那会让评审去评思路而不是产物 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/code-reviewer.md` | 50-52 | 21 只读评分器：默认 FAIL | 只读评审原文：不许动工作树、索引、HEAD 和分支状态，要看别的版本另开临时目录 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 261-270 | 21 只读评分器：默认 FAIL | 差异以文件交给评审，输出不进协调者上下文；没有差异文件不许派评审 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/task-reviewer-prompt.md` | 64-71 | 21 只读评分器：默认 FAIL | 不要相信报告：报告是未经验证的说法，设计理由也是实施者给自己打分 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/task-reviewer-prompt.md` | 165-170 | 21 只读评分器：默认 FAIL | 判词三个出口：通过、不通过、无法从差异里判定 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/code-reviewer.md` | 43-48 | 21 只读评分器：默认 FAIL | 拒绝评判：给判词前列出考虑过又放下的每一条，空列表表示什么都没放下 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/code-reviewer.md` | 131-136 | 21 只读评分器：默认 FAIL | 判词只有三个选项：可以合并、不可以、改完可以，后面跟技术判断 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 253-260 | 21 只读评分器：默认 FAIL | 任务评审是流程里的位置：实施者自查永远不能代替任务评审 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 317-320 | 21 只读评分器：默认 FAIL | 评审没清干净不许开下一个任务：Critical 与 Important 未修也未裁决就停住 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 285-290 | 21 只读评分器：默认 FAIL | 派活的人不许预判评审结论：不许写「这条别报」「这个不算问题」 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/review-artifact-comments/SKILL.md` | 17-29 | 21 只读评分器：默认 FAIL | 评审的输入是产物文件加评论块：评论带文件名并引用被评原文，评审挂在文件上 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-rpi-claude-plugin/skills/implement-plan/SKILL.md` | 76-78 | 21 只读评分器：默认 FAIL | 冷水与对照：续跑计划时信任已勾选条目，因为每条重验的成本会拖住整件事 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 140-142 | 22 按价格与角色分工 | 模型选择的总原则：用能胜任这个角色的最弱模型，省成本也更快 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 144-150 | 22 按价格与角色分工 | 三档分工：机械实现用便宜模型，整合与判断用标准模型，架构与设计用最强模型；整条分支终审也不该用会话默认 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 164-170 | 22 按价格与角色分工 | 轮次比单价重要：最便宜的模型在多步活上常多跑两到三倍轮次，总价反而更高；并给出便宜档的地板 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 172-175 | 22 按价格与角色分工 | 机械活的复杂度信号：一到两个文件、规格写全，配便宜模型 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 160-162 | 22 按价格与角色分工 | 派子代理时必须写出模型；不写就继承会话模型，通常是最贵的那档，悄悄让整节失效 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `docs/agents/agents.md` | 8-10 | 22 按价格与角色分工 | 六个专门角色加一个总调度；小的清楚改动直接找开发，大的项目才走研究、产品、设计、架构、切片 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `docs/agents/agents.md` | 18-25 | 22 按价格与角色分工 | 角色表的三列：角色、你想干什么的时候找她、她通常交出什么——角色说明书的路由表写法 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `skills/method/bmad-agent-dev/SKILL.md` | 1-3 | 22 按价格与角色分工 | 角色自述的写法：一句身份，加上一串「你说哪句话时找我」的触发句 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `docs/agents/amelia-dev.md` | 8-8 | 22 按价格与角色分工 | 流程按风险配档：从一个人的快功能到团队的计划 epic，计划与评审的档次跟着改动风险走 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `docs/agents/amelia-dev.md` | 50-51 | 22 按价格与角色分工 | 不是每件活都值得派出去：明显错字与一行改动不需要任何技能 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 17-23 | 22 按价格与角色分工 | 价格之外的能力下限：跑 Claude 的 workflow 要用 claude-opus-4-6 或更新，旧模型会退回默认权限模式 | 2026-12-08 |
+| bmad-code-org/BMAD-METHOD | 5b9138e | `docs/toolsmith/subagent-patterns.md` | 45-47 | 22 按价格与角色分工 | 没有子代理时的兜底：每个角色串着跑，并告诉用户这次退回了串行 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 16-20 | 18 验收门：声称完成前必须跑的那一遍、19 如果让你重写一遍 | 第 18 篇那条铁律的原文，用来指出它在库里被归到调试组，不在主线上 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效、19 如果让你重写一遍 | 写技能就是把测试驱动搬到流程文档上：先写压力场景、先看基线失败 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能、19 如果让你重写一遍 | 没亲眼看它红过，就不知道它测的是不是那个东西 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务、19 如果让你重写一遍 | 计划写给没见过这个仓库的人：写计划的前提是有别人接手 | 2026-12-08 |

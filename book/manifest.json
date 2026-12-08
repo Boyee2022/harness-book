@@ -160,7 +160,7 @@
       "kind": "chapter",
       "part": "第5部 工作流",
       "title": "如果让你重写一遍",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 20,
@@ -168,7 +168,7 @@
       "kind": "chapter",
       "part": "第6部 编排",
       "title": "子代理：隔离的上下文",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 21,
@@ -176,7 +176,7 @@
       "kind": "chapter",
       "part": "第6部 编排",
       "title": "只读评分器：默认 FAIL",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 22,
@@ -184,7 +184,7 @@
       "kind": "chapter",
       "part": "第6部 编排",
       "title": "按价格与角色分工",
-      "status": "planned"
+      "status": "published"
     },
     {
       "order": 23,

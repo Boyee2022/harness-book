@@ -106,7 +106,8 @@
           "link": "/18-acceptance-gate"
         },
         {
-          "text": "19. 如果让你重写一遍（未发布）"
+          "text": "19. 如果让你重写一遍",
+          "link": "/19-rewrite-superpowers-backwards"
         }
       ]
     },
@@ -114,13 +115,16 @@
       "text": "第6部 编排",
       "items": [
         {
-          "text": "20. 子代理：隔离的上下文（未发布）"
+          "text": "20. 子代理：隔离的上下文",
+          "link": "/20-subagent-isolated-context"
         },
         {
-          "text": "21. 只读评分器：默认 FAIL（未发布）"
+          "text": "21. 只读评分器：默认 FAIL",
+          "link": "/21-readonly-grader-default-fail"
         },
         {
-          "text": "22. 按价格与角色分工（未发布）"
+          "text": "22. 按价格与角色分工",
+          "link": "/22-price-and-role-division"
         },
         {
           "text": "23. 扇出、并行与合并顺序（未发布）"
@@ -193,6 +197,10 @@
     {
       "text": "第5部 工作流",
       "link": "/16-ask-before-writing"
+    },
+    {
+      "text": "第6部 编排",
+      "link": "/20-subagent-isolated-context"
     },
     {
       "text": "附录",

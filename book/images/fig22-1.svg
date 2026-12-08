@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig22-1-title">
+  <title id="fig22-1-title">按价格与判断密度分工</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .cheap { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 4 3; }
+    .mid { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .axis { stroke: #E8E6DC; stroke-width: 1; }
+    .split { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+    .cost { stroke: #CC785C; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #CC785C; }
+  </style>
+
+  <text class="label" x="40" y="26">同一批活，两个价格</text>
+  <text class="note" x="840" y="26" text-anchor="end">单价看档位，总价看轮次</text>
+
+  <text class="label" x="40" y="60">单价</text>
+
+  <line class="axis" x1="90" y1="250" x2="840" y2="250"/>
+
+  <rect class="cheap" x="150" y="190" width="150" height="60" rx="6"/>
+  <text class="body" x="168" y="216">机械活</text>
+  <text class="said" x="168" y="236">一行一条规则</text>
+
+  <rect class="mid" x="370" y="140" width="150" height="110" rx="6"/>
+  <text class="body" x="388" y="166">整合活</text>
+  <text class="said" x="388" y="186">几处联动</text>
+  <text class="said" x="388" y="206">要互相对齐</text>
+
+  <rect class="hot" x="590" y="65" width="150" height="185" rx="6"/>
+  <text class="body" x="608" y="92">判断活</text>
+  <text class="said" x="608" y="112">定结构、定口径</text>
+  <text class="said" x="608" y="132">错了不报错</text>
+
+  <text class="label" x="225" y="272" text-anchor="middle">便宜档</text>
+  <text class="label" x="445" y="272" text-anchor="middle">标准档</text>
+  <text class="label" x="665" y="272" text-anchor="middle">最强档</text>
+
+  <line class="split" x1="40" y1="300" x2="840" y2="300"/>
+
+  <text class="label" x="40" y="330">总成本</text>
+
+  <polyline class="cost" points="225,352 445,400 665,356"/>
+
+  <circle class="dot" cx="225" cy="352" r="4"/>
+  <circle class="dot" cx="445" cy="400" r="4"/>
+  <circle class="dot" cx="665" cy="356" r="4"/>
+
+  <text class="said" x="225" y="338" text-anchor="middle">多跑两三倍轮次</text>
+  <text class="said" x="445" y="386" text-anchor="middle">多数活的最低点</text>
+  <text class="said" x="665" y="342" text-anchor="middle">只用在判断活</text>
+
+  <line class="axis" x1="90" y1="420" x2="840" y2="420"/>
+  <text class="note" x="840" y="440" text-anchor="end">形状是示意，不是实测曲线</text>
+</svg>

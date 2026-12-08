@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 396" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig21-1-title">
+  <title id="fig21-1-title">默认 FAIL 的判定流</title>
+  <desc>会话历史不进评分器，产物进入只读评分器，判词分为通过、无法判定、不通过三个出口，不通过是默认值。</desc>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .small { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .hot { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #cc785c; }
+    .weak { fill: #faf9f5; stroke: #b9b3a6; stroke-width: 1; stroke-dasharray: 5 4; }
+    .firm { fill: #faf9f5; stroke: #e8e6dc; stroke-width: 1; }
+    .accent { fill: #faf9f5; stroke: #cc785c; stroke-width: 1.4; }
+    .line { stroke: #8a8378; stroke-width: 1.2; fill: none; }
+    .linehot { stroke: #cc785c; stroke-width: 1.6; fill: none; }
+    .ghost { stroke: #b9b3a6; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8a8378"/>
+    </marker>
+    <marker id="arrowhot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#cc785c"/>
+    </marker>
+  </defs>
+
+  <text class="label" x="40" y="26">一次判定，三个出口</text>
+
+  <rect class="weak" x="40" y="52" width="176" height="70" rx="6"/>
+  <text class="body" x="56" y="78">会话历史</text>
+  <text class="small" x="56" y="98">意图、理由、自我说服</text>
+  <text class="small" x="56" y="114">还有你当时的妥协</text>
+
+  <line class="ghost" x1="128" y1="122" x2="128" y2="150"/>
+  <line x1="120" y1="152" x2="136" y2="168" stroke="#cc785c" stroke-width="1.6"/>
+  <line x1="136" y1="152" x2="120" y2="168" stroke="#cc785c" stroke-width="1.6"/>
+  <text class="hot" x="148" y="166">不进评分器</text>
+
+  <rect class="firm" x="40" y="196" width="176" height="88" rx="6"/>
+  <text class="body" x="56" y="224">产物</text>
+  <text class="small" x="56" y="246">差异、文件、输出</text>
+  <text class="small" x="56" y="264">要求能指到行</text>
+
+  <line class="line" x1="216" y1="240" x2="262" y2="240" marker-end="url(#arrow)"/>
+  <text class="note" x="216" y="230">只给产物</text>
+
+  <rect class="accent" x="272" y="176" width="170" height="128" rx="6"/>
+  <text class="body" x="288" y="204">只读评分器</text>
+  <text class="small" x="288" y="226">能读，不能改</text>
+  <text class="hot" x="288" y="250">默认 FAIL</text>
+  <text class="small" x="288" y="272">改不了那一行</text>
+  <text class="small" x="288" y="290">也改不了判词</text>
+
+  <line class="line" x1="442" y1="240" x2="486" y2="240"/>
+  <line class="line" x1="486" y1="137" x2="486" y2="309"/>
+
+  <line class="line" x1="486" y1="137" x2="550" y2="137" marker-end="url(#arrow)"/>
+  <line class="line" x1="486" y1="223" x2="550" y2="223" marker-end="url(#arrow)"/>
+  <line class="linehot" x1="486" y1="309" x2="550" y2="309" marker-end="url(#arrowhot)"/>
+
+  <text class="note" x="492" y="129">有位置</text>
+  <text class="note" x="492" y="215">看不到</text>
+  <text class="hot" x="492" y="301">没位置</text>
+
+  <rect class="firm" x="560" y="98" width="280" height="78" rx="6"/>
+  <text class="body" x="576" y="124">通过</text>
+  <text class="small" x="576" y="146">每条要求都指到位置</text>
+  <text class="small" x="576" y="164">证据在这一棵树上</text>
+
+  <rect class="firm" x="560" y="184" width="280" height="78" rx="6"/>
+  <text class="body" x="576" y="210">无法判定</text>
+  <text class="small" x="576" y="232">看不出来，写清谁去查</text>
+  <text class="small" x="576" y="250">挂起，不是通过</text>
+
+  <rect class="accent" x="560" y="270" width="280" height="78" rx="6"/>
+  <text class="body" x="576" y="296">不通过</text>
+  <text class="small" x="576" y="318">只有说法，没有位置</text>
+  <text class="small" x="576" y="336">默认停在这里</text>
+
+  <text class="note" x="40" y="378">默认不是判错，是还没通过。要它改口，拿位置来。</text>
+</svg>

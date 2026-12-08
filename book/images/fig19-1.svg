@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig19-1-title">
+  <title id="fig19-1-title">先写哪个：两条轴，四步顺序</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .num { font: 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #ffffff; font-weight: 600; }
+    .axis { stroke: #B9B3A6; stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #CC785C; }
+    .cold { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1.2; }
+    .strip { fill: #F5F4ED; stroke: #E8E6DC; stroke-width: 1; }
+  </style>
+
+  <text class="label" x="40" y="26">先写哪个：横轴管能不能当场判，纵轴管错了收不收得回来</text>
+  <text class="note" x="840" y="26" text-anchor="end">数字是写的先后</text>
+
+  <line class="rule" x1="580" y1="58" x2="580" y2="344"/>
+
+  <path class="axis" d="M80 330 L80 86 M73 96 L80 84 L87 96"/>
+  <path class="axis" d="M80 330 L558 330 M548 323 L560 330 L548 337"/>
+
+  <text class="note" x="92" y="70">收不回来</text>
+  <text class="note" x="92" y="350">改一下就行</text>
+  <text class="note" x="84" y="376">能写成一句话来判</text>
+  <text class="note" x="556" y="376" text-anchor="end">只能人当场判断</text>
+
+  <circle class="hot" cx="157" cy="158" r="10"/>
+  <text class="num" x="157" y="162" text-anchor="middle">1</text>
+  <text class="body" x="173" y="163">验收门</text>
+
+  <circle class="hot" cx="492" cy="104" r="10"/>
+  <text class="num" x="492" y="108" text-anchor="middle">2</text>
+  <text class="body" x="476" y="109" text-anchor="end">先问再写</text>
+
+  <circle class="hot" cx="238" cy="190" r="10"/>
+  <text class="num" x="238" y="194" text-anchor="middle">3</text>
+  <text class="body" x="254" y="195">调试</text>
+
+  <circle class="hot" cx="112" cy="232" r="10"/>
+  <text class="num" x="112" y="236" text-anchor="middle">4</text>
+  <text class="body" x="128" y="237">测试先行</text>
+
+  <circle class="cold" cx="330" cy="130" r="7"/>
+  <text class="body" x="345" y="135">写计划</text>
+
+  <circle class="cold" cx="392" cy="252" r="7"/>
+  <text class="body" x="407" y="257">要评审</text>
+
+  <circle class="cold" cx="176" cy="286" r="7"/>
+  <text class="body" x="191" y="291">收尾</text>
+
+  <text class="label" x="600" y="84">排出来是这样</text>
+
+  <circle class="hot" cx="612" cy="118" r="10"/>
+  <text class="num" x="612" y="122" text-anchor="middle">1</text>
+  <text class="body" x="630" y="123">验收门，一天能写完</text>
+
+  <circle class="hot" cx="612" cy="160" r="10"/>
+  <text class="num" x="612" y="164" text-anchor="middle">2</text>
+  <text class="body" x="630" y="165">先问再写，错了收不回来</text>
+
+  <circle class="hot" cx="612" cy="202" r="10"/>
+  <text class="num" x="612" y="206" text-anchor="middle">3</text>
+  <text class="body" x="630" y="207">调试，和第一条同源</text>
+
+  <circle class="hot" cx="612" cy="244" r="10"/>
+  <text class="num" x="612" y="248" text-anchor="middle">4</text>
+  <text class="body" x="630" y="249">测试先行，得先有一条命令</text>
+
+  <text class="said" x="600" y="294">再往后：写计划、评审、收尾</text>
+  <text class="said" x="600" y="316">它们都有前提，前提是人多起来</text>
+
+  <rect class="strip" x="40" y="392" width="800" height="56" rx="8"/>
+  <text class="body" x="60" y="416">先不写的：工作树、子代理与并行、诊断会话、加载器、写技能本身、接收评审</text>
+  <text class="note" x="60" y="438">不是它们不重要，是它们要解决的问题你还没有</text>
+</svg>
