@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改一个：覆盖工具的描述与默认行为 · 从许愿到插件</title>
+<meta name="description" content="工具的描述不是给人看的说明书，是给模型看的说明书。这一篇不接新工具，只改手上工具的说明书。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 4 部 · 工具 · 第 14 篇</div>
+<h1>改一个：覆盖工具的描述与默认行为</h1>
+<p class="sub">工具的描述不是给人看的说明书，是给模型看的说明书。这一篇不接新工具，只改手上工具的说明书。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：描述在什么时候被读到，三种改描述的做法，一份能直接抄的描述模板，和一条不用宿主的替代做法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>如果你正遇到「我写的那个工具，它从来不调」，读这一篇。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">zoey 在投研组做了一个小工具：把行业跟踪表里的公司名，对齐到规范写法。规范名在一张表里，脚本是她自己写的，五十来行，跑得通。</p>
+<p>第 13 篇讲过怎么把它放进助手的工具列表。她放进去那天挺高兴，以为自己多了一只手。</p>
+<p>第一次用，助手根本不调它。</p>
+<p>它把公司名那一列读出来，自己拼字符串拼对了八成。剩下两成是「腾讯控股」和「腾讯控股有限公司」这种，规范表里写的是哪一个，它不知道。拼出来的东西看着没毛病，对不上就是对不上。</p>
+<p>她试了三种说法让它用那个工具。第三次它调了，参数错了：她写的参数说明是「模式」两个字，它传了 <code>mode: &quot;srict&quot;</code>。改完还是错，错的是字，不是值。</p>
+<p>她跟我的原话是：这模型是不是有点笨。</p>
+<div class="timeline"><div class="step"><div class="n">装上那天</div><div>工具进列表，它一次都没调<div class="pin">钉死了：工具存在</div></div></div><div class="step"><div class="n">第一次改</div><div>它调了，把 mode 传成 srict<div class="pin">钉死了：参数怎么传</div></div></div><div class="step"><div class="n">第二次改</div><div>参数对了，它挑了规范表里第一行<div class="pin">钉死了：哪一行算数</div></div></div></div>
+<p>不是笨。是她写给模型的说明书只有五个字，那五个字里没有一句在回答「什么时候该用它」。</p>
+<div class="grid three"><div class="card"><h3>它不调</h3>
+<p>｜描述只说了这个工具是什么，没说什么时候该用它。模型面前有更省事的办法，它选了那个。</p></div><div class="card"><h3>它调错参数</h3>
+<p>｜参数说明写的是名字，不是取值。模型只能猜，它猜的经常对，错了你就得重跑一遍。</p></div><div class="card"><h3>它调了，结果不对</h3>
+<p>｜描述没说清楚什么算成功。模型按自己的理解做完，交回来的东西看着像样，其实不是你要的那份。</p></div></div>
+<div class="pull">工具的描述不是给人看的说明书，是给模型看的说明书。改一句话，它调用你工具的方式就变了。</div>
+<div class="pull">描述写错，工具就等于不存在。</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig14-1-title">
+  <title id="fig14-1-title">同一句描述，改之前和改之后模型的选择</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="40" y="26">改之前</text>
+
+  <rect class="box" x="40" y="34" width="246" height="92" rx="8"/>
+  <text class="body" x="58" y="64">公司名规范化工具</text>
+  <text class="said" x="58" y="92">模型读到：有个工具管公司名</text>
+  <text class="said" x="58" y="112">什么时候用？没说</text>
+
+  <path class="arrow" d="M292 80 L314 80 M308 74 L315 80 L308 86"/>
+
+  <rect class="hot" x="324" y="34" width="160" height="92" rx="8"/>
+  <text class="body" x="342" y="64">模型自己判断</text>
+  <text class="said" x="342" y="92">不用这个工具</text>
+  <text class="said" x="342" y="112">自己去拼字符串</text>
+
+  <path class="arrow" d="M490 80 L512 80 M506 74 L513 80 L506 86"/>
+
+  <rect class="box" x="522" y="34" width="318" height="92" rx="8"/>
+  <text class="body" x="540" y="64">八成对上了，两成对不上</text>
+  <text class="said" x="540" y="92">它省了一步，你多返工一轮</text>
+
+  <text class="label" x="40" y="156">改之后</text>
+
+  <rect class="box" x="40" y="164" width="246" height="92" rx="8"/>
+  <text class="body" x="58" y="194">当公司名写法不统一时用它</text>
+  <text class="said" x="58" y="222">按 CSV 对齐，返回原名对照</text>
+  <text class="said" x="58" y="242">什么时候用？说了</text>
+
+  <path class="arrow" d="M292 210 L314 210 M308 204 L315 210 L308 216"/>
+
+  <rect class="hot" x="324" y="164" width="160" height="92" rx="8"/>
+  <text class="body" x="342" y="194">模型开始调它</text>
+  <text class="said" x="342" y="222">参数照着说明传</text>
+  <text class="said" x="342" y="242">不再自己拼</text>
+
+  <path class="arrow" d="M490 210 L512 210 M506 204 L513 210 L506 216"/>
+
+  <rect class="box" x="522" y="164" width="318" height="92" rx="8"/>
+  <text class="body" x="540" y="194">名字对上了</text>
+  <text class="said" x="540" y="222">描述没多写一个字，只是换了写法</text>
+
+  <line class="rule" x1="40" y1="276" x2="840" y2="276"/>
+  <text class="note" x="40" y="298">模型读到的只有三样：名字、描述、参数结构。改一句话，它调用你工具的方式就变了</text>
+</svg><figcaption>图14-1 同一句描述，改之前和改之后</figcaption></figure>
+<p>上下两排是同一个工具、同一个模型，差别只在描述那句话。换句话说，改描述不是换工具，是换工具被使用的方式。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本还是 DeepSeek Harness（DSH）。第 13 篇讲它怎么把别人的工具接进来，这一篇讲它怎么管住工具「自己怎么说自己」。</p>
+<div class="pull">先说模型到底看见了什么。</div>
+<p>DSH 定义一个工具的时候，描述那一栏的注释就写死了：这是发给模型的人类可读描述<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。工具真正送到模型面前的时候，只保留三样东西，名字、描述、参数结构，回调、策略、身份一个都不带<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
+<p>普通模式下，模型每次请求都会拿到每个可见工具的确切名字、描述和 JSON Schema<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。每个模型步骤开始之前，工具清单重新抓一次<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<div class="chain"><span class="node">名字</span><span class="arrow">→</span><span class="node">描述</span><span class="arrow">→</span><span class="node">参数结构</span><span class="arrow">→</span><span class="node">模型的选择</span><span class="arrow">→</span><span class="node">调用结果</span></div>
+<p>描述不是文档附件。它是每次请求都要带上的那几句话的一部分。</p>
+<h3>再说模型什么时候读它。</h3>
+<p>这里有两种模式，差别很大。</p>
+<p>第一种，全部工具随请求带上。工具描述和输入结构会进入每一次请求<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。工具一多，这一段字就变成硬成本。</p>
+<p>第二种，按需加载。第 13 篇那个开关 <code>toolLoading: on-demand</code> 就是它：服务器的工具不进工具列表，系统提示词只列每个工具的名字和描述的第一行，模型看中了，再用加载器把它装进来<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
+<div class="banner"><div class="en">First line decides whether the model opens it.</div><div class="zh">第一行决定模型会不会点开这个工具。</div></div>
+<p>这是那段代码的字面意思。目录里的每一条摘要只取描述的第一行，把空白压成一个空格，超过上限就截断<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。上限默认 160 个字符<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
+<details class="reveal"><summary>为什么第一行这么要紧</summary><div class="reveal-body"><p>在按需加载模式下，模型看到的是一张目录，不是工具说明书。它只有一行字可以判断「这个工具管不管我要的事」。目录里那一行写得含糊，它不会点开；点开了，后面那几行写得再好也已经来不及。</p>
+<p>所以第一行的任务不是介绍这个工具，是让模型认出这是它要的活。</p></div></details>
+<h3>第三件事，覆盖有哪几种做法。</h3>
+<p>DSH 给了三种，一层比一层重。</p>
+<ol class="steps"><li class="step"><span class="step-t">改源头</span><span class="step-d">改 defineTool 里的描述和参数描述。文档里写得很直白：用工具的描述与参数描述向模型说明该工具<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></span></li><li class="step"><span class="step-t">本地遮蔽</span><span class="step-d">在更近的作用域注册一个同名的工具，近的注册遮住远的<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。注意这是整个换一个定义，不是给原工具补一句话</span></li><li class="step"><span class="step-t">别用 guidance</span><span class="step-d">guidance 是系统提示词里的一段，跟工具一起注册，工具不可用时它也不渲染，更近的同名定义会把它一起藏掉<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。新增使用指引不被鼓励，工具在自己的 schema 里描述自己<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></span></li></ol>
+<div class="note"><p>遮蔽有两条硬规矩。同一作用域里同名给出两个不同定义会直接失败，错误码是 INVALID_TOOL_COMPOSITION<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>；遮蔽是整个定义换掉，所以你想改的那句描述，得连同参数结构一起重写一份。</p></div>
+<h3>MCP 工具的描述不是你的。</h3>
+<p>服务器报什么描述，客户端就用什么描述，一字不改<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。这一条对第 13 篇那批接进来的服务器尤其要紧：描述是别人的服务器写的，你改不了。你只有两条路，让服务器改，或者本地同名遮蔽一份。</p>
+<h3>改描述还是改默认参数。</h3>
+<p>DSH 把参数上的注解分成四类，description、title、default、examples。其中 default 和 examples 明确标着「非校验注解」<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
+<p>翻译成人话：写在 schema 里的默认值，系统不会替你把参数填上。它只是模型能读到的一句话。</p>
+<div class="compare"><div class="side"><h4>写在 schema 里的默认值</h4></div><div class="divider"></div><div class="side"><h4>写进描述里的默认值</h4><code>&quot;mode&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;default&quot;: &quot;strict&quot; }</code>
+模型看得见这一行。系统不会因为它没传 mode 就补上 strict，参数照样不合法。
+<code>&quot;mode&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;strict 或 loose，默认 strict。&quot; }</code>
+模型多半会照着填。就算它没填，工具自己也得兜住这个缺省值。</div></div>
+<p>所以要默认行为，改描述比改默认值有效。真正的兜底，还是得写在工具的实现里。</p>
+<blockquote class="bigquote">工具在自身的 schema 中描述自己。<span class="who">DSH 工具子系统文档<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></span></blockquote>
+<h3>别家怎么做。</h3>
+<p>Claude Code 那边的做法更直接。宿主在第一次把工具的 schema 渲染给模型的那一刻，问插件要一份描述<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。插件返回什么，模型就看见什么；它还能顺手把这个工具挪到按需加载那一栏，或者留在列表里<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
+<p>这里有一处代价值得记。改了描述会重写整段提示词缓存，并且把模型之前的思考丢掉<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。不主动改的话，要换一个会话或者做一次压缩，它才会生效<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
+<p>spec-kit 那边的做法最省。每个命令的描述就一句话，说清这条命令会干什么。</p>
+<pre><code class="language-md">description: Execute the implementation plan by processing and executing all tasks defined in tasks.md</code></pre>
+<p>模型靠这一句挑命令，命令自己怎么执行，它不问<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup>。</p>
+<h3>这三种做法有一个共同点。</h3>
+<p>它们都不要求模型变聪明。它们改的是模型读到的那几句话。</p>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">今天就能改的有四处，前两处最要紧。</p>
+<h3>一、名字。</h3>
+<p>名字是模型的第一眼。把领域词写进去，别用缩写。</p>
+<pre><code class="language-text">改前：cn
+改后：normalize_company_name</code></pre>
+<h3>二、描述的第一句。</h3>
+<p>写「什么时候用」，不是「这是什么」。</p>
+<div class="compare"><div class="side"><h4>改之前</h4></div><div class="divider"></div><div class="side"><h4>改之后</h4>公司名规范化工具
+模型读到的事实：有一个工具，跟公司名有关。
+当表格里的公司名写法不统一时用它：按 refs/company-names.csv 把名字对齐成规范写法，返回改过的名字和原名对照；一个都没对上就原样返回并标记 unmatched。
+模型读到的事实：什么时候轮到我、我要交什么、失败长什么样。</div></div>
+<p>第一句有三个要件，缺一个就掉一个坑。</p>
+<div class="numbers"><div class="number"><div class="number-v">1 句</div><div class="number-l">什么时候用</div><div class="number-d">让模型认出这是它要的活</div></div><div class="number"><div class="number-v">1 句</div><div class="number-l">做什么</div><div class="number-d">别让它猜</div></div><div class="number"><div class="number-v">1 句</div><div class="number-l">输入输出约定</div><div class="number-d">别让它自己发明返回格式</div></div></div>
+<h3>三、参数说明。</h3>
+<p>每个参数写两件事，可选值是什么，省略了会怎样。</p>
+<p>DSH 自己交付的工具里有个好例子。读一条聊天消息的工具，参数 chat 的说明是：会话标识（bot 或 chatId），也可以只写 chatId，不写就用你的默认会话<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup>。最后那句「不写就用你的默认会话」，说的就是省略之后的行为。</p>
+<p>照这个写法改你自己的。</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;normalize_company_name&quot;,
+  &quot;description&quot;: &quot;当表格里的公司名写法不统一时用它：按 refs/company-names.csv 把名字对齐到规范写法，返回改过的名字和原名对照；一个都没对上就原样返回并标记 unmatched。&quot;,
+  &quot;parameters&quot;: {
+    &quot;names&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;description&quot;: &quot;要规范化的公司名列表，原样传，不用先去重。&quot; },
+    &quot;mode&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;strict 或 loose，默认 strict。strict 按 CSV 严格对齐；loose 只去空格和大小写差异。&quot; }
+  }
+}</code></pre>
+<p>注意两件事。第一，mode 的默认值写在了说明里，因为 schema 里的 default 不会替你填<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。第二，失败时的返回格式挪进了描述，参数里只留取值。</p>
+<h3>四、失败时给模型一条路。</h3>
+<p>模型看到失败会自己找一个绕法。你不给，它就绕。</p>
+<p>在描述里加一句「没有匹配上就原样返回并标记 unmatched」，比在文档里写一百句都管用。</p>
+<div class="chain"><span class="node">描述写清楚</span><span class="arrow">→</span><span class="node">模型选它</span><span class="arrow">→</span><span class="node">参数传对</span><span class="arrow">→</span><span class="node">失败有路走</span></div>
+<h3>改完记一份改造单，放在仓库里。</h3>
+<p>这份单子以后每次加参数都要更新。</p>
+<pre><code class="language-md"># 工具描述改造单
+
+工具名：
+什么时候用它（一句话）：
+做什么（一句话）：
+输入输出约定（一句话）：
+最容易传错的参数、可选值、省略会怎样：
+失败时它会做什么：</code></pre>
+<h3>没有 DSH 的替代做法。</h3>
+<p>工具要是你自己写的脚本，描述就是你在 AGENTS.md 里写的那几行，加上脚本开头的注释。改描述不一定非得改代码。</p>
+<pre><code class="language-md">## 对齐公司名
+- 要对齐公司名，跑 normalize_company_name，不要自己拼字符串。
+- 工具标了 unmatched 的名字列出来给我，别自己猜哪个是对的。</code></pre>
+<p>接进来的 MCP 服务器那边改不了，就在 AGENTS.md 里写清楚「先调用这个，不要手工拼」。这一句是写给模型的说明书，只是换了个地方放。</p>
+<div class="quote"><b>反例</b>：靠加更多参数来解决调用不对。zoey 一开始想的是给工具加一个 strict 开关，再加一个 dry_run，再加一个 format，让模型自己挑对的那个。可参数越多，模型要读的东西越多，描述那一行还是没回答「什么时候用我」。加了三个参数，问题一个字都没解决，因为问题从来不在参数上。先改那句描述，参数不够再说。</div>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 14-1 ★★</div><h3 style="margin-top:10px">改一句描述，看模型换不换行为</h3><p>40 分钟，产出是一份改造单和三个数。</p><ol class="steps"><li class="step"><span class="step-t">挑一个你天天用、但模型从来不主动调的工具</span><span class="step-d">把现在的名字和描述原文抄下来，一字不改</span></li><li class="step"><span class="step-t">写三句</span><span class="step-d">什么时候用它、做什么、输入输出约定。第一句放最前面</span></li><li class="step"><span class="step-t">改最容易传错的那个参数</span><span class="step-d">把可选值和省略后的行为写上</span></li><li class="step"><span class="step-t">写一句失败时怎么办</span><span class="step-d">模型失败的时候该走哪条路</span></li><li class="step"><span class="step-t">新开一个会话做同一件事</span><span class="step-d">旧描述和新描述各做一次，别在同一会话里试</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">它主动调了几次；参数传错几次；它有没有绕过你的工具自己拼字符串</span></li></ol>
+<p>第五步是关键。同一个会话里改描述，模型前面已经想过一轮，它会顺着上一轮想下去。新会话才看得出描述本身的力量。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六条是六个工具的描述，哪几个能让模型用对。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">名字 query，描述「查询数据库」。</span><span class="why">「查询数据库」只说了这个工具是什么，没说什么时候该用它，模型面前通常还有别的路。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">名字 query，描述「当用户问『查一下某某表』时用它。只接受表名，不要传条件；返回前 100 行。」</span><span class="why">什么时候用、输入要什么、返回什么，三样都在。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">名字 export_table，描述「导出表格。mode 是 strict 或 loose。」</span><span class="why">描述本身没说做什么、什么时候用。mode 的取值虽然写了，可没说哪个是默认，也没说省略会怎样。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">名字 export_table，描述「把查询结果导出成 CSV。mode 可选 strict（按公司名严格对齐，默认）或 loose（只去空格）。导不出时返回空文件并把原因写在第一行。」</span><span class="why">默认值写在括号里，失败时怎么办也说了。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">名字 fmt，描述「格式化数据。」</span><span class="why">五个字，模型连它是干什么的都不知道。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">名字 normalize_company_name，描述「当表格里的公司名写法不统一时用它：按 refs/company-names.csv 把名字对齐成规范写法，返回改过的名字和原名对照。」</span><span class="why">什么时候用、做什么、返回什么，三样都在。</span></button></div>
+<p>答案是（a）、（c）、（e）会让模型用不对，（b）、（d）、（f）能。</p>
+<p>（a）不行。「查询数据库」只说了这个工具是什么，没说什么时候该用它，模型面前通常还有别的路。</p>
+<p>（b）可以。什么时候用、输入要什么、返回什么，三样都在。</p>
+<p>（c）不行。描述本身没说做什么、什么时候用。mode 的取值虽然写了，可没说哪个是默认，也没说省略会怎样。</p>
+<p>（d）可以。默认值写在括号里，失败时怎么办也说了。</p>
+<p>（e）不行。五个字，模型连它是干什么的都不知道。</p>
+<p>（f）可以。什么时候用、做什么、返回什么，三样都在。</p>
+<p>再补一句，（b）和（d）都不是完美的。（b）没说查询失败会怎么样，（d）没说什么叫「导不出」。描述能救的是八成，剩下两成靠工具自己兜。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出工具的描述是给谁看的</span></label><label><input type="checkbox"><span>我知道模型什么时候读它，每次请求都读还是只读第一行</span></label><label><input type="checkbox"><span>我手上有至少一个工具，它的第一句说的是「什么时候用」</span></label><label><input type="checkbox"><span>我把最容易传错的那个参数的取值和省略后的行为写清楚了</span></label><label><input type="checkbox"><span>我知道写在 schema 里的默认值不会被系统替我填</span></label><label><input type="checkbox"><span>我分得清「改描述」和「遮蔽一个同名工具」不是一回事</span></label><label><input type="checkbox"><span>我有一条工具是模型从来不调的，我现在知道为什么</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那个模型从来不调的工具，它的描述第一句在说什么？</div><div class="q-item"><span class="stars">★★</span>如果你不能改工具的源码（别人的 MCP 服务器），你还能改哪三处？</div><div class="q-item"><span class="stars">★★★</span>描述写得太长要付哪三种代价？提示词长度是一种，还有两种是什么？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:487-488</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:647-652</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:177-177</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:309-309</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/src/tool-loading.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/src/tool-loading.ts:113-131</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:72-72</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:72-72</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:65-65</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:307-307</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/src/tools.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/src/tools.ts:257-262</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:12-21</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/types/claude-code.d.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/types/claude-code.d.ts:21124-21136</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/types/claude-code.d.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/types/claude-code.d.ts:21165-21180</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/implement.md:2-2</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/tool-catalog.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/tool-catalog.zh.md:118-133</a> <a class="fnback" href="#fnref-18">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 4 部 · 工具 · 第 14 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="13-connect-mcp.html">上一篇：接一个：MCP 不改代码就扩能力</a>
+<a href="appendix-a-glossary.html">下一篇：术语表</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"14-override-tool-description","quiz":{"a":{"ok":false,"why":"「查询数据库」只说了这个工具是什么，没说什么时候该用它，模型面前通常还有别的路。"},"b":{"ok":true,"why":"什么时候用、输入要什么、返回什么，三样都在。"},"c":{"ok":false,"why":"描述本身没说做什么、什么时候用。mode 的取值虽然写了，可没说哪个是默认，也没说省略会怎样。"},"d":{"ok":true,"why":"默认值写在括号里，失败时怎么办也说了。"},"e":{"ok":false,"why":"五个字，模型连它是干什么的都不知道。"},"f":{"ok":true,"why":"什么时候用、做什么、返回什么，三样都在。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

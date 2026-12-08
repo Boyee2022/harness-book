@@ -81,7 +81,8 @@
           "link": "/13-connect-mcp"
         },
         {
-          "text": "14. 改一个：覆盖工具的描述与默认行为（未发布）"
+          "text": "14. 改一个：覆盖工具的描述与默认行为",
+          "link": "/14-override-tool-description"
         },
         {
           "text": "15. 造一个：给 harness 加自己的工具（未发布）"

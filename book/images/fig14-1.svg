@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig14-1-title">
+  <title id="fig14-1-title">同一句描述，改之前和改之后模型的选择</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="40" y="26">改之前</text>
+
+  <rect class="box" x="40" y="34" width="246" height="92" rx="8"/>
+  <text class="body" x="58" y="64">公司名规范化工具</text>
+  <text class="said" x="58" y="92">模型读到：有个工具管公司名</text>
+  <text class="said" x="58" y="112">什么时候用？没说</text>
+
+  <path class="arrow" d="M292 80 L314 80 M308 74 L315 80 L308 86"/>
+
+  <rect class="hot" x="324" y="34" width="160" height="92" rx="8"/>
+  <text class="body" x="342" y="64">模型自己判断</text>
+  <text class="said" x="342" y="92">不用这个工具</text>
+  <text class="said" x="342" y="112">自己去拼字符串</text>
+
+  <path class="arrow" d="M490 80 L512 80 M506 74 L513 80 L506 86"/>
+
+  <rect class="box" x="522" y="34" width="318" height="92" rx="8"/>
+  <text class="body" x="540" y="64">八成对上了，两成对不上</text>
+  <text class="said" x="540" y="92">它省了一步，你多返工一轮</text>
+
+  <text class="label" x="40" y="156">改之后</text>
+
+  <rect class="box" x="40" y="164" width="246" height="92" rx="8"/>
+  <text class="body" x="58" y="194">当公司名写法不统一时用它</text>
+  <text class="said" x="58" y="222">按 CSV 对齐，返回原名对照</text>
+  <text class="said" x="58" y="242">什么时候用？说了</text>
+
+  <path class="arrow" d="M292 210 L314 210 M308 204 L315 210 L308 216"/>
+
+  <rect class="hot" x="324" y="164" width="160" height="92" rx="8"/>
+  <text class="body" x="342" y="194">模型开始调它</text>
+  <text class="said" x="342" y="222">参数照着说明传</text>
+  <text class="said" x="342" y="242">不再自己拼</text>
+
+  <path class="arrow" d="M490 210 L512 210 M506 204 L513 210 L506 216"/>
+
+  <rect class="box" x="522" y="164" width="318" height="92" rx="8"/>
+  <text class="body" x="540" y="194">名字对上了</text>
+  <text class="said" x="540" y="222">描述没多写一个字，只是换了写法</text>
+
+  <line class="rule" x1="40" y1="276" x2="840" y2="276"/>
+  <text class="note" x="40" y="298">模型读到的只有三样：名字、描述、参数结构。改一句话，它调用你工具的方式就变了</text>
+</svg>

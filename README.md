@@ -37,6 +37,7 @@
 - [11. 蒸馏：从会话日志里长出规则](book/11-distill-from-logs.md)
 - [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
+- [14. 改一个：覆盖工具的描述与默认行为](book/14-override-tool-description.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
@@ -45,7 +46,7 @@
 ## 进度
 
 <!-- status:start -->
-已发布（17 / 32）
+已发布（18 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -61,13 +62,13 @@
 - [11. 蒸馏：从会话日志里长出规则](book/11-distill-from-logs.md)
 - [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
+- [14. 改一个：覆盖工具的描述与默认行为](book/14-override-tool-description.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 
-未发布（15）
+未发布（14）
 
-- 14. 改一个：覆盖工具的描述与默认行为
 - 15. 造一个：给 harness 加自己的工具
 - 16. 先问再写：五道闸
 - 17. 规格驱动：从一句话到可执行的任务

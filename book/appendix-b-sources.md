@@ -218,8 +218,8 @@ generated: true
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 66-66 | 13 接一个：MCP 不改代码就扩能力 | failOnStartupError 默认 false：启动失败不拒绝插件激活，是默认宽容策略的原文 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 187-187 | 13 接一个：MCP 不改代码就扩能力 | stdio 子进程环境清洗：启动前删除凭据类变量与所有 DSH_* 变量，再合并配置里的 env | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/user/guide/mcp-memory.zh.md` | 13-13 | 13 接一个：MCP 不改代码就扩能力 | 密钥写进配置项的 config.env，不要直接写进 YAML | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 217-217 | 13 接一个：MCP 不改代码就扩能力 | 工具描述与输入 schema 会进入每一次请求：工具列表撑大上下文的账 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 109-109 | 13 接一个：MCP 不改代码就扩能力 | toolLoading: on-demand 的机制：工具不进列表，系统提示词只列名字与描述首行，模型用 load_tools 按需加载 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 217-217 | 13 接一个：MCP 不改代码就扩能力、14 改一个：覆盖工具的描述与默认行为 | 工具描述与输入 schema 会进入每一次请求：工具列表撑大上下文的账 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 109-109 | 13 接一个：MCP 不改代码就扩能力、14 改一个：覆盖工具的描述与默认行为 | toolLoading: on-demand 的机制：工具不进列表，系统提示词只列名字与描述首行，模型用 load_tools 按需加载 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-manager/README.zh.md` | 116-116 | 13 接一个：MCP 不改代码就扩能力 | 有问题的服务器行只让自己失败，宿主给一条警告，其他服务器照常启动 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-manager/README.zh.md` | 243-243 | 13 接一个：MCP 不改代码就扩能力 | 反例：servers 字典整体校验，一个条目不合法会让所有服务器都不启动 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 293-293 | 13 接一个：MCP 不改代码就扩能力 | 固定的 MCP SDK 仍在演化，上游破坏性变更需要更新桥接：诚实交代接口会变 | 2026-12-07 |
@@ -278,3 +278,19 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-4 | 9 一段按需加载的指令 | 对照的正面例子：描述把场景写进去，把动作留在正文里——触发该怎么写的依据 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 129-135 | 3 把「做好」说成一句能判断的话 | 澄清问题最多五个、必须短选项或短词作答、只问会实质影响架构与合规的问题 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 303-306 | 3 把「做好」说成一句能判断的话 | 待澄清标记最多三个，只给真正关键、有多种合理解释、没有合理默认值的决定 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 487-488 | 14 改一个：覆盖工具的描述与默认行为 | defineTool 的 description 注释：发给模型的人类可读描述——描述是给模型看的，不是给人看的说明书 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 647-652 | 14 改一个：覆盖工具的描述与默认行为 | projectToolSchema 只保留 name、description、parameters：模型真正看到的只有三样 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 12-21 | 14 改一个：覆盖工具的描述与默认行为 | 参数注解四类，default 与 examples 明确标着「非校验注解」：写在 schema 里的默认值不会替模型填参数 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 30-30 | 14 改一个：覆盖工具的描述与默认行为 | 官方说法：用工具的描述与参数描述向模型说明该工具 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 65-65 | 14 改一个：覆盖工具的描述与默认行为 | guidance 是跟随工具可用性的系统提示词段，更近的同名定义会把它一起隐藏；新增使用指引不被鼓励 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 72-72 | 14 改一个：覆盖工具的描述与默认行为 | 较近的注册与引入遮蔽较远的；同一作用域同名两个不同定义以 INVALID_TOOL_COMPOSITION 失败——覆盖描述的做法与它的两条硬规矩 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 177-177 | 14 改一个：覆盖工具的描述与默认行为 | 普通模式下模型看到每个可见工具的确切名称、描述与 JSON Schema，限制、遮蔽与扩展注册改变最终工具集合 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 307-307 | 14 改一个：覆盖工具的描述与默认行为 | 工具在自身的 schema 中描述自己；新增使用指引不被鼓励——DSH 自己的取舍 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 309-309 | 14 改一个：覆盖工具的描述与默认行为 | 每个模型步骤之前重新捕获工具清单并由提示词声明这些条目：描述在什么时候被读到 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/src/tool-loading.ts` | 113-131 | 14 改一个：覆盖工具的描述与默认行为 | 按需目录的实现：只取描述第一行、压平空白、超过上限截断——第一行决定模型会不会点开这个工具 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 72-72 | 14 改一个：覆盖工具的描述与默认行为 | catalogDescriptionMaxLength 默认 160：目录摘要的长度上限 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/src/tools.ts` | 257-262 | 14 改一个：覆盖工具的描述与默认行为 | MCP 工具的描述原样取自服务器（tool.description ?? ''）：接进来的工具描述不是你的 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/tool-catalog.zh.md` | 118-133 | 14 改一个：覆盖工具的描述与默认行为 | 已交付工具 im_read 的真实描述与参数描述（省略参数时的行为写在参数说明里）：可直接照抄的写法 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/types/claude-code.d.ts` | 21124-21136 | 14 改一个：覆盖工具的描述与默认行为 | tool.describe 的输入：引擎第一次为模型渲染工具 schema 时给出的那份描述 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `mods/types/claude-code.d.ts` | 21165-21180 | 14 改一个：覆盖工具的描述与默认行为 | tool.describe 的返回：模型看到的描述就是它；isDeferred 挪位置；改描述会重写提示词缓存并丢掉模型之前的思考 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 2-2 | 14 改一个：覆盖工具的描述与默认行为 | 命令描述就一句话，说清这条命令会干什么：模型靠这一句挑命令 | 2026-12-08 |
