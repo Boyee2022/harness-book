@@ -3,6 +3,7 @@ import nav from '../nav.json'
 import { bookFootnotes } from './md-footnotes.mjs'
 import { bookContainers, bookDeck, bookQuoteChat } from './md-containers.mjs'
 import { bookInteractive } from './md-interactive.mjs'
+import { bookBlocks } from './md-blocks.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -19,6 +20,7 @@ export default defineConfig({
       md.use(bookFootnotes)
       md.use(bookContainers)
       md.use(bookQuoteChat)
+      md.use(bookBlocks)
       md.use(bookInteractive)
     }
   },

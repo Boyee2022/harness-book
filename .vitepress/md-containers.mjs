@@ -64,8 +64,16 @@ function rawText(tokens) {
 
 function chatHtml(blocks, md) {
   const out = ['<div class="chat">']
+  // 一段引用里可能有多轮对话，要按行拆成多个气泡，
+  // 否则整段挤进一个气泡里，看不出谁说了什么。
+  const lines = []
   for (const b of blocks) {
-    const line = inlineContent(b)
+    for (const l of inlineContent(b).split('\n')) {
+      const t = l.trim()
+      if (t) lines.push(t)
+    }
+  }
+  for (const line of lines) {
     const at = line.indexOf('：')
     const who = at > 0 ? line.slice(0, at) : ''
     const msg = at > 0 ? line.slice(at + 1) : line
