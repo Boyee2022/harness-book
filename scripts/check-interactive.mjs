@@ -5,9 +5,10 @@
 // ② 附录 E 二十六张清单都写 id="check"，getElementById 只拿到第一张，
 //    185 个复选框里 178 个是死的
 //
-// 这道闸扫已生成的产物，只查两类东西：
+// 这道闸查三样：
 // 重复 id（限定在交互元素上，脚注的 fnref-N 重复是正常用法）
 // 该有的交互标记成对出现
+// sidecar 的判定键与正文选项一一对应（少一个键，那个选项就会被静默判成错）
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -52,6 +53,38 @@ export function checkDir(dir, problems) {
   return problems
 }
 
+// 正文里的 (a) 到 (f) 选项，与 sidecar 里 quiz 的键必须一一对应。
+// 少一个键，那个选项在页面上会被渲染成 data-ok="0"，即正确答案被判成错的。
+export function checkQuizKeys(bookDir, problems) {
+  for (const f of readdirSync(bookDir).filter((x) => /^[0-9][0-9]-.*[.]md$/.test(x))) {
+    const md = readFileSync(join(bookDir, f), 'utf8')
+    const keys = [...md.matchAll(/^\(([a-f])\)\s/gm)].map((m) => m[1])
+    if (!keys.length) continue
+    const side = join(bookDir, 'interactive', f.replace(/[.]md$/, '.json'))
+    if (!existsSync(side)) {
+      problems.push(f + ': 有 ' + keys.length + ' 个选项，但没有对应的 sidecar（interactive/' + f.replace(/[.]md$/, '.json') + '）')
+      continue
+    }
+    let q = {}
+    try {
+      q = JSON.parse(readFileSync(side, 'utf8')).quiz || {}
+    } catch (e) {
+      problems.push(f + ': sidecar 解析失败')
+      continue
+    }
+    for (const k of keys) {
+      if (!q[k]) problems.push(f + ': 选项 (' + k + ') 在 sidecar 里没有判定，页面上会被判成错的')
+      else if (typeof q[k].ok !== 'boolean' || !q[k].why) {
+        problems.push(f + ': sidecar 里选项 (' + k + ') 缺 ok 或 why')
+      }
+    }
+    for (const k of Object.keys(q)) {
+      if (!keys.includes(k)) problems.push(f + ': sidecar 里有选项 (' + k + ')，正文里没有')
+    }
+  }
+  return problems
+}
+
 function main() {
   const problems = []
   const siteDir = '.vitepress/dist'
@@ -64,13 +97,16 @@ function main() {
   // 站点产物要先构建；没构建就跳过这一边，不算失败。
   if (existsSync(siteDir)) checkDir(siteDir, problems)
 
+  // 判定键与正文选项的对应关系
+  checkQuizKeys('book', problems)
+
   for (const p of problems) console.error(p)
   if (problems.length) {
     console.error('check-interactive: ' + problems.length + ' 处问题')
     process.exitCode = 1
     return
   }
-  console.log('check-interactive: 交互元素齐全')
+  console.log('check-interactive: 交互元素齐全，判定键与正文对得上')
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) main()
