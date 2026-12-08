@@ -2,7 +2,7 @@
   "name": "harness-book",
   "private": true,
   "type": "module",
-  "description": "《从许愿到插件》——一个人怎么带一支工程队",
+  "description": "《Happy Coding》——快乐、高效、科学地与 AI 协作",
   "author": "Boyee",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/Boyee2022/harness-book.git" },
