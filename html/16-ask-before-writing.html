@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先问再写：五道闸 · 从许愿到插件</title>
+<meta name="description" content="第 1 篇那三分钟，我后来又碰到一次。这一次我在输入框里停了一会儿，先让五个问题过了一遍。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+</span>
+<a class="cta" href="#p4">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 5 部 · 工作流 · 第 16 篇</div>
+<h1>先问再写：五道闸</h1>
+<p class="sub">第 1 篇那三分钟，我后来又碰到一次。这一次我在输入框里停了一会儿，先让五个问题过了一遍。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：五个能在动手前问出口的问题，一张能贴进 AGENTS.md 的闸表，和一条没有 harness 也能走完的做法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+<a href="#p4">你的最小版本</a>
+<a href="#p5">自检清单</a>
+<a href="#p6">思考题</a>
+</nav>
+<main class="wrap">
+<p>同一个仓库，同一块表单，同一个我。</p>
+<p>上一次我打完「帮我加个通知」用了三秒，然后花三分钟改了三版。这一次我在输入框里停了三十秒，把五个问题在心里过了一遍，才按下回车。</p>
+<p>三分钟还是三分钟。花的地方不一样了。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">那三分钟我复盘过很多次。工具没换，模型没换，我只换了三句话。第 1 篇把它记成需求欠账。</p>
+<p>今天换个角度说同一件事：那三分钟里，一道闸都没有。</p>
+<p>闸这个字我用得很实。一道闸是一个问题，答不上来就不许往下走。不是建议，不是清单上打个勾，是「这一问答不出来，这一步就不开始」。</p>
+<div class="chain"><span class="node">说清要什么</span><span class="arrow">→</span><span class="node">挑一个做法</span><span class="arrow">→</span><span class="node">让人批准</span><span class="arrow">→</span><span class="node">写成计划</span><span class="arrow">→</span><span class="node">定下验收</span></div>
+<p>五道闸，五个问题。</p>
+<div class="grid three"><div class="card"><h3>一，需求说清没有</h3>
+<p>谁用，什么时候用，用完他做什么。</p></div><div class="card"><h3>二，方案挑过没有</h3>
+<p>至少两个做法，各自的代价是什么，你走哪条。</p></div><div class="card"><h3>三，设计批了没有</h3>
+<p>人看过、点头了，才允许写第一行产品代码。</p></div><div class="card"><h3>四，计划写了吗</h3>
+<p>落到文件，一步一个能验的结果。</p></div><div class="card"><h3>五，验收标准有吗</h3>
+<p>做完拿什么证明，哪条命令，输出长什么样。</p></div></div>
+<p>顺序不能换。前一道没过，后一道问了也白问：需求没清，方案是给错的人挑的；方案没挑，设计批的就是一个你没比较过的东西。</p>
+<p>同一个场景，两次的样子。</p>
+<div class="timeline"><div class="step"><div class="n">第一次</div><div>说一句话，改三版，每句钉死一个维度<div class="pin">代价：三分钟和一次回退</div></div></div><div class="step"><div class="n">这一次</div><div>先过五道闸，第一版就发对了群<div class="pin">代价：开头那三十秒的安静</div></div></div></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig16-1-title">
+  <title id="fig16-1-title">五道闸与跳过它的代价</title>
+  <style>
+    .bg { fill: #FAF9F5; }
+    .gate { fill: #FFFFFF; stroke: #E8E6DC; stroke-width: 1.5; }
+    .num { fill: #CC785C; }
+    .numtext { font: 600 13px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #FAF9F5; text-anchor: middle; }
+    .title { font: 600 15px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .sub { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #6E6B64; }
+    .label { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #8C8880; }
+    .head { font: 600 14px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .skip { font: 11px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #CC785C; }
+    .cost { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .body { font: 16px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .note { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #8C8880; }
+    .arrow { stroke: #C9C4B8; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .drop { stroke: #DCD7C8; stroke-width: 1; stroke-dasharray: 3 4; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; }
+    .bar { fill: #CC785C; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="880" height="420"/>
+
+  <text class="head" x="40" y="40">五道闸</text>
+  <text class="label" x="840" y="40" text-anchor="end">顺序不能换</text>
+
+  <rect class="gate" x="40" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="66" cy="88" r="13"/>
+  <text class="numtext" x="66" y="93">1</text>
+  <text class="title" x="88" y="94">需求说清</text>
+  <text class="sub" x="56" y="124">谁用、何时用</text>
+  <text class="sub" x="56" y="142">用完做什么</text>
+
+  <path class="arrow" d="M196 108 L206 108 M201 103 L207 108 L201 113"/>
+
+  <rect class="gate" x="210" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="236" cy="88" r="13"/>
+  <text class="numtext" x="236" y="93">2</text>
+  <text class="title" x="258" y="94">方案挑过</text>
+  <text class="sub" x="226" y="124">两三个做法</text>
+  <text class="sub" x="226" y="142">代价各是什么</text>
+
+  <path class="arrow" d="M366 108 L376 108 M371 103 L377 108 L371 113"/>
+
+  <rect class="gate" x="380" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="406" cy="88" r="13"/>
+  <text class="numtext" x="406" y="93">3</text>
+  <text class="title" x="428" y="94">设计批了</text>
+  <text class="sub" x="396" y="124">人点头</text>
+  <text class="sub" x="396" y="142">才动手</text>
+
+  <path class="arrow" d="M536 108 L546 108 M541 103 L547 108 L541 113"/>
+
+  <rect class="gate" x="550" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="576" cy="88" r="13"/>
+  <text class="numtext" x="576" y="93">4</text>
+  <text class="title" x="598" y="94">计划写了</text>
+  <text class="sub" x="566" y="124">一步一验</text>
+  <text class="sub" x="566" y="142">落到文件</text>
+
+  <path class="arrow" d="M706 108 L716 108 M711 103 L717 108 L711 113"/>
+
+  <rect class="gate" x="720" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="746" cy="88" r="13"/>
+  <text class="numtext" x="746" y="93">5</text>
+  <text class="title" x="768" y="94">验收标准</text>
+  <text class="sub" x="736" y="124">先写命令</text>
+  <text class="sub" x="736" y="142">再开工</text>
+
+  <path class="drop" d="M115 152 L115 178"/>
+  <text class="skip" x="40" y="196">跳过它</text>
+  <text class="cost" x="40" y="218">三版都不是</text>
+  <text class="cost" x="40" y="236">你要的那版</text>
+
+  <path class="drop" d="M285 152 L285 178"/>
+  <text class="skip" x="210" y="196">跳过它</text>
+  <text class="cost" x="210" y="218">做完才发现</text>
+  <text class="cost" x="210" y="236">方向反了</text>
+
+  <path class="drop" d="M455 152 L455 178"/>
+  <text class="skip" x="380" y="196">跳过它</text>
+  <text class="cost" x="380" y="218">它替你做了</text>
+  <text class="cost" x="380" y="236">关键的取舍</text>
+
+  <path class="drop" d="M625 152 L625 178"/>
+  <text class="skip" x="550" y="196">跳过它</text>
+  <text class="cost" x="550" y="218">一次改太多</text>
+  <text class="cost" x="550" y="236">评审看不懂</text>
+
+  <path class="drop" d="M795 152 L795 178"/>
+  <text class="skip" x="720" y="196">跳过它</text>
+  <text class="cost" x="720" y="218">说做完了</text>
+  <text class="cost" x="720" y="236">其实没跑过</text>
+
+  <line class="rule" x1="40" y1="264" x2="840" y2="264"/>
+
+  <text class="label" x="40" y="294">同一块表单，两次三分钟</text>
+  <rect class="bar" x="40" y="310" width="3" height="62"/>
+  <text class="body" x="60" y="334">没闸：一句需求，三版代码，三次返工。</text>
+  <text class="body" x="60" y="366">有闸：五个问题，一版代码，一次交付。</text>
+
+  <text class="note" x="40" y="402">闸在动手之前，不在道歉之后。</text>
+</svg><figcaption>图16-1 五道闸与跳过它的代价</figcaption></figure>
+<p>上半段是五道闸，顺序从左到右。下半段写着跳过这道闸之后，代价会落在哪一版里。第 1 篇那三分钟，是连着跳过前三道的样子。</p>
+<div class="quote"><b>反例</b>：把五道闸当成五道手续，五分钟盖完五个章。方案是自己想的，批准是自己点的，验收标准是「看起来对了」。闸还在，人不在。闸拦得住「没想清就动手」，拦不住「自己想清就算了」。</div>
+<p>闸有代价，我不打算把它说得轻。开头那几分钟屏幕上没有动的东西，你会觉得自己没在干活。人最有冲动的时候，恰好是闸要你停的时候。</p>
+<div class="pull">闸不是让你多想一会儿，是让你把那句话说完再动手。</div>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本是 superpowers。它把这套东西写成了一条链，链上有四个技能。</p>
+<p>brainstorming 技能把动手前的动作列成四步，明说顺序不能换：摆方案让人挑、写设计文档、拿批准、进写计划。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup> 这四步对上我前四道闸，第五道在另一个技能里。</p>
+<p>它开头那句值得抄在这里：你建的是你以为对方想要的东西，而这个以为通常比感觉上要薄。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup> 薄这个字用得准，跟你会不会写字没关系。你想要什么，常常是看见几个选项之后才成形的。</p>
+<h3>闸一，需求说清没有。</h3>
+<p>这一道考验的不是对方，是提问的人。三条规矩。</p>
+<ol class="steps"><li class="step"><span class="step-t">一次只问一个</span><span class="step-d">连着问五个，人会开始随口答；问完一个，等回答，再问下一个</span></li><li class="step"><span class="step-t">不给菜单</span><span class="step-d">列出几个选项让人挑是红旗；选项会引导，人会挑一个看起来对的，而不是说出自己真要的</span></li><li class="step"><span class="step-t">只问会改变做法的</span><span class="step-d">答案不影响做什么的，自己定，做了就说；流程上的事从来不是问题</span></li></ol>
+<p>第一条来自公开的 grill-me 技能，它把「一次只问一个」和「能查的自己查」写在一起。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup> 后两条在 brainstorming 里：不给菜单在红旗表，只问会改变做法在正文。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>第三条最容易被忽略。闸一变成一轮盘问，人就开始烦，烦了以后每个答案都是「你看着办」。到那一步，闸还在，信息没了。</p>
+<h3>闸二，方案挑过没有。</h3>
+<p>原文的要求很具体：弄明白对方要什么之后、写任何东西之前，把几种做法单独放一条消息；去掉弱的，留下两三个，具体到能想象出来，各自代价写清，推荐一个并说明理由，再问对方走哪条。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>还有一个诚实条款：如果确实只有一种做法说得通，就直说，别硬凑第二个。凑出来的选项比没有选项更坏。</p>
+<h3>闸三，设计批了没有。</h3>
+<p>这一道在原文里是一个硬闸，用大写标签写着。设计文档没被批准之前，不许写产品代码、不许搭架子、不许装依赖、不许建项目、不许调用实现类的技能；读代码、查资料随便。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<p>它把「批准」也钉死了：对方说「听起来不错」，批的是你给他看的那个想法；一份你还没写出来的设计，不算被批准。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<h3>闸四，计划写了吗。</h3>
+<p>这份计划要写给一个没见过这个仓库、也没读过规格的人。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup> 每一步只做一个动作，带一个能检验的结果：写失败的测试、跑一遍确认它失败、写最少的实现、再跑一遍、提交。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<p>计划不是代码的抄本。原文那句我记了很久：计划是执行的人自己定不了的那些决定；比它描述的代码还长的计划，是把代码先写了一遍。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup> 写完还要请人看一遍，确认它抓到了你要的东西，再动手。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
+<blockquote class="bigquote">计划是执行的人自己定不了的那些决定。<span class="who">writing-plans 技能里的一句，后面跟着半句：比代码还长的计划，是把代码先写了一遍</span></blockquote>
+<div class="numbers"><div class="number"><div class="number-v">5</div><div class="number-l">五道闸</div><div class="number-d">每一道都能答「是」或「不是」</div></div><div class="number"><div class="number-v">4</div><div class="number-l">四步顺序</div><div class="number-d">摆方案、写设计、拿批准、写计划</div></div><div class="number"><div class="number-v">4</div><div class="number-l">允许停下的情况</div><div class="number-d">不可逆、涉安全、工作树外的副作用、计划坏到没法走</div></div><div class="number"><div class="number-v">0</div><div class="number-l">批准前允许写的产品代码</div><div class="number-d">读代码、查资料不算</div></div></div>
+<h3>闸五，验收标准有吗。</h3>
+<p>这一道是验收门（gate）的本体。铁律只有一句：没有新的验证证据，不许声称完成。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> 后面是五步：找出哪条命令能证明这句话、跑完整条命令、读全量输出和退出码、看输出是否支持这个结论、然后才开口。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
+<p>它有一张常见失败表，最扎人的一行是「测试通过」：要的是这次命令的输出，不是上一次跑过，也不是「应该能过」。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
+<div class="banner"><div class="en">No evidence, no claim.</div><div class="zh">没有证据，就不说做完了。</div></div>
+<p>五道闸到这里齐了。有一件事得说清楚：闸主要守在两个时刻，动手前，和声称完成时。中间不要一步一步停。</p>
+<p>executing-plans 技能写得很干脆：只有四种情况停下来问，不可逆或破坏性的操作、涉安全的动作、工作树外面的副作用（合并、往共享分支推、发布）、计划坏到往前每一步都是猜。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup> 其余的分歧自己裁，裁完记一笔账：决定了什么、为什么、错了付什么代价。<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup></p>
+<details class="reveal"><summary>哪一道闸最容易被糊弄</summary><div class="reveal-body"><p>dk 问过我这个问题。我的答案是第三道，因为批你的人可以是你自己。前两道闸至少留下了一张问题表和一组方案，第五道闸有一行命令，第三道闸什么都没留下，只有一句「我觉得可以」。</p>
+<p>一个人干活的时候，第三道闸怎么办。我的做法是把设计贴给一个不写这段代码的人，请他在一天之内回一句话。他不必懂全部，他只需要说「我明白你要做什么」。这句回话是这道闸唯一的证据。</p></div></details>
+<div class="compare"><div class="side"><h4>superpowers 把闸写成技能</h4>五道闸各是一个技能，什么时候加载、按什么顺序走，写在技能自己的文件里。代价是：你得先有一套能按需加载技能的 harness。</div><div class="divider"></div><div class="side"><h4>agents.md 把闸写进仓库</h4>agents.md 这个仓库自己的 AGENTS.md 只有几十行，第一条就把「在 agent 会话里不要跑 npm run build」写死，后面跟一句为什么。一条规则，一个后果，一个理由。</div></div>
+<p>右边那条规则来自 agents.md 仓库自己的 AGENTS.md。<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></p>
+<p>两种放法不冲突。有 harness 就把闸放进技能，让它在你动手前自己加载；没有，就把闸写进仓库的规矩里，靠你每次开工前看一眼。</p>
+<h3>闸是纪律，不是脚本。</h3>
+<p>脚本能替你跑测试，替不了你决定要不要开工。这五道闸里没有一道需要工具，需要的是你肯在动手前停一下。</p>
+<h2 id="p3">落到你的仓库</h2>
+<p class="lead">第一件，写一份 gates.md，放在仓库根目录。</p>
+<pre><code class="language-md"># 五道闸
+
+| 闸 | 问题 | 通过的样子 | 谁批 |
+|---|---|---|---|
+| 1 需求 | 谁用，什么时候用，用完做什么 | 三问都有答案，而且是我说的 | 我 |
+| 2 方案 | 两个做法，代价各是什么 | 我指了一个，理由写下来 | 我 |
+| 3 设计 | 有人看过并且点头了吗 | 对方回一句「就按这个做」 | 对方 |
+| 4 计划 | 每一步都能验吗 | 每步有一条命令或一个手验动作 | 我 |
+| 5 验收 | 哪条命令能证明做完了 | 命令写出来，并且跑过一遍 | 我 |</code></pre>
+<p>第二件，把这六条贴进 AGENTS.md。它是给 AI 看的，动词要用它读得懂的样子。</p>
+<pre><code class="language-md">## 五道闸
+- 需求没说清之前先问，一次问一个，能自己查的不要问人。
+- 给方案时至少两个，写清各自代价，推荐一个。
+- 设计没被批准之前，不写产品代码、不装依赖、不建项目。
+- 计划落到 docs/plans/，每一步写清怎么验。
+- 声称完成之前，把验收命令跑一遍，把输出贴出来。
+- 只有四种情况停下来问：不可逆、涉安全、影响工作树外、计划坏到没法走。</code></pre>
+<p>第三件，第一周只在一件事上用。</p>
+<ol class="steps"><li class="step"><span class="step-t">挑一件半天能做完的</span><span class="step-d">大项目上闸，你会在第三道闸就放弃</span></li><li class="step"><span class="step-t">闸三必须是真的别人</span><span class="step-d">自己批等于没批，这一道宁可贵一点</span></li><li class="step"><span class="step-t">闸五先写命令</span><span class="step-d">写不出命令，说明你还不知道什么叫做完，先别开工</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">它问出几个你没想到的问题、你中途改口几次、返工几次</span></li></ol>
+<div class="note"><p>闸只守开始和声称完成两个时刻。中间一步一停，流程会把人磨死。</p></div>
+<h2 id="p4">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 16-1 ★★</div><h3 style="margin-top:10px">45 分钟，产出是一张填过的闸表，加三个数</h3><ol class="steps"><li class="step"><span class="step-t">挑一件真事</span><span class="step-d">半天能做完、你还没开始的那件</span></li><li class="step"><span class="step-t">只走前三道闸</span><span class="step-d">问、挑、批。这期间一行代码都不写</span></li><li class="step"><span class="step-t">第四道闸落成文件</span><span class="step-d">五到八步，每步写清怎么验</span></li><li class="step"><span class="step-t">第五道闸先写命令</span><span class="step-d">开工之前写，做完再跑，贴输出</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">问出几个没想到的问题、改口几次、返工几次</span></li></ol>
+<h3>没有 harness 时的替代做法。</h3>
+<p>你手上任何一个 AI 编程工具都能做完这件事，不需要 superpowers，也不需要 DSH。</p>
+<p>开五个会话，一个会话过一道闸。每个会话开头贴同一段话：只回答这一道闸的问题，不要写代码，不要改文件。</p>
+<p>闸一在会话里一次问一个；闸二让它给两个做法和各自代价；闸三把设计粘给同事，等他回一句「就按这个做」，再开第四个会话；闸四让它在会话里把计划写成带勾选框的清单；闸五开工前就写一条命令，做完跑一遍，把输出贴回来。</p>
+<p>改了什么，用 <code>git diff</code> 看。没有 git 就把改动前的文件另存一份，用任何一个对比工具比。证据的形式不重要，有没有证据重要。</p>
+<h3>只读部分（10 分钟）</h3>
+<p>下面六句话，判断对错。答案在后面。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">五道闸的顺序可以换：先写代码，回头再补设计文档，只要事后补上就行。</span><span class="why">错。四步的顺序是写死的：摆方案、写设计、拿批准、进写计划。设计文档的意义在于它先于代码，事后补上的只是记录。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">需求还没问清的时候，让它先给五个选项让你挑，比它自己开口问更快。</span><span class="why">错。给菜单是红旗，选项会引导。先让对方用自己的话描述，再谈选项。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">设计文档没被批准之前，读代码、查资料是允许的，写产品代码不允许。</span><span class="why">对。硬闸管的是「建」：写产品代码、搭架子、装依赖、建项目。读和探索明确被允许。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">一份好的计划，要写到让一个没见过这个仓库的人也能照着做。</span><span class="why">对。计划是写给一个没见过这个代码库、也没读过规格的人；他写得出通用代码，但猜不到你做的那些决定。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">闸的意思是每一步都停下来问人，问得越多越安全。</span><span class="why">错。只问会改变做法的；执行中只有四种情况停下来问，其余自己裁决，记账。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">验收标准可以等做完再想，反正到时候看一眼就知道对不对。</span><span class="why">错。验收要的是这次命令的输出，不是「应该能过」，也不是做完回头看一眼。</span></button></div>
+<p>答案是 (c)、(d) 对，(a)、(b)、(e)、(f) 错。</p>
+<p>（a）错。四步的顺序是写死的：摆方案、写设计、拿批准、进写计划。设计文档的意义在于它先于代码，事后补上的只是记录。</p>
+<p>（b）错。给菜单是红旗，选项会引导。先让对方用自己的话描述，再谈选项。</p>
+<p>（c）对。硬闸管的是「建」：写产品代码、搭架子、装依赖、建项目。读和探索明确被允许。</p>
+<p>（d）对。计划是写给一个没见过这个代码库、也没读过规格的人；他写得出通用代码，但猜不到你做的那些决定。</p>
+<p>（e）错。只问会改变做法的；执行中只有四种情况停下来问，其余自己裁决，记账。</p>
+<p>（f）错。验收要的是这次命令的输出，不是「应该能过」，也不是做完回头看一眼。</p></div>
+<h2 id="p5">自检清单</h2>
+<div class="check" id="check"><label><input type="checkbox"><span>我能说出五道闸分别是什么，以及为什么顺序不能换</span></label><label><input type="checkbox"><span>我的第三道闸有一个真人批，不是我自己</span></label><label><input type="checkbox"><span>我知道闸一只问会改变做法的问题，不是把所有问题都问一遍</span></label><label><input type="checkbox"><span>我有一份落到文件的计划，每一步都写了怎么验</span></label><label><input type="checkbox"><span>我的第五道闸是一条命令，不是一句「看起来对了」</span></label><label><input type="checkbox"><span>我知道执行中只有四种情况该停下来问</span></label><label><input type="checkbox"><span>我至少做过一次没有 harness 的五道闸</span></label></div>
+<h2 id="p6">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你上一次返工，是哪一道闸没设？如果只补一道，补哪道最划算？</div><div class="q-item"><span class="stars">★★★</span>闸三要求一个真人点头。在一人团队里，这个人可以是谁？他说「行」的时候，你要他看见什么才算真的批了？</div><div class="q-item"><span class="stars">★★</span>五道闸会把开工时间往后推。什么情况下你愿意接受这个推迟，什么情况下你宁可先做一个粗糙的原型？</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:26-32</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:8-11</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:285-294</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:101-105</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:156-167</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-plans/SKILL.md:10-10</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-plans/SKILL.md:45-50</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-plans/SKILL.md:157-158</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-plans/SKILL.md:179-185</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-20</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:24-35</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:42-42</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/executing-plans/SKILL.md:39-43</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/executing-plans/SKILL.md:32-37</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:8-14</a> <a class="fnback" href="#fnref-17">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 5 部 · 工作流 · 第 16 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="15-build-your-own-tool.html">上一篇：造一个：给 harness 加自己的工具</a>
+<a href="17-spec-driven.html">下一篇：规格驱动：从一句话到可执行的任务</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"16-ask-before-writing","quiz":{"a":{"ok":false,"why":"错。四步的顺序是写死的：摆方案、写设计、拿批准、进写计划。设计文档的意义在于它先于代码，事后补上的只是记录。"},"b":{"ok":false,"why":"错。给菜单是红旗，选项会引导。先让对方用自己的话描述，再谈选项。"},"c":{"ok":true,"why":"对。硬闸管的是「建」：写产品代码、搭架子、装依赖、建项目。读和探索明确被允许。"},"d":{"ok":true,"why":"对。计划是写给一个没见过这个代码库、也没读过规格的人；他写得出通用代码，但猜不到你做的那些决定。"},"e":{"ok":false,"why":"错。只问会改变做法的；执行中只有四种情况停下来问，其余自己裁决，记账。"},"f":{"ok":false,"why":"错。验收要的是这次命令的输出，不是「应该能过」，也不是做完回头看一眼。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

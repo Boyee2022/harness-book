@@ -267,8 +267,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>脚本名是 <code>test-skill-size.sh</code>。它卡在两万字节。理由也在注释里<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>：上下文压缩之后，助手会把调用过的技能重新贴回来，但截到两万字符为止；超出那段的部分，这一整场会话里就没了，除非它重新去读文件。</p></div><div class="card"><h3>命名和头字段</h3>
 <p>脚本名是 <code>test-skill-structure.sh</code>。它检查技能名字跟目录名对不对得上、描述是不是以 Use when 开头、有没有超过 1024 个字符、描述里有没有混进 dispatch、then、step 这几个流程词<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p></div></div>
 <p>这个脚本自己在开头写了一句话，是这一篇最该引的一句<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>：行为由维护者另存的情景评测来测，这个脚本只检查 shell 能检查的东西。</p>
-<div class="compare"><div class="side"><h4>能机械查的</h4></div><div class="divider"></div><div class="side"><h4>必须真跑的</h4>布局、体量、命名、头字段、点名的请求会不会加载。这些可以进流水线，跑一次就有结果。
-真实请求上会不会自己找对技能、压力下还守不守规矩、出来的结果对不对。这些只有真跑一遍才知道。</div></div>
+<div class="compare"><div class="side"><h4>能机械查的</h4>布局、体量、命名、头字段、点名的请求会不会加载。这些可以进流水线，跑一次就有结果。</div><div class="divider"></div><div class="side"><h4>必须真跑的</h4>真实请求上会不会自己找对技能、压力下还守不守规矩、出来的结果对不对。这些只有真跑一遍才知道。</div></div>
 <p><strong>蓝本那套脚本，测的是布局、体量、命名。测「行为」的评测在另一个仓库。</strong>贡献指南里也是这么分的：插件的基础设施测试留在 tests 里，技能行为的评测搬到另一个仓库去<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。</p>
 <p>顺带说一句，目录名会骗人。<code>tests/writing-skills</code> 下面那个测试，测的其实是画图脚本能不能把示意图渲染出来<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>，跟这条技能在真实请求里表现如何没关系。</p>
 <h3>有一处，是真的在测「加载」</h3>

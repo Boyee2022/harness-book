@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>造一个：给 harness 加自己的工具 · 从许愿到插件</title>
+<meta name="description" content="前两篇讲接一个和改一个。这一篇讲造一个，五样东西里最难写的是失败那一样。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+</span>
+<a class="cta" href="#p2">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 4 部 · 工具 · 第 15 篇</div>
+<h1>造一个：给 harness 加自己的工具</h1>
+<p class="sub">前两篇讲接一个和改一个。这一篇讲造一个，五样东西里最难写的是失败那一样。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+</div>
+<div class="meta">读完你会带走：一个工具的五样东西，一张能直接填的工具身份证，三次故意失败的实验，和一条不用 harness 也能做完的路。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+</nav>
+<main class="wrap">
+<p>zoey 每天收盘后要做一件事：把行情导出的表里那列北向资金从万元换成亿元，留两位小数，再贴回跟踪表。</p>
+<p>三行操作。选列，除一万，改格式。她手快，两分钟。</p>
+<p>后来她把这三行写成了脚本，三十行，跑了三个月。</p>
+<p>第四个月的第一周，导出那边把单位从万元悄悄换成了元，表头一个字没改。脚本照旧除以一万。</p>
+<p>整列数字大了四个数量级，看着还是数字。</p>
+<p>她带着那张表进了晨会，照着第一行念了一遍。</p>
+<p>没有人报错。脚本正常退出，退出码是 0。</p>
+<div class="timeline"><div class="step"><div class="n">第一版</div><div>三行手敲，两分钟，偶尔漏一行<div class="pin">钉死了：这件事天天要做</div></div></div><div class="step"><div class="n">第二版</div><div>三十行脚本，跑通了，两分钟省下来<div class="pin">钉死了：手可以离开键盘</div></div></div><div class="step"><div class="n">第三版</div><div>单位换了，脚本不知道，照旧除<div class="pin">钉死了：它错的时候和对的时候一模一样</div></div></div></div>
+<h2 id="p1">卡点</h2>
+<p class="lead">她卡住的不是不会写脚本。</p>
+<p>是不知道为什么错了没人发现。</p>
+<p>手敲的时候，人会瞟一眼。这个数比上周大还是小，心里有个数。脚本不看，它只是忠实执行。</p>
+<div class="grid two"><div class="card"><h3>能算对</h3>
+<p>这是底线。三十行代码就够，找个会写 Python 的实习生，一个下午的事。</p></div><div class="card"><h3>算不对的时候看得出来</h3>
+<p>这一条要你自己定义。什么算不对，在哪一步停下来，停下来的时候说什么。</p></div></div>
+<p>第二条比第一条贵，而且没人教你。</p>
+<p>这一篇想说的事情只有一句。</p>
+<div class="pull">工具的价值不在它能做什么，在它做不了的时候说不说得清。</div>
+<p>一个工具是五样东西。第 14 篇整篇讲第二样，这一篇讲其余四样，最重的是第五样。</p>
+<ol class="steps"><li class="step"><span class="step-t">名字</span><span class="step-d">模型看到的第一行。用领域里的词，别用缩写</span></li><li class="step"><span class="step-t">什么时候用</span><span class="step-d">一句话。第 14 篇整篇在讲这句</span></li><li class="step"><span class="step-t">参数</span><span class="step-d">进来的东西已经被检查过一遍，你不该在函数里再怀疑它的类型</span></li><li class="step"><span class="step-t">返回</span><span class="step-d">一个值，不是一个句子。模型看见的文字由渲染那一步单独生成</span></li><li class="step"><span class="step-t">失败</span><span class="step-d">不是「报错」两个字，是几种能被认出来的情况，各带一个名字</span></li></ol>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig15-1-title">
+  <title id="fig15-1-title">一个工具从注册到被调用的链路</title>
+  <style>
+    .label { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dash { stroke: #8a8378; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+  </style>
+
+  <text class="label" x="40" y="24">你写的</text>
+  <text class="label" x="276" y="24">注册</text>
+  <text class="label" x="396" y="24">模型每次请求都看见</text>
+
+  <rect class="box" x="40" y="34" width="200" height="108" rx="8"/>
+  <text class="body" x="56" y="62">defineTool</text>
+  <text class="said" x="56" y="86">名字 · 描述</text>
+  <text class="said" x="56" y="106">参数 · 返回</text>
+  <text class="said" x="56" y="126">失败</text>
+
+  <path class="arrow" d="M246 88 L266 88 M260 82 L267 88 L260 94"/>
+
+  <rect class="hot" x="276" y="34" width="88" height="108" rx="8"/>
+  <text class="body" x="292" y="80">注册</text>
+  <text class="said" x="292" y="102">一次</text>
+
+  <path class="arrow" d="M368 88 L388 88 M382 82 L389 88 L382 94"/>
+
+  <rect class="box" x="396" y="34" width="444" height="108" rx="8"/>
+  <text class="body" x="412" y="64">名字 · 描述 · 参数结构</text>
+  <text class="said" x="412" y="90">每一轮都带上，哪怕这一轮用不到</text>
+  <text class="said" x="412" y="112">多一个定义，多一份固定成本</text>
+
+  <text class="label" x="40" y="178">调用的时候</text>
+
+  <rect class="box" x="40" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="54" y="216">模型调用</text>
+  <text class="said" x="54" y="238">决定用不用</text>
+
+  <path class="arrow" d="M154 224 L168 224 M162 218 L169 224 L162 230"/>
+
+  <rect class="box" x="170" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="184" y="216">参数校验</text>
+  <text class="said" x="184" y="238">坏了停在这</text>
+
+  <path class="arrow" d="M284 224 L298 224 M292 218 L299 224 L292 230"/>
+
+  <rect class="hot" x="300" y="188" width="124" height="72" rx="8"/>
+  <text class="body" x="314" y="216">execute</text>
+  <text class="said" x="314" y="238">你写的那段</text>
+
+  <path class="arrow" d="M426 224 L442 224 M436 218 L443 224 L436 230"/>
+
+  <rect class="box" x="444" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="458" y="216">一个值</text>
+  <text class="said" x="458" y="238">规范 JSON</text>
+
+  <path class="arrow" d="M558 224 L574 224 M568 218 L575 224 L568 230"/>
+
+  <rect class="box" x="576" y="188" width="130" height="72" rx="8"/>
+  <text class="body" x="590" y="216">render</text>
+  <text class="said" x="590" y="238">变成文字</text>
+
+  <path class="arrow" d="M708 224 L724 224 M718 218 L725 224 L718 230"/>
+
+  <rect class="box" x="726" y="188" width="114" height="72" rx="8"/>
+  <text class="body" x="740" y="216">模型看见</text>
+  <text class="said" x="740" y="238">一段文字</text>
+
+  <text class="label" x="40" y="336">失败走另一条路</text>
+
+  <path class="dash" d="M362 262 L362 300 M356 294 L362 301 L368 294"/>
+
+  <rect class="box" x="170" y="308" width="310" height="84" rx="8"/>
+  <text class="body" x="186" y="334">抛出来的东西</text>
+  <text class="said" x="186" y="358">没有 code：只剩一段文字</text>
+  <text class="said" x="186" y="380">有 code：name 留在结果里</text>
+
+  <path class="dash" d="M480 350 H783 V268 M777 274 L783 266 L789 274"/>
+
+  <line x1="40" y1="404" x2="840" y2="404" stroke="#E8E6DC" stroke-width="1" stroke-dasharray="3 4"/>
+  <text class="note" x="40" y="424">两条路在「模型看见」合流：成功是一条文字，失败也是一条文字，差别在失败有没有名字</text>
+</svg><figcaption>图15-1 一个工具从注册到被调用的链路</figcaption></figure>
+<p>左边是你在写工具时定下的五样东西。中间是注册表把它投影成模型看得见的三样：名字、描述、参数结构。右边是调用发生时的流水：参数进来先校验，执行，得到一个值，渲染成模型读的文字。</p>
+<p>下面那条虚线是另一条路。执行里抛出来的东西被收成一次失败，模型看见的也是一段文字，只是前面标着失败。</p>
+<p>两条路在「模型看见」这里合流。这是失败也要设计的原因：它不是异常情况，它是你交付物的一半。</p>
+<div class="note"><p>模型看不见你返回的那个值本身，它看见的是渲染出来的文字。值是给程序用的，文字是给模型用的。分开这两样，同一个结果才能既被下一步的代码读，也被模型读懂。</p></div>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本还是 DeepSeek Harness（DSH）。</p>
+<p>先看最小的一个工具长什么样。DSH 的教程里有一个 greet，二十来行，注册完模型就能调。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<pre><code class="language-ts">import type { Context } from '@deepseek-ai/cordis'
+import { defineTool } from '@deepseek-ai/dsh-tools'
+
+export const name = 'greet-tool'
+export const inject = ['tools']
+
+export function apply(ctx: Context) {
+  ctx.tools.register(defineTool({
+    name: 'greet',
+    description: 'Greet someone by name.',
+    parameters: {
+      name: { type: 'string', required: true, description: 'The name to greet' },
+    },
+    output: {
+      schema: { type: 'string' },
+      render: (_args, value) =&gt; [{ type: 'text', text: value }],
+    },
+    async execute(args) {
+      return `Hello, ${args.name}`
+    },
+  }))
+}</code></pre>
+<p>教程末尾把分工写死了一句话：defineTool 从 parameters 推导并校验 args，execute 返回 output.schema 声明的值，output.render 把这个值变成模型看见的内容。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+<p>一个工具正文只做三件事：拿到校验过的参数，算出一个值，交出去。剩下的事注册表管。</p>
+<h3>注册本身就是有副作用的。</h3>
+<p>注册一个工具就足以让它对模型可见，宿主会把它直接声明给模型。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup> 注册完，它的 schema 会流进系统提示词的组装过程；把承载它的插件（plugin）释放掉，工具跟着注销。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<h3>参数那一关只挡住了形式。</h3>
+<p>schema 会校验类型、必填键、字面量约束和嵌套值。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup> 校验不过的输入不会进到你的函数里，它变成一次普通的错误结果。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup> 有几样 schema 表达不了：这个字符串不能是空的，这个数必须大于零，这两个字段不能同时给。这几样要你自己查，查出来抛一个专门的参数错误。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>到这里都还顺。卡人的是第五样。</p>
+<div class="pull">抛出去的东西，决定了这次失败有多有用。</div>
+<div class="compare"><div class="side"><h4>抛一个普通错误</h4># 工具：units_to_yi
+名字：units_to_yi
+什么时候用：当一张行情表的一列是万元、而你要按亿元汇报时
+参数：
+src     输入 CSV 的路径
+dst     输出 CSV 的路径
+column  要换的那一列，只接受一个列名
+返回：
+换了几行、缺值几行、输出文件的路径
+失败：
+NO_SUCH_COLUMN    表里没有这一列 —— 报出现有的列名
+NOT_A_NUMBER      某一行不是数字 —— 报第几行、原值是什么
+SUSPICIOUS_SCALE  换成亿元之后超出合理范围 —— 停下来，先确认单位
+```
+第三条失败，就是 zoey 缺的那一条。
+她那张表正常的时候，最大的一行是一万二，换成亿元是 1.2。单位一换，同一行变成一亿二，除以一万是 12000，一个看着完全正常的四位数。脚本没法只凭一个数判断对错，但它有办法判断「同一列换成亿元之后不该出现 12000」。
+<strong>这条规则的形状比它的内容更值得抄</strong>：给一个输入划一个合理范围，出了范围就停下来，别猜。
+<strong>没有 harness 时的替代做法。</strong> 工具不一定非得注册进某个宿主。一段脚本加一份说明书，就是同一个工具。
+然后在 AGENTS.md 里写三行，让助手照这条路走。
+这条替代做法省掉的是注册那一段，和宿主顺手替你做的参数校验。换来的是同一套失败契约：脚本自己检查，不过就非零退出，把原因写到标准错误。助手看到的不是「没有这个工具」，是一次带原因的失败。
+第 4 部到这里收尾：接一个、改一个、造一个。下一篇进第 5 部，从「动手之前先问什么」讲起。
+<strong>实验 15-1 ★★</strong> 40 分钟。产出是一张填满的工具身份证，加三次故意失败。
+&lt;!-- steps --&gt;
+挑一个你每周至少做三遍的三行动作｜把现在的手工步骤逐条写下来，包括你每次会瞟一眼的那个地方
+填五栏｜失败那栏先写三条，其中一条必须是「输入看着正常其实不对」
+写最小实现｜先只写通成功那条路，二十到四十行够了
+故意喂三个坏输入｜少一列、某行是文字、数量级不对。看它报什么，报的话里有没有行号
+把失败原文贴给模型｜问它下一步该干什么。它要是开始猜，说明你的失败信息还缺一条路
+记三个数｜成功一次几秒；三个坏输入里它一眼认出几个；模型第一次调用时参数传对了几次
+&lt;!-- /steps --&gt;
+<strong>替代做法（没有 harness，25 分钟）</strong>。只做第 1、2、3、4、6 步，工具就是上面那段脚本加三行说明。第五步照样做：把脚本打出来的那行贴给助手，看它认不认得出这是哪一种失败。
+<strong>只读部分（10 分钟）</strong>。下面六句话，判断对错。答案在后面。
+(a) 参数在进入工具的函数体之前已经按 schema 校验过，所以函数里一行检查都不用写。
+(b) 工具抛一个普通错误，和抛一个带 code 的错误，进到结果里是一样的。
+(c) 命令的退出码不是零，这次工具调用就算失败。
+(d) 工具定义里写了 timeoutMs，注册表到点就会掐断这次调用。
+(e) 工具一注册，它的参数结构就进了提示词，每次请求都要带上这一段。
+(f) 一个功能拆成五个工具，模型更容易挑对，而且不会增加每次请求的成本。
+答案是（d）、（e）对，（a）、（b）、（c）、（f）错。
+（a）错。类型、必填、字面量约束和嵌套值会被校验；非空字符串、正数、两个字段之间的关系，schema 表达不了，得你在函数里查，查出来抛专门的参数错误。
+（b）错。只有带稳定 code 的错误会把 name 和 code 留在结果里，普通错误只剩一段文字，重试策略、界面和分析都没法按它分流。
+（c）错。bash 工具把非零退出报告出来，不当成失败，模型自己决定怎么反应；只有起进程失败和取消这类基础设施问题才算失败。
+（d）对。timeoutMs 只作声明，注册表不会强制执行，要生效得在外面挂一层超时策略。
+（e）对。注册即可见，每次请求的固定成本跟可见定义的数量成正比。
+（f）错。每多一个定义就多带一份 schema，注册还会让前缀缓存从第一个变化的地方失效。拆细的账记在你这边，不在模型那边。</div><div class="divider"></div><div class="side"><h4>抛一个带名字的错误</h4></div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:11-34</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:36-36</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:39-39</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:43-43</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:35-35</a> <a class="fnback" href="#fnref-6">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 4 部 · 工具 · 第 15 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="14-override-tool-description.html">上一篇：改一个：覆盖工具的描述与默认行为</a>
+<a href="16-ask-before-writing.html">下一篇：先问再写：五道闸</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"15-build-your-own-tool","quiz":{"a":{"ok":false,"why":"错。类型、必填、字面量约束和嵌套值会被校验；非空字符串、正数、两个字段之间的关系，schema 表达不了，得你在函数里查，查出来抛专门的参数错误。"},"b":{"ok":false,"why":"错。只有带稳定 code 的错误会把 name 和 code 留在结果里，普通错误只剩一段文字，重试策略、界面和分析都没法按它分流。"},"c":{"ok":false,"why":"错。bash 工具把非零退出报告出来，不当成失败，模型自己决定怎么反应；只有起进程失败和取消这类基础设施问题才算失败。"},"d":{"ok":true,"why":"对。timeoutMs 只作声明，注册表不会强制执行，要生效得在外面挂一层超时策略。"},"e":{"ok":true,"why":"对。注册即可见，每次请求的固定成本跟可见定义的数量成正比。"},"f":{"ok":false,"why":"错。每多一个定义就多带一份 schema，注册还会让前缀缓存从第一个变化的地方失效。拆细的账记在你这边，不在模型那边。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

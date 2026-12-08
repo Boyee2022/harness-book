@@ -85,7 +85,8 @@
           "link": "/14-override-tool-description"
         },
         {
-          "text": "15. 造一个：给 harness 加自己的工具（未发布）"
+          "text": "15. 造一个：给 harness 加自己的工具",
+          "link": "/15-build-your-own-tool"
         }
       ]
     },
@@ -93,13 +94,16 @@
       "text": "第5部 工作流",
       "items": [
         {
-          "text": "16. 先问再写：五道闸（未发布）"
+          "text": "16. 先问再写：五道闸",
+          "link": "/16-ask-before-writing"
         },
         {
-          "text": "17. 规格驱动：从一句话到可执行的任务（未发布）"
+          "text": "17. 规格驱动：从一句话到可执行的任务",
+          "link": "/17-spec-driven"
         },
         {
-          "text": "18. 验收门：声称完成前必须跑的那一遍（未发布）"
+          "text": "18. 验收门：声称完成前必须跑的那一遍",
+          "link": "/18-acceptance-gate"
         },
         {
           "text": "19. 如果让你重写一遍（未发布）"
@@ -185,6 +189,10 @@
     {
       "text": "第4部 工具",
       "link": "/13-connect-mcp"
+    },
+    {
+      "text": "第5部 工作流",
+      "link": "/16-ask-before-writing"
     },
     {
       "text": "附录",

@@ -285,3 +285,68 @@
 | anthropics/claude-code | 2bc9f90 | mods/types/claude-code.d.ts | 21124 | 21136 | tool.describe 的输入：引擎第一次为模型渲染工具 schema 时给出的那份描述 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | mods/types/claude-code.d.ts | 21165 | 21180 | tool.describe 的返回：模型看到的描述就是它；isDeferred 挪位置；改描述会重写提示词缓存并丢掉模型之前的思考 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | templates/commands/implement.md | 2 | 2 | 命令描述就一句话，说清这条命令会干什么：模型靠这一句挑命令 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/brainstorming/SKILL.md | 101 | 105 | 闸一的边界：只在答案会改变「建什么」时才问，流程上的事自己定并说出来——闸不是无限提问 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/brainstorming/SKILL.md | 156 | 167 | 闸二的原文：把几种做法单独放一条消息，去掉弱的，留两三个，写清代价，推荐一个，问对方走哪条；只有一种做法说得通时直说 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/writing-plans/SKILL.md | 10 | 10 | 闸四的判据：计划写给没见过这个代码库、也没读过规格的人；他猜不到的是你做的那些决定 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/writing-plans/SKILL.md | 45 | 50 | 每一步是一个动作、一个可检验的结果：写失败的测试、跑一遍看它失败、最小实现、再跑、提交 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/writing-plans/SKILL.md | 157 | 158 | 计划是执行者自己定不了的那些决定；比代码还长的计划是把代码先写了一遍 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/writing-plans/SKILL.md | 179 | 185 | 计划写完后请人看一遍、确认它抓到想要的东西，再进入实现 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/executing-plans/SKILL.md | 39 | 43 | 执行中只有四种情况停下来问：不可逆或破坏性操作、涉安全动作、工作树外的副作用、计划坏到没法走 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 5 | 7 | 代码是王、规格是脚手架的历史叙述：规格驱动的起点是把权力关系倒过来 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 11 | 11 | 规格成为主产物，代码是它在某种语言里的表达 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 21 | 21 | 起点是一个常常又模糊又不完整的想法；靠来回对话问澄清问题、找边界、定验收标准 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | docs/quickstart.md | 42 | 51 | 完整命令链：章程、规格、澄清、计划、清单、任务、分析、实现 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/specify.md | 286 | 288 | 规格只写做什么与为什么，不写怎么做；写给业务方而不是开发 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/spec-template.md | 11 | 17 | 用户场景必填；每个故事必须能独立测试，只做一个也是一个能交的最小版本 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/spec-template.md | 34 | 37 | 验收场景的写法：给定、当、那么 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/spec-template.md | 106 | 113 | 成功标准必填，必须可测且与实现技术无关 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/specify.md | 127 | 133 | 待澄清最多三条，按影响排序：范围、安全隐私、体验、技术细节 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/specify.md | 298 | 305 | 拿不准的靠合理默认值补，补了什么写进假设那一段 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/clarify.md | 129 | 137 | 澄清一次最多五个问题，不许一口气全抛；优先问能减少返工风险的 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/clarify.md | 152 | 156 | 澄清时把推荐选项放在最上面并给一两句理由 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/plan-template.md | 39 | 41 | 章程检查是一道闸：研究之前必须通过，设计完再查一遍 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/plan.md | 162 | 164 | 闸不过或还有没解决的待澄清，直接报错 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/plan-template.md | 106 | 108 | 违反章程必须逐条写清理由，填进复杂度追踪表 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/tasks-template.md | 16 | 20 | 任务格式：编号、能否并行、属于哪个用户故事、描述；描述必须带确切文件路径 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/tasks-template.md | 37 | 44 | 任务按用户故事分段，每个故事能独立实现、测试、交付；示例任务必须全部替换 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/tasks.md | 142 | 142 | 任务单要能立刻执行，每条具体到模型不看别的资料也能做完 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/tasks.md | 177 | 180 | 四种错法，含「有编号、有故事、没路径」 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/implement.md | 56 | 57 | 清单勾选状态是只读的闸，只扫不改 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/implement.md | 79 | 81 | 有没勾的项就停下来问：还要继续吗（是或否） | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/commands/implement.md | 165 | 169 | 非并行任务失败就停下；做完的任务标成已完成 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 165 | 167 | 模板是一段精心写过的提示，把模型输出往某个方向压 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 169 | 178 | 模板堵住过早的实现细节：只写用户要什么与为什么 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 29 | 29 | 规格不必完整就能开始生成；故事会变成接口，验收场景会变成测试 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 1 | 4 | 技能的触发条件写在 description：当你要声称完成、修好、通过，在提交和开 PR 之前——触发决定它会不会被加载 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 10 | 12 | 核心原则：证据在声明之前；违反这条规则的字面就是违反它的精神，用来挡抠字眼 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 16 | 20 | 铁律原文：没有这一次的验证证据不许有完成声明；在「这条消息」里没跑过就不能说通过 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 24 | 36 | 五步验证法（Gate Function）：认出命令、跑完整、读完整、对一下、才开口；跳步等于撒谎 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 40 | 48 | 什么算证据的对照表：测试通过要这一次的输出零失败；上一次跑过、假定修好、子代理说成功都不算 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 52 | 59 | 红旗清单：应该、大概、看起来，以及验证之前先表达满意 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 63 | 72 | 借口与现实对照表：我有把握、就这一次、检查过一半够了吧 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/verification-before-completion/SKILL.md | 100 | 104 | 子代理回报成功不算证据：先看版本控制差异，再自己验一遍，然后才如实汇报 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/finishing-a-development-branch/SKILL.md | 14 | 26 | 收尾技能第一步就是跑全套测试，失败就停下贴失败，菜单要等绿了才给 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/finishing-a-development-branch/SKILL.md | 216 | 216 | 一次绿的运行只证明它跑过的那棵树——过去那次通过不能搬到现在 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/requesting-code-review/SKILL.md | 8 | 10 | 评审子代理拿到的是为评审组装的上下文，不是主会话历史：评的是产物 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/test-driven-development/SKILL.md | 10 | 12 | 没有亲眼看它失败，就不知道它测的是不是那个东西：通过要有意义 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | .claude/hooks/block-test-output-filtering.sh | 34 | 43 | 机制部分：检查类命令接上 head/tail/grep 等过滤就直接 exit 2，要求完整跑、输出太大去读落盘文件 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | .claude/hooks/stop-checks.sh | 10 | 25 | 把 prebuild、质量检查、类型检查串成一道门：任一步非零就 exit 2，输出打到错误流 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | docs/user/develop/basic/tool.zh.md | 11 | 34 | 最小的一个工具：name、description、parameters、output.schema、output.render、execute——一个工具的五样东西在真实教程里长什么样 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | docs/user/develop/basic/tool.zh.md | 36 | 36 | 分工那一句：defineTool 推导并校验 args，execute 返回规范值，output.render 转成模型看见的内容 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | docs/cookbook/adding-a-tool.zh.md | 39 | 39 | 注册基于副作用：dispose 插件 fiber 即注销该工具，schema 自动流入系统提示词的组装过程 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | docs/cookbook/adding-a-tool.zh.md | 43 | 43 | 参数在执行前已被统一 schema 校验；schema 表达不了的约束要手检并以 ToolArgsError 拒绝 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/core/tools/README.zh.md | 35 | 35 | 模型参数在执行前被校验，无效输入变成普通错误结果——坏的输入进不到工具正文 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | docs/cookbook/adding-a-tool.zh.md | 47 | 47 | 抛出异常或返回无效值意味着 isError；每种预期失败都应抛带稳定 code 的 HarnessError 子类 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | .agents/skills/dsh-error-handling/SKILL.md | 20 | 20 | 注册表只在生产者给出时保留 error.name 与 error.code；其它抛出的值只留下无法路由的文字 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/shell/tool-bash/src/render.ts | 18 | 22 | 非零退出是报告出来不是错误，只有起进程失败与取消才是 isError——什么算失败由工具作者定 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/fs/tool-fs/src/error.ts | 29 | 42 | 失败时换一句带补救动作的话，原错误挂在 cause 上，错误码保持不变 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/core/tools/README.zh.md | 211 | 211 | 定义中的 timeoutMs 仅作声明，注册表不会强制执行；要生效必须挂超时策略包装层 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/core/tools/README.zh.md | 181 | 181 | 每次请求的固定成本与可见定义数量成正比——加工具不是免费的 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | packages/core/tools/README.zh.md | 185 | 185 | 可见定义不变前缀才稳定；注册、dispose 或作用域限制会让前缀缓存从第一个变化的 schema token 起失效 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | src/specify_cli/artifacts/mcp_list.py | 243 | 252 | 工具给自己的返回划了大小上限，超了就换成一次错误结果而不是截断后假装成功 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | src/specify_cli/artifacts/mcp_list.py | 227 | 241 | 超限错误的形状：code、上限、这次要了多少、retryable 标记 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | src/specify_cli/artifacts/mcp_list.py | 35 | 38 | 工具描述里写清分页的接续协议：truncated 为真时把 next_cursor 传回 cursor | 2026-12-08 |
+| github/spec-kit | be0c8d6 | src/specify_cli/artifacts/mcp_list.py | 55 | 62 | 工具输入模型 extra="forbid"：多传一个字段直接拒 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | templates/spec-template.md | 88 | 99 | 需求用 MUST 一条一个能力；拿不准的写成待澄清，不许当需求写 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | skills/writing-plans/SKILL.md | 10 | 10 | 计划写给没见过这个仓库、也没看过这份规格的工程师：接手的人不问也能做完 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | CLAUDE.md | 30 | 37 | 门自己也有边界：workflow 检查看不见用别的方式调模型的任务，所以还要人看；且不许跳过或改弱 | 2026-12-08 |

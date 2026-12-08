@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig17-1-title">
+  <title id="fig17-1-title">一句话怎么裂成任务</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .path { font: 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b665c; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .gate { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .gateText { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #CC785C; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+
+  <text class="label" x="40" y="24">一句话进来</text>
+  <text class="note" x="840" y="24" text-anchor="end">判据只有一条：接手的人不问你，也能做完</text>
+
+  <rect class="box" x="40" y="32" width="800" height="64" rx="8"/>
+  <text class="body" x="60" y="58">每天把两边的数对上，对不上的列出来</text>
+  <text class="said" x="60" y="80">「对上」是什么，没写。两个人各补了一个默认值</text>
+
+  <path class="arrow" d="M440 96 L440 118 M434 112 L440 119 L446 112"/>
+
+  <text class="label" x="40" y="136">裂成四段，每段都在逼你写一句能验的话</text>
+
+  <rect class="box" x="40" y="146" width="185" height="86" rx="8"/>
+  <text class="body" x="56" y="172">用户故事</text>
+  <text class="said" x="56" y="196">排优先级</text>
+  <text class="said" x="56" y="216">只做一个也能交</text>
+
+  <rect class="hot" x="245" y="146" width="185" height="86" rx="8"/>
+  <text class="body" x="261" y="172">验收场景</text>
+  <text class="said" x="261" y="196">给定，当，那么</text>
+  <text class="said" x="261" y="216">一行能对着跑</text>
+
+  <rect class="box" x="450" y="146" width="185" height="86" rx="8"/>
+  <text class="body" x="466" y="172">需求</text>
+  <text class="said" x="466" y="196">MUST，一句一个</text>
+  <text class="said" x="466" y="216">拿不准就标待澄清</text>
+
+  <rect class="box" x="655" y="146" width="185" height="86" rx="8"/>
+  <text class="body" x="671" y="172">成功标准</text>
+  <text class="said" x="671" y="196">能测</text>
+  <text class="said" x="671" y="216">不写语言和框架</text>
+
+  <path class="rule" d="M132 232 L132 246 M337 232 L337 246 M542 232 L542 246 M747 232 L747 246 M132 246 L747 246"/>
+  <path class="arrow" d="M440 246 L440 300 M434 294 L440 301 L446 294"/>
+
+  <rect class="gate" x="470" y="258" width="250" height="26" rx="13"/>
+  <text class="gateText" x="482" y="276">计划闸：章程不过就报错</text>
+  <path class="rule" d="M446 271 L468 271"/>
+
+  <text class="label" x="40" y="300">再裂成任务</text>
+
+  <rect class="box" x="40" y="310" width="185" height="52" rx="8"/>
+  <text class="body" x="56" y="332">T001 建目录</text>
+  <text class="path" x="56" y="350">specs/001-reconcile/</text>
+
+  <rect class="box" x="245" y="310" width="185" height="52" rx="8"/>
+  <text class="body" x="261" y="332">T002 [P] 读表</text>
+  <text class="path" x="261" y="350">tools/reconcile/read.py</text>
+
+  <rect class="hot" x="450" y="310" width="185" height="52" rx="8"/>
+  <text class="body" x="466" y="332">T003 [US1] 对账</text>
+  <text class="path" x="466" y="350">tools/reconcile/match.py</text>
+
+  <rect class="box" x="655" y="310" width="185" height="52" rx="8"/>
+  <text class="body" x="671" y="332">T004 [US1] 出清单</text>
+  <text class="path" x="671" y="350">tools/reconcile/report.py</text>
+
+  <path class="arrow" d="M440 362 L440 374 M434 368 L440 375 L446 368"/>
+
+  <rect class="box" x="300" y="376" width="260" height="40" rx="8"/>
+  <text class="body" x="318" y="401">实现：做完一条，勾掉一条</text>
+
+  <rect class="gate" x="580" y="382" width="260" height="26" rx="13"/>
+  <text class="gateText" x="592" y="400">清单闸：没勾完先停下来问</text>
+  <path class="rule" d="M562 395 L578 395"/>
+</svg>

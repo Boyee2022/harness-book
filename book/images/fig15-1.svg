@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig15-1-title">
+  <title id="fig15-1-title">一个工具从注册到被调用的链路</title>
+  <style>
+    .label { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 12.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .box { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.2; }
+    .arrow { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .dash { stroke: #8a8378; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+  </style>
+
+  <text class="label" x="40" y="24">你写的</text>
+  <text class="label" x="276" y="24">注册</text>
+  <text class="label" x="396" y="24">模型每次请求都看见</text>
+
+  <rect class="box" x="40" y="34" width="200" height="108" rx="8"/>
+  <text class="body" x="56" y="62">defineTool</text>
+  <text class="said" x="56" y="86">名字 · 描述</text>
+  <text class="said" x="56" y="106">参数 · 返回</text>
+  <text class="said" x="56" y="126">失败</text>
+
+  <path class="arrow" d="M246 88 L266 88 M260 82 L267 88 L260 94"/>
+
+  <rect class="hot" x="276" y="34" width="88" height="108" rx="8"/>
+  <text class="body" x="292" y="80">注册</text>
+  <text class="said" x="292" y="102">一次</text>
+
+  <path class="arrow" d="M368 88 L388 88 M382 82 L389 88 L382 94"/>
+
+  <rect class="box" x="396" y="34" width="444" height="108" rx="8"/>
+  <text class="body" x="412" y="64">名字 · 描述 · 参数结构</text>
+  <text class="said" x="412" y="90">每一轮都带上，哪怕这一轮用不到</text>
+  <text class="said" x="412" y="112">多一个定义，多一份固定成本</text>
+
+  <text class="label" x="40" y="178">调用的时候</text>
+
+  <rect class="box" x="40" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="54" y="216">模型调用</text>
+  <text class="said" x="54" y="238">决定用不用</text>
+
+  <path class="arrow" d="M154 224 L168 224 M162 218 L169 224 L162 230"/>
+
+  <rect class="box" x="170" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="184" y="216">参数校验</text>
+  <text class="said" x="184" y="238">坏了停在这</text>
+
+  <path class="arrow" d="M284 224 L298 224 M292 218 L299 224 L292 230"/>
+
+  <rect class="hot" x="300" y="188" width="124" height="72" rx="8"/>
+  <text class="body" x="314" y="216">execute</text>
+  <text class="said" x="314" y="238">你写的那段</text>
+
+  <path class="arrow" d="M426 224 L442 224 M436 218 L443 224 L436 230"/>
+
+  <rect class="box" x="444" y="188" width="112" height="72" rx="8"/>
+  <text class="body" x="458" y="216">一个值</text>
+  <text class="said" x="458" y="238">规范 JSON</text>
+
+  <path class="arrow" d="M558 224 L574 224 M568 218 L575 224 L568 230"/>
+
+  <rect class="box" x="576" y="188" width="130" height="72" rx="8"/>
+  <text class="body" x="590" y="216">render</text>
+  <text class="said" x="590" y="238">变成文字</text>
+
+  <path class="arrow" d="M708 224 L724 224 M718 218 L725 224 L718 230"/>
+
+  <rect class="box" x="726" y="188" width="114" height="72" rx="8"/>
+  <text class="body" x="740" y="216">模型看见</text>
+  <text class="said" x="740" y="238">一段文字</text>
+
+  <text class="label" x="40" y="336">失败走另一条路</text>
+
+  <path class="dash" d="M362 262 L362 300 M356 294 L362 301 L368 294"/>
+
+  <rect class="box" x="170" y="308" width="310" height="84" rx="8"/>
+  <text class="body" x="186" y="334">抛出来的东西</text>
+  <text class="said" x="186" y="358">没有 code：只剩一段文字</text>
+  <text class="said" x="186" y="380">有 code：name 留在结果里</text>
+
+  <path class="dash" d="M480 350 H783 V268 M777 274 L783 266 L789 274"/>
+
+  <line x1="40" y1="404" x2="840" y2="404" stroke="#E8E6DC" stroke-width="1" stroke-dasharray="3 4"/>
+  <text class="note" x="40" y="424">两条路在「模型看见」合流：成功是一条文字，失败也是一条文字，差别在失败有没有名字</text>
+</svg>

@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>验收门：声称完成前必须跑的那一遍 · 从许愿到插件</title>
+<meta name="description" content="它说做完了，你凭什么信。这一篇只讲一件事：那句话出口之前必须先发生的验收门（gate）。">
+<style>
+:root{
+  /* 纸与墨：实测 Anthropic 首页 */
+  --paper:#FAF9F5; --paper-2:#F5F4ED; --white:#FFFFFF;
+  --ink:#141413; --ink-2:#3D3D3A; --ink-3:#5E5D59; --ink-4:#87847F;
+  --line:#E8E6DC; --line-2:#DAD7CA;
+  --clay:#CC785C; --clay-soft:#F3E3DA;
+  --dark:#262624;
+  --sans:"anthropicSans","MiSans","PingFang SC","PingFang HK","Microsoft Yahei",微软雅黑,Arial,sans-serif;
+  --serif:"anthropicSerif","Source Serif 4","Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:860px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:25.4px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* 顶部进度条 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--clay);z-index:60}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:24px;
+  padding:14px 28px;color:var(--ink-2);transition:background .15s,border-color .15s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(250,249,245,.92);backdrop-filter:saturate(180%) blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;font-size:15px}
+.logo svg{display:block}
+.nav .links{display:flex;gap:8px;margin-left:auto}
+.nav .links a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+.nav .links a:hover{background:var(--white);color:var(--ink)}
+.nav .cta{font-size:14px;padding:7px 16px;border-radius:999999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav .cta:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* 首屏：暖纸 + 巨大衬线标题 */
+.hero{position:relative;overflow:hidden;padding:150px 28px 76px;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7.4vw,78px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:18ch}
+.hero .sub{font-size:19px;line-height:29px;color:var(--ink-2);margin:26px 0 0;max-width:52ch}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill{display:inline-block;padding:9px 18px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line-2);
+  color:var(--ink-2);font-size:14.5px;line-height:22px;text-decoration:none}
+.pill:hover{background:var(--white);border-color:var(--ink-4);color:var(--ink)}
+.hero .meta{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-4)}
+
+/* 正文 */
+main{padding:60px 0 40px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.01em;margin:64px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-family:var(--serif);font-size:20px;line-height:1.4;font-weight:500;margin:34px 0 8px}
+p{margin:14px 0}
+.lead{font-size:18.5px;line-height:29px;color:var(--ink-2)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
+.card.soft{background:var(--paper-2);border-color:var(--line-2)}
+.card.dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.card.dark strong{color:#fff}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-3)}
+.tag.hot{background:var(--clay);border-color:var(--clay);color:#fff}
+strong{font-weight:600}
+.pull{font-family:var(--serif);font-size:26px;line-height:1.42;font-weight:500;margin:34px 0;padding-left:20px;border-left:2px solid var(--clay)}
+.quote{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:24px 0;color:var(--ink-2)}
+.quote b{color:var(--clay)}
+.cite{font-family:var(--mono);font-size:12.5px;line-height:19px;background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;text-decoration:none;color:var(--ink-3);display:inline-block;margin:2px 0;word-break:normal;overflow-wrap:break-word}
+.cite:hover{border-color:var(--clay);color:var(--clay)}
+.card .cite{display:block}
+pre{background:var(--dark);color:#EDEBE4;border-radius:10px;padding:20px 22px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:22px;margin:18px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper-2);border-radius:5px;padding:2px 6px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-4)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+
+/* 提示条 */
+.banner{background:var(--white);border:1px solid var(--line);border-left:2px solid var(--clay);border-radius:8px;padding:16px 20px;margin:22px 0}
+.banner .en{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.banner .zh{font-size:14px;color:var(--ink-3);margin-top:6px}
+
+/* 旁注 */
+.note{border-left:2px solid var(--line-2);padding:2px 0 2px 18px;margin:22px 0;color:var(--ink-3);font-size:15px}
+
+/* 大字引述 */
+.bigquote{font-family:var(--serif);font-size:28px;line-height:1.44;font-weight:400;color:var(--ink);margin:40px 0;padding:0 0 0 24px;border-left:2px solid var(--clay)}
+.bigquote .who{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-4);margin-top:12px}
+
+/* 对照 */
+.compare{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+@media(min-width:720px){.compare{grid-template-columns:1fr 1px 1fr}}
+.compare .side{padding:22px 24px}
+.compare .side h4{font-family:var(--serif);font-size:17px;margin:0 0 10px;font-weight:500}
+.compare .divider{background:var(--line)}
+@media(max-width:719px){.compare .divider{height:1px}}
+
+/* 流程链 */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chain .node{background:var(--white);border:1px solid var(--line);border-radius:999999px;padding:7px 16px;font-size:14.5px;color:var(--ink-2)}
+.chain .arrow{color:var(--ink-4);font-size:14px}
+
+/* 时间线 */
+.timeline{display:grid;gap:10px;margin:24px 0}
+.timeline .step{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.timeline .n{font-size:13px;color:var(--ink-4);padding-top:3px}
+.timeline .pin{font-size:12.5px;color:var(--clay);margin-top:6px}
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;align-items:baseline;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-size:12.5px;color:#fff;background:var(--clay);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink-2);font-size:15px}
+
+/* 数字卡 */
+.numbers{display:grid;gap:12px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.number-v{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.number-l{font-size:14px;color:var(--ink-2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink-4);margin-top:4px}
+
+/* 数据条 */
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;align-items:center}
+.bar-l{font-size:14.5px;color:var(--ink-2)}
+.bar-track{background:var(--paper-2);border:1px solid var(--line);border-radius:999999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--clay);border-radius:999999px}
+.bar-d{grid-column:2;font-size:13px;color:var(--ink-4);margin-top:-4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:12px;padding:0 22px;margin:22px 0;background:var(--white)}
+.reveal summary{cursor:pointer;padding:15px 0;font-family:var(--serif);font-size:17px;font-weight:500;list-style:none;color:var(--ink)}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--clay);margin-right:10px;font-family:var(--sans);font-size:15px}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--clay)}
+.reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
+
+/* 抽卡 */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+@media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card-slot{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 14px;text-align:center;font-size:14px;color:var(--ink-2)}
+.card-slot.on{border-color:var(--clay);background:var(--clay-soft);color:var(--clay);font-weight:600}
+.deckbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deckbar .btn{font-size:14.5px;padding:8px 18px;border-radius:999999px;border:1px solid var(--line-2);background:var(--white);cursor:pointer;color:var(--ink)}
+.deckbar .btn:hover{border-color:var(--clay);color:var(--clay)}
+.deck-note{font-size:13.5px;color:var(--ink-4)}
+
+/* 对话 */
+.chat{display:grid;gap:8px;margin:22px 0}
+.chat .msg{max-width:78%;padding:13px 18px;border-radius:14px;font-size:15px;line-height:23px}
+.chat .msg.q{background:var(--paper-2);border:1px solid var(--line);justify-self:start}
+.chat .msg.a{background:var(--clay);color:#fff;justify-self:end}
+.chat .who{display:block;font-size:11.5px;opacity:.7;margin-bottom:4px}
+
+/* 测验 */
+.quiz{display:grid;gap:8px;margin:20px 0}
+.opt{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--white);cursor:pointer;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-4)}
+.opt .k{font-family:var(--mono);font-size:13px;color:var(--ink-4);min-width:18px;flex:none}
+.opt .t{flex:1 1 0;min-width:0}
+.opt.right{border-color:#3F7D4E;background:#F2F7F2}
+.opt.wrong{border-color:#B4553F;background:#FBF2EE}
+.why{flex:0 0 100%;margin-left:30px;font-size:14px;line-height:21px;color:var(--ink-2);display:none}
+.why.show{display:block}
+
+/* 自检清单 */
+.check{display:grid;gap:6px;margin:20px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:10px;background:var(--white);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:22px}
+.check input{margin-top:3px;accent-color:var(--clay);width:16px;height:16px;flex:none}
+.check label.done{color:var(--ink-4);text-decoration:line-through}
+
+/* 思考题 */
+.q-list{display:grid;gap:10px}
+.q-item{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q-item .stars{font-family:var(--mono);font-size:12.5px;color:var(--clay);margin-right:8px}
+
+/* 侧边目录 */
+.toc{position:fixed;right:28px;top:130px;width:180px;font-size:13px;line-height:20px;color:var(--ink-4);display:none}
+@media(min-width:1320px){.toc{display:block}}
+.toc a{display:block;text-decoration:none;padding:5px 0;color:var(--ink-4)}
+.toc a.on{color:var(--clay);font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;color:var(--ink-4);font-size:13.5px}
+.foot-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.foot-nav a{color:var(--ink-3)}
+
+@media (max-width:720px){
+  .hero{padding:110px 20px 60px}
+  .nav .links{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav class="nav" id="nav">
+<span class="logo">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+从许愿到插件
+</span>
+<span class="links">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+</span>
+<a class="cta" href="#p3">做实验</a>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">第 5 部 · 工作流 · 第 18 篇</div>
+<h1>验收门：声称完成前必须跑的那一遍</h1>
+<p class="sub">它说做完了，你凭什么信。这一篇只讲一件事：那句话出口之前必须先发生的验收门（gate）。</p>
+<div class="pills">
+<a class="pill" href="#p1">卡点</a>
+<a class="pill" href="#p2">蓝本怎么解</a>
+<a class="pill" href="#p3">落到你的仓库</a>
+</div>
+<div class="meta">读完你会带走：五步验证法、一张证据强弱的阶梯、一条写进仓库的验收命令，和一条没有 harness 也能守住的替代做法。</div>
+</div>
+</header>
+<nav class="toc" id="toc">
+<a href="#p1">卡点</a>
+<a href="#p2">蓝本怎么解</a>
+<a href="#p3">落到你的仓库</a>
+</nav>
+<main class="wrap">
+<p>zoey 的行业跟踪表每周更新一次。那天她说，2023 年那一行要拆成四个季度分别看。</p>
+<p>我改了脚本，回她两个字：好了。</p>
+<p>她把文件发进投研部的群。</p>
+<p>第二天早上有人回了一句：2023 还是老数。</p>
+<p>我回去翻记录。改动有一半没生效。更难看的是，我在回「好了」之前，一次都没有跑过。</p>
+<p>她后来那句话我记到现在：你说完成之后，我还是得自己再验一遍。那我干脆自己改。</p>
+<p>代价不是那个数。是这三个字以后不算数了。</p>
+<h2 id="p1">卡点</h2>
+<p class="lead">验收门就是那句「凭什么说做完了」。</p>
+<p>它不问你做了多少，只问一件事：这句话出口的时候，你手上有没有这一次的证据。</p>
+<p>我和 zoey 卡住的地方不在会不会改。在于「改完了」和「能证明改完了」是两件事，而我只做了前一件。</p>
+<p>这不是懒。两件事在感觉上几乎一样：都发生在我脑子里很确定的那一刻，都伴随着一批刚做完的动作。</p>
+<div class="grid three"><div class="card"><h3>改完没跑</h3>
+<p>｜脚本改了，命令没跑。改代码有即时反馈，跑命令要等，等的那几十秒是最容易被省掉的。</p></div><div class="card"><h3>跑了一半</h3>
+<p>｜只跑了新加的那一条，没跑全套。新的一条绿了，顺带被改坏的两条没人看见。</p></div><div class="card"><h3>跑了没读全</h3>
+<p>｜输出去接了 <code>tail -20</code>，最后一行是 passed。中间那三条 failed 正好被截掉。</p></div></div>
+<div class="pull">完成不是一种感觉，是一条命令的退出码。</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig18-1-title">
+  <title id="fig18-1-title">证据强弱：一句话能站到哪一格</title>
+  <style>
+    .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .said { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b665c; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8378; }
+    .weak { fill: #FAF9F5; stroke: #B9B3A6; stroke-width: 1; stroke-dasharray: 4 3; }
+    .firm { fill: #FAF9F5; stroke: #E8E6DC; stroke-width: 1; }
+    .hot { fill: #FAF9F5; stroke: #CC785C; stroke-width: 1.4; }
+    .rule { stroke: #CC785C; stroke-width: 1.2; stroke-dasharray: 6 4; }
+    .base { stroke: #E8E6DC; stroke-width: 1; }
+  </style>
+
+  <text class="label" x="40" y="24">一句话能站到哪一格</text>
+
+  <rect class="weak" x="40" y="248" width="136" height="52" rx="6"/>
+  <text class="body" x="56" y="274">自我感觉</text>
+  <text class="said" x="56" y="292">我有把握</text>
+  <text class="label" x="40" y="236">第一格</text>
+
+  <rect class="weak" x="202" y="222" width="136" height="78" rx="6"/>
+  <text class="body" x="218" y="248">口头确认</text>
+  <text class="said" x="218" y="266">我确认过了</text>
+  <text class="said" x="218" y="284">没跑</text>
+  <text class="label" x="202" y="210">第二格</text>
+
+  <rect class="weak" x="364" y="196" width="136" height="104" rx="6"/>
+  <text class="body" x="380" y="222">手工点一遍</text>
+  <text class="said" x="380" y="240">点开看了</text>
+  <text class="said" x="380" y="258">觉得对</text>
+  <text class="label" x="364" y="184">第三格</text>
+
+  <rect class="firm" x="526" y="168" width="136" height="132" rx="6"/>
+  <text class="body" x="542" y="194">命令跑过</text>
+  <text class="said" x="542" y="212">退出码 0</text>
+  <text class="said" x="542" y="230">失败 0 条</text>
+  <text class="label" x="526" y="156">第四格</text>
+
+  <rect class="hot" x="688" y="140" width="136" height="160" rx="6"/>
+  <text class="body" x="704" y="166">这一次跑完整</text>
+  <text class="said" x="704" y="184">输出读完</text>
+  <text class="said" x="704" y="202">失败能复现</text>
+  <text class="said" x="704" y="220">换棵树也不虚</text>
+  <text class="label" x="688" y="128">第五格</text>
+
+  <line class="base" x1="40" y1="300" x2="840" y2="300"/>
+  <text class="note" x="792" y="318">强</text>
+  <text class="note" x="40" y="318">弱</text>
+
+  <line class="rule" x1="40" y1="176" x2="824" y2="176"/>
+  <text class="label" x="40" y="168">这条线以上，才轮到你开口</text>
+
+  <text class="note" x="40" y="342">前三格是话，后两格是动作。它们听起来一模一样，能拿出去用的只有上面那一格</text>
+</svg><figcaption>图18-1 证据强弱：一句话能站到哪一格</figcaption></figure>
+<p>前三格是话，后两格是动作。它们听起来一模一样。区别只在：把这句话交给另一个人复核，他能不能在五分钟内自己复现出来。</p>
+<h2 id="p2">蓝本怎么解</h2>
+<p class="lead">主蓝本是 superpowers。它把这件事写成了一条技能，名字直接叫「完成之前先验证」。</p>
+<h3>它先解决什么时候用。</h3>
+<p>技能开头那一行不是介绍自己，是触发条件：当你要声称工作完成、已经修好、或者通过了，在提交和开 PR 之前。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<p>这一行决定了它会不会被加载。第 9 篇讲过，触发写不好，技能就永远躺在那里。</p>
+<h3>第二件事，一条铁律。</h3>
+<p>原文用全大写写了一行：没有这一次的验证证据，不许有任何完成声明。<sup class="fnref"><a href="#fn-3" id="fnref-3">2</a></sup></p>
+<p>后面紧跟一句更要命的：如果你在<strong>这条消息</strong>里没有跑过那条命令，你就不能说它通过。<sup class="fnref"><a href="#fn-3" id="fnref-3">2</a></sup></p>
+<p>「这条消息」四个字是整条规矩的刀口。它把「我以前跑过」和「我刚刚跑过」切开了。</p>
+<p>原文还留了一句给爱抠字眼的人：违反这条规则的字面，就是违反它的精神。<sup class="fnref"><a href="#fn-2" id="fnref-2">3</a></sup></p>
+<div class="banner"><div class="en">Confidence is not evidence.</div><div class="zh">把握不是证据。</div></div>
+<h3>第三件事，五步。</h3>
+<p>原文把开口之前的动作拆成五步，一步都不许省。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<ol class="steps"><li class="step"><span class="step-t">认出哪条命令能证明这句话</span><span class="step-d">不是「跑点什么」，是那条能把这句话判成真或假的具体命令</span></li><li class="step"><span class="step-t">跑完整的那一遍</span><span class="step-d">新的、完整的，不是上一次的残留</span></li><li class="step"><span class="step-t">读完整输出</span><span class="step-d">看退出码，数失败几条，不看摘要</span></li><li class="step"><span class="step-t">对一下</span><span class="step-d">输出能不能支撑这句话；不能就照实说现在的状态</span></li><li class="step"><span class="step-t">到这一步才开口</span><span class="step-d">前四步没走完，这句话不说</span></li></ol>
+<p>原文给跳步的判词很短：跳过任何一步，等于撒谎，不叫验证。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
+<h3>第四件事，它把什么算证据列成了一张对照表。</h3>
+<p>这张表值得抄下来，因为大部分争论都发生在左栏和右栏之间。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<div class="compare"><div class="side"><h4>要这个才算数</h4>测试通过：这一次的测试命令输出，零失败。构建成功：构建命令退出码 0。缺陷修好：原来那个症状的测试，这一次通过。需求满足：逐条对照清单走一遍。子代理完成：版本控制的差异里确实有那些改动。</div><div class="divider"></div><div class="side"><h4>这些都不算</h4>上一次跑过，应该能过。只跑了一部分，然后外推。看着日志挺正常。代码改了，假定修好了。子代理自己说成功了。</div></div>
+<p>右栏有一个共同点：它们都在描述过去，或者在转述别人。它们不是这一次的输出。</p>
+<h3>第五件事，它连话术一起堵。</h3>
+<p>原文列了几种一听就该停的说法：「应该」「大概」「看起来」；还有在验证之前先表达满意，比如很好、完美、搞定。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>再往下是一张对照表，左边是借口，右边是现实：应该能跑了，就去跑；我有把握，把握不是证据；就这一次，没有例外；检查过一半够了吧，一半什么都证明不了。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
+<h3>第六件事，别人说完成了也不算。</h3>
+<p>派出去的子代理回报成功，原文要求的动作是先看版本控制的差异，再自己验一遍，然后才如实汇报。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
+<p>这一条我用得最多。子代理回来那句「已完成」，我现在的处理是：先看差异，再跑那条命令，两样都对上才写进结论。</p>
+<h3>第七件事，这道门就长在收尾那一处。</h3>
+<p>收尾技能的流程，第一步就是跑全套测试；失败就停下，把失败贴出来，后面那张「合并还是开 PR」的菜单要等绿了才给。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
+<p>它自己的问句里写着：上一次会话里跑过不算；一次绿的运行，只证明它跑过的那棵树。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
+<div class="timeline"><div class="step"><div class="n">上周跑过</div><div>同一条命令，当时是绿的<div class="pin">钉死了：上周那棵树</div></div></div><div class="step"><div class="n">改了三个文件</div><div>命令没再跑<div class="pin">钉死了：什么都没钉住</div></div></div><div class="step"><div class="n">这一次跑完</div><div>完整命令，退出码 0，失败零条<div class="pin">钉死了：现在这棵树</div></div></div></div>
+<p>第三行那个「现在」，是这张表里唯一能拿来说话的东西。</p>
+<h3>再往前一步，是让测试先红一次。</h3>
+<p>测试驱动的技能里有一句判据：如果你没有亲眼看它失败，你就不知道它测的是不是那个东西。<sup class="fnref"><a href="#fn-12" id="fnref-12">11</a></sup></p>
+<p>这一句把「通过」和「通过得有意义」分开了。一个从来没红过的测试，绿了只能说明它没被写坏。</p>
+<h3>评审也一样，只给产物。</h3>
+<p>派出去做评审的子代理，拿到的是为这次评审组装的上下文，永远不是你那一整段会话。<sup class="fnref"><a href="#fn-11" id="fnref-11">12</a></sup></p>
+<p>理由很实际。会话里有你的犹豫，有你的自我说服。评审看到那些，评的就不是产物了。</p>
+<details class="reveal"><summary>为什么门要长在「收尾」这个动作上</summary><div class="reveal-body"><p>因为收尾是所有说法里最省事的一处。改完直接说一句「好了」，比跑一条要等四十秒的命令便宜太多。</p>
+<p>门如果不长在这里，它就会长在你心情好的时候。而心情好的时候，恰恰是最不需要它的时候。</p></div></details>
+<h3>已经有人把这套做成了机制。</h3>
+<p>humanlayer 的仓库里有两段钩子。</p>
+<p>一段把三件事串起来：prebuild、质量检查、类型检查。任何一步非零，脚本就 <code>exit 2</code>，把那一步的输出打到错误流。<sup class="fnref"><a href="#fn-15" id="fnref-15">13</a></sup></p>
+<p>另一段更狠。它只判两件事：这条命令是不是检查类命令，后面有没有接 <code>head</code>、<code>tail</code>、<code>grep</code> 这类过滤。两个都成立就 <code>exit 2</code>，拒绝的理由写在拒绝信息里：不要把测试、类型检查、质量检查的输出接给过滤命令，完整跑，输出太大就去读落盘的那一份。<sup class="fnref"><a href="#fn-13" id="fnref-13">14</a></sup></p>
+<p>我看这段的时候愣了几秒。它拦的不是「没跑」，是「跑了但只看了自己想看的那一段」。</p>
+<div class="note"><p>把输出接到 <code>tail</code> 还有一层代价：管道里最后一个命令的退出码才是 <code>$?</code>。不开 <code>pipefail</code> 的话，前面那条命令失败，你拿到的仍然是 0。</p></div>
+<h3>门也有它看不见的地方。</h3>
+<p>claude-code 的仓库规矩里写着：那道 workflow 检查看不见用别的方式调模型的 job，所以新写的还得人看一遍；后面紧跟一句，不要把检查跳过或者改弱。<sup class="fnref"><a href="#fn-14" id="fnref-14">15</a></sup></p>
+<p>这一句很重要。门是判据，不是担保。</p>
+<div class="chain"><span class="node">一句话</span><span class="arrow">→</span><span class="node">一条命令</span><span class="arrow">→</span><span class="node">完整输出</span><span class="arrow">→</span><span class="node">退出码与失败数</span><span class="arrow">→</span><span class="node">这句话成立</span></div>
+<p>中间任何一格断掉，后面那句都不成立。</p>
+<blockquote class="bigquote">Evidence before claims, always.<span class="who">superpowers · verification-before-completion</span></blockquote>
+<h2 id="p3">落到你的仓库</h2>
+<h3>一、写死一条命令。</h3>
+<p>名字随便，<code>make check</code> 或者 <code>./check.sh</code>，放在仓库根。三条就够。</p>
+<pre><code class="language-sh">#!/usr/bin/env sh
+# check.sh —— 这一条命令就是你的门
+set -eu
+set -o pipefail
+
+pnpm test                # 全套，不接过滤
+pnpm run typecheck       # 那个你最怕坏的东西
+node scripts/replay.mjs  # 拿一份真数据跑一次，看输出对不对</code></pre>
+<pre><code class="language-`set -o pipefail` 那一行别省。没有它，一个被管道吃掉的失败会变成退出码 0。">
+**二、门要有判据，不只是命令。** 三个数。
+
+
+&lt;!-- numbers --&gt;
+
+退出码｜0｜不是 1，也不是被管道吃掉的 0
+失败条数｜0｜不是「大部分过了」
+输出｜读到最后｜不是只看最后一行
+
+&lt;!-- /numbers --&gt;
+
+
+**三、不通过时说什么。** 一句话，把失败原样贴上去，别总结。
+
+
+&lt;!-- compare: 通过时｜不通过时 --&gt;
+
+跑了 `./check.sh`，退出码 0，失败 0 条。这次改的三处都在里面。
+
+&lt;!-- side --&gt;
+跑了 `./check.sh`，退出码 1，失败 3 条。这三条我还没修，输出贴在下面。现在不能说做完了。
+
+&lt;!-- /compare --&gt;
+
+
+右栏那句话比左栏值钱。它把「没完成」说成了一件可以继续推进的事，而不是一次需要遮住的失误。
+
+**四、把这条命令写进三个地方。**
+
+
+&lt;!-- steps --&gt;
+
+AGENTS.md 一行｜「说完成之前，先跑 ./check.sh，把完整输出贴出来」
+收尾那一处｜有钩子就挂钩子；没有就写 pre-push，推不出去就是一道路障
+PR 描述模板｜第一栏就是「本次跑的验收命令」和输出
+
+&lt;!-- /steps --&gt;
+
+
+**五、输出太长时的活路。** 去看落盘的那一份，别截断。humanlayer 那段钩子的拒绝信息里给的就是这条路。[^13]
+
+&gt; **反例**：我确认过了。这句话我听过很多次，自己也说过。它的问题不是撒谎，是它把「我记得我做过」换成了「我刚做过」。记忆会挑对自己有利的那一版，赶时间的时候尤其如此。遇上这句话，问一句就够：哪条命令，输出在哪。答不上来，这句话就不成立。
+
+**没有 harness 时的替代做法。** 普通的 AI 编程工具也能守住这条门，只是要人来当那一段机制。
+
+开对话之前，先在终端里自己跑一遍那条命令，把完整输出粘进对话，问一句：这段输出能支撑哪些话，不能支撑哪些。
+
+再往上一层，在仓库根放一份 `DONE.md`，三行：这条命令是什么，通过长什么样，不通过时先说什么。每次开新会话，第一件事是把它贴给模型。
+
+自动拒绝那一层你没有，退出码也不会替你说话。但判据和话术是一样的，缺的只是「不用人盯」这一点。
+
+## 你的最小版本
+
+**实验 18-1 ★★** 30 分钟。产出是一条命令、一份验收记录、一句你能背下来的不通过话术。
+
+
+&lt;!-- steps --&gt;
+
+挑一件你上周说过「好了」的事｜把当时那句话原样写下来，别修词
+找出能证明它的那条命令｜找不到就说明这件事还没有门，先补一个能跑的检查
+跑完整的那一遍｜别接管道，把输出存到文件
+读输出｜退出码、失败条数、有没有你没想到的失败
+写两句话｜通过时说什么，不通过时说什么。两句都带命令名和数字
+
+&lt;!-- /steps --&gt;
+
+
+第五步是这个小实验里唯一的新东西。它把你以后每一次「完成」变成一句可以核对的话。
+
+**只读部分（10 分钟）**。下面六句话，判断对错。答案在后面。
+
+(a) 它说「测试都过了，我确认过了」，这句话本身就是一条证据。
+
+(b) 上周跑过同一条命令、当时是绿的，可以拿来支撑今天这句「做完了」。
+
+(c) 把测试输出接给 `tail -20`，只要最后一行是 passed，就算读过了。
+
+(d) 一个从来没有失败过的测试，通过了也不能说明它测的是对的。
+
+(e) 退出码是 0，但输出里写着 3 failed，这句话仍然不能说。
+
+(f) 门只挡得住它看得见的东西，看不见的那部分还得人看。
+
+答案是（a）、（b）、（c）错，（d）、（e）、（f）对。
+
+（a）错。「我确认过了」是一个结论，不是证据。证据是命令、输出、退出码这三样东西。
+
+（b）错。一次绿的运行只证明它跑过的那棵树。文件动过，那句话就得重跑。
+
+（c）错。截断的输出不算读完。中间那几条失败正好在你截掉的那一段里。
+
+（d）对。没红过的测试，你不知道它能抓到什么。先让它失败一次再谈通过。
+
+（e）对。退出码和输出打架的时候，不能挑对自己有利的那一个。
+
+（f）对。那道 workflow 检查自己就写着，它看不见用别的方式调模型的任务。
+
+## 自检清单
+
+- [ ] 我能说出「完成」这句话需要哪条命令来支撑
+- [ ] 那条命令我跑的是完整的一遍，不是上一次的残留
+- [ ] 我读了完整输出，看的是失败条数，不是最后一行
+- [ ] 我知道自己有没有把输出接过 `tail` 或者 `grep`
+- [ ] 我有一句「不通过时说什么」，里面带命令名和数字
+- [ ] 我知道这道门看不见哪一部分，那部分我打算怎么补
+- [ ] 别人说完成的时候，我会先看差异，再自己验一遍
+
+## 思考题
+
+1. ★★ 你手上最近一次说「好了」的事，能证明它的那条命令是什么？找不到的话，这件事现在算什么状态？
+2. ★★ 为什么「先让测试红一次」比「测试绿了」更能说明问题？用你自己的话讲一遍。
+3. ★★★ 你的门有没有可能被自己绕过？列出三条你说服自己跳过的理由，每条配一句怎么堵。
+
+&lt;!-- 引证：正文里的上标对应下面每一条，按 commit 绑定 --&gt;
+
+</code></pre>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:1-4</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:16-20</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-12</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:24-36</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:40-48</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:52-59</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:63-72</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:100-104</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:14-26</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:216-216</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:10-12</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:8-10</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/stop-checks.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/stop-checks.sh:10-25</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/block-test-output-filtering.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/block-test-output-filtering.sh:34-43</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
+</main>
+<footer class="wrap">
+<div>从许愿到插件 · 第 5 部 · 工作流 · 第 18 篇 · Boyee</div>
+<div class="foot-nav">
+<a href="17-spec-driven.html">上一篇：规格驱动：从一句话到可执行的任务</a>
+<a href="appendix-a-glossary.html">下一篇：术语表</a>
+<span>引证按 commit 绑定，链接指向原文</span>
+<span>正文 CC BY-SA 4.0 · 代码 MIT</span>
+</div>
+</footer>
+<script>window.__BOOK__ = {"id":"18-acceptance-gate","quiz":{"a":{"ok":false,"why":"「我确认过了」是一个结论，不是证据。证据是命令、输出、退出码这三样东西。"},"b":{"ok":false,"why":"一次绿的运行只证明它跑过的那棵树。文件动过，那句话就得重跑。"},"c":{"ok":false,"why":"截断的输出不算读完。中间那几条失败正好在你截掉的那一段里。"},"d":{"ok":true,"why":"没红过的测试，你不知道它能抓到什么。先让它失败一次再谈通过。"},"e":{"ok":true,"why":"退出码和输出打架的时候，不能挑对自己有利的那一个。"},"f":{"ok":true,"why":"那道 workflow 检查自己就写着，它看不见用别的方式调模型的任务。"}},"deck":null};</script>
+<script>
+(function () {
+  var B = window.__BOOK__ || {};
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    if (nav) { if (h.scrollTop > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var slots = Array.prototype.slice.call(document.querySelectorAll('#deck .card-slot'));
+  if (slots.length) {
+    function pick() {
+      slots.forEach(function (s) { s.classList.remove('on'); });
+      slots[Math.floor(Math.random() * slots.length)].classList.add('on');
+    }
+    pick();
+    var draw = document.getElementById('draw');
+    if (draw) draw.addEventListener('click', pick);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz .opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var ok = btn.getAttribute('data-ok') === '1';
+      btn.classList.remove('right', 'wrong');
+      btn.classList.add(ok ? 'right' : 'wrong');
+      var why = btn.querySelector('.why');
+      if (why) why.classList.add('show');
+    });
+  });
+
+  var KEY = 'harness-book-check:' + (B.id || 'unknown');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#check input'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+  boxes.forEach(function (box, i) {
+    box.checked = saved[i] === true;
+    if (box.checked) box.parentNode.classList.add('done');
+    box.addEventListener('change', function () {
+      box.parentNode.classList.toggle('done', box.checked);
+      var now = boxes.map(function (b) { return b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) {}
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+
+</script>
+</body>
+</html>

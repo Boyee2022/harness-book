@@ -47,7 +47,7 @@ zoey 在投研组做了一个小工具：把行业跟踪表里的公司名，对
 
 图14-1 同一句描述，改之前和改之后
 
-上下两排是同一个工具、同一个模型，差别只在描述那句话。换句话说，改描述不是换工具，是换工具被使用的方式。
+上下两排是同一个工具、同一个模型，差别只在描述那句话。改描述不是换工具，是把工具的用法改了一遍。
 
 ## 蓝本怎么解
 
@@ -103,7 +103,6 @@ First line decides whether the model opens it.
 翻译成人话：写在 schema 里的默认值，系统不会替你把参数填上。它只是模型能读到的一句话。
 
 <!-- compare: 写在 schema 里的默认值｜写进描述里的默认值 -->
-<!-- side -->
 `"mode": { "type": "string", "default": "strict" }`
 
 模型看得见这一行。系统不会因为它没传 mode 就补上 strict，参数照样不合法。
@@ -148,7 +147,6 @@ description: Execute the implementation plan by processing and executing all tas
 **二、描述的第一句。** 写「什么时候用」，不是「这是什么」。
 
 <!-- compare: 改之前｜改之后 -->
-<!-- side -->
 公司名规范化工具
 
 模型读到的事实：有一个工具，跟公司名有关。

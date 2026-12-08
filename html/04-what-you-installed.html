@@ -251,17 +251,12 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>你装的那套东西，拆开看只有两种东西：一个容器，和容器里的单元。剩下的名词都是这两种东西的包装，包装本身不带功能。</p>
 <p>卡住你的不是功能多，是词多。六个词混在一个屏幕里，你分不清哪个是「装的东西」，哪个是「装的方式」，哪个是「接进来的来源」。</p>
 <p>先把词认下来。每个词只回答一句：它替你省掉了哪一步。</p>
-<h3>harness</h3>
-<p>省掉「自己写一个能跑起来的 AI 助手」这一步。模型接入、会话日志、工具注册表、agent 循环，都已经在里面了。</p>
-<h3>插件（plugin）</h3>
-<p>省掉「每次会话都重新说一遍我要什么工具」这一步。一个插件往宿主里挂一个能力单元，通常改的是工具、命令或者界面。</p>
-<h3>包（bundle）</h3>
-<p>省掉「一个个装」这一步。装一次，带进来一整套配置，你不用自己挑该装哪几件。</p>
-<h3>预设（preset）</h3>
-<p>省掉「每次开会话前先调一遍设置」这一步。选一个预设，等于选了默认的模型、工具和提示词（prompt）。</p>
-<h3>profile</h3>
-<p>它不省步骤，也不加功能。前面几层叠完之后的那一份成品，你机器上那个具体的组装，就是它。别的工具未必用这个词。</p>
-<p><strong>模型上下文协议（Model Context Protocol，MCP）</strong>：省掉「为了多一个工具去改代码」这一步。它是一个接口，接上一个外部服务，那边的手册就变成你能调用的工具。</p>
+<div class="grid two"><div class="card"><h3>harness</h3>
+<p>省掉「自己写一个能跑起来的 AI 助手」这一步。模型接入、会话日志、工具注册表、agent 循环，都已经在里面了。</p></div><div class="card"><h3>插件（plugin）</h3>
+<p>省掉「每次会话都重新说一遍我要什么工具」这一步。一个插件往宿主里挂一个能力单元，通常改的是工具、命令或者界面。</p></div><div class="card"><h3>包（bundle）</h3>
+<p>省掉「一个个装」这一步。装一次，带进来一整套配置，你不用自己挑该装哪几件。</p></div><div class="card"><h3>预设（preset）</h3>
+<p>省掉「每次开会话前先调一遍设置」这一步。选一个预设，等于选了默认的模型、工具和提示词（prompt）。</p></div><div class="card"><h3>profile</h3>
+<p>它不省步骤，也不加功能。前面几层叠完之后的那一份成品，你机器上那个具体的组装，就是它。别的工具未必用这个词。</p></div><div class="card"><p><strong>模型上下文协议（Model Context Protocol，MCP）</strong>：省掉「为了多一个工具去改代码」这一步。它是一个接口，接上一个外部服务，那边的手册就变成你能调用的工具。</p></div></div>
 <p>MCP 在这里只需要认路。它怎么配、服务器怎么挑、权限怎么管，第 13 篇讲。</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
   <title id="fig4-1-title">装的那套东西是怎么叠起来的</title>
@@ -307,6 +302,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>这一句有两个用处。一是「插件」在这里不是营销词，是字面意思。二是工具从哪来也顺带说清了：工具注册表自己也是一个插件，工具是注册进去的一条一条定义，不是一张写死的清单。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
 <p>再往上一层，它把「装的方式」也做成了可命名的东西。profile 是存放在 Harness home 里的具名组装：它列出自己叠了哪些组合包，装了哪些树外插件，还存着你自己的 patch 文件。组合包则是配置项及其挂载代码的分发格式。两者都在各自的 package.json 里用一个 dsh 字段声明自己。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
 <p>组合包是叠在最底下那层的。base 这个组合包给出模型适配器、工具、持久化、沙箱与审批策略、设置、凭据、遥测，web、headless、sdk、acp 都建在它上面。叠的顺序是：profile 里有序的组合包，然后是各自的 patch 文件，然后是 home patch，最后是命令行上的 overlay。一条 patch 按 id 定位某个条目，替换它整个配置，或者插入新条目。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<div class="chain"><span class="node">基础组合包</span><span class="arrow">→</span><span class="node">profile 里的组合包</span><span class="arrow">→</span><span class="node">各自的 patch</span><span class="arrow">→</span><span class="node">home patch</span><span class="arrow">→</span><span class="node">命令行 overlay</span></div>
 <p>组合包的实体就是一张 patch 文档，一份应用到空 profile 根之上的 insert 列表。它自己不挂服务、不发事件、也不持有状态，每条插入行的行为归那条行所属的包。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
 <p>里面长这样。</p>
 <pre><code class="language-yaml">- insert:
@@ -324,6 +320,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>往下还有模型适配器、会话存储、设置这些行，一行一个 id。文件里行的先后不携带加载语义，真正决定它跑不跑的是服务可不可用。</p>
 <h3>这里有个坑，也是这一篇最该记住的一条规则</h3>
 <p>patch 按 id 定位条目，替换它整个配置，不是合并进它。后面的层按 id 覆盖行，每行最后一次写入生效。所以你想改一个字段又保留其他字段，得把整条重写一遍，不能只写你改的那个。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
+<div class="compare"><div class="side"><h4>以为是合并</h4>以为只写自己改动的那个字段就够了，没写的字段按原样留着。</div><div class="divider"></div><div class="side"><h4>实际是整条替换</h4>实际是你写的那一条成了这个 id 的全部配置，没写的字段就是没有。想保住，得把原来的整条抄一遍再改。</div></div>
 <p>装法其实很短。最小的一个自定义 profile，是一个 package.json，在 dsh 字段里列出组合包。</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;my-profile&quot;,

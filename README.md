@@ -38,6 +38,10 @@
 - [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [14. 改一个：覆盖工具的描述与默认行为](book/14-override-tool-description.md)
+- [15. 造一个：给 harness 加自己的工具](book/15-build-your-own-tool.md)
+- [16. 先问再写：五道闸](book/16-ask-before-writing.md)
+- [17. 规格驱动：从一句话到可执行的任务](book/17-spec-driven.md)
+- [18. 验收门：声称完成前必须跑的那一遍](book/18-acceptance-gate.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
@@ -46,7 +50,7 @@
 ## 进度
 
 <!-- status:start -->
-已发布（18 / 32）
+已发布（22 / 32）
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
@@ -63,16 +67,16 @@
 - [12. 技能的质检：触发、误触发、失效](book/12-skill-quality-gate.md)
 - [13. 接一个：MCP 不改代码就扩能力](book/13-connect-mcp.md)
 - [14. 改一个：覆盖工具的描述与默认行为](book/14-override-tool-description.md)
+- [15. 造一个：给 harness 加自己的工具](book/15-build-your-own-tool.md)
+- [16. 先问再写：五道闸](book/16-ask-before-writing.md)
+- [17. 规格驱动：从一句话到可执行的任务](book/17-spec-driven.md)
+- [18. 验收门：声称完成前必须跑的那一遍](book/18-acceptance-gate.md)
 - [附录 A 术语表](book/appendix-a-glossary.md)
 - [附录 B 引用源清单](book/appendix-b-sources.md)
 - [附录 D 给导师的 8 周计划](book/appendix-d-mentor-8-weeks.md)
 
-未发布（14）
+未发布（10）
 
-- 15. 造一个：给 harness 加自己的工具
-- 16. 先问再写：五道闸
-- 17. 规格驱动：从一句话到可执行的任务
-- 18. 验收门：声称完成前必须跑的那一遍
 - 19. 如果让你重写一遍
 - 20. 子代理：隔离的上下文
 - 21. 只读评分器：默认 FAIL

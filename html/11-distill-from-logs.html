@@ -253,8 +253,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>规则有两个来源。第 10 篇讲第一个，一次做对了，把那次的过程冻成技能。这一篇讲第二个，不从脑子里想，从你自己的历史里长出来。</p>
 <div class="pull">日志能证明你做了什么，证明不了你当时为什么那么想。</div>
 <p>这是这一篇的门槛，也是这一篇最容易写错的地方。日志不是录像，是一份行动记录。它留下了做了什么、说了什么、按什么顺序；它没有留下你当时为什么那么想。</p>
-<div class="compare"><div class="side"><h4>日志能证明的</h4></div><div class="divider"></div><div class="side"><h4>日志证明不了的</h4>改了哪些文件、跑了哪些命令、结果是什么；你每一句提示词（prompt），逐条带时间；先查了什么后改了什么，哪一步卡住；同一个动作出现了几次，每次在第几行；某一轮你什么都没说，只看着它做。
-它当时为什么那么想；你没打出来的那部分意图；没被导出的那次会话；一次重读是因为改过、压缩过，还是什么都没变；缺失的字段不等于零。</div></div>
+<div class="compare"><div class="side"><h4>日志能证明的</h4>改了哪些文件、跑了哪些命令、结果是什么；你每一句提示词（prompt），逐条带时间；先查了什么后改了什么，哪一步卡住；同一个动作出现了几次，每次在第几行；某一轮你什么都没说，只看着它做。</div><div class="divider"></div><div class="side"><h4>日志证明不了的</h4>它当时为什么那么想；你没打出来的那部分意图；没被导出的那次会话；一次重读是因为改过、压缩过，还是什么都没变；缺失的字段不等于零。</div></div>
 <p>第二列不是谦虚。两个蓝本各自用代码和文字把这几件事写死了，下一节看。</p>
 <p>抽一条日志里的痕迹，看看它属于哪一类。</p>
 <div class="card"><div class="kicker">抽一条日志痕迹</div><p style="margin-top:8px">抽到的这五条，是会话日志里常见的痕迹。哪几条能变成一条写进仓库的规则，先自己判一遍。</p><div class="deck" id="deck"><div class="card-slot">同一个文件连着读了三次，中间什么都没改</div><div class="card-slot">同一个口径问题在六个会话里被问起</div><div class="card-slot">某次会话里把单位从万元改成亿元</div><div class="card-slot">导出的记录里没有推理块</div><div class="card-slot">三个会话里同一个没定义的指标名都被纠正</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">只有跨会话重复出现的那几条能变成规则；同一个会话里重复的只是线索。</span></div></div>
@@ -264,15 +263,10 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>这条规矩是这一篇的判据。<strong>记忆里的「我好像每次都这样」不算证据，记录里的行号才算。</strong></p>
 <p>阈值不是我定的。它定的意思是：三次读、两次编辑、两次命令，是「可能是个模式」的起点，不是一条规则。派子代理（subagent）两次而且描述得一样，也算。</p>
 <p>归因这一步最容易被跳过，也最容易得出错的结论。</p>
-<p>&lt;!-- compare: 不算重复 | 算重复 |
---&gt;
-&lt;!-- side --&gt;
-改完之后再读一遍，不算。</p>
-<p>上下文压缩之后再读一遍，算压缩的账。</p>
-<p>只在一个会话里出现过的重复，是一条线索。
-&lt;!-- side --&gt;
-中间什么都没发生就读了第二遍，这一条本身就是一条发现<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
-<p>助手在记录里重新得出了前面已经说过的结论，两处都要引出来<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
+<div class="compare"><div class="side"><h4>不算重复</h4>改完之后再读一遍，不算。
+上下文压缩之后再读一遍，算压缩的账。
+只在一个会话里出现过的重复，是一条线索。</div><div class="divider"></div><div class="side"><h4>算重复</h4>中间什么都没发生就读了第二遍，这一条本身就是一条发现<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。
+助手在记录里重新得出了前面已经说过的结论，两处都要引出来<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</div></div>
 <details class="reveal"><summary>能看出的行为，蓝本列了一张清单</summary><div class="reveal-body"><p>工具报错、命令跑失败、失败之后的重试、改了又改回去、助手文本里的回头（它举的词是 actually、let me instead、that was wrong）、人的纠正、权限被拒、上下文溢出<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
 <p>这张清单说明，日志能看出的是一串动作和它们的顺序，看不出的是动作背后的判断。</p>
 <p>它还有两条自我约束。一条是只读：会话文件永远不许修改、移动、删除<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。另一条是操作顺序：先量再读，一行记录可能有一兆字节，先数行数、字节数和最长行，再去取具体那几行，不要整份倒出来<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p></div></details>
@@ -339,8 +333,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 </svg><figcaption>图11-1 从会话日志到一条规则的四个步骤</figcaption></figure>
 <ol class="steps"><li class="step"><span class="step-t">扫历史</span><span class="step-d">找到日志在哪，问你用的工具它自己的会话存在哪，不套别的工具的路径。先量再读：这份记录多少行、多少字节、最长的一行多长</span></li><li class="step"><span class="step-t">找重复</span><span class="step-d">按工具加上对象分组，数次数，次数过阈值的进候选。找到重复还要归因</span></li><li class="step"><span class="step-t">写成候选规则</span><span class="step-d">三样东西缺一不可：一句话的规则，触发它的那个场景，证据（哪几个会话、第几行）。缺证据的只能留在候选那一栏；缺场景的没法变成围栏</span></li><li class="step"><span class="step-t">验证，再落进仓库</span><span class="step-d">两个方向：它能不能变成一条可检查的东西，以及下一次同类任务它会不会自己发生</span></li></ol>
 <p>验证之后有两条路可走。</p>
-<div class="compare"><div class="side"><h4>落成围栏</h4></div><div class="divider"></div><div class="side"><h4>落成技能（skill）</h4>一句「不许」或者「必须」，短、判断明确、能被检查。写进 AGENTS.md，第 5 篇讲那一层。
-一段有顺序的流程。第 9 篇讲技能的三段结构，第 10 篇讲怎么把一次成功冻成一条技能。</div></div>
+<div class="compare"><div class="side"><h4>落成围栏</h4>一句「不许」或者「必须」，短、判断明确、能被检查。写进 AGENTS.md，第 5 篇讲那一层。</div><div class="divider"></div><div class="side"><h4>落成技能（skill）</h4>一段有顺序的流程。第 9 篇讲技能的三段结构，第 10 篇讲怎么把一次成功冻成一条技能。</div></div>
 <p>两条路都行，判据是那句话能不能被检查。判不了真假的规则，写进哪个文件都一样没用。</p>
 <div class="quote"><b>反例</b>：把一次性的行为当成规则。有个实习生回看自己上个月的一次会话，发现那天把一张表的小数位从两位改成四位，于是写下了一条规则：所有对外表格统一保留两位小数。他只有一次证据。那次改对了，是因为那张表的量级需要，不是因为他一直这么想。三个月后另一张表需要四位小数，他照规则改成两位，错了。<strong>一次出现的是经历，跨会话重复三次以上而且每次都留下行号的，才是候选规则。</strong></div>
 <p>日志还给你两个陷阱。</p>

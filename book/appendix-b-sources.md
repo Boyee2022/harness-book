@@ -15,10 +15,10 @@ generated: true
 |---|---|---|---|---|---|---|
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-33 | 1 许愿的三分钟 | 技能自述「你建的是你以为对方想要的东西」，以及动手前的四步门槛 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 114-119 | 1 许愿的三分钟 | 要求开放式提问、不带示例答案：对方自己的话带着意图，选项给不了 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝、16 先问再写：五道闸 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟、16 先问再写：五道闸 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 1 许愿的三分钟、3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、2 上下文是一笔预算 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、2 上下文是一笔预算、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | 1 许愿的三分钟、2 上下文是一笔预算 | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | 2 上下文是一笔预算 | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文是一笔预算 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
@@ -30,7 +30,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 79-80 | 2 上下文是一笔预算 | 自己看 diff 会烧掉推进工作要用的上下文；交出去的是精确裁剪的上下文，不是整段历史 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `docs/quickstart.md` | 42-52 | 3 把「做好」说成一句能判断的话 | 完整路径里 clarify、checklist、analyze 被列为质量关卡，说明尺子定在动手之前 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 106-118 | 3 把「做好」说成一句能判断的话 | 成功标准是必填段，注释要求与技术无关且可度量；SC-001 到 SC-004 的写法 | 2026-12-07 |
-| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话 | 功能要求带编号，FR-006 把「没定」写成 NEEDS CLARIFICATION 而不是猜一个 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话、17 规格驱动：从一句话到可执行的任务 | 功能要求带编号，FR-006 把「没定」写成 NEEDS CLARIFICATION 而不是猜一个 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 180-190 | 3 把「做好」说成一句能判断的话 | 强制用待澄清标记标出歧义、最多三个、只问会改变做法的决定 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/plan-template.md` | 33-37 | 3 把「做好」说成一句能判断的话 | 计划层的性能目标、约束、规模三个字段，每个例子尾巴上都缀着待澄清出口 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 194-204 | 3 把「做好」说成一句能判断的话 | 把规格自检清单称作需求的单元测试，含「要求可测」「成功标准可度量」两条 | 2026-12-07 |
@@ -68,7 +68,7 @@ generated: true
 | anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 3-19 | 5 软围栏：AGENTS.md 到底该写什么 | claude-code 把 AGENTS.md 当 CLAUDE.md 读，四档模式、默认档的判定 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `mods/agents-md/README.md` | 30-41 | 5 软围栏：AGENTS.md 到底该写什么 | 文件由引擎渲染进上下文并按名字报出：软围栏的机制底牌 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 5-8 | 5 软围栏：AGENTS.md 到底该写什么 | 仓库自己的 CLAUDE.md 写「三条防护别破坏」 | 2026-12-07 |
-| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么 | 让那条文字不塌的是 workflow-hardening.yml 这个会失败的检查 | 2026-12-07 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么、18 验收门：声称完成前必须跑的那一遍 | 让那条文字不塌的是 workflow-hardening.yml 这个会失败的检查 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 3-7 | 6 硬围栏：hooks 与拒绝 | 蓝本自带的 hook 样例开头：PreToolUse 钩子、给 Bash 工具用、在执行之前按规则检查命令 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 13-27 | 6 硬围栏：hooks 与拒绝 | hook 的注册写法：hooks 对象、PreToolUse 数组、matcher 写 Bash、command 类型指向脚本 | 2026-12-07 |
 | anthropics/claude-code | 2bc9f90 | `examples/hooks/bash_command_validator_example.py` | 56-79 | 6 硬围栏：hooks 与拒绝 | 硬围栏的机制原文：从标准输入读 JSON 取 command，正则命中后退出码 2 挡住工具调用并把理由回给模型 | 2026-12-07 |
@@ -162,7 +162,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 549-578 | 10 把一次成功冻成技能 | 不要写会过时的时间敏感信息，旧做法收进折叠的小节：剔掉一次性的与过时的内容的依据 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-14 | 10 把一次成功冻成技能 | 测试驱动的核心原则：没看着它失败，就不知道这条测试测的是不是对的东西 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 115-123 | 10 把一次成功冻成技能 | 会话记忆扛不过上下文压缩，台账才是记录，待办只是活视图——为什么要当场留证据 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 32-37 | 10 把一次成功冻成技能 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 32-37 | 10 把一次成功冻成技能、16 先问再写：五道闸 | 把每个决定记成三段：决定了什么、为什么这么定、错了要付什么代价——复盘的写法 | 2026-12-07 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | `tools/skill-authoring.md` | 20-24 | 10 把一次成功冻成技能 | 写给只看见当前文件的人看，别抄工单来龙去脉和改动历史：变更历史不该进技能 | 2026-12-07 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | `skills/toolsmith/bmad-toolsmith/lenses/lens-leanness.md` | 20-21 | 10 把一次成功冻成技能 | 模型自己翻得到的内容不要复制进技能：只读部分 (d) 的依据 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/skill/skill-filesystem/README.zh.md` | 36-38 | 10 把一次成功冻成技能 | 技能可以是目录也可以是平铺文件，frontmatter 必填名字与描述，另有几个可选开关管谁能调用 | 2026-12-07 |
@@ -281,7 +281,7 @@ generated: true
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 487-488 | 14 改一个：覆盖工具的描述与默认行为 | defineTool 的 description 注释：发给模型的人类可读描述——描述是给模型看的，不是给人看的说明书 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 647-652 | 14 改一个：覆盖工具的描述与默认行为 | projectToolSchema 只保留 name、description、parameters：模型真正看到的只有三样 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/src/schema.ts` | 12-21 | 14 改一个：覆盖工具的描述与默认行为 | 参数注解四类，default 与 examples 明确标着「非校验注解」：写在 schema 里的默认值不会替模型填参数 | 2026-12-08 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 30-30 | 14 改一个：覆盖工具的描述与默认行为 | 官方说法：用工具的描述与参数描述向模型说明该工具 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 30-30 | 14 改一个：覆盖工具的描述与默认行为、15 造一个：给 harness 加自己的工具 | 官方说法：用工具的描述与参数描述向模型说明该工具 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 65-65 | 14 改一个：覆盖工具的描述与默认行为 | guidance 是跟随工具可用性的系统提示词段，更近的同名定义会把它一起隐藏；新增使用指引不被鼓励 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 72-72 | 14 改一个：覆盖工具的描述与默认行为 | 较近的注册与引入遮蔽较远的；同一作用域同名两个不同定义以 INVALID_TOOL_COMPOSITION 失败——覆盖描述的做法与它的两条硬规矩 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 177-177 | 14 改一个：覆盖工具的描述与默认行为 | 普通模式下模型看到每个可见工具的确切名称、描述与 JSON Schema，限制、遮蔽与扩展注册改变最终工具集合 | 2026-12-08 |
@@ -294,3 +294,68 @@ generated: true
 | anthropics/claude-code | 2bc9f90 | `mods/types/claude-code.d.ts` | 21124-21136 | 14 改一个：覆盖工具的描述与默认行为 | tool.describe 的输入：引擎第一次为模型渲染工具 schema 时给出的那份描述 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `mods/types/claude-code.d.ts` | 21165-21180 | 14 改一个：覆盖工具的描述与默认行为 | tool.describe 的返回：模型看到的描述就是它；isDeferred 挪位置；改描述会重写提示词缓存并丢掉模型之前的思考 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 2-2 | 14 改一个：覆盖工具的描述与默认行为 | 命令描述就一句话，说清这条命令会干什么：模型靠这一句挑命令 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 101-105 | 16 先问再写：五道闸 | 闸一的边界：只在答案会改变「建什么」时才问，流程上的事自己定并说出来——闸不是无限提问 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 156-167 | 16 先问再写：五道闸 | 闸二的原文：把几种做法单独放一条消息，去掉弱的，留两三个，写清代价，推荐一个，问对方走哪条；只有一种做法说得通时直说 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务 | 闸四的判据：计划写给没见过这个代码库、也没读过规格的人；他猜不到的是你做的那些决定 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 45-50 | 16 先问再写：五道闸 | 每一步是一个动作、一个可检验的结果：写失败的测试、跑一遍看它失败、最小实现、再跑、提交 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 157-158 | 16 先问再写：五道闸 | 计划是执行者自己定不了的那些决定；比代码还长的计划是把代码先写了一遍 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 179-185 | 16 先问再写：五道闸 | 计划写完后请人看一遍、确认它抓到想要的东西，再进入实现 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/executing-plans/SKILL.md` | 39-43 | 16 先问再写：五道闸 | 执行中只有四种情况停下来问：不可逆或破坏性操作、涉安全动作、工作树外的副作用、计划坏到没法走 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 5-7 | 17 规格驱动：从一句话到可执行的任务 | 代码是王、规格是脚手架的历史叙述：规格驱动的起点是把权力关系倒过来 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 11-11 | 17 规格驱动：从一句话到可执行的任务 | 规格成为主产物，代码是它在某种语言里的表达 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 21-21 | 17 规格驱动：从一句话到可执行的任务 | 起点是一个常常又模糊又不完整的想法；靠来回对话问澄清问题、找边界、定验收标准 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `docs/quickstart.md` | 42-51 | 17 规格驱动：从一句话到可执行的任务 | 完整命令链：章程、规格、澄清、计划、清单、任务、分析、实现 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 286-288 | 17 规格驱动：从一句话到可执行的任务 | 规格只写做什么与为什么，不写怎么做；写给业务方而不是开发 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 11-17 | 17 规格驱动：从一句话到可执行的任务 | 用户场景必填；每个故事必须能独立测试，只做一个也是一个能交的最小版本 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 34-37 | 17 规格驱动：从一句话到可执行的任务 | 验收场景的写法：给定、当、那么 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 106-113 | 17 规格驱动：从一句话到可执行的任务 | 成功标准必填，必须可测且与实现技术无关 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 127-133 | 17 规格驱动：从一句话到可执行的任务 | 待澄清最多三条，按影响排序：范围、安全隐私、体验、技术细节 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 298-305 | 17 规格驱动：从一句话到可执行的任务 | 拿不准的靠合理默认值补，补了什么写进假设那一段 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 129-137 | 17 规格驱动：从一句话到可执行的任务 | 澄清一次最多五个问题，不许一口气全抛；优先问能减少返工风险的 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 152-156 | 17 规格驱动：从一句话到可执行的任务 | 澄清时把推荐选项放在最上面并给一两句理由 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/plan-template.md` | 39-41 | 17 规格驱动：从一句话到可执行的任务 | 章程检查是一道闸：研究之前必须通过，设计完再查一遍 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/plan.md` | 162-164 | 17 规格驱动：从一句话到可执行的任务 | 闸不过或还有没解决的待澄清，直接报错 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/plan-template.md` | 106-108 | 17 规格驱动：从一句话到可执行的任务 | 违反章程必须逐条写清理由，填进复杂度追踪表 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/tasks-template.md` | 16-20 | 17 规格驱动：从一句话到可执行的任务 | 任务格式：编号、能否并行、属于哪个用户故事、描述；描述必须带确切文件路径 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/tasks-template.md` | 37-44 | 17 规格驱动：从一句话到可执行的任务 | 任务按用户故事分段，每个故事能独立实现、测试、交付；示例任务必须全部替换 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/tasks.md` | 142-142 | 17 规格驱动：从一句话到可执行的任务 | 任务单要能立刻执行，每条具体到模型不看别的资料也能做完 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/tasks.md` | 177-180 | 17 规格驱动：从一句话到可执行的任务 | 四种错法，含「有编号、有故事、没路径」 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 56-57 | 17 规格驱动：从一句话到可执行的任务 | 清单勾选状态是只读的闸，只扫不改 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 79-81 | 17 规格驱动：从一句话到可执行的任务 | 有没勾的项就停下来问：还要继续吗（是或否） | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 165-169 | 17 规格驱动：从一句话到可执行的任务 | 非并行任务失败就停下；做完的任务标成已完成 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 165-167 | 17 规格驱动：从一句话到可执行的任务 | 模板是一段精心写过的提示，把模型输出往某个方向压 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 169-178 | 17 规格驱动：从一句话到可执行的任务 | 模板堵住过早的实现细节：只写用户要什么与为什么 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 29-29 | 17 规格驱动：从一句话到可执行的任务 | 规格不必完整就能开始生成；故事会变成接口，验收场景会变成测试 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 1-4 | 18 验收门：声称完成前必须跑的那一遍 | 技能的触发条件写在 description：当你要声称完成、修好、通过，在提交和开 PR 之前——触发决定它会不会被加载 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-12 | 18 验收门：声称完成前必须跑的那一遍 | 核心原则：证据在声明之前；违反这条规则的字面就是违反它的精神，用来挡抠字眼 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 16-20 | 18 验收门：声称完成前必须跑的那一遍 | 铁律原文：没有这一次的验证证据不许有完成声明；在「这条消息」里没跑过就不能说通过 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 24-36 | 18 验收门：声称完成前必须跑的那一遍 | 五步验证法（Gate Function）：认出命令、跑完整、读完整、对一下、才开口；跳步等于撒谎 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 40-48 | 18 验收门：声称完成前必须跑的那一遍 | 什么算证据的对照表：测试通过要这一次的输出零失败；上一次跑过、假定修好、子代理说成功都不算 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 52-59 | 18 验收门：声称完成前必须跑的那一遍 | 红旗清单：应该、大概、看起来，以及验证之前先表达满意 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 63-72 | 18 验收门：声称完成前必须跑的那一遍 | 借口与现实对照表：我有把握、就这一次、检查过一半够了吧 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 100-104 | 18 验收门：声称完成前必须跑的那一遍 | 子代理回报成功不算证据：先看版本控制差异，再自己验一遍，然后才如实汇报 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/finishing-a-development-branch/SKILL.md` | 14-26 | 18 验收门：声称完成前必须跑的那一遍 | 收尾技能第一步就是跑全套测试，失败就停下贴失败，菜单要等绿了才给 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/finishing-a-development-branch/SKILL.md` | 216-216 | 18 验收门：声称完成前必须跑的那一遍 | 一次绿的运行只证明它跑过的那棵树——过去那次通过不能搬到现在 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 8-10 | 18 验收门：声称完成前必须跑的那一遍 | 评审子代理拿到的是为评审组装的上下文，不是主会话历史：评的是产物 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/test-driven-development/SKILL.md` | 10-12 | 18 验收门：声称完成前必须跑的那一遍 | 没有亲眼看它失败，就不知道它测的是不是那个东西：通过要有意义 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `.claude/hooks/block-test-output-filtering.sh` | 34-43 | 18 验收门：声称完成前必须跑的那一遍 | 机制部分：检查类命令接上 head/tail/grep 等过滤就直接 exit 2，要求完整跑、输出太大去读落盘文件 | 2026-12-08 |
+| humanlayer/humanlayer | 08f6748 | `.claude/hooks/stop-checks.sh` | 10-25 | 18 验收门：声称完成前必须跑的那一遍 | 把 prebuild、质量检查、类型检查串成一道门：任一步非零就 exit 2，输出打到错误流 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/develop/basic/tool.zh.md` | 11-34 | 15 造一个：给 harness 加自己的工具 | 最小的一个工具：name、description、parameters、output.schema、output.render、execute——一个工具的五样东西在真实教程里长什么样 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/user/develop/basic/tool.zh.md` | 36-36 | 15 造一个：给 harness 加自己的工具 | 分工那一句：defineTool 推导并校验 args，execute 返回规范值，output.render 转成模型看见的内容 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/cookbook/adding-a-tool.zh.md` | 39-39 | 15 造一个：给 harness 加自己的工具 | 注册基于副作用：dispose 插件 fiber 即注销该工具，schema 自动流入系统提示词的组装过程 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/cookbook/adding-a-tool.zh.md` | 43-43 | 15 造一个：给 harness 加自己的工具 | 参数在执行前已被统一 schema 校验；schema 表达不了的约束要手检并以 ToolArgsError 拒绝 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 35-35 | 15 造一个：给 harness 加自己的工具 | 模型参数在执行前被校验，无效输入变成普通错误结果——坏的输入进不到工具正文 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/cookbook/adding-a-tool.zh.md` | 47-47 | 15 造一个：给 harness 加自己的工具 | 抛出异常或返回无效值意味着 isError；每种预期失败都应抛带稳定 code 的 HarnessError 子类 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `.agents/skills/dsh-error-handling/SKILL.md` | 20-20 | 15 造一个：给 harness 加自己的工具 | 注册表只在生产者给出时保留 error.name 与 error.code；其它抛出的值只留下无法路由的文字 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/shell/tool-bash/src/render.ts` | 18-22 | 15 造一个：给 harness 加自己的工具 | 非零退出是报告出来不是错误，只有起进程失败与取消才是 isError——什么算失败由工具作者定 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/fs/tool-fs/src/error.ts` | 29-42 | 15 造一个：给 harness 加自己的工具 | 失败时换一句带补救动作的话，原错误挂在 cause 上，错误码保持不变 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 211-211 | 15 造一个：给 harness 加自己的工具 | 定义中的 timeoutMs 仅作声明，注册表不会强制执行；要生效必须挂超时策略包装层 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 181-181 | 15 造一个：给 harness 加自己的工具 | 每次请求的固定成本与可见定义数量成正比——加工具不是免费的 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/core/tools/README.zh.md` | 185-185 | 15 造一个：给 harness 加自己的工具 | 可见定义不变前缀才稳定；注册、dispose 或作用域限制会让前缀缓存从第一个变化的 schema token 起失效 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 243-252 | 15 造一个：给 harness 加自己的工具 | 工具给自己的返回划了大小上限，超了就换成一次错误结果而不是截断后假装成功 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 227-241 | 15 造一个：给 harness 加自己的工具 | 超限错误的形状：code、上限、这次要了多少、retryable 标记 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 35-38 | 15 造一个：给 harness 加自己的工具 | 工具描述里写清分页的接续协议：truncated 为真时把 next_cursor 传回 cursor | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `src/specify_cli/artifacts/mcp_list.py` | 55-62 | 15 造一个：给 harness 加自己的工具 | 工具输入模型 extra="forbid"：多传一个字段直接拒 | 2026-12-08 |
+| github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话、17 规格驱动：从一句话到可执行的任务 | 需求用 MUST 一条一个能力；拿不准的写成待澄清，不许当需求写 | 2026-12-08 |
+| obra/superpowers | 22f0b46 | `skills/writing-plans/SKILL.md` | 10-10 | 16 先问再写：五道闸、17 规格驱动：从一句话到可执行的任务 | 计划写给没见过这个仓库、也没看过这份规格的工程师：接手的人不问也能做完 | 2026-12-08 |
+| anthropics/claude-code | 2bc9f90 | `CLAUDE.md` | 30-37 | 5 软围栏：AGENTS.md 到底该写什么、18 验收门：声称完成前必须跑的那一遍 | 门自己也有边界：workflow 检查看不见用别的方式调模型的任务，所以还要人看；且不许跳过或改弱 | 2026-12-08 |

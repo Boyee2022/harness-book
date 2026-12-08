@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig16-1-title">
+  <title id="fig16-1-title">五道闸与跳过它的代价</title>
+  <style>
+    .bg { fill: #FAF9F5; }
+    .gate { fill: #FFFFFF; stroke: #E8E6DC; stroke-width: 1.5; }
+    .num { fill: #CC785C; }
+    .numtext { font: 600 13px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #FAF9F5; text-anchor: middle; }
+    .title { font: 600 15px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .sub { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #6E6B64; }
+    .label { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #8C8880; }
+    .head { font: 600 14px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .skip { font: 11px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #CC785C; }
+    .cost { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .body { font: 16px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #141413; }
+    .note { font: 12px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #8C8880; }
+    .arrow { stroke: #C9C4B8; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .drop { stroke: #DCD7C8; stroke-width: 1; stroke-dasharray: 3 4; }
+    .rule { stroke: #E8E6DC; stroke-width: 1; }
+    .bar { fill: #CC785C; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="880" height="420"/>
+
+  <text class="head" x="40" y="40">五道闸</text>
+  <text class="label" x="840" y="40" text-anchor="end">顺序不能换</text>
+
+  <rect class="gate" x="40" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="66" cy="88" r="13"/>
+  <text class="numtext" x="66" y="93">1</text>
+  <text class="title" x="88" y="94">需求说清</text>
+  <text class="sub" x="56" y="124">谁用、何时用</text>
+  <text class="sub" x="56" y="142">用完做什么</text>
+
+  <path class="arrow" d="M196 108 L206 108 M201 103 L207 108 L201 113"/>
+
+  <rect class="gate" x="210" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="236" cy="88" r="13"/>
+  <text class="numtext" x="236" y="93">2</text>
+  <text class="title" x="258" y="94">方案挑过</text>
+  <text class="sub" x="226" y="124">两三个做法</text>
+  <text class="sub" x="226" y="142">代价各是什么</text>
+
+  <path class="arrow" d="M366 108 L376 108 M371 103 L377 108 L371 113"/>
+
+  <rect class="gate" x="380" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="406" cy="88" r="13"/>
+  <text class="numtext" x="406" y="93">3</text>
+  <text class="title" x="428" y="94">设计批了</text>
+  <text class="sub" x="396" y="124">人点头</text>
+  <text class="sub" x="396" y="142">才动手</text>
+
+  <path class="arrow" d="M536 108 L546 108 M541 103 L547 108 L541 113"/>
+
+  <rect class="gate" x="550" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="576" cy="88" r="13"/>
+  <text class="numtext" x="576" y="93">4</text>
+  <text class="title" x="598" y="94">计划写了</text>
+  <text class="sub" x="566" y="124">一步一验</text>
+  <text class="sub" x="566" y="142">落到文件</text>
+
+  <path class="arrow" d="M706 108 L716 108 M711 103 L717 108 L711 113"/>
+
+  <rect class="gate" x="720" y="64" width="150" height="88" rx="8"/>
+  <circle class="num" cx="746" cy="88" r="13"/>
+  <text class="numtext" x="746" y="93">5</text>
+  <text class="title" x="768" y="94">验收标准</text>
+  <text class="sub" x="736" y="124">先写命令</text>
+  <text class="sub" x="736" y="142">再开工</text>
+
+  <path class="drop" d="M115 152 L115 178"/>
+  <text class="skip" x="40" y="196">跳过它</text>
+  <text class="cost" x="40" y="218">三版都不是</text>
+  <text class="cost" x="40" y="236">你要的那版</text>
+
+  <path class="drop" d="M285 152 L285 178"/>
+  <text class="skip" x="210" y="196">跳过它</text>
+  <text class="cost" x="210" y="218">做完才发现</text>
+  <text class="cost" x="210" y="236">方向反了</text>
+
+  <path class="drop" d="M455 152 L455 178"/>
+  <text class="skip" x="380" y="196">跳过它</text>
+  <text class="cost" x="380" y="218">它替你做了</text>
+  <text class="cost" x="380" y="236">关键的取舍</text>
+
+  <path class="drop" d="M625 152 L625 178"/>
+  <text class="skip" x="550" y="196">跳过它</text>
+  <text class="cost" x="550" y="218">一次改太多</text>
+  <text class="cost" x="550" y="236">评审看不懂</text>
+
+  <path class="drop" d="M795 152 L795 178"/>
+  <text class="skip" x="720" y="196">跳过它</text>
+  <text class="cost" x="720" y="218">说做完了</text>
+  <text class="cost" x="720" y="236">其实没跑过</text>
+
+  <line class="rule" x1="40" y1="264" x2="840" y2="264"/>
+
+  <text class="label" x="40" y="294">同一块表单，两次三分钟</text>
+  <rect class="bar" x="40" y="310" width="3" height="62"/>
+  <text class="body" x="60" y="334">没闸：一句需求，三版代码，三次返工。</text>
+  <text class="body" x="60" y="366">有闸：五个问题，一版代码，一次交付。</text>
+
+  <text class="note" x="40" y="402">闸在动手之前，不在道歉之后。</text>
+</svg>
