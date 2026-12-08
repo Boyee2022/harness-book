@@ -153,6 +153,31 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
 .fn-list .fnback{border:0;color:var(--coral)}
 
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;align-items:baseline;background:var(--soft);border-radius:16px;padding:16px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-family:var(--latin);font-size:13px;color:#fff;background:var(--coral);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink2);font-size:15px}
+
+/* 关键数字卡 */
+.numbers{display:grid;gap:14px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--soft);border-radius:20px;padding:22px 24px}
+.number-v{font-family:var(--latin);font-size:34px;font-weight:600;line-height:1.1;color:var(--ink)}
+.number-l{font-size:14px;color:var(--ink2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink3);margin-top:4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:20px 0;background:#fff}
+.reveal summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--coral);margin-right:10px;font-family:var(--latin)}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--coral)}
+.reveal-body{padding:0 0 16px 24px;color:var(--ink2)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -208,6 +233,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>真正的安全要求长这样：这个目录你写不进去。</p>
 <p>差别不在语气，在可执行性。前者要对方记得，后者要对方做不到。</p>
 <div class="pull">能用「不能」表达的，不要用「别」。</div>
+<div class="card"><div class="kicker">抽一档</div><p style="margin-top:8px">同一句「别碰这堆数据」，四种写法。抽一张，看你手里那一句是请求还是机制。</p><div class="deck" id="deck"><div class="card-slot">AGENTS.md 里写「原始数据不要改」</div><div class="card-slot">提示词里强调「请务必不要动原始数据」</div><div class="card-slot">权限规则里 deny Edit(data/raw/**)</div><div class="card-slot">把 data/raw 挂成只读目录</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">前两张是请求，靠它配合；后两张是机制，靠它做不到。</span></div></div>
 <p>同一句「原始数据别动」，写成下面四种样子。抽一张，看看它是请求还是机制。</p>
 <h3>「只读」其实是三个问题</h3>
 <p>「那个目录只读，别的不用管。」</p>
@@ -286,7 +312,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>为什么读和写要分开写：读和写是两种能力，一个管看不看得到，一个管动不动得了。</p>
 <p>凭据文件尤其要分开。只禁写不禁读，凭据照样会进它的上下文，然后跟着对话往外走。你以为在防泄露，其实只是把文件弄脏了。</p>
 <h3>沙箱不管 Read 和 Write</h3>
-<div class="banner"><div class="en">The `sandbox` property only applies to the `Bash` tool; it does not apply to other tools (like Read, Write, WebSearch, WebFetch, MCPs), hooks, or internal commands.</div><div class="zh">沙箱这个属性只管 Bash 工具，不管 Read、Write、WebSearch、WebFetch、MCP 这些工具，也不管 hook 和内部命令。</div></div>
+<div class="banner"><div class="en">The <code>sandbox</code> property only applies to the <code>Bash</code> tool; it does not apply to other tools (like Read, Write, WebSearch, WebFetch, MCPs), hooks, or internal commands.</div><div class="zh">沙箱这个属性只管 Bash 工具，不管 Read、Write、WebSearch、WebFetch、MCP 这些工具，也不管 hook 和内部命令。</div></div>
 <p>所以「让这个目录只读」这件事，靠沙箱办不到。沙箱拦的是命令里对文件的读写，Claude 自己用 Read 和 Write 工具去读去写，走的是另一条路。</p>
 <h3>沙箱的 denyWrite 也只管命令</h3>
 <p>更细一层。沙箱里的 <code>denyWrite</code> 拦的是沙箱里跑的命令。说明文件里写得很直白：denyWrite 管沙箱里的命令，不管 Claude 自己的文件编辑，要给每个路径补一条 Edit 规则<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>

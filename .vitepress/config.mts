@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import nav from '../nav.json'
 import { bookFootnotes } from './md-footnotes.mjs'
+import { bookContainers, bookDeck, bookQuoteChat } from './md-containers.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -12,6 +13,8 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(bookFootnotes)
+      md.use(bookContainers)
+      md.use(bookQuoteChat)
     }
   },
   themeConfig: {

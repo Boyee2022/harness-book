@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseFrontMatter } from './lib/md.mjs'
 import { THEME_CSS, THEME_JS } from './lib/html-theme.mjs'
+import { grid, steps, numbers, timeline, banner, reveal, splitLines } from './lib/md-containers.mjs'
 
 const CITE_RE = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([0-9a-f]{7}) · (.+):(\d+)-(\d+)$/
 const OPTION_RE = /^\(([a-f])\)\s+(.+)$/
@@ -92,10 +93,13 @@ const CONTAINERS = {
   grid: /^<!--\s*grid:\s*(two|three)\s*-->$/,
   chat: /^<!--\s*chat\s*-->$/,
   timeline: /^<!--\s*timeline\s*-->$/,
-  banner: /^<!--\s*banner\s*-->$/
+  banner: /^<!--\s*banner\s*-->$/,
+  steps: /^<!--\s*steps\s*-->$/,
+  numbers: /^<!--\s*numbers\s*-->$/,
+  reveal: /^<!--\s*reveal:\s*(.+?)\s*-->$/
 }
 
-const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?[a-z]+(?::[ \t]*(?:two|three))?)[ \t]*-->[ \t]*$/gm
+const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck)(?::[ \t]*[^\n]*?)?)[ \t]*-->[ \t]*$/gm
 
 export function normalizeMarkers(body) {
   return String(body).replace(MARKER_LINE, (m) => '\n' + m.trim() + '\n')
@@ -270,14 +274,16 @@ function renderDeck(ctx) {
 }
 
 function renderContainer(block, ctx) {
+  const raw = block.blocks.map((b) => (b.type === 'p' ? b.text : '')).join('\n')
   if (block.name === 'grid') {
-    const out = ['<div class="grid ' + block.arg + '">']
-    for (const inner of block.blocks) {
-      out.push('<div class="card">' + renderBody([inner], ctx) + '</div>')
-    }
-    out.push('</div>')
-    return out.join('')
+    const children = block.blocks.map((inner) => renderBody([inner], ctx))
+    return grid(children, block.arg)
   }
+  if (block.name === 'steps') return steps(inline(raw, ctx))
+  if (block.name === 'numbers') return numbers(inline(raw, ctx))
+  if (block.name === 'timeline') return timeline(inline(raw, ctx))
+  if (block.name === 'banner') return banner(inline(raw, ctx))
+  if (block.name === 'reveal') return reveal(renderBody(block.blocks, ctx), escapeHtml(block.arg))
   if (block.name === 'chat') {
     const out = ['<div class="chat">']
     for (const inner of block.blocks) {
@@ -290,29 +296,6 @@ function renderContainer(block, ctx) {
     }
     out.push('</div>')
     return out.join('')
-  }
-  if (block.name === 'timeline') {
-    const out = ['<div class="timeline">']
-    for (const inner of block.blocks) {
-      const text = inner.type === 'p' ? inner.text.trim() : ''
-      const parts = text.split('｜')
-      const label = (parts[0] || '').trim()
-      const body = (parts[1] || '').trim()
-      const pin = (parts[2] || '').trim()
-      out.push('<div class="step"><div class="n">' + escapeHtml(label) + '</div><div>' + inline(body, ctx) + (pin ? '<div class="pin">' + inline(pin, ctx) + '</div>' : '') + '</div></div>')
-    }
-    out.push('</div>')
-    return out.join('')
-  }
-  if (block.name === 'banner') {
-    const lines = []
-    for (const b of block.blocks) {
-      if (b.type !== 'p') continue
-      for (const l of b.text.split('\n')) { const t = l.trim(); if (t) lines.push(t) }
-    }
-    const en = lines[0] || ''
-    const zh = lines[1] || ''
-    return '<div class="banner"><div class="en">' + escapeHtml(en) + '</div>' + (zh ? '<div class="zh">' + inline(zh, ctx) + '</div>' : '') + '</div>'
   }
   return ''
 }
@@ -385,12 +368,12 @@ export function renderBody(blocks, ctx) {
     }
 
     const raw = block.text.trim()
-    if (/^<!--[\s\S]*-->$/.test(raw)) { i += 1; continue }
     if (raw === '<!-- deck -->') {
       out.push(renderDeck(ctx))
       i += 1
       continue
     }
+    if (/^<!--[\s\S]*-->$/.test(raw)) { i += 1; continue }
 
     const quizRun = findQuizRun(i)
     if (quizRun) {

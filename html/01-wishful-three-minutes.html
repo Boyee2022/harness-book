@@ -153,6 +153,31 @@ th{font-family:var(--latin);font-size:13px;color:var(--ink3);font-weight:500;let
 .fn-list li a:hover{color:var(--coral);border-color:var(--coral)}
 .fn-list .fnback{border:0;color:var(--coral)}
 
+
+/* 步骤条 */
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps .step{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;align-items:baseline;background:var(--soft);border-radius:16px;padding:16px 20px;counter-increment:s}
+.steps .step::before{content:counter(s);grid-row:1/3;font-family:var(--latin);font-size:13px;color:#fff;background:var(--coral);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.steps .step-t{grid-column:2;font-weight:600}
+.steps .step-d{grid-column:2;color:var(--ink2);font-size:15px}
+
+/* 关键数字卡 */
+.numbers{display:grid;gap:14px;margin:22px 0}
+@media(min-width:720px){.numbers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.number{background:var(--soft);border-radius:20px;padding:22px 24px}
+.number-v{font-family:var(--latin);font-size:34px;font-weight:600;line-height:1.1;color:var(--ink)}
+.number-l{font-size:14px;color:var(--ink2);margin-top:6px}
+.number-d{font-size:13px;color:var(--ink3);margin-top:4px}
+
+/* 折叠 */
+.reveal{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:20px 0;background:#fff}
+.reveal summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"＋";color:var(--coral);margin-right:10px;font-family:var(--latin)}
+.reveal[open] summary::before{content:"－"}
+.reveal summary:hover{color:var(--coral)}
+.reveal-body{padding:0 0 16px 24px;color:var(--ink2)}
+
 footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;color:var(--ink3);font-size:14px}
 .foot-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
 
@@ -199,8 +224,9 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <main class="wrap">
 <p>如果你正遇到「你说了一句，它给了三版，没一版是你想要的」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">仓库里有一块表单，提交成功后要往内部群里推一条通知。你跟它说，帮我加个通知。</p>
-<div class="timeline"><div class="step"><div class="n">第一版</div><div>四十来行，跑得通。样式不太对，你说了一句。<div class="pin">这一句钉死了：样式</div></div></div><div class="step"><div class="n">第二版</div><div>它顺手把提交函数也重构了，两个测试红了。你有点急，说别动别的。<div class="pin">这一句钉死了：改动范围</div></div></div><div class="step"><div class="n">第三版</div><div>把改动全退回去，连那条通知也没了。<div class="pin">这一句钉死了：回退</div></div></div></div>
+<p class="lead">仓库里有一块表单，提交成功后要往内部群里推一条通知。</p>
+<p>我跟它说，帮我加个通知。</p>
+<div class="timeline"><div class="step"><div class="n">第一版</div><div>四十来行，跑得通。样式不太对，我说了一句。<div class="pin">钉死了：样式</div></div></div><div class="step"><div class="n">第二版</div><div>它顺手把提交函数也重构了，两个测试红了。我有点急，说别动别的。<div class="pin">钉死了：改动范围</div></div></div><div class="step"><div class="n">第三版</div><div>改动全退回去，连那条通知也没了。<div class="pin">钉死了：回退</div></div></div></div>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-1-title">
   <title id="fig1-1-title">三分钟里的三次错位</title>
   <style>
@@ -239,61 +265,58 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 
   <text class="note" x="40" y="238">工具没换，模型没换，从第一句到最后一句不到三分钟</text>
 </svg><figcaption>图1-1 三分钟里的三次错位</figcaption></figure>
-<p>三分钟。工具没换，模型没换，你只换了三句话。</p>
-<p>多数人把这三版记成三次失败。我看着更像一件事分三次付了账。</p>
+<p>三分钟。工具没换，模型没换，我只换了三句话。</p>
+<p>多数人把这三版记成三次失败。我看着更像一件事，分三次付了账。</p>
 <p>模型写下来的每一行，都是从概率分布里采出来的。你的话是条件，没写进去的部分不构成条件。空着的地方，它只能按训练里最常见的样子填。同一个模糊的要求问两遍，它给你两种都算常见的答案。</p>
-<p>所以这三分钟里发生的是：你每说一句「不对」，就把一个维度钉死一次。第一句钉样式，第二句钉改动范围，第三句钉回退。钉到第三次，一条需求才算说完，中间搭进去三版代码。</p>
+<div class="card"><div class="kicker">抽卡</div><p style="margin-top:8px">同一个模糊的请求，再抽一次给你另一个答案。两个都算常见。</p><div class="deck" id="deck"><div class="card-slot">12 列的宽表</div><div class="card-slot">带趋势图的看板</div><div class="card-slot">三张指标卡</div><div class="card-slot">一页周报模板</div><div class="card-slot">可筛选的明细表</div><div class="card-slot">带提醒的日历</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">它们都「合理」。没有一个是你要的。</span></div></div>
+<p>所以这三分钟里发生的是，我每说一句「不对」，就把一个维度钉死一次。第一句钉样式，第二句钉改动范围，第三句钉回退。钉到第三次，一条需求才算说完，中间搭进去三版代码。</p>
 <p>我管这个叫<strong>需求欠账</strong>。欠着不还，就在返工里分期还，利息是你和它往返的轮次。</p>
 <div class="pull">你回答不上来的那个问题，它会替你随机回答。</div>
-<p>这句话在写代码的人身上是这样，在不写代码的人身上更狠。</p>
-<p>zoey是金融背景的实习生，第一周独立跟一个任务：每周给组长一份行业跟踪表。她对 AI 说，帮我做个行业跟踪表。</p>
+<p>这段是 zoey 的经历。她是金融背景的实习生，第一周独立跟一个任务，每周给组长一份行业跟踪表。</p>
+<p>她对它说，帮我做个行业跟踪表。</p>
 <div class="grid two"><div class="card"><h3>第一版</h3>
 <p>12 列，营收、增速、市占率、估值都有。她看了三秒，说不是这个。</p></div><div class="card"><h3>第二版</h3>
 <p>加了趋势图和配色，还是不对。</p></div><div class="card"><h3>第三版</h3>
 <p>她把提示词（prompt）从一句话改到三百字，写了要专业、要全面、要有洞察。</p></div><div class="card"><h3>第四版</h3>
 <p>她把文件删了。</p></div></div>
-<p>三版里她一句都没说错。问题在于「跟踪」这个词缺主语、缺宾语、缺频率：跟踪哪几个细分赛道，给谁看，多久看一次。这三问她自己也没答上来，她以为行业跟踪表是一个大家都懂的东西。</p>
-<p>这就是欠账和抽卡的差别。样式不对，是你知道但没说的，补一句就还清。跟踪是什么意思，是你自己也没有的，补多少句都还不上。</p>
-<h3>为什么人会许愿。</h3>
-<p>许愿省事。许愿的成本是零，想明白的成本很高，想明白意味着你要承认其实我不知道我要什么，那不舒服。把它外包给 AI，是一件很自然的事。</p>
-<h3>为什么它不告诉你没听懂。</h3>
-<p>模型不会说我不懂。它会给一个看起来合理的答案。你答不上来的那些问题，它用训练数据里最高频的答案补上。抽卡不是模型笨，是信息缺口：你自己也没有的信息，它只能猜。</p>
-<p>有人听到这里会说，那我学提示词。这里要分两种说不清，解法不一样。</p>
-<p>一种是心里有，只是没写出来。你知道要发到财务群，知道失败要重试，知道只改这一个文件，写的时候省了。这种欠账好还，给一张模板，照着填。</p>
-<p>另一种是心里也没有。你想要一个更好用的看板，问你「好用」指什么，你自己也答不上来。模板救不了这种，表里的空你填不进去，它得先被问出来。</p>
+<p>三版里她一句都没说错。问题在「跟踪」这个词缺主语、缺宾语、缺频率。跟踪哪几个细分赛道，给谁看，多久看一次。这三问她自己也没答上来，她以为行业跟踪表是一个大家都懂的东西。</p>
+<p>这就是欠账和抽卡的差别。</p>
+<details class="reveal"><summary>为什么人会许愿</summary><div class="reveal-body"><p>许愿省事，成本是零。想明白的成本很高，想明白意味着你要承认「其实我不知道我要什么」，那不舒服。把它外包给 AI，是一件很自然的事。</p>
+<p>模型也不会说「我不懂」。它会给一个看起来合理的答案，你答不上来的那些问题，它用训练数据里最高频的答案补上。抽卡不是模型笨，是信息缺口。你自己也没有的信息，它只能猜。</p></div></details>
+<p>于是欠账分两种，解法不一样。</p>
+<div class="grid two"><div class="card"><h3>心里有，只是没写出来</h3>
+<p>你知道要发到财务群，知道失败要重试，写的时候省了。给一张模板，照着填。</p></div><div class="card"><h3>心里也没有</h3>
+<p>你想要一个更好用的看板，问你「好用」指什么，你自己也答不上来。模板救不了这种，它得先被问出来。</p></div></div>
 <h3>一次能执行的请求要三样东西，对象、上下文、尺子。</h3>
 <p>三样都能写进模板，前提是你答得出来。答不出来的时候，模板就是一张空着的表。</p>
 <div class="quote"><b>反例</b>：把「它不听话」当成原因。我这几年见到的返工，九成是我没说清；剩下那一成是我说清了，仓库里也没有一条东西保证它必须照做。后一个问题归第 2 部。</div>
 <p>这一部管前两件。上下文给多少，第 2 篇讲。完成标准怎么写，第 3 篇讲。说清了它也不照做，那是围栏的事。同一段话你不想说第三遍，第 3 部用技能解决。</p>
 <h2 id="p2">蓝本怎么解</h2>
-<p class="lead">superpowers 的 brainstorming 技能（skill），开头就把话说死了，你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。后面跟了四步，顺序不能换，摆方案让人挑、写设计文档、拿批准、进写计划。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
+<p class="lead">superpowers 的 brainstorming 技能（skill），开头就把话说死了，你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。后面跟了四步，顺序不能换，摆方案让人挑、写设计文档、拿批准、进写计划。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
 <p>薄这个字用得准。描述这件事本身有天花板，跟你会不会写字没关系。你想要什么，常常是在看见几个选项之后才成形的，看不见的时候只能给一个模糊的词。</p>
 <p>它对「心里也没有」这一种给了三条硬规矩。</p>
-<div class="grid three"><div class="card"><h3>第一条，不许给菜单。</h3>
-<p>同一份文件把「先给几个选项让他挑」列为红旗，理由是选项会引导，对方会挑一个看起来对的，而不是说出自己真要的<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。它要求的是开放式提问，不带示例答案，因为他们自己的话带着意图，那是你的选项给不了的<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。这一条直接对着抽卡：你给 AI 一个菜单，它就从菜单里抽；你让它自己说，它才可能说出菜单上没有的东西。</p></div><div class="card"><h3>第二条，没批准什么都不许建。</h3>
-<p>它设了一道硬闸，设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目，读和查随便<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p></div><div class="card"><h3>第三条，摆方案要单独一条消息。</h3>
+<div class="grid three"><div class="card"><h3>一，不许给菜单。</h3>
+<p>同一份文件把「先给几个选项让他挑」列为红旗。选项会引导，对方会挑一个看起来对的，而不是说出自己真要的。它要求开放式提问，不带示例答案，因为他们自己的话带着意图，那是你的选项给不了的。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup><sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>这一条直接对着抽卡，你给 AI 一个菜单，它就从菜单里抽。</p></div><div class="card"><h3>二，没批准什么都不许建。</h3>
+<p>设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目，读和查随便。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p></div><div class="card"><h3>三，摆方案要单独一条消息。</h3>
 <p>先让人挑完再写文档。混在一条长消息里，人只会回一句「可以」，那不叫批准。</p></div></div>
 <p>我平时用一个叫 grilling 的技能处理这件事。方法很朴素，把这次要做的决定画成一棵树，每个决策下面挂着依赖它的子决策。每一轮只问前提已经齐了的那些问题，一轮问完，等你的回答再算下一轮。树上没有一处默认假设，才动手。</p>
-<p>它有两处我觉得关键。</p>
-<p>一处是分工，事实归它查，决定归你。它能翻代码、查文档、读仓库的，不许拿来问你。问你的只能是它没法替你拍板的事。</p>
-<p>另一处是每道题后面跟一个推荐答案。人对着空白说不清想要什么，对着一个具体选项能说清。你否定它的推荐，比从零想一个答案容易，而且否定的那一刻，你要什么就露出来了。</p>
-<p>这套做法的作用，是把「心里没有」变成「心里有」。你答不出「好用指什么」，是因为还没在几个具体方案之间比过；它把三个方案摆到你面前，偏好就出来了。</p>
-<p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共只有三条规则<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>：走完设计树的每个分支，把决策之间的依赖一个个解决掉，每个问题都给出推荐答案；一次只问一个，等反馈再继续；能靠翻代码回答的问题，就去翻代码，不要问人。</p>
-<p>第三条最容易被忽略。它把事实和决策切开：事实它自己查，决策留给你。zoey把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p>
+<p>它有两处关键。</p>
+<ol class="steps"><li class="step"><span class="step-t">分工</span><span class="step-d">事实它自己查，决定留给你。能翻代码、查文档、读仓库的，不许拿来问你</span></li><li class="step"><span class="step-t">带推荐答案</span><span class="step-d">人对着空白说不清想要什么，对着一个具体选项能说清。你否定它的推荐，比从零想一个答案容易</span></li></ol>
+<p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共三条规则。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<details class="reveal"><summary>第三条最容易被忽略</summary><div class="reveal-body"><p>它把事实和决策切开。事实它自己查，决策留给你。zoey 把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p></div></details>
 <p>一次盘问长这样。</p>
 <div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">zoey</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">zoey</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">zoey</span>（停了三秒）她要能念的。</div></div>
-<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。注意最后一步是zoey自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
-<p>同一个仓库里还有两个同族技能，grind-design-discussion 和 grind-research，分别盘问设计文档和研究报告，盘问的对象从人扩展到了文档。</p>
-<p>代价也说清楚。一轮要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦，尤其在你本来就着急的时候。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
+<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。最后一步是 zoey 自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
+<p>代价也要说清楚。一轮要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
 <p>上下文这件事上也有一句现成的。</p>
 <div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
-<p>做 agent 工具、天天跟上下文打交道的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>。</p>
-<p>对需求的含义是，问出来的东西别一股脑塞进去。改哪个文件、谁在调用它、上一次为什么出事，三条就够，整个仓库贴进去只会把有用的那几行稀释掉。</p>
-<p>最后一个断点在验收。superpowers 的验收技能里有一句硬话，没有新的验证证据，不许声称完成。后面跟了五步，先问哪条命令能证明这件事，再跑完整条命令，读全量输出和退出码，看输出是否支持这个结论，最后才开口。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
+<p>做 agent 工具、天天跟上下文打交道的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
+<p>对需求的含义是，问出来的东西别一股脑塞进去。改哪个文件、谁在调用它、上一次为什么出事，三条就够。</p>
+<p>最后一个断点在验收。superpowers 的验收技能里有一句硬话，没有新的验证证据，不许声称完成。后面跟了五步，先问哪条命令能证明这件事，再跑完整条命令，读全量输出和退出码，看输出是否支持这个结论，最后才开口。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
 <p>尺子是三样东西里最容易漏的一样。你说不清怎么算干完，它就只能按「看起来完成了」交差。</p>
 <div class="pull">欠下的需求，最后都用返工还。</div>
 <h2 id="p3">落到你的仓库</h2>
-<p class="lead">先把三样东西写成一页纸。放 <code>notes/brief.md</code>，一件事一份。</p>
+<p class="lead">先把三样东西写成一页纸。放 notes/brief.md，一件事一份。</p>
 <pre><code class="language-md"># 加一个通知
 对象：src/submit.js 的提交成功回调，只改这一处。
 上下文：谁在调用它，上个月因为重试出过什么事。
@@ -312,13 +335,13 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:36px 0 60px;colo
 <p>这条我踩过。有一回我让它读整个 legacy 目录，它开始给一个早就没人调用的函数加类型注解。它没错，是我没说要读哪几个文件。</p>
 <div class="quote"><b>反例</b>：把盘问做成形式主义。问一堆它自己能查的东西，或者问完了不照做。盘问是为了少返工，不是为了显得严谨。判据很硬，问完之后你改口的次数有没有下降。</div>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 1-1 ★★</div><h3 style="margin-top:10px">先盘问，再动手</h3><p>40 分钟，产出是两份记录。</p><ol><li>挑一件你真想做、但还没想清的事。</li><li>让它先问你五个问题，每题带一个推荐答案，你只负责答或者否。答不上来的写「不知道」。</li><li>五问答完，再让它动手。</li><li>记三个数，它问出几个你没想到的问题、你中途改口几次、它碰了几个文件。</li><li>同样的活换个说法，不盘问直接做一遍，两组数摆在一起看。</li></ol>
+<div class="card white"><div class="kicker">实验 1-1 ★★</div><h3 style="margin-top:10px">先盘问，再动手</h3><p>40 分钟，产出是两份记录。</p><ol class="steps"><li class="step"><span class="step-t">挑一件事</span><span class="step-d">你真想做、但还没想清的那件</span></li><li class="step"><span class="step-t">让它先问五个问题</span><span class="step-d">每题带一个推荐答案，你只答或者否，答不上来写「不知道」</span></li><li class="step"><span class="step-t">五问答完再动手</span><span class="step-d">顺序不能反</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">它问出几个你没想到的问题、你中途改口几次、它碰了几个文件</span></li><li class="step"><span class="step-t">换个说法再做一遍</span><span class="step-d">两组数摆在一起看</span></li></ol>
 <h3>只读轨（10 分钟）</h3>
 <p>下面六个请求里，哪几个会因为需求没说清必然返工。看完在心里对一遍答案，就算做完。</p>
-<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">把登录页的按钮颜色改成品牌蓝。</span><span class="why">通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">修一下那个 bug。</span><span class="why">必然返工。没说哪个 bug、什么条件下复现、修完怎么验。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">按 <code>docs/api.md</code> 的约定，给下单接口加一个幂等键字段，只改 <code>createOrder</code> 这一个函数。</span><span class="why">六个里唯一合格的：依据文件、边界、完成判据三样都给了。但也不是万能的——文档过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">优化一下性能。</span><span class="why">必然返工。没说哪个接口、哪个指标、现在多少、目标多少。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">帮我做个行业跟踪表。</span><span class="why">必然返工。「跟踪」背后是一串你没回答的判断：给谁看、多久一次、什么算跟踪到了。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">把这 200 行数据里的公司名统一成规范写法。</span><span class="why">不返工。这类活的验收条件是客观的，做完能当场验。</span></button></div>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">把登录页的按钮颜色改成品牌蓝。</span><span class="why">通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">修一下那个 bug。</span><span class="why">必然返工。没说哪个 bug、什么条件下复现、修完怎么验。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">按 docs/api.md 的约定，给下单接口加一个幂等键字段，只改 createOrder 这一个函数。</span><span class="why">六个里唯一合格的：依据文件、边界、完成判据三样都给了。但也不是万能的——文档过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">优化一下性能。</span><span class="why">必然返工。没说哪个接口、哪个指标、现在多少、目标多少。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">帮我做个行业跟踪表。</span><span class="why">必然返工。「跟踪」背后是一串你没回答的判断：给谁看、多久一次、什么算跟踪到了。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">把这 200 行数据里的公司名统一成规范写法。</span><span class="why">不返工。这类活的验收条件是客观的，做完能当场验。</span></button></div>
 <p>答案是 (b)、(d)、(e)。(b) 没说哪个 bug、什么条件下复现、修完怎么验；(d) 没说哪个接口、哪个指标、现在多少、目标多少；(e) 的「跟踪」背后是一串你没回答的判断，给谁看、多久一次、什么算跟踪到了。这三个请求返工是必然的。</p>
-<p>（a）通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。(c) 是六个里唯一合格的，依据文件、边界、完成判据三样都给了。(f) 也不返工，「统一写法」这类活的验收条件是客观的，做完能当场验。</p>
-<p>顺带说一句，(c) 也不是万能的。<code>docs/api.md</code> 万一过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲，怎么让规格本身可验。</p></div>
+<p>（a）通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。（c）是六个里唯一合格的，依据文件、边界、完成判据三样都给了。（f）也不返工，「统一写法」这类活的验收条件是客观的，做完能当场验。</p>
+<p>顺带说一句，（c）也不是万能的。docs/api.md 万一过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲，怎么让规格本身可验。</p></div>
 <h2 id="p5">自检清单</h2>
 <div class="check" id="check"><label><input type="checkbox"><span>我能说出「许愿」和「提要求」的差别</span></label><label><input type="checkbox"><span>我知道自己上一次返工，欠的是对象、上下文还是尺子</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我的下一次请求里有一句能判真假的完成标准</span></label><label><input type="checkbox"><span>我试过让它先问五个问题再动手</span></label><label><input type="checkbox"><span>我知道第 1 部修不了「说清了它也不照做」这件事</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
 <h2 id="p6">思考题</h2>
