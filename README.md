@@ -1,4 +1,4 @@
-# 从许愿到插件：一个人怎么带一支工程队
+# Happy Coding：快乐、高效、科学地与 AI 协作
 
 > 作者：**Boyee**（[@Boyee2022](https://github.com/Boyee2022)）
 >

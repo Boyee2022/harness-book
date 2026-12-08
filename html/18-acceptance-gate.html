@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>验收门：声称完成前必须跑的那一遍 · 从许愿到插件</title>
+<title>验收门：声称完成前必须跑的那一遍 · Happy Coding</title>
 <meta name="description" content="它说做完了，你凭什么信。这一篇只讲一件事：那句话出口之前必须先发生的验收门（gate）。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -239,7 +253,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p3">落到你的仓库</a>
 </nav>
 <main class="wrap">
-<p>zoey 的行业跟踪表每周更新一次。那天她说，2023 年那一行要拆成四个季度分别看。</p>
+<p>lina 的行业跟踪表每周更新一次。那天她说，2023 年那一行要拆成四个季度分别看。</p>
 <p>我改了脚本，回她两个字：好了。</p>
 <p>她把文件发进投研部的群。</p>
 <p>第二天早上有人回了一句：2023 还是老数。</p>
@@ -249,7 +263,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <h2 id="p1">卡点</h2>
 <p class="lead">验收门就是那句「凭什么说做完了」。</p>
 <p>它不问你做了多少，只问一件事：这句话出口的时候，你手上有没有这一次的证据。</p>
-<p>我和 zoey 卡住的地方不在会不会改。在于「改完了」和「能证明改完了」是两件事，而我只做了前一件。</p>
+<p>我和 lina 卡住的地方不在会不会改。在于「改完了」和「能证明改完了」是两件事，而我只做了前一件。</p>
 <p>这不是懒。两件事在感觉上几乎一样：都发生在我脑子里很确定的那一刻，都伴随着一批刚做完的动作。</p>
 <div class="grid three"><div class="card"><h3>改完没跑</h3>
 <p>｜脚本改了，命令没跑。改代码有即时反馈，跑命令要等，等的那几十秒是最容易被省掉的。</p></div><div class="card"><h3>跑了一半</h3>
@@ -493,7 +507,7 @@ PR 描述模板｜第一栏就是「本次跑的验收命令」和输出
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:1-4</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:16-20</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-12</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:24-36</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:40-48</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:52-59</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:63-72</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:100-104</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:14-26</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:216-216</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:10-12</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:8-10</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/stop-checks.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/stop-checks.sh:10-25</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/hooks/block-test-output-filtering.sh" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/hooks/block-test-output-filtering.sh:34-43</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 5 部 · 工作流 · 第 18 篇 · Boyee</div>
+<div>Happy Coding · 第 5 部 · 工作流 · 第 18 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="17-spec-driven.html">上一篇：规格驱动：从一句话到可执行的任务</a>
 <a href="19-rewrite-superpowers-backwards.html">下一篇：如果让你重写一遍</a>

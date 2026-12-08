@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig0-1-title">
+  <title id="fig0-1-title">七级阶梯：往上一级，少一分靠当场说话</title>
+  <style>
+    .no { font: 600 12px ui-monospace, Menlo, monospace; fill: #CC785C; }
+    .name { font: 16px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .what { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5E5D59; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .step { fill: #FBFAF6; stroke: #E8E6DC; stroke-width: 1; }
+    .step.top { fill: #F3E3DA; stroke: #CC785C; }
+  </style>
+
+  <text class="what" x="40" y="28">往上一级：少一分靠当场说话，多一分靠沉淀和系统</text>
+
+  <g>
+    <rect class="step" x="40" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="56" y="66">01</text>
+    <text class="name" x="56" y="83">许愿</text>
+  </g>
+  <g>
+    <rect class="step" x="166" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="182" y="66">02</text>
+    <text class="name" x="182" y="83">围栏</text>
+  </g>
+  <g>
+    <rect class="step" x="292" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="308" y="66">03</text>
+    <text class="name" x="308" y="83">技能</text>
+  </g>
+  <g>
+    <rect class="step" x="418" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="434" y="66">04</text>
+    <text class="name" x="434" y="83">工具</text>
+  </g>
+  <g>
+    <rect class="step" x="544" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="560" y="66">05</text>
+    <text class="name" x="560" y="83">工作流</text>
+  </g>
+  <g>
+    <rect class="step" x="670" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="686" y="66">06</text>
+    <text class="name" x="686" y="83">编排</text>
+  </g>
+  <g>
+    <rect class="step top" x="796" y="46" width="44" height="46" rx="7"/>
+    <text class="no" x="806" y="66">07</text>
+    <text class="name" x="806" y="83">插件</text>
+  </g>
+
+  <text class="what" x="40" y="126">当场说话</text>
+  <line x1="40" y1="136" x2="840" y2="136" stroke="#E8E6DC" stroke-width="1"/>
+  <text class="what" x="40" y="158">沉淀与系统</text>
+  <line x1="40" y1="168" x2="840" y2="168" stroke="#E8E6DC" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <text class="note" x="40" y="206">L1 一上来都是「给我做个 X」，许愿本身有讲究</text>
+  <text class="note" x="40" y="230">L2 围栏排在技能前面：先学会让它不能，比让它记得省事</text>
+  <text class="note" x="40" y="254">L5 工作流把顺序写清楚，它按流程整体自主执行</text>
+  <text class="note" x="40" y="278">L6 干完的活不能自查，另派一个来验收</text>
+  <text class="note" x="40" y="302">L7 插件把前面的动态层包起来，能侵入 harness 本身</text>
+</svg>

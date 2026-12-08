@@ -5,8 +5,8 @@ import { bookContainers, bookDeck, bookQuoteChat } from './md-containers.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '从许愿到插件',
-  description: '一个人怎么带一支工程队',
+  title: 'Happy Coding',
+  description: '快乐、高效、科学地与 AI 协作',
   base: '/harness-book/',
   srcDir: 'book',
   outDir: '.vitepress/dist',

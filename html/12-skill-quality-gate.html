@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>技能的质检：触发、误触发、失效 · 从许愿到插件</title>
+<title>技能的质检：触发、误触发、失效 · Happy Coding</title>
 <meta name="description" content="技能写完不代表它管用。这一篇讲怎么给它上道质检：该触发时触发了吗，不该触发时触发了吗，触发之后做对了吗。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -238,7 +252,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「技能写了，行为却没变」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey 的行业跟踪表写成技能，已经两周了。</p>
+<p class="lead">lina 的行业跟踪表写成技能，已经两周了。</p>
 <p>触发、正文、边界三段，按第 9 篇那套写的。触发那句是，当用户要出行业跟踪表、要整理本周行业动态，或提到某份跟踪表文件时用。</p>
 <p>第一次用，没反应。她说「帮我出这周的行业跟踪表」，助手没加载技能，照旧先问了她两个问题，然后开始写，写出来的五条结论一条出处都没有。</p>
 <p>她改了触发句，加上「或提到行业动态」。第二次用，来了，问题是它每次都来。</p>
@@ -309,9 +323,9 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 
 **检查一 · 该触发时触发了吗**。一句话就够：一条你真的会说的请求，加一个能判真假的结果。判据别写「它加载了技能」，写你能看见的东西，比如它先报了一句「我现在用行业跟踪表这条流程」。蓝本要求助手在调用技能之后先报一声用哪条做什么[^22]，所以这件事在对话里直接看得见。
 
-**检查二 · 不该触发时触发了吗**。三条里最容易漏的一条。关键是找「近邻」，跟你这条技能用词共享、但不是同一件事的请求。从你自己的历史里找。zoey 那条技能的近邻就是「上周那份跟踪表第三行有个错别字，改一下」：共享了「跟踪表」，但她只想改一个字。
+**检查二 · 不该触发时触发了吗**。三条里最容易漏的一条。关键是找「近邻」，跟你这条技能用词共享、但不是同一件事的请求。从你自己的历史里找。lina 那条技能的近邻就是「上周那份跟踪表第三行有个错别字，改一下」：共享了「跟踪表」，但她只想改一个字。
 
-**检查三 · 触发之后做对了吗**。判据要落在产出上，不是落在它自己的说法上。zoey 那条：五条结论、每条带出处、文件落在 reports 下面且带周次，这三样当场就能核对。
+**检查三 · 触发之后做对了吗**。判据要落在产出上，不是落在它自己的说法上。lina 那条：五条结论、每条带出处、文件落在 reports 下面且带周次，这三样当场就能核对。
 
 &lt;!-- /grid --&gt;
 
@@ -378,7 +392,7 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 
 **（e）是。**蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。
 
-**（f）不是。**三关缺一关，就漏一类毛病。只测触发，做错了没人知道，zoey 第三周那个坏法，一条触发用例全过。
+**（f）不是。**三关缺一关，就漏一类毛病。只测触发，做错了没人知道，lina 第三周那个坏法，一条触发用例全过。
 
 ## 自检清单
 
@@ -403,7 +417,7 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:10-16</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:30-45</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:163-182</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:184-198</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:211-231</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:233-246</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:295-305</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-layout/test-no-dev-files-in-skills.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/skill-layout/test-no-dev-files-in-skills.sh:2-8</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-size/test-skill-size.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/skill-size/test-skill-size.sh:2-11</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/diagnosing-superpowers/test-skill-structure.sh:31-48</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/diagnosing-superpowers/test-skill-structure.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/diagnosing-superpowers/test-skill-structure.sh:2-5</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/AGENTS.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · AGENTS.md:99-110</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/writing-skills/test-render-graphs.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/writing-skills/test-render-graphs.sh:85-108</a> <a class="fnback" href="#fnref-13">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 3 部 · 技能 · 第 12 篇 · Boyee</div>
+<div>Happy Coding · 第 3 部 · 技能 · 第 12 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="11-distill-from-logs.html">上一篇：蒸馏：从会话日志里长出规则</a>
 <a href="13-connect-mcp.html">下一篇：接一个：MCP 不改代码就扩能力</a>
@@ -411,7 +425,7 @@ superpowers 那套脚本里没有「不该触发」的用例，那边测的是�
 <span>正文 CC BY-SA 4.0 · 代码 MIT</span>
 </div>
 </footer>
-<script>window.__BOOK__ = {"id":"12-skill-quality-gate","quiz":{"a":{"ok":true,"why":"第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。"},"b":{"ok":true,"why":"第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。"},"c":{"ok":false,"why":"通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。"},"d":{"ok":true,"why":"纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。"},"e":{"ok":true,"why":"蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。"},"f":{"ok":false,"why":"三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— zoey第三周那个坏法，一条触发用例全过。"}},"deck":null};</script>
+<script>window.__BOOK__ = {"id":"12-skill-quality-gate","quiz":{"a":{"ok":true,"why":"第一关，而且必须真发一次。蓝本那张表里，测试用例是带子代理的压力场景，生产代码才是技能文档 —— 顺序反了，测的就不是这条技能。"},"b":{"ok":true,"why":"第二关，最容易漏的一条，也是蓝本仓库里那套脚本没覆盖的一条。BMAD 那份近邻用例清单把它写成了带真假标记的硬要求：共享词汇的近似反例，两边各八到十条。"},"c":{"ok":false,"why":"通读改句子是改作文，不是质检。蓝本那张「不测」的借口表第一行就是「技能一看就清楚」，它自己的现实是：对你清楚，不等于对别的助手清楚。"},"d":{"ok":true,"why":"纪律型技能就是拿压力场景测的。判据是「在最大压力下还守不守规矩」，不是「在顺利的时候做对」。"},"e":{"ok":true,"why":"蓝本给微测列的规矩：每个变体至少五次，五次给出五种解释，说明措辞没咬住。一次不算数。"},"f":{"ok":false,"why":"三关缺一关，就漏一类毛病。只测触发，做错了没人知道 —— lina第三周那个坏法，一条触发用例全过。"}},"deck":null};</script>
 <script>
 (function () {
   var B = window.__BOOK__ || {};

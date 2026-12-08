@@ -101,7 +101,8 @@ const CONTAINERS = {
   chain: /^<!--\s*chain\s*-->$/,
   note: /^<!--\s*note\s*-->$/,
   bigquote: /^<!--\s*bigquote\s*-->$/,
-  bars: /^<!--\s*bars\s*-->$/
+  bars: /^<!--\s*bars\s*-->$/,
+  ladder: /^<!--\s*ladder\s*-->$/
 }
 
 const MARKER_LINE = /^[ \t]*<!--[ \t]*(\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars)(?::[ \t]*[^\n]*?)?)[ \t]*-->[ \t]*$/gm
@@ -293,6 +294,7 @@ function renderContainer(block, ctx) {
   if (block.name === 'bigquote') return bigquote(inline(raw, ctx))
   if (block.name === 'chain') return chain(inline(raw, ctx))
   if (block.name === 'bars') return bars(inline(raw, ctx))
+  if (block.name === 'ladder') return ladder(inline(raw, ctx))
   if (block.name === 'compare') {
     const [before, after] = splitSides(block.blocks.map((b) => (b.type === 'p' ? b.text : '')))
     return compare(inline(before.join('\n'), ctx), inline(after.join('\n'), ctx), block.arg)
@@ -509,7 +511,7 @@ export function buildHtml(mdText, ctx) {
   h.push('<head>')
   h.push('<meta charset="utf-8">')
   h.push('<meta name="viewport" content="width=device-width, initial-scale=1">')
-  h.push('<title>' + escapeHtml(title + ' · 从许愿到插件') + '</title>')
+  h.push('<title>' + escapeHtml(title + ' · Happy Coding') + '</title>')
   h.push('<meta name="description" content="' + escapeHtml(lead || title) + '">')
   h.push('<style>')
   h.push(THEME_CSS)
@@ -522,7 +524,7 @@ export function buildHtml(mdText, ctx) {
   h.push('<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">')
   h.push('<path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>')
   h.push('</svg>')
-  h.push('从许愿到插件')
+  h.push('Happy Coding')
   h.push('</span>')
   h.push('<span class="links">')
   for (const s of navLinks) h.push('<a href="#' + s.id + '">' + escapeHtml(s.title) + '</a>')
@@ -550,7 +552,7 @@ export function buildHtml(mdText, ctx) {
   h.push(renderFootnoteList(fnMap, fnDefs, ctx))
   h.push('</main>')
   h.push('<footer class="wrap">')
-  h.push('<div>从许愿到插件 · ' + escapeHtml(eyebrow) + (ctx.author ? ' · ' + escapeHtml(ctx.author) : '') + '</div>')
+  h.push('<div>Happy Coding · ' + escapeHtml(eyebrow) + (ctx.author ? ' · ' + escapeHtml(ctx.author) : '') + '</div>')
   h.push('<div class="foot-nav">')
   if (ctx.prev) h.push('<a href="' + escapeHtml(ctx.prev.href) + '">上一篇：' + escapeHtml(ctx.prev.title) + '</a>')
   if (ctx.next) h.push('<a href="' + escapeHtml(ctx.next.href) + '">下一篇：' + escapeHtml(ctx.next.title) + '</a>')

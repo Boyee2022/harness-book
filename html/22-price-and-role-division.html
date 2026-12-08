@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>按价格与角色分工 · 从许愿到插件</title>
+<title>按价格与角色分工 · Happy Coding</title>
 <meta name="description" content="同一批活里，有的只要格式统一，有的要定口径。这一篇讲怎么按判断密度和价钱把活分出去，不按谁有空。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,11 +257,11 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>zoey 拿来二十四个国家的行业跟踪表，要按投研部的新模板重排一遍。</p>
+<p>lina 拿来二十四个国家的行业跟踪表，要按投研部的新模板重排一遍。</p>
 <p>表头、日期格式、编号补齐，同样三件事重复二十四遍。这是机械活。</p>
 <p>有一列不一样：日本和印度的财年在三月结，折算成自然年得按规则挪一格。这是判断活。</p>
 <p>我第一次把两件活一起交给最贵的模型，一次过。账单出来那天，我盯着屏幕看了半分钟。</p>
-<p>第二周我学乖了，全换最便宜的。格式一条不差，三个国家的财年折算错了。zoey 没说什么，只把那三行圈出来发给我。</p>
+<p>第二周我学乖了，全换最便宜的。格式一条不差，三个国家的财年折算错了。lina 没说什么，只把那三行圈出来发给我。</p>
 <p>返工花了半天。省下的那点钱，不够这半天。</p>
 <div class="timeline"><div class="step"><div class="n">第一版</div><div>两件活一起交给最贵的模型，二十四张表一次过，格式和口径都对<div class="pin">钉死了：质量</div></div></div><div class="step"><div class="n">第二版</div><div>全换最便宜的，格式一条不差，三个国家的财年折算错了<div class="pin">钉死了：单价</div></div></div><div class="step"><div class="n">第三版</div><div>格式给便宜档，财年折算单独留给贵的那档<div class="pin">钉死了：哪件活归谁</div></div></div></div>
 <p>第三版做完，我才发现自己前两次都没在分工。我只是换了一个总价。</p>
@@ -419,7 +433,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:140-142</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:144-150</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:164-170</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:172-175</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:160-162</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/agents.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/agents.md:8-10</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/agents.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/agents.md:18-25</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills/method/bmad-agent-dev/SKILL.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · skills/method/bmad-agent-dev/SKILL.md:1-3</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/amelia-dev.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/amelia-dev.md:8-8</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/agents/amelia-dev.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/agents/amelia-dev.md:50-51</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:17-23</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/bmad-code-org/BMAD-METHOD/5b9138e610fb5f9d16e302b4be3f5f031f440864/docs/toolsmith/subagent-patterns.md" target="_blank" rel="noopener">bmad-code-org/BMAD-METHOD@5b9138e · docs/toolsmith/subagent-patterns.md:45-47</a> <a class="fnback" href="#fnref-12">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 6 部 · 编排 · 第 22 篇 · Boyee</div>
+<div>Happy Coding · 第 6 部 · 编排 · 第 22 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="21-readonly-grader-default-fail.html">上一篇：只读评分器：默认 FAIL</a>
 <a href="23-fanout-parallel-merge.html">下一篇：扇出、并行与合并顺序</a>

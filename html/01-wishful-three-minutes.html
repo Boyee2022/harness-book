@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>许愿的三分钟 · 从许愿到插件</title>
+<title>许愿的三分钟 · Happy Coding</title>
 <meta name="description" content="你回答不上来的那个问题，它会替你随机回答。这一篇讲怎么把「我想要」变成一句它能执行的话。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -293,7 +307,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>所以这三分钟里发生的是，我每说一句「不对」，就把一个维度钉死一次。第一句钉样式，第二句钉改动范围，第三句钉回退。钉到第三次，一条需求才算说完，中间搭进去三版代码。</p>
 <p>我管这个叫<strong>需求欠账</strong>。欠着不还，就在返工里分期还，利息是你和它往返的轮次。</p>
 <div class="pull">你回答不上来的那个问题，它会替你随机回答。</div>
-<p>这段是 zoey 的经历。她是金融背景的实习生，第一周独立跟一个任务，每周给组长一份行业跟踪表。</p>
+<p>这段是 lina 的经历。她是金融背景的实习生，第一周独立跟一个任务，每周给组长一份行业跟踪表。</p>
 <p>她对它说，帮我做个行业跟踪表。</p>
 <div class="grid two"><div class="card"><h3>第一版</h3>
 <p>12 列，营收、增速、市占率、估值都有。她看了三秒，说不是这个。</p></div><div class="card"><h3>第二版</h3>
@@ -324,10 +338,10 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>它有两处关键。</p>
 <ol class="steps"><li class="step"><span class="step-t">分工</span><span class="step-d">事实它自己查，决定留给你。能翻代码、查文档、读仓库的，不许拿来问你</span></li><li class="step"><span class="step-t">带推荐答案</span><span class="step-d">人对着空白说不清想要什么，对着一个具体选项能说清。你否定它的推荐，比从零想一个答案容易</span></li></ol>
 <p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共三条规则。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
-<details class="reveal"><summary>第三条最容易被忽略</summary><div class="reveal-body"><p>它把事实和决策切开。事实它自己查，决策留给你。zoey 把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p></div></details>
+<details class="reveal"><summary>第三条最容易被忽略</summary><div class="reveal-body"><p>它把事实和决策切开。事实它自己查，决策留给你。lina 把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p></div></details>
 <p>一次盘问长这样。</p>
-<div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">zoey</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">zoey</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">zoey</span>（停了三秒）她要能念的。</div></div>
-<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。最后一步是 zoey 自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
+<div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">lina</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">lina</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">lina</span>（停了三秒）她要能念的。</div></div>
+<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。最后一步是 lina 自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
 <p>代价也要说清楚。一轮要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
 <p>上下文这件事上也有一句现成的。</p>
 <div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
@@ -370,7 +384,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-33</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:285-294</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:114-119</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-7">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 1 部 · 许愿 · 第 1 篇 · Boyee</div>
+<div>Happy Coding · 第 1 部 · 许愿 · 第 1 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="00-preface.html">上一篇：为什么你说了它不听</a>
 <a href="02-context-is-a-budget.html">下一篇：上下文是一笔预算</a>

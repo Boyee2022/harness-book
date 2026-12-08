@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>为什么你说了它不听 · 从许愿到插件</title>
+<title>为什么你说了它不听 · Happy Coding</title>
 <meta name="description" content="为什么你说了它不听">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,59 +225,140 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
-<a href="#p1">这本书不解决什么</a>
-<a href="#p2">七级地图</a>
-<a href="#p3">三种读法</a>
-<a href="#p4">最后</a>
+<a href="#p1">这本书教什么，不教什么</a>
+<a href="#p2">为什么写这本书</a>
+<a href="#p3">七级</a>
+<a href="#p4">这本书本身也是代码</a>
 </span>
-<a class="cta" href="#p4">做实验</a>
+<a class="cta" href="#p5">做实验</a>
 </nav>
 <header class="hero">
 <div class="wrap">
 <div class="eyebrow">序</div>
 <h1>为什么你说了它不听</h1>
 <div class="pills">
-<a class="pill" href="#p1">这本书不解决什么</a>
-<a class="pill" href="#p2">七级地图</a>
-<a class="pill" href="#p3">三种读法</a>
+<a class="pill" href="#p1">这本书教什么，不教什么</a>
+<a class="pill" href="#p2">为什么写这本书</a>
+<a class="pill" href="#p3">七级</a>
 </div>
 </div>
 </header>
 <nav class="toc" id="toc">
-<a href="#p1">这本书不解决什么</a>
-<a href="#p2">七级地图</a>
-<a href="#p3">三种读法</a>
-<a href="#p4">最后</a>
+<a href="#p1">这本书教什么，不教什么</a>
+<a href="#p2">为什么写这本书</a>
+<a href="#p3">七级</a>
+<a href="#p4">这本书本身也是代码</a>
+<a href="#p5">最后</a>
 </nav>
 <main class="wrap">
-<p>同一句「帮我加个通知」，第一版能跑，第二版改崩，第三版你把改动全退回去。中间隔了不到三分钟。工具没换，模型没换，只换了三句说法。</p>
-<p>这本书讲的就是那三分钟。它是一本实用手册，写给已经把 harness 用起来的人，讲的是一百步以后的事。第一步不用教。</p>
-<h2 id="p1">这本书不解决什么</h2>
-<p class="lead">先说三件它不做的事，省得你读到一半才发现不对。</p>
-<ol><li>它不教提示词技巧。那些「加上这句话，效果翻倍」的清单，换个模型就废，抄不走。</li><li>它不解释某个工具的全部功能。功能看官方文档更快，也更准。</li><li>它不承诺提效倍数。有人写效率提升 300%，我也见过同一套流程搬到另一个仓库，一步都推不动。这两件事都是真的，但也都不是你明天会遇到的。</li></ol>
-<p>它做的事只有一件，把「从许愿到工程」这条路按依赖顺序铺一遍。每一篇讲四样东西，卡在哪、别人怎么解、你怎么落在自己仓库里、怎么验。</p>
-<h2 id="p2">七级地图</h2>
-<p class="lead">七级排的是你现在能做到的事，一级多一样东西，跟装了几个工具没关系。</p>
-<table><thead><tr><th>级</th><th>你现在能做到的事</th><th>在哪一部</th></tr></thead><tbody><tr><td>---</td><td>---</td><td>---</td></tr><tr><td>0 许愿</td><td>说一句想要什么，拿到一段能跑的代码</td><td>第 1 部</td></tr><tr><td>1 围栏</td><td>让它不能做某件事，而不是求它别做</td><td>第 2 部</td></tr><tr><td>2 技能</td><td>把一次成功冻成一段按需加载的指令</td><td>第 3 部</td></tr><tr><td>3 工具</td><td>接一个、改一个、造一个</td><td>第 4 部</td></tr><tr><td>4 工作流</td><td>先问、写规格、拆任务、设验收门</td><td>第 5 部</td></tr><tr><td>5 编排</td><td>一个脑子不够用时，派子代理、设评分器</td><td>第 6 部</td></tr><tr><td>6 插件</td><td>打包成别人装一次就有一套</td><td>第 7 部</td></tr></tbody></table>
-<p>第二级叫围栏，英文是 guardrail。这个词原来指公路边那道防撞护栏，车跑偏了撞上去，人还在。搬到 harness 里，它指的是在它伸手之前就把它拦下来的那些东西，权限规则、hook、只读目录都算。是谁第一个把它用到 AI 上的，我找不到可靠出处，就不在这儿编一个名字。它在 AI 圈流行起来也就是 2022 年以后的事。</p>
-<h3>大多数人卡在 1 级和 2 级之间。</h3>
-<p>他们已经在写 AGENTS.md，也会让 agent 先复述需求。可仓库里没有一条东西会在它伸手的时候把它拦住，也没有一段指令会在对的时候自己加载。写的时候记得，换个会话就忘。</p>
-<p>围栏放在技能前面，就是这个道理。先学会让它不能，比先学会让它记得省事，也更难被它绕过去。</p>
-<h2 id="p3">三种读法</h2>
-<ol><li>从头读。序，然后第 1 部一路到第 7 部。顺序是按依赖排的，前一级的产物是后一级的原料。</li><li>按卡点跳读。每篇开头有一行「如果你正遇到什么，读这一篇」，对上了就进去。</li><li>只读部分。跳过动手的部分，只做每篇末尾的判断题和自检清单。断网，只用 Git 和 Markdown，也能读完全书。</li></ol>
-<p class="lead">如果你只有 30 分钟，读第 3 篇和第 5 篇。第 3 篇讲怎么把「做好」说成一句能判断的话，第 5 篇讲 AGENTS.md 该写什么。这两篇是同一个坑的两半，补上，下一次那三分钟才可能不必再演一遍。</p>
-<h2 id="p4">最后</h2>
-<p class="lead">这本书的仓库自己也带一份 AGENTS.md，写的是写作约定，引证格式、字数、术语、五段结构。它会被第 5 篇当活例子拆开讲。书自己都不守规则，读者没理由信它。</p>
-<p>至于明天做什么，我只建议一件，把下一次请求写成一句能判真假的话。不说「优化一下性能」，说「这个接口在 500 条数据下单次响应不超过 200 毫秒，改完把测出来的数贴出来」。</p>
-<p>写不出来的时候，就是第 3 篇开始的地方。</p>
+<p>同一句「帮我加个通知」，第一版能跑，第二版改崩，第三版我干脆把改动全退回去。</p>
+<p>中间隔了不到三分钟。工具没换，模型没换，只换了三句说法。</p>
+<p>这就是这本书想解决的那三分钟。</p>
+<h2 id="p1">这本书教什么，不教什么</h2>
+<p class="lead">先说它不教的。</p>
+<p>它不教提示词技巧。那些「加上这句话，效果翻倍」的清单，换个模型就废，抄不走。</p>
+<p>它不解释某个工具的全部功能。功能看官方文档更快，也更准。</p>
+<p>它不承诺提效倍数。有人写效率提升三倍，我也见过同一套流程搬到另一个仓库，一步都推不动。这两件事都是真的，但都不是你明天会遇到的。</p>
+<div class="compare"><div class="side"><h4>网页版对话</h4>豆包、DeepSeek 的网页版，一问一答。你打字，它回你一段话，你复制走。</div><div class="divider"></div><div class="side"><h4>harness 客户端</h4>Claude Code 这类客户端，你把活派给它，它自己动手：读文件、跑命令、改代码、看报错、再改。你要说的是想干什么，不是它每一步怎么做。</div></div>
+<p>这几年用 AI 的方式变了。现在多数人不是打开网页版聊天，是坐在一个能动手的客户端前面。</p>
+<p>多数人用过一回，但谈不上用好。</p>
+<p>用好和用过，差的是一套习惯，不是几个咒语。这本书讲的就是这套习惯：从许愿到工程，七级。</p>
+<h2 id="p2">为什么写这本书</h2>
+<p class="lead">三件事叠在一起，才凑齐写书的契机。</p>
+<div class="grid three"><div class="card"><h3>带实习生</h3>
+<p>每来一个新人，我都要从头讲一遍。讲了七八遍，我开始把重复的那部分写成文档。</p></div><div class="card"><h3>教 zoey</h3>
+<p>她不是工程师，是家里人。我教她用 AI 把手头的活做快一点，一直想正式教，缺个契机。</p></div><div class="card"><h3>给自己补课</h3>
+<p>我知道怎么用，但不知道它为什么这么设计。想讲明白，得先读明白。</p></div></div>
+<p>三个动机，一个产物：把重复讲的话，沉淀成一本开源书。</p>
+<p>书里每一条都落到能核对的地方。你看到某个做法，能顺着引证翻到蓝本仓库的原文，看到某一行。</p>
+<h2 id="p3">七级</h2>
+<p class="lead">全书的主线是七级。往上一级，就少一分靠当场说话，多一分靠沉淀和系统。</p>
+<ol class="steps"><li class="step"><span class="step-t">第 1 级 许愿</span><span class="step-d">一上来都是「给我做个 X」。许愿本身有讲究。</span></li><li class="step"><span class="step-t">第 2 级 围栏</span><span class="step-d">除了说做什么，更要说清别做什么。用硬标准圈住它。</span></li><li class="step"><span class="step-t">第 3 级 技能（skill）</span><span class="step-d">把干完的事沉淀下来，下次照着做。</span></li><li class="step"><span class="step-t">第 4 级 工具</span><span class="step-d">高频动作沉淀成工具，结果更确定。</span></li><li class="step"><span class="step-t">第 5 级 工作流</span><span class="step-d">把流程写给 AI，让它整体自主执行。</span></li><li class="step"><span class="step-t">第 6 级 编排</span><span class="step-d">派活、干活、验收，各有其位。</span></li><li class="step"><span class="step-t">第 7 级 插件（plugin）</span><span class="step-d">把前面所有动态层包起来，能侵入 harness 本身。</span></li></ol>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig0-1-title">
+  <title id="fig0-1-title">七级阶梯：往上一级，少一分靠当场说话</title>
+  <style>
+    .no { font: 600 12px ui-monospace, Menlo, monospace; fill: #CC785C; }
+    .name { font: 16px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
+    .what { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5E5D59; }
+    .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
+    .step { fill: #FBFAF6; stroke: #E8E6DC; stroke-width: 1; }
+    .step.top { fill: #F3E3DA; stroke: #CC785C; }
+  </style>
+
+  <text class="what" x="40" y="28">往上一级：少一分靠当场说话，多一分靠沉淀和系统</text>
+
+  <g>
+    <rect class="step" x="40" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="56" y="66">01</text>
+    <text class="name" x="56" y="83">许愿</text>
+  </g>
+  <g>
+    <rect class="step" x="166" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="182" y="66">02</text>
+    <text class="name" x="182" y="83">围栏</text>
+  </g>
+  <g>
+    <rect class="step" x="292" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="308" y="66">03</text>
+    <text class="name" x="308" y="83">技能</text>
+  </g>
+  <g>
+    <rect class="step" x="418" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="434" y="66">04</text>
+    <text class="name" x="434" y="83">工具</text>
+  </g>
+  <g>
+    <rect class="step" x="544" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="560" y="66">05</text>
+    <text class="name" x="560" y="83">工作流</text>
+  </g>
+  <g>
+    <rect class="step" x="670" y="46" width="116" height="46" rx="7"/>
+    <text class="no" x="686" y="66">06</text>
+    <text class="name" x="686" y="83">编排</text>
+  </g>
+  <g>
+    <rect class="step top" x="796" y="46" width="44" height="46" rx="7"/>
+    <text class="no" x="806" y="66">07</text>
+    <text class="name" x="806" y="83">插件</text>
+  </g>
+
+  <text class="what" x="40" y="126">当场说话</text>
+  <line x1="40" y1="136" x2="840" y2="136" stroke="#E8E6DC" stroke-width="1"/>
+  <text class="what" x="40" y="158">沉淀与系统</text>
+  <line x1="40" y1="168" x2="840" y2="168" stroke="#E8E6DC" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <text class="note" x="40" y="206">L1 一上来都是「给我做个 X」，许愿本身有讲究</text>
+  <text class="note" x="40" y="230">L2 围栏排在技能前面：先学会让它不能，比让它记得省事</text>
+  <text class="note" x="40" y="254">L5 工作流把顺序写清楚，它按流程整体自主执行</text>
+  <text class="note" x="40" y="278">L6 干完的活不能自查，另派一个来验收</text>
+  <text class="note" x="40" y="302">L7 插件把前面的动态层包起来，能侵入 harness 本身</text>
+</svg><figcaption>图0-1 七级阶梯</figcaption></figure>
+<p>harness 这个词本义是马的缰绳。重点从来不是让马跑多快，是不让它往某处去。</p>
+<p>第 2 级排在第 3 级前面，就是这个道理。先学会让它不能，比先学会让它记得省事，也更难被绕过去。</p>
+<p>多数人卡在第 1 级和第 2 级之间。他们已经在写 AGENTS.md，也会让 agent 先复述需求。可仓库里没有一样东西会在它伸手的时候把它拦住，也没有一段指令会在对的时候自己加载。</p>
+<p>写的时候记得，换个会话就忘。</p>
+<h2 id="p4">这本书本身也是代码</h2>
+<p class="lead">说一件可能有点怪的事。</p>
+<p>这本书自己就按工作流生产。</p>
+<p>仓库里有一份 AGENTS.md，写的是写作约定：引证格式、每篇要有的构件、术语怎么写、哪些词不许用。每次改完正文，跑一遍检查器才发。</p>
+<div class="chain"><span class="node">写完 md</span><span class="arrow">→</span><span class="node">跑检查器</span><span class="arrow">→</span><span class="node">生成 HTML</span><span class="arrow">→</span><span class="node">推送发布</span><span class="arrow">→</span><span class="node">站点重建</span></div>
+<p>发出去的东西是 HTML，能点、能交互、带图和样式。这和第 4 篇讲的那种工具是同一个道理：把确定的部分写死，让它每次都产出同样的东西。</p>
+<p>书的内容主要是 AI 起草的，我负责判断和定稿：结论站不站得住，哪些话该删。</p>
+<p>AI 写的没什么人味。但交互和阅读方式，已经超过传统书籍。</p>
+<h2 id="p5">最后</h2>
+<p class="lead">明天做什么，我只建议一件。</p>
+<p>把你的下一个请求写成一句能判真假的话。</p>
+<p>不说「优化一下性能」，说「这个接口在 500 条数据下单次响应不超过 200 毫秒，改完把测出来的数贴出来」。</p>
+<p>写不出来的时候，就是第 1 篇开始的地方。</p>
 <p>—— Boyee</p>
 
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 序 · Boyee</div>
+<div>Happy Coding · 序 · Boyee</div>
 <div class="foot-nav">
 <a href="01-wishful-three-minutes.html">下一篇：许愿的三分钟</a>
 <span>引证按 commit 绑定，链接指向原文</span>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>上下文是一笔预算 · 从许愿到插件</title>
+<title>上下文是一笔预算 · Happy Coding</title>
 <meta name="description" content="你以为在保存信息，其实是在花钱。这一篇讲怎么判断什么该进上下文，以及会话开太长时怎么办。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -245,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「我明明把该给它的都给了，它越做越不对」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey 这次做的是一份新能源产业链的跟踪报告。手上散着一堆公开资料：一个文件夹，二十几份研报、公告、表格，外加一段她和同事的聊天记录——里面讨论过口径，含税还是不含税。</p>
+<p class="lead">lina 这次做的是一份新能源产业链的跟踪报告。手上散着一堆公开资料：一个文件夹，二十几份研报、公告、表格，外加一段她和同事的聊天记录——里面讨论过口径，含税还是不含税。</p>
 <p>她把整个文件夹贴进去，加一句：帮我整理成一份周会上能念的东西。</p>
 <div class="timeline"><div class="step"><div class="n">第一版</div><div>结构像模像样，覆盖面很全。第三段那个数字，整个文件夹里都没有。<div class="pin">钉死了：它没读那段聊天记录</div></div></div><div class="step"><div class="n">第二版</div><div>怕它漏，把文件夹重新贴一遍，还加了口径讨论。它开始重复三个小时前刚被否掉的做法。<div class="pin">钉死了：哪些是真约定</div></div></div><div class="step"><div class="n">第三版</div><div>只留三行，其余全指路径。它一次就对了。<div class="pin">钉死了：改动范围</div></div></div></div>
 <p>她不明白自己错在哪。该给的她都给了。</p>
@@ -373,7 +387,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/lib/context-warning.ts" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/lib/context-warning.ts:3-18</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/CLAUDE.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · CLAUDE.md:63-72</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grind-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:12-15</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grind-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grind-research/SKILL.md:108-112</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/anthropic-best-practices.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/anthropic-best-practices.md:13-20</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/requesting-code-review/SKILL.md:79-80</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-claude-code-plugin/README.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/README.md:51-53</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-claude-code-plugin/hooks/mod.ts" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-claude-code-plugin/hooks/mod.ts:238-241</a> <a class="fnback" href="#fnref-10">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 1 部 · 许愿 · 第 2 篇 · Boyee</div>
+<div>Happy Coding · 第 1 部 · 许愿 · 第 2 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="01-wishful-three-minutes.html">上一篇：许愿的三分钟</a>
 <a href="03-make-done-judgeable.html">下一篇：把「做好」说成一句能判断的话</a>

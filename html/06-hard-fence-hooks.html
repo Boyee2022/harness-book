@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>硬围栏：hooks 与拒绝 · 从许愿到插件</title>
+<title>硬围栏：hooks 与拒绝 · Happy Coding</title>
 <meta name="description" content="第 5 篇说软围栏只是一段文字。这一篇把约束从文字搬到机制：钩子在工具调用之前跑，权限规则在调用发生之前拦。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -245,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「AGENTS.md 里写了不许改数据库，它还是改了」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey 的项目进到第二周。上一份 AGENTS.md 她自己逐条读过，十条规则都改成了能被动作验证的样子。</p>
+<p class="lead">lina 的项目进到第二周。上一份 AGENTS.md 她自己逐条读过，十条规则都改成了能被动作验证的样子。</p>
 <p>周三下午，agent 跑了一趟清洗脚本，把 <code>data/raw/</code> 下的三个 parquet 重写了一遍。</p>
 <p>她翻聊天记录。它读到了那条规则。它动手之前还专门说了一句：「我会保留 raw 层不动，只处理 processed。」</p>
 <p>那三个文件是她三个月手工核对过的行业数据。Excel 里只剩一份，备份捞回来要两天。</p>
@@ -432,7 +446,7 @@ exit 0</code></pre>
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/hooks/bash_command_validator_example.py" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:3-7</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/hooks/bash_command_validator_example.py" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:13-27</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/hooks/bash_command_validator_example.py" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/hooks/bash_command_validator_example.py:56-79</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/hook-protocol/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hook-protocol/README.zh.md:34-40</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-lax.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:2-5</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-strict.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/hooks.json" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/hooks.json:1-18</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/docs/porting-to-a-new-harness.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:245-251</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/README.md:3-6</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/README.md:10-10</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/README.md:253-257</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/hooks-claude-code/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:58-66</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:11672-11672</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:10083-10084</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/hooks-claude-code/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/experimental/hooks-claude-code/README.zh.md:34-34</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:27-27</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:9832-9834</a> <a class="fnback" href="#fnref-19">↩</a></li><li id="fn-20"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:9540-9540</a> <a class="fnback" href="#fnref-20">↩</a></li><li id="fn-21"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:2200-2200</a> <a class="fnback" href="#fnref-21">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 2 部 · 围栏 · 第 6 篇 · Boyee</div>
+<div>Happy Coding · 第 2 部 · 围栏 · 第 6 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="05-soft-fence-agents-md.html">上一篇：软围栏：AGENTS.md 到底该写什么</a>
 <a href="07-readonly-least-privilege.html">下一篇：只读与最小权限：让「不能」替代「别」</a>

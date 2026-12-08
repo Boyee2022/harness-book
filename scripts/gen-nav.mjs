@@ -68,7 +68,7 @@ export function buildNav(entries, opts = {}) {
     if (first) nav.push({ text: group.text, link: first.link })
   }
 
-  return { title: opts.title ?? '从许愿到插件', sidebar: groups, nav, warnings }
+  return { title: opts.title ?? 'Happy Coding', sidebar: groups, nav, warnings }
 }
 
 export function renderReadmeToc(entries) {

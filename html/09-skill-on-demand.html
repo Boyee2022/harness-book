@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一段按需加载的指令 · 从许愿到插件</title>
+<title>一段按需加载的指令 · Happy Coding</title>
 <meta name="description" content="围栏管得住它别越界，可一套流程还是每周要重讲一遍。这一篇讲技能：一段等它该出现时才被读进来的指令。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -245,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「规则都写进仓库了，可那套流程每次开工还是得重讲一遍」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey 每周交一份行业跟踪表。查哪几个来源、每个赛道写一条结论、结论要能直接念、存到 <code>reports/</code> 下带日期的文件。</p>
+<p class="lead">lina 每周交一份行业跟踪表。查哪几个来源、每个赛道写一条结论、结论要能直接念、存到 <code>reports/</code> 下带日期的文件。</p>
 <p>这套流程她讲过三次。</p>
 <div class="timeline"><div class="step"><div class="n">第一次讲</div><div>她讲完就去开会，周五交表时格式还是不对。<div class="pin">口径没落到字上</div></div></div><div class="step"><div class="n">第二次讲</div><div>同事问「出处写哪」，她又补两句。<div class="pin">只补了出处那一处</div></div></div><div class="step"><div class="n">第三次讲</div><div>她把那段话抄在便签上贴到屏幕边。<div class="pin">流程不在她身上，在便签上</div></div></div></div>
 <p>问题不在她记性差。她讲得清清楚楚。</p>
@@ -368,7 +382,7 @@ description: 'Interview the user relentlessly about a plan or design to establis
 <p class="lead">位置一：挑一件你每次都要重讲的事。判据有三个，满足两个就值得写成技能。</p>
 <p>第一，你讲过三次以上。第二，漏了任何一步的后果看得见。第三，步骤是稳定的，每次都一样。</p>
 <p>三条都不满足就别写。一件事只做过一次，那是一次性解法。</p>
-<p>位置二：写成三段。zoey 那条行业跟踪表，落在文件里是这样。</p>
+<p>位置二：写成三段。lina 那条行业跟踪表，落在文件里是这样。</p>
 <details class="reveal"><summary>一条真实的技能文件</summary><div class="reveal-body"><pre><code class="language-md">---
 name: weekly-industry-tracker
 description: 当用户要出「行业跟踪表」、要整理本周行业动态，或提到某份跟踪表文件时用。
@@ -398,7 +412,7 @@ description: 当用户要出「行业跟踪表」、要整理本周行业动态�
 <p>那什么时候它该加载，什么时候不该。</p>
 <div class="compare"><div class="side"><h4>该走这条技能</h4>这周的行业跟踪表还没出，帮我做一份。</div><div class="divider"></div><div class="side"><h4>不该走这条技能</h4>把上周那份跟踪表里的错别字改一下。</div></div>
 <p>左边那句对上触发，整段正文读进来。右边那句只沾了一个「跟踪表」，触发要是写得太宽，它照样加载，然后你得到一份重写的表。所以边界那一段不能省。</p>
-<div class="quote"><b>反例</b>：把技能写成百科。zoey 第一版把「行业跟踪表」写成了三十行，从什么是行业跟踪表、怎么选赛道、什么叫市占率一路讲起，触发那一行写的是「当用户需要行业研究时」。这条技能后来一次也没加载过：触发太泛，什么都像；正文太长，加载一次要花掉半页上下文，而里面真正要执行的可能只有三步。百科不是技能，是一篇没人要求读的文章。</div>
+<div class="quote"><b>反例</b>：把技能写成百科。lina 第一版把「行业跟踪表」写成了三十行，从什么是行业跟踪表、怎么选赛道、什么叫市占率一路讲起，触发那一行写的是「当用户需要行业研究时」。这条技能后来一次也没加载过：触发太泛，什么都像；正文太长，加载一次要花掉半页上下文，而里面真正要执行的可能只有三步。百科不是技能，是一篇没人要求读的文章。</div>
 <p>位置三：放哪。个人的技能放在 harness 的技能目录里，蓝本那边是 <code>~/.claude/skills/。<sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup> 仓库里共用的那条，放在仓库自己的 .claude/skills/&lt;名字&gt;/SKILL.md</code>，跟着仓库走，别人 clone 下来就有。</p>
 <p>位置四：没有技能机制的环境怎么办。DSH 不是必需品，第 13 篇还会再提一次这件事。没有技能目录的环境，退一步：把流程写成 <code>notes/&lt;流程&gt;.md，然后在 AGENTS.md 里加一行「做 X 之前先读 notes/X.md</code>」。效果差两处，那行文字每次都要读，占位置；而且模型可能读了不照做。但它比每周重讲一遍强。</p>
 <h2 id="p4">你的最小版本</h2>
@@ -420,7 +434,7 @@ description: 当用户要出「行业跟踪表」、要整理本周行业动态�
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/session-start" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/session-start:48-49</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:1-4</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:18-24</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:33-50</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:93-98</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:12-16</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:63-71</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:95-110</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:22-28</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/references/discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/references/discovery.md:126-134</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:248-263</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:47-59</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:313-320</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/docs/porting-to-a-new-harness.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · docs/porting-to-a-new-harness.md:49-55</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill/src/index.ts:60-78</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill/src/index.ts:90-96</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:1-4</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-4</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:12-12</a> <a class="fnback" href="#fnref-19">↩</a></li><li id="fn-20"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:61-70</a> <a class="fnback" href="#fnref-20">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 3 部 · 技能 · 第 9 篇 · Boyee</div>
+<div>Happy Coding · 第 3 部 · 技能 · 第 9 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="08-cost-of-fences.html">上一篇：围栏的代价：拦太死也会坏事</a>
 <a href="10-freeze-a-success-into-skill.html">下一篇：把一次成功冻成技能</a>

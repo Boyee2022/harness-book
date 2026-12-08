@@ -146,3 +146,44 @@ export function splitLines(body) {
     .map((l) => l.trim())
     .filter((l) => l.length > 0)
 }
+
+// 阶梯：每级一块，点开看要点。行格式「编号｜标题｜摘要」，要点写在下一行的缩进块里。
+export function ladder(body) {
+  const items = []
+  let cur = null
+  for (const line of splitLines(body)) {
+    // 「编号｜标题｜摘要」开头的是一级，其余行归到当前一级的正文里。
+    const parts = line.split('｜')
+    if (parts.length >= 2 && /^\d+$/.test(parts[0].trim())) {
+      cur = {
+        no: parts[0].trim(),
+        title: parts[1].trim(),
+        desc: (parts[2] || '').trim(),
+        lines: []
+      }
+      items.push(cur)
+      continue
+    }
+    if (cur) cur.lines.push(line)
+    else items.push({ no: '', title: line, desc: '', lines: [] })
+  }
+  const out = ['<div class="ladder">']
+  for (const it of items) {
+    out.push(
+      '<details class="rung">' +
+      '<summary>' +
+      (it.no ? '<span class="rung-no">' + it.no + '</span>' : '') +
+      '<span class="rung-t">' + it.title + '</span>' +
+      (it.desc ? '<span class="rung-d">' + it.desc + '</span>' : '') +
+      '</summary>'
+    )
+    if (it.lines.length) {
+      out.push('<div class="rung-body">')
+      for (const l of it.lines) out.push('<p>' + l + '</p>')
+      out.push('</div>')
+    }
+    out.push('</details>')
+  }
+  out.push('</div>')
+  return out.join('')
+}

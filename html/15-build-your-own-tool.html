@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>造一个：给 harness 加自己的工具 · 从许愿到插件</title>
+<title>造一个：给 harness 加自己的工具 · Happy Coding</title>
 <meta name="description" content="前两篇讲接一个和改一个。这一篇讲造一个，五样东西里最难写的是失败那一样。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -236,7 +250,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p2">蓝本怎么解</a>
 </nav>
 <main class="wrap">
-<p>zoey 每天收盘后要做一件事：把行情导出的表里那列北向资金从万元换成亿元，留两位小数，再贴回跟踪表。</p>
+<p>lina 每天收盘后要做一件事：把行情导出的表里那列北向资金从万元换成亿元，留两位小数，再贴回跟踪表。</p>
 <p>三行操作。选列，除一万，改格式。她手快，两分钟。</p>
 <p>后来她把这三行写成了脚本，三十行，跑了三个月。</p>
 <p>第四个月的第一周，导出那边把单位从万元悄悄换成了元，表头一个字没改。脚本照旧除以一万。</p>
@@ -393,7 +407,7 @@ NO_SUCH_COLUMN    表里没有这一列 —— 报出现有的列名
 NOT_A_NUMBER      某一行不是数字 —— 报第几行、原值是什么
 SUSPICIOUS_SCALE  换成亿元之后超出合理范围 —— 停下来，先确认单位
 ```
-第三条失败，就是 zoey 缺的那一条。
+第三条失败，就是 lina 缺的那一条。
 她那张表正常的时候，最大的一行是一万二，换成亿元是 1.2。单位一换，同一行变成一亿二，除以一万是 12000，一个看着完全正常的四位数。脚本没法只凭一个数判断对错，但它有办法判断「同一列换成亿元之后不该出现 12000」。
 <strong>这条规则的形状比它的内容更值得抄</strong>：给一个输入划一个合理范围，出了范围就停下来，别猜。
 <strong>没有 harness 时的替代做法。</strong> 工具不一定非得注册进某个宿主。一段脚本加一份说明书，就是同一个工具。
@@ -427,7 +441,7 @@ SUSPICIOUS_SCALE  换成亿元之后超出合理范围 —— 停下来，先确
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:11-34</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/tool.zh.md:36-36</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:39-39</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/cookbook/adding-a-tool.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/cookbook/adding-a-tool.zh.md:43-43</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:35-35</a> <a class="fnback" href="#fnref-6">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 4 部 · 工具 · 第 15 篇 · Boyee</div>
+<div>Happy Coding · 第 4 部 · 工具 · 第 15 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="14-override-tool-description.html">上一篇：改一个：覆盖工具的描述与默认行为</a>
 <a href="16-ask-before-writing.html">下一篇：先问再写：五道闸</a>

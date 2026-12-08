@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蒸馏：从会话日志里长出规则 · 从许愿到插件</title>
+<title>蒸馏：从会话日志里长出规则 · Happy Coding</title>
 <meta name="description" content="规矩不一定是想出来的。你的历史会话里已经写着你的习惯，只是没人回去读。这一篇讲怎么从日志里把规则挑出来。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -245,9 +259,9 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「同事说，你每次都这样，可你自己想不起来哪里每次都这样」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">组长把 zoey 的表念到第五条就停了。</p>
+<p class="lead">组长把 lina 的表念到第五条就停了。</p>
 <p>那张表有五条结论。第五条她写了两句，堆了三个术语。组长念了半句，把表放下，说，这个我念不下去。</p>
-<p>zoey 回去复盘，复盘不出来。她觉得自己每次都写得很认真，五条都查了出处。</p>
+<p>lina 回去复盘，复盘不出来。她觉得自己每次都写得很认真，五条都查了出处。</p>
 <p>翻会话记录能看出来。过去六周，她每周交表前都在同一句话上打转：结论要能直接念。模型每次都给了两句、术语偏专业。她每次都手动改，改完再交。六次里改了六次。</p>
 <p>她自己不知道自己有这么一条规矩。这条规矩一直躺在六份不同的会话记录里，谁也没去读。</p>
 <p>规则有两个来源。第 10 篇讲第一个，一次做对了，把那次的过程冻成技能。这一篇讲第二个，不从脑子里想，从你自己的历史里长出来。</p>
@@ -371,7 +385,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:23-28</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/SKILL.md:10-17</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:8-20</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:21-25</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/repeated-work.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/repeated-work.md:26-30</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/prompts/stumbles.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/prompts/stumbles.md:8-23</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/context-safety.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:22-22</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/context-safety.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/context-safety.md:8-13</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/session-discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:12-15</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/references/session-discovery.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/diagnosing-superpowers/references/session-discovery.md:21-25</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · docs/superpowers/specs/2026-08-27-diagnosing-superpowers-design.md:25-30</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:57-75</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:43-49</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-persistence-jsonl/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session/session-persistence-jsonl/README.zh.md:169-169</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-log-export/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:32-34</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-log-export/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-log-export/README.zh.md:12-12</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session-query/session-query/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session-query/session-query/README.zh.md:34-46</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/session/session-turn-outline/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/session/session-turn-outline/README.zh.md:44-47</a> <a class="fnback" href="#fnref-18">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 3 部 · 技能 · 第 11 篇 · Boyee</div>
+<div>Happy Coding · 第 3 部 · 技能 · 第 11 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="10-freeze-a-success-into-skill.html">上一篇：把一次成功冻成技能</a>
 <a href="12-skill-quality-gate.html">下一篇：技能的质检：触发、误触发、失效</a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>扇出、并行与合并顺序 · 从许愿到插件</title>
+<title>扇出、并行与合并顺序 · Happy Coding</title>
 <meta name="description" content="五路同时派出去，回来的是五份材料还是一份结论，差别不在并行，在合并的先后。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,13 +257,13 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>上周三，zoey 要一句话的结论：光伏逆变器的出口到底怎么样。</p>
+<p>上周三，lina 要一句话的结论：光伏逆变器的出口到底怎么样。</p>
 <p>她给了五个来源。年报、招股书、海关月报、券商纪要，还有一条招聘信息。</p>
 <p>我拆成五路，同时派出去。四十分钟，五份都回来了。</p>
 <p>每份都写得像样。有数字，有表，有出处。</p>
 <p>我把它们拼成一页。拼到第三段卡住：年报说出口金额涨了两成，海关月报说出口台数跌了一成。</p>
 <p>两个都对。它们量的不是同一个东西。</p>
-<p>我还是照着先回来的那份写了结论。三天后 zoey 在周会上被问了一句：这个两成，是金额还是台数。</p>
+<p>我还是照着先回来的那份写了结论。三天后 lina 在周会上被问了一句：这个两成，是金额还是台数。</p>
 <p>她答不上来。我也答不上来，因为那一页上没留这个问题。</p>
 <p>dk 听完说，你派得没错，合得不对。</p>
 <p>我说，我合了。</p>
@@ -454,7 +468,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:3-3</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:36-45</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:68-77</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:79-85</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:161-166</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:235-235</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/subagent-driven-development/SKILL.md:187-191</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md:8-8</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md:65-70</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md:74-82</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-rpi-claude-plugin/skills/create-research/SKILL.md:102-105</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/subagent-orchestrator/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/subagent-orchestrator/SKILL.md:14-14</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:7789-7789</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CHANGELOG.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CHANGELOG.md:6281-6281</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 6 部 · 编排 · 第 23 篇 · Boyee</div>
+<div>Happy Coding · 第 6 部 · 编排 · 第 23 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="22-price-and-role-division.html">上一篇：按价格与角色分工</a>
 <a href="24-what-is-a-bundle.html">下一篇：什么是包（bundle）：装的那一层，拆开长什么样</a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>如果让你重写一遍 · 从许愿到插件</title>
+<title>如果让你重写一遍 · Happy Coding</title>
 <meta name="description" content="十五个技能摆在面前，第一个该写哪个。这一篇不倒着抄清单，倒着把顺序推一遍。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,7 +257,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>zoey 想把工作流推给整个组。她把 superpowers 的技能目录截了一张图发我，十五个文件夹，问先装哪个。</p>
+<p>lina 想把工作流推给整个组。她把 superpowers 的技能目录截了一张图发我，十五个文件夹，问先装哪个。</p>
 <p>我说，全都装上。</p>
 <p>三天后她仓库里有十五个技能，每个三行。触发行清一色写着「按需使用」。</p>
 <p>拿一个真任务跑下来，十五个里没有一个被加载。</p>
@@ -365,7 +379,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>hooks 配置里只有一条：会话开始、清空、压缩的时候各跑一次脚本。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup> 脚本做的事很朴素，把加载器那一篇整段读出来，塞进第一轮上下文。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
 <div class="banner"><div class="en">This is not negotiable. You cannot rationalize your way out of this.</div><div class="zh">这不是可以商量的。你没法靠说服自己绕过去</div></div>
 <p>塞进去的就是这句狠话，后面跟一张表，把十二种自我说服逐条对回去。比如「这个先自己翻翻代码再说」，表里的回答是：怎么翻也是技能教你的。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup><sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
-<p>这一格就是 zoey 漏掉的。目录谁都能抄，让目录活过来的那一段得自己接上，而且它长得不像技能，长得像一个钩子。</p>
+<p>这一格就是 lina 漏掉的。目录谁都能抄，让目录活过来的那一段得自己接上，而且它长得不像技能，长得像一个钩子。</p>
 <h3>第五件事：规模没到，最贵的那一段可以不写。</h3>
 <p>蓝本自己算过这笔账：派子代理那条路，每一条任务都要新开一个执行者和一个评审者，两个都从零读一遍代码库；自己在同一个上下文里做，只付一个上下文，收尾时一次评审。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
 <p>一个人做一个仓库，先走后面这条。</p>
@@ -447,7 +461,7 @@ description: 当要改对账脚本的口径，或者有人问哪边的数算对�
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/README.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · README.md:342-365</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/README.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · README.md:308-324</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:16-20</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:10-16</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:163-167</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-skills/SKILL.md:55-59</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/hooks.json" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/hooks.json:3-15</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/hooks/session-start" target="_blank" rel="noopener">obra/superpowers@22f0b46 · hooks/session-start:49-49</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:11-15</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/using-superpowers/SKILL.md:33-45</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/executing-plans/SKILL.md:12-14</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/tests/skill-layout/test-no-dev-files-in-skills.sh" target="_blank" rel="noopener">obra/superpowers@22f0b46 · tests/skill-layout/test-no-dev-files-in-skills.sh:1-10</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:8-15</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/systematic-debugging/SKILL.md:10-18</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/test-driven-development/SKILL.md:10-14</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/writing-plans/SKILL.md:10-10</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/finishing-a-development-branch/SKILL.md:10-10</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/dispatching-parallel-agents/SKILL.md:3-3</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/README.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · README.md:7-8</a> <a class="fnback" href="#fnref-19">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 5 部 · 工作流 · 第 19 篇 · Boyee</div>
+<div>Happy Coding · 第 5 部 · 工作流 · 第 19 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="18-acceptance-gate.html">上一篇：验收门：声称完成前必须跑的那一遍</a>
 <a href="20-subagent-isolated-context.html">下一篇：子代理：隔离的上下文</a>

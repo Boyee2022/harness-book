@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>软围栏：AGENTS.md 到底该写什么 · 从许愿到插件</title>
+<title>软围栏：AGENTS.md 到底该写什么 · Happy Coding</title>
 <meta name="description" content="规则写进 AGENTS.md，就跟着仓库走；可它只是一段文字。这一篇讲软围栏该写什么，以及它会在哪三个地方失效。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,7 +257,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>zoey 把她的行业跟踪表做成一个 Python 项目，在根目录放了一份 AGENTS.md。十条规则，AI 替她写的，她一条条读过，都觉得在理。</p>
+<p>lina 把她的行业跟踪表做成一个 Python 项目，在根目录放了一份 AGENTS.md。十条规则，AI 替她写的，她一条条读过，都觉得在理。</p>
 <p>一周后她发现，十条里没有一条真约束住了什么。</p>
 <p>不是 agent 不听话。是其中三条说的东西已经不存在了：她把原始数据目录从 <code>data/</code> 改成 <code>inputs/</code>，规则里还写着「原始数据放在 <code>data/</code>」；项目里根本没有测试，「改完跑 <code>pytest</code>」是句空话；剩下一条要求「提交前更新 CHANGELOG」，这个仓库从来没有 CHANGELOG。</p>
 <p>真正咬人的是最后一条：她要求「动手前先说明打算怎么改」。它确实改了，改之前一声没吭。规则在那儿，它就是一句话。</p>
@@ -379,7 +393,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <h3>一，这条规则能不能被一个动作验证？</h3>
 <p>能就写，不能就别写。「请认真测试」不是规则，是态度；「改完必须能跑 <code>pytest</code>，全绿」是规则，因为有命令、有结果、能当场判真假。</p>
 <h3>二，规则里的路径和命令必须是真的。</h3>
-<p>zoey 那条「原始数据放在 <code>data/</code>」在她改目录的第二天就废了。规则引用一个不存在的路径，等于没有规则，还多了一份误导。</p>
+<p>lina 那条「原始数据放在 <code>data/</code>」在她改目录的第二天就废了。规则引用一个不存在的路径，等于没有规则，还多了一份误导。</p>
 <h3>三，只钉最容易出错的那几条。</h3>
 <p>十条规则里往往有八条是没人会犯的错，剩下两条才是真正咬人的。规则越多，每条被当回事的概率越低。这是我的判断，不是蓝本的说法。</p>
 <h3>四，每条规则后面跟一个理由。</h3>
@@ -404,7 +418,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:13-15</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/WhySection.tsx:18-26</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:23-25</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:18-20</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:131-139</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/FAQSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/FAQSection.tsx:28-29</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/WhySection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/WhySection.tsx:57-59</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/HowToUseSection.tsx:35-38</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:8-15</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/AGENTS.md" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · AGENTS.md:30-37</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/agentsmd/agents.md/d001185d792eb6402a58e4cbef1c228b309ec25d/components/HowToUseSection.tsx" target="_blank" rel="noopener">agentsmd/agents.md@d001185 · components/HowToUseSection.tsx:16-26</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:3-19</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/agents-md/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/agents-md/README.md:30-41</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:5-8</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:30-37</a> <a class="fnback" href="#fnref-15">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 2 部 · 围栏 · 第 5 篇 · Boyee</div>
+<div>Happy Coding · 第 2 部 · 围栏 · 第 5 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="04-what-you-installed.html">上一篇：你每天在用的那个东西是什么</a>
 <a href="06-hard-fence-hooks.html">下一篇：硬围栏：hooks 与拒绝</a>

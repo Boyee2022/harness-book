@@ -8,7 +8,7 @@ lead: 每周重打的那六行交代，可以装成一层配置。这一篇讲�
 takeaway: 读完你会带走：一个能装上的最小包、一份可复制的目录结构，和一条没有 harness 也能照做的替代做法。
 ---
 
-周一早上九点，zoey 在群里说，这周的行业跟踪表还没更新。
+周一早上九点，lina 在群里说，这周的行业跟踪表还没更新。
 
 我开一个新会话，开始打那段打过十几遍的话。表在 data/ 下，列名照 templates/header.csv，本周指上周五收盘，日本和印度那两列先别动，输出写到 out/，跑完检查再交。
 
@@ -159,7 +159,7 @@ description: Use when refreshing the weekly industry tracking table from data/ i
 # 周跟踪表
 
 ## 什么时候用
-zoey 说这周的跟踪表要更新时。
+lina 说这周的跟踪表要更新时。
 
 ## 步骤
 1. 读 data/ 下本周的文件，列名照 templates/header.csv

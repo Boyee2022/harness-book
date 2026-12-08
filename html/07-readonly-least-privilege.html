@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>只读与最小权限：让「不能」替代「别」 · 从许愿到插件</title>
+<title>只读与最小权限：让「不能」替代「别」 · Happy Coding</title>
 <meta name="description" content="第 5 篇讲文字围栏，第 6 篇讲钩子怎么在动作之前拦。这一篇讲权限：目录只读、工具白名单、危险命令拒绝，三种粒度。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -245,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「我明明说了别动我的文件，它还是动了」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">我在给 zoey 的行业跟踪表项目配环境。她的底稿、Wind 导出、去年的研报散在 <code>~/Documents 和 ~/Downloads</code> 里，我图省事，把工作目录设成了家目录。</p>
+<p class="lead">我在给 lina 的行业跟踪表项目配环境。她的底稿、Wind 导出、去年的研报散在 <code>~/Documents 和 ~/Downloads</code> 里，我图省事，把工作目录设成了家目录。</p>
 <div class="timeline"><div class="step"><div class="n">第一天</div><div>跑得通，报表出来了。<div class="pin">没事</div></div></div><div class="step"><div class="n">第三天</div><div>她说「把临时文件清一下」，助手开始动手。<div class="pin">有事</div></div></div><div class="step"><div class="n">事后</div><div>它动了 <code>~/Downloads</code> 里一个叫「客户资料最终版」的文件夹。<div class="pin">代价</div></div></div></div>
 <p>它没做坏事。它只是把家目录当成了临时文件堆放的地方。</p>
 <p>问题不在它不听话，在于我给了它整个家目录。</p>
@@ -401,7 +415,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-lax.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-lax.json:1-6</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-strict.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-strict.json:2-13</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-bash-sandbox.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-bash-sandbox.json:1-18</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:13-21</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/settings-hipaa.json" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/settings-hipaa.json:18-47</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README-hipaa.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README-hipaa.md:46-47</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/permission-policy-set.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/permission-policy-set.ts:13-22</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/sec-default/hooks/policy/deny-rules-hold.ts" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/sec-default/hooks/policy/deny-rules-hold.ts:6-19</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:64-68</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/mods/hipaa-default/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · mods/hipaa-default/README.md:41-42</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/commit-push-pr.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/commands/commit-push-pr.md:1-3</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/.claude/commands/triage-issue.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · .claude/commands/triage-issue.md:1-3</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/CLAUDE.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · CLAUDE.md:17-24</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:9-11</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/sandbox.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/sandbox.md:30-30</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/plugins/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · plugins/README.md:25-25</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/anthropics/claude-code/2bc9f90a9b120b87be901fc32c371b59728655ce/examples/settings/README.md" target="_blank" rel="noopener">anthropics/claude-code@2bc9f90 · examples/settings/README.md:5-5</a> <a class="fnback" href="#fnref-17">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 2 部 · 围栏 · 第 7 篇 · Boyee</div>
+<div>Happy Coding · 第 2 部 · 围栏 · 第 7 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="06-hard-fence-hooks.html">上一篇：硬围栏：hooks 与拒绝</a>
 <a href="08-cost-of-fences.html">下一篇：围栏的代价：拦太死也会坏事</a>

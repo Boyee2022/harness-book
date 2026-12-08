@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>改一个：覆盖工具的描述与默认行为 · 从许愿到插件</title>
+<title>改一个：覆盖工具的描述与默认行为 · Happy Coding</title>
 <meta name="description" content="工具的描述不是给人看的说明书，是给模型看的说明书。这一篇不接新工具，只改手上工具的说明书。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -244,7 +258,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <main class="wrap">
 <p>如果你正遇到「我写的那个工具，它从来不调」，读这一篇。</p>
 <h2 id="p1">卡点</h2>
-<p class="lead">zoey 在投研组做了一个小工具：把行业跟踪表里的公司名，对齐到规范写法。规范名在一张表里，脚本是她自己写的，五十来行，跑得通。</p>
+<p class="lead">lina 在投研组做了一个小工具：把行业跟踪表里的公司名，对齐到规范写法。规范名在一张表里，脚本是她自己写的，五十来行，跑得通。</p>
 <p>第 13 篇讲过怎么把它放进助手的工具列表。她放进去那天挺高兴，以为自己多了一只手。</p>
 <p>第一次用，助手根本不调它。</p>
 <p>它把公司名那一列读出来，自己拼字符串拼对了八成。剩下两成是「腾讯控股」和「腾讯控股有限公司」这种，规范表里写的是哪一个，它不知道。拼出来的东西看着没毛病，对不上就是对不上。</p>
@@ -385,7 +399,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 - 要对齐公司名，跑 normalize_company_name，不要自己拼字符串。
 - 工具标了 unmatched 的名字列出来给我，别自己猜哪个是对的。</code></pre>
 <p>接进来的 MCP 服务器那边改不了，就在 AGENTS.md 里写清楚「先调用这个，不要手工拼」。这一句是写给模型的说明书，只是换了个地方放。</p>
-<div class="quote"><b>反例</b>：靠加更多参数来解决调用不对。zoey 一开始想的是给工具加一个 strict 开关，再加一个 dry_run，再加一个 format，让模型自己挑对的那个。可参数越多，模型要读的东西越多，描述那一行还是没回答「什么时候用我」。加了三个参数，问题一个字都没解决，因为问题从来不在参数上。先改那句描述，参数不够再说。</div>
+<div class="quote"><b>反例</b>：靠加更多参数来解决调用不对。lina 一开始想的是给工具加一个 strict 开关，再加一个 dry_run，再加一个 format，让模型自己挑对的那个。可参数越多，模型要读的东西越多，描述那一行还是没回答「什么时候用我」。加了三个参数，问题一个字都没解决，因为问题从来不在参数上。先改那句描述，参数不够再说。</div>
 <h2 id="p3">你的最小版本</h2>
 <div class="card white"><div class="kicker">实验 14-1 ★★</div><h3 style="margin-top:10px">改一句描述，看模型换不换行为</h3><p>40 分钟，产出是一份改造单和三个数。</p><ol class="steps"><li class="step"><span class="step-t">挑一个你天天用、但模型从来不主动调的工具</span><span class="step-d">把现在的名字和描述原文抄下来，一字不改</span></li><li class="step"><span class="step-t">写三句</span><span class="step-d">什么时候用它、做什么、输入输出约定。第一句放最前面</span></li><li class="step"><span class="step-t">改最容易传错的那个参数</span><span class="step-d">把可选值和省略后的行为写上</span></li><li class="step"><span class="step-t">写一句失败时怎么办</span><span class="step-d">模型失败的时候该走哪条路</span></li><li class="step"><span class="step-t">新开一个会话做同一件事</span><span class="step-d">旧描述和新描述各做一次，别在同一会话里试</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">它主动调了几次；参数传错几次；它有没有绕过你的工具自己拼字符串</span></li></ol>
 <p>第五步是关键。同一个会话里改描述，模型前面已经想过一轮，它会顺着上一轮想下去。新会话才看得出描述本身的力量。</p>
@@ -407,7 +421,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:487-488</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:647-652</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:177-177</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:309-309</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:217-217</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:109-109</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/src/tool-loading.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/src/tool-loading.ts:113-131</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:72-72</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:30-30</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:72-72</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/README.zh.md:65-65</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:307-307</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/src/tools.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/src/tools.ts:257-262</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/schema.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/core/tools/src/schema.ts:12-21</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/implement.md:2-2</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/tool-catalog.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/tool-catalog.zh.md:118-133</a> <a class="fnback" href="#fnref-18">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 4 部 · 工具 · 第 14 篇 · Boyee</div>
+<div>Happy Coding · 第 4 部 · 工具 · 第 14 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="13-connect-mcp.html">上一篇：接一个：MCP 不改代码就扩能力</a>
 <a href="15-build-your-own-tool.html">下一篇：造一个：给 harness 加自己的工具</a>

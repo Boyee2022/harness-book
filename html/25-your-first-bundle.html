@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>做你自己的第一个包（bundle） · 从许愿到插件</title>
+<title>做你自己的第一个包（bundle） · Happy Coding</title>
 <meta name="description" content="每周重打的那六行交代，可以装成一层配置。这一篇讲怎么把它做成你的第一个包：一条声明、一份清单、一份技能，三样就够。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,7 +257,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>周一早上九点，zoey 在群里说，这周的行业跟踪表还没更新。</p>
+<p>周一早上九点，lina 在群里说，这周的行业跟踪表还没更新。</p>
 <p>我开一个新会话，开始打那段打过十几遍的话。表在 data/ 下，列名照 templates/header.csv，本周指上周五收盘，日本和印度那两列先别动，输出写到 out/，跑完检查再交。</p>
 <p>六行。每周六行。</p>
 <p>有一个周一，我漏了第四行。</p>
@@ -392,7 +406,7 @@ description: Use when refreshing the weekly industry tracking table from data/ i
 # 周跟踪表
 
 ## 什么时候用
-zoey 说这周的跟踪表要更新时。
+lina 说这周的跟踪表要更新时。
 
 ## 步骤
 1. 读 data/ 下本周的文件，列名照 templates/header.csv
@@ -482,7 +496,7 @@ dsh --profile weekly &quot;按 weekly 做这周的跟踪表&quot;</code></pre>
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:52-52</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:30-46</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:12-12</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:76-76</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:65-65</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/README.zh.md:36-36</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/README.zh.md:50-53</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/preset/agent-preset/skills/dsh-doc/SKILL.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/skills/dsh-doc/SKILL.md:1-4</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/web-app/presets/standard.patch.yml" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/web-app/presets/standard.patch.yml:37-41</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/skill/skill-filesystem/src/index.ts" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/skill/skill-filesystem/src/index.ts:182-182</a> <a class="fnback" href="#fnref-11">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 7 部 · 插件 · 第 25 篇 · Boyee</div>
+<div>Happy Coding · 第 7 部 · 插件 · 第 25 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="24-what-is-a-bundle.html">上一篇：什么是包（bundle）：装的那一层，拆开长什么样</a>
 <a href="26-publish-version-broken-install.html">下一篇：发布、版本、别人装坏了怎么办</a>

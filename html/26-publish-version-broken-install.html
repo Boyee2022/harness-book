@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>发布、版本、别人装坏了怎么办 · 从许愿到插件</title>
+<title>发布、版本、别人装坏了怎么办 · Happy Coding</title>
 <meta name="description" content="东西发出去以后，别人的机器就不归你管了。这一篇讲怎么把版本、退路和坏消息一起交出去。">
 <style>
 :root{
@@ -147,6 +147,20 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .reveal summary:hover{color:var(--clay)}
 .reveal-body{padding:0 0 18px 24px;color:var(--ink-2)}
 
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.rung{border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:none}
+.rung summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 150px 1fr;gap:14px;align-items:baseline;padding:16px 20px}
+.rung summary::-webkit-details-marker{display:none}
+.rung-no{font:600 13px/1.6 var(--mono);color:var(--clay);letter-spacing:.04em}
+.rung-t{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--ink)}
+.rung-d{font-size:15px;color:var(--ink-2);line-height:1.65}
+.rung summary:hover .rung-t{color:var(--clay)}
+.rung-body{padding:0 20px 18px 78px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.rung-body p{margin:0 0 8px}
+.rung-body p:last-child{margin-bottom:0}
+@media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -211,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
 <path d="M2 11c0-3 2-5 3-5s2 10 4 10 2-10 4-10 2 10 4 10 3-2 3-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
-从许愿到插件
+Happy Coding
 </span>
 <span class="links">
 <a href="#p1">卡点</a>
@@ -243,7 +257,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>zoey 把包（bundle）装上，重启，屏幕上什么都没有。</p>
+<p>lina 把包（bundle）装上，重启，屏幕上什么都没有。</p>
 <p>她发来一句：是不是我装错了。</p>
 <p>我远程连过去，先看她的宿主版本，再看启动日志。错不在她。我的 README 只写了一行「装最新版」，清单里没有写这个包能配哪个版本，也没写怎么卸。</p>
 <p>她在我的半成品上花了四十分钟。</p>
@@ -268,7 +282,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>｜原来能用的功能坏了。先看层顺序，后应用的层按行覆盖，两个包用了同一个 <code>id</code> 就会互相盖住。</p></div></div>
 <p>第三种最容易被说成「你的包有 bug」。多数时候不是 bug，是两层的行撞了同一个 <code>id</code>。</p>
 <p>我交出去的是三样：一个 git 地址、一行 README、一句「装最新版」。我欠着的是另外三样：版本范围、变更说明、退路。</p>
-<div class="quote"><b>反例</b>：用「最新版」当版本。我写这四个字，是因为它省事，也因为我不想每发一次就改一次 README。可「最新版」不是一个点，是一个会动的指针。zoey 装的那天，指针已经走过了我测试的位置。</div>
+<div class="quote"><b>反例</b>：用「最新版」当版本。我写这四个字，是因为它省事，也因为我不想每发一次就改一次 README。可「最新版」不是一个点，是一个会动的指针。lina 装的那天，指针已经走过了我测试的位置。</div>
 <div class="pull">发布不是把包推出去，是把「装不上怎么办」一起交出去。</div>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig26-1-title">
   <title id="fig26-1-title">发布之后谁承担什么</title>
@@ -385,7 +399,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p>spec-kit 把「装哪一版」写进了安装命令。它推荐从源码装，命令里带一个发布标签，<code>vX.Y.Z</code>，不是 <code>latest</code>。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup></p>
 <p>它还提醒：<code>specify version</code> 只证明命令在、版本报得出来，不证明这个可执行文件从哪来。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup></p>
 <p>所以「我装的是最新版」这句话，既不是版本，也不是来源。</p>
-<p>zoey 的问题在这里有了答案：她不需要知道「最新」是哪一版，她需要知道自己的命令里写的是哪一版。</p>
+<p>lina 的问题在这里有了答案：她不需要知道「最新」是哪一版，她需要知道自己的命令里写的是哪一版。</p>
 <p>升级的时候，它把两层分开：命令行工具一层，项目里已经装进去的文件另一层。工具升了，项目文件不会自动跟着变。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
 <p>重复跑一次安装命令，也不会升级已有的安装。<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup></p>
 <p>升级也能钉版本。<code>--tag</code> 指定一个发布标签，而不是跟着最新走。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup></p>
@@ -444,13 +458,13 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 <p class="lead">第 1 篇那三分钟，我改的是说法。三句话，三次钉死，才让一台机器跑对。</p>
 <p>写到这一篇我才看清，那三分钟只解决了一半。另一半在别人那里：他拿到的东西，能不能自己判断，能不能自己退回去。</p>
 <p>七部走下来，我做的其实是一件事：把「我知道」变成「东西里写着」。写到发布这一篇，验收的人换成了别人。</p>
-<p>zoey 后来装了第三版。她没夸我，只说了一句：这次坏了我知道怎么退回去。</p>
+<p>lina 后来装了第三版。她没夸我，只说了一句：这次坏了我知道怎么退回去。</p>
 <p>我把这句话记了很久。它比「好用」值钱。</p>
 <p>发布走到这一步，交出去的不是一个不会坏的东西，是一个坏了也能回去的东西。</p>
 <div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:66-66</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:54-56</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/apps/cli/reference/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · apps/cli/reference/README.zh.md:75-77</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.zh.md:10-45</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/boot/app-boot/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/boot/app-boot/README.zh.md:58-58</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:122-134</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/user/develop/basic/publish.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/user/develop/basic/publish.zh.md:113-118</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/package.json" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · package.json:2-10</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/RELEASE-NOTES.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · RELEASE-NOTES.md:720-732</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/RELEASE-NOTES.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · RELEASE-NOTES.md:1548-1573</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:20-31</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:155-161</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/upgrade.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/upgrade.md:9-21</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/upgrade.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/upgrade.md:25-33</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/installation.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/installation.md:55-57</a> <a class="fnback" href="#fnref-16">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
-<div>从许愿到插件 · 第 7 部 · 插件 · 第 26 篇 · Boyee</div>
+<div>Happy Coding · 第 7 部 · 插件 · 第 26 篇 · Boyee</div>
 <div class="foot-nav">
 <a href="25-your-first-bundle.html">上一篇：做你自己的第一个包（bundle）</a>
 <a href="appendix-a-glossary.html">下一篇：术语表</a>
