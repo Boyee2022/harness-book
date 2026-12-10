@@ -506,3 +506,4 @@
 | obra/superpowers | 22f0b46 | skills/writing-skills/SKILL.md | 10 | 16 | 写技能就是给流程文档做 TDD：先看 agent 失败再写 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | docs/subsystems/tools.zh.md | 9 | 11 | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | .claude/commands/commit-push-pr.md | 1 | 3 | 仓库自带的零散命令示例：提交、推送、开 PR | 2026-12-08 |
+| anthropic/engineering | 0f59cc0 | effective-context-engineering-for-ai-agents.txt | 57 | 57 | Claude Code 用混合策略：CLAUDE.md 载入上下文，glob 与 grep 按需导航取文件，绕开索引过期与复杂语法树 | 2026-12-10 |

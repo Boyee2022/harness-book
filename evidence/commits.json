@@ -26,5 +26,11 @@
   "deepseek-ai/deepseek-harness": {
     "sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
     "branch": "master"
+  },
+  "anthropic/engineering": {
+    "sha": "0f59cc0",
+    "note": "官网文章没有 commit，sha 是快照文件的内容哈希前七位",
+    "snapshotDir": "evidence/anthropic",
+    "urlBase": "https://www.anthropic.com/research/"
   }
 }

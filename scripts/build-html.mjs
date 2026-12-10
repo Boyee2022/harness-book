@@ -26,6 +26,10 @@ export function parseCitation(code) {
 export function citationUrl(cite, commits) {
   const entry = commits && commits[cite.repo]
   if (!entry || !entry.sha) return null
+  // 官网文章没有 git 仓库，链接指向原文页面。
+  if (entry.urlBase) {
+    return entry.urlBase + cite.path.replace(/[.]txt$/, '')
+  }
   return 'https://raw.githubusercontent.com/' + cite.repo + '/' + entry.sha + '/' + cite.path
 }
 

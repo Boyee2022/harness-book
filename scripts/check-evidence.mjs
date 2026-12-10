@@ -10,7 +10,9 @@ export const SOURCES = [
   'bmad-code-org/BMAD-METHOD',
   'agentsmd/agents.md',
   'humanlayer/humanlayer',
-  'deepseek-ai/deepseek-harness'
+  'deepseek-ai/deepseek-harness',
+  // 官网文章没有 commit，用内容哈希当版本号；快照存在 evidence/anthropic/。
+  'anthropic/engineering'
 ]
 
 export const MAX_CITED_LINES = 40

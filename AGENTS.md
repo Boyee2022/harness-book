@@ -28,6 +28,7 @@
 - **引证格式**：`<repo>@<7位commit> · <path>:<起>-<止>`；单条 ≤40 行；每条必须登记进 `evidence/sources.md`，登记以（仓库、commit、路径、起、止）为键，正文区间必须落在已登记区间内。
 - **引证不写行内**：正文只放上标 `[^1]`，完整引证写在篇末的定义行，定义之间留空行。生成器把它变成指向该 commit 原文的链接（见 `docs/HTML-RENDER.md`）。
 - **七个蓝本之外不引**：`obra/superpowers`、`anthropics/claude-code`、`github/spec-kit`、`bmad-code-org/BMAD-METHOD`、`agentsmd/agents.md`、`humanlayer/humanlayer`、`deepseek-ai/deepseek-harness`。
+- **官网专栏例外**：`anthropic/engineering` 可以引，只引 Anthropic 官方 Engineering 专栏文章。官网文章没有 commit，用快照文件的内容哈希前七位当版本号，快照存在 `evidence/anthropic/`，引证链接指向原文页面。
 - **不使用 `bettercallzaal/ZAOOS`**，任何形式都不引。
 - **正文**：中文简体、全角标点、中英文之间一个空格、不出现感叹号；不设字数上下限，写够就停。
 - **每篇建议按六段写**：`## 卡点`、`## 蓝本怎么解`、`## 落到你的仓库`、`## 你的最小版本`、`## 自检清单`、`## 思考题`。这是建议骨架，不强制，顺序和取舍由文章自己定；检查器只守配图、代码块、标点与术语，不查段式，也不查字数。至少配一张图、一处带星级的实验（spec §6.2）。

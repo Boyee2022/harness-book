@@ -4,7 +4,11 @@ import { pathToFileURL } from 'node:url'
 
 export const CLONE_DIR = process.env.HB_BLUEPRINTS || '/tmp/hb-blueprints'
 
+// 官网文章没有 git 仓库，快照存在 evidence/anthropic/，按内容哈希当版本号。
+const SNAPSHOT_REPOS = { 'anthropic/engineering': 'evidence/anthropic' }
+
 export function repoClone(repo) {
+  if (SNAPSHOT_REPOS[repo]) return SNAPSHOT_REPOS[repo]
   return join(CLONE_DIR, basename(repo))
 }
 

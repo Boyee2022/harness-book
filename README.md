@@ -25,7 +25,7 @@
 <!-- toc:start -->
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
-- [2. 上下文是一笔预算](book/02-context-is-a-budget.md)
+- [2. 上下文就是内存](book/02-context-is-a-budget.md)
 - [3. 把「做好」说成一句能判断的话](book/03-make-done-judgeable.md)
 - [4. 你每天在用的那个东西是什么](book/04-what-you-installed.md)
 - [5. 软围栏：AGENTS.md 到底该写什么](book/05-soft-fence-agents-md.md)
@@ -64,7 +64,7 @@
 
 - [为什么你说了它不听](book/00-preface.md)
 - [1. 许愿的三分钟](book/01-wishful-three-minutes.md)
-- [2. 上下文是一笔预算](book/02-context-is-a-budget.md)
+- [2. 上下文就是内存](book/02-context-is-a-budget.md)
 - [3. 把「做好」说成一句能判断的话](book/03-make-done-judgeable.md)
 - [4. 你每天在用的那个东西是什么](book/04-what-you-installed.md)
 - [5. 软围栏：AGENTS.md 到底该写什么](book/05-soft-fence-agents-md.md)

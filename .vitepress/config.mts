@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import nav from '../nav.json'
-import { bookFootnotes } from './md-footnotes.mjs'
+import { bookFootnotes, bookFootnoteFix } from './md-footnotes.mjs'
 import { bookContainers, bookDeck, bookQuoteChat } from './md-containers.mjs'
 import { bookInteractive } from './md-interactive.mjs'
 import { bookBlocks } from './md-blocks.mjs'
@@ -22,6 +22,9 @@ export default defineConfig({
       md.use(bookQuoteChat)
       md.use(bookBlocks)
       md.use(bookInteractive)
+      // 必须排在所有容器之后：core ruler 按注册顺序执行，
+      // 跑早了容器还没渲染成 html_block，容器里的 [^N] 就漏了。
+      md.use(bookFootnoteFix)
     }
   },
   themeConfig: {

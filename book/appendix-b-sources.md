@@ -18,16 +18,16 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝、16 先问再写：五道闸 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟、16 先问再写：五道闸 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、2 上下文是一笔预算、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | 2 上下文是一笔预算 | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | 2 上下文是一笔预算 | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文是一笔预算 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 12-15 | 2 上下文是一笔预算 | 事实要完整读进来再分头查，说明事实与决策可以分层 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 108-112 | 2 上下文是一笔预算 | 派子代理分头查，尽量少占上下文，是少占位置的直接做法 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/README.md` | 51-53 | 2 上下文是一笔预算 | 任务文件夹的地址随提示词送进来、压缩之后再送一次，压缩命令也在同一段 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/hooks/mod.ts` | 238-241 | 2 上下文是一笔预算 | 代码层证据：提示词里补一段指针，压缩之后重发，指针代替全文 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 13-20 | 2 上下文是一笔预算 | 上下文窗口是公共资源，技能与系统提示、历史、元数据、请求抢同一个池子 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 79-80 | 2 上下文是一笔预算 | 自己看 diff 会烧掉推进工作要用的上下文；交出去的是精确裁剪的上下文，不是整段历史 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | — | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | — | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文就是内存 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 12-15 | — | 事实要完整读进来再分头查，说明事实与决策可以分层 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 108-112 | — | 派子代理分头查，尽量少占上下文，是少占位置的直接做法 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/README.md` | 51-53 | 2 上下文就是内存 | 任务文件夹的地址随提示词送进来、压缩之后再送一次，压缩命令也在同一段 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-claude-code-plugin/hooks/mod.ts` | 238-241 | — | 代码层证据：提示词里补一段指针，压缩之后重发，指针代替全文 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/writing-skills/references/anthropic-best-practices.md` | 13-20 | 2 上下文就是内存 | 上下文窗口是公共资源，技能与系统提示、历史、元数据、请求抢同一个池子 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/requesting-code-review/SKILL.md` | 79-80 | 2 上下文就是内存 | 自己看 diff 会烧掉推进工作要用的上下文；交出去的是精确裁剪的上下文，不是整段历史 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `docs/quickstart.md` | 42-52 | 3 把「做好」说成一句能判断的话 | 完整路径里 clarify、checklist、analyze 被列为质量关卡，说明尺子定在动手之前 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 106-118 | 3 把「做好」说成一句能判断的话 | 成功标准是必填段，注释要求与技术无关且可度量；SC-001 到 SC-004 的写法 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话、17 规格驱动：从一句话到可执行的任务 | 功能要求带编号，FR-006 把「没定」写成 NEEDS CLARIFICATION 而不是猜一个 | 2026-12-07 |
@@ -515,3 +515,4 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效、19 如果让你重写一遍 | 写技能就是给流程文档做 TDD：先看 agent 失败再写 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `.claude/commands/commit-push-pr.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 仓库自带的零散命令示例：提交、推送、开 PR | 2026-12-08 |
+| anthropic/engineering | 0f59cc0 | `effective-context-engineering-for-ai-agents.txt` | 57-57 | 2 上下文就是内存 | Claude Code 用混合策略：CLAUDE.md 载入上下文，glob 与 grep 按需导航取文件，绕开索引过期与复杂语法树 | 2026-12-10 |
