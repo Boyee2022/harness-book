@@ -13,12 +13,12 @@ generated: true
 
 | 仓库 | commit | 路径 | 行区间 | 用在 | 为什么引 | 核对日期 |
 |---|---|---|---|---|---|---|
-| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-33 | 1 许愿的三分钟 | 技能自述「你建的是你以为对方想要的东西」，以及动手前的四步门槛 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-33 | 1 许愿的三分钟、3 把「做好」说成一句能判断的话 | 技能自述「你建的是你以为对方想要的东西」，以及动手前的四步门槛 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 114-119 | 1 许愿的三分钟 | 要求开放式提问、不带示例答案：对方自己的话带着意图，选项给不了 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝、16 先问再写：五道闸 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟、16 先问再写：五道闸 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、3 把「做好」说成一句能判断的话、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | — | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | — | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文就是内存 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
@@ -31,14 +31,14 @@ generated: true
 | github/spec-kit | be0c8d6 | `docs/quickstart.md` | 42-52 | 3 把「做好」说成一句能判断的话 | 完整路径里 clarify、checklist、analyze 被列为质量关卡，说明尺子定在动手之前 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 106-118 | 3 把「做好」说成一句能判断的话 | 成功标准是必填段，注释要求与技术无关且可度量；SC-001 到 SC-004 的写法 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/spec-template.md` | 88-99 | 3 把「做好」说成一句能判断的话、17 规格驱动：从一句话到可执行的任务 | 功能要求带编号，FR-006 把「没定」写成 NEEDS CLARIFICATION 而不是猜一个 | 2026-12-07 |
-| github/spec-kit | be0c8d6 | `spec-driven.md` | 180-190 | 3 把「做好」说成一句能判断的话 | 强制用待澄清标记标出歧义、最多三个、只问会改变做法的决定 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 180-190 | — | 强制用待澄清标记标出歧义、最多三个、只问会改变做法的决定 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/plan-template.md` | 33-37 | 3 把「做好」说成一句能判断的话 | 计划层的性能目标、约束、规模三个字段，每个例子尾巴上都缀着待澄清出口 | 2026-12-07 |
-| github/spec-kit | be0c8d6 | `spec-driven.md` | 194-204 | 3 把「做好」说成一句能判断的话 | 把规格自检清单称作需求的单元测试，含「要求可测」「成功标准可度量」两条 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 194-204 | — | 把规格自检清单称作需求的单元测试，含「要求可测」「成功标准可度量」两条 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/checklist-template.md` | 8-9 | 3 把「做好」说成一句能判断的话 | 打勾只表示要求的质量被复核通过，不表示实现做完了 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 79-84 | 3 把「做好」说成一句能判断的话 | 实现前读清单状态当闸门，有未勾项就停下来问人 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 56-60 | 3 把「做好」说成一句能判断的话 | 澄清流程预期在出计划之前跑完，尺子写在动手之前 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 322-343 | 3 把「做好」说成一句能判断的话 | 成功标准指南把「API 响应时间低于 200 毫秒」列为反面例子 | 2026-12-07 |
-| github/spec-kit | be0c8d6 | `spec-driven.md` | 109-146 | 3 把「做好」说成一句能判断的话 | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 109-146 | — | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 38-48 | 3 把「做好」说成一句能判断的话 | 常见失败表最后一行：需求被满足需要逐行对清单，光测试通过不够 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
 | deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 一切皆插件：插件贡献服务与副作用，没有需要打补丁的特权内核，用于解释「插件」的字面含义 | 2026-12-07 |
@@ -516,3 +516,9 @@ generated: true
 | deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `.claude/commands/commit-push-pr.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 仓库自带的零散命令示例：提交、推送、开 PR | 2026-12-08 |
 | anthropic/engineering | 0f59cc0 | `effective-context-engineering-for-ai-agents.txt` | 57-57 | 2 上下文就是内存 | Claude Code 用混合策略：CLAUDE.md 载入上下文，glob 与 grep 按需导航取文件，绕开索引过期与复杂语法树 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `spec-driven.md` | 3-11 | 3 把「做好」说成一句能判断的话 | 权力反转：规格是主要产物，代码是它在某种语言和框架里的表达 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `README.md` | 21-23 | 3 把「做好」说成一句能判断的话 | 仓库自述：给 AI 编程助手成型的流程、可复用模板与有记录的产出 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `README.md` | 76-83 | 3 把「做好」说成一句能判断的话 | 安装命令行工具并初始化项目的三行终端命令 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `README.md` | 105-119 | 3 把「做好」说成一句能判断的话 | 最小流程六条命令，以及在助手对话里一次发一条、发完先看结果 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 117-127 | 3 把「做好」说成一句能判断的话 | 扫描类目里的完成信号与模糊形容词：假标准的检测口径 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | `templates/commands/checklist.md` | 9-37 | 3 把「做好」说成一句能判断的话 | 清单是需求的单元测试：测要求写得好不好，不是测实现对不对；打勾语义 | 2026-12-10 |

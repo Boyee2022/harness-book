@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>把「做好」说成一句能判断的话 · Happy Coding</title>
-<meta name="description" content="「做好」不是一个完成标准，它是一句让双方都舒服的话。这一篇讲怎么在动手之前把尺子写出来。">
+<meta name="description" content="「做好」不是验收标准，它是一句让双方都舒服的话。这一篇讲怎么在动手之前，把「什么算做完」写成一句能判真假的话。">
 <style>
 :root{
   /* 纸与墨：实测 Anthropic 首页 */
@@ -246,9 +246,9 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 Happy Coding
 </span>
 <span class="links">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">怎么解</a>
+<a href="#p3">为什么这么解</a>
 <a href="#p4">你的最小版本</a>
 </span>
 <a class="cta" href="#p4">做实验</a>
@@ -257,166 +257,164 @@ Happy Coding
 <div class="wrap">
 <div class="eyebrow">第 1 部 · 许愿 · 第 3 篇</div>
 <h1>把「做好」说成一句能判断的话</h1>
-<p class="sub">「做好」不是一个完成标准，它是一句让双方都舒服的话。这一篇讲怎么在动手之前把尺子写出来。</p>
+<p class="sub">「做好」不是验收标准，它是一句让双方都舒服的话。这一篇讲怎么在动手之前，把「什么算做完」写成一句能判真假的话。</p>
 <div class="pills">
-<a class="pill" href="#p1">卡点</a>
-<a class="pill" href="#p2">蓝本怎么解</a>
-<a class="pill" href="#p3">落到你的仓库</a>
+<a class="pill" href="#p1">问题是什么</a>
+<a class="pill" href="#p2">怎么解</a>
+<a class="pill" href="#p3">为什么这么解</a>
 </div>
-<div class="meta">读完你会带走：一把尺子的四样东西、模糊动词为什么必然返工，以及写不出尺子的时候先补哪一样。</div>
+<div class="meta">读完你会带走：一条分辨线、四个假标准的现场检测，以及两个装上就能产出验收标准的工具。</div>
 </div>
 </header>
 <nav class="toc" id="toc">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">怎么解</a>
+<a href="#p3">为什么这么解</a>
 <a href="#p4">你的最小版本</a>
 <a href="#p5">自检清单</a>
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
 <p>如果你正遇到「活交了，对方说这不是我要的」，读这一篇。</p>
-<h2 id="p1">卡点</h2>
+<h2 id="p1">问题是什么</h2>
 <p class="lead">周一晚上十点，我把一份核对表发给 dk。</p>
-<p>300 行，两家数据源的营收和净利并排放着，12 行差异标了红。表本身没问题，数字是从两个源导出来的，差异也标了。</p>
-<p>dk 回了这一句：这 12 行里，哪些是口径不同，哪些是对方错了？</p>
-<p>我以为交完表就算完。dk 要的是交完判断。</p>
-<p>「核对」这个词，我们俩理解的不是一件事。我理解的是一个动作，他理解的是一串结论。中间隔了一整个下午的来回，还欠着第二天早会的一页纸。</p>
-<p>第 1 篇说过，一次能执行的请求要三样东西。</p>
-<div class="chain"><span class="node">对象</span><span class="arrow">→</span><span class="node">上下文</span><span class="arrow">→</span><span class="node">尺子</span></div>
-<p>前两样多数人已经有了。第三样最容易漏，漏了也不会当场报错，它一路忍到验收那天。</p>
-<div class="pull">「做好」不是一个完成标准，它是一句让双方都舒服的话。</div>
-<p>那什么才算完成标准。别人拿着你写的那句话，只看你的产出、不听你解释，就能说出成没成。</p>
-<div class="grid three"><div class="card"><h3>只看产出</h3>
-<p>判据落在交付物上。「跑通了」说的是过程，「测试全绿」说的是产出。</p></div><div class="card"><h3>能说出成没成</h3>
-<p>判据得有一条分界线。「好很多」没有分界，「从 800 毫秒降到 200 毫秒以内」有。</p></div><div class="card"><h3>不用你补充</h3>
-<p>尺子要是到验收那天才第一次出现，它就不是尺子，是谈判材料。</p></div></div>
-<p>两句要求并排放，差别一眼能看出来。</p>
-<div class="grid two"><div class="card"><h3>第一句</h3>
-<p>「做得专业一点」。没有对象，没有条件，没有阈值，没有证据。它的全部内容是：让对方觉得你会认真做。</p></div><div class="card"><h3>第二句</h3>
-<p>「这个接口在 500 条数据下单次响应不超过 200 毫秒，改完把测出来的数贴出来」。对象是这个接口，条件是 500 条数据，阈值是 200 毫秒，证据是实测出来的数。四样都在，验收的人不用你开口解释。</p></div></div>
-<p>改写不是换个词，是补上那四样：对象、条件、阈值、证据。</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig3-1-title">
-  <title id="fig3-1-title">从一句模糊要求到一句能判断的话</title>
+<div class="term"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-note">示意演示</span></div><div class="term-step on" data-step="0"><div class="term-said"><span class="term-prompt">❯</span>核对表发你了，12 行差异都标红了</div><div class="term-out"><p>数字是从两个源导出来的，表本身没问题。</p></div></div><div class="term-step" data-step="1"><div class="term-said"><span class="term-prompt">❯</span>我以为这就完了</div><div class="term-out"><p>dk 回了一句：这 12 行里，哪些是口径不同，哪些是对方错了。</p></div></div><div class="term-step" data-step="2"><div class="term-said"><span class="term-prompt">❯</span>我理解的是「核对」这个动作</div><div class="term-out"><p>他要的是一串判断。两种「做完」没对上，交付跑偏，第二天早会那一页纸也欠着。</p></div></div><div class="term-nav"><button class="term-btn" data-act="prev">上一步</button><span class="term-count"><span class="term-now">1</span> / 3</span><button class="term-btn" data-act="next">下一步</button></div></div>
+<p>「核对」是同一个词，我们俩说的不是同一件事。我以为做完的是动作：表发出去，差异标出来。dk 要的是结论：哪几行是口径不同，哪几行是对方错了。</p>
+<p>前者交完就结束了，后者交完才开始用。</p>
+<div class="pull">验收标准，就是那句能让两个人对「做完」达成一致的话。</div>
+<p>第 1 篇讲的是把想法说清楚。这一篇讲另一半：说清楚了还不够，你得先说清什么算做完。</p>
+<h3>判据是一条分辨线</h3>
+<p>一句能判断的话，至少要能答出「成，还是没成」。</p>
+<div class="grid two"><div class="card"><h3>没有线</h3>
+<p>「这个接口快一点」。从 800 毫秒降到 200 毫秒以内都算快，199 算，201 说不清算不算。区间里没有一条线，谁也说不清停在哪。</p></div><div class="card"><h3>有线</h3>
+<p>「500 条数据下，这个接口单次响应不超过 200 毫秒」。200 毫秒是线，201 毫秒就是没成。不用问人，看数字就知道落在哪一边。</p></div></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig3-1-title">
+  <title id="fig3-1-title">没有线的区间和有一条线的判据</title>
   <style>
     .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
     .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
     .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
+    .band { fill: #f0efea; }
+    .ok { fill: #e9efe6; }
+    .no { fill: #f6e6e1; }
+    .line { stroke: #cc785c; stroke-width: 2; }
   </style>
 
-  <line class="rule" x1="40" y1="214" x2="840" y2="214"/>
+  <text class="label" x="40" y="34">没有线</text>
+  <rect class="box" x="40" y="46" width="380" height="200" rx="8"/>
+  <text class="body" x="60" y="82">「这个接口快一点」</text>
+  <rect class="band" x="60" y="118" width="340" height="42" rx="4"/>
+  <text class="said" x="74" y="145">从 800 毫秒到 200 毫秒，都算快</text>
+  <text class="note" x="60" y="196">199 算，201 说不清算不算</text>
+  <text class="note" x="60" y="220">区间里没有一条线，没人知道停在哪</text>
 
-  <text class="label" x="44" y="40">你写的</text>
-  <rect class="box" x="40" y="52" width="240" height="136" rx="8"/>
-  <text class="body" x="60" y="88">「优化一下这个查询」</text>
-  <text class="said" x="60" y="120">快多少？</text>
-  <text class="said" x="60" y="144">哪条查询？</text>
-  <text class="said" x="60" y="168">谁来判？</text>
-
-  <path class="arrow" d="M290 120 L316 120 M310 114 L317 120 L310 126"/>
-
-  <text class="label" x="324" y="40">补上四样</text>
-  <rect class="box" x="320" y="52" width="240" height="136" rx="8"/>
-  <text class="body" x="340" y="88">对象：搜索接口</text>
-  <text class="body" x="340" y="114">条件：500 条记录</text>
-  <text class="body" x="340" y="140">阈值：≤ 200 毫秒</text>
-  <text class="body" x="340" y="166">证据：贴出实测数</text>
-
-  <path class="arrow" d="M570 120 L596 120 M590 114 L597 120 L590 126"/>
-
-  <text class="label" x="604" y="40">能判断的一句话</text>
-  <rect class="box" x="600" y="52" width="240" height="136" rx="8"/>
-  <text class="body" x="620" y="88">500 条记录下，这个</text>
-  <text class="body" x="620" y="112">接口单次响应不超过</text>
-  <text class="body" x="620" y="136">200 毫秒，改完把实测</text>
-  <text class="body" x="620" y="160">数字贴出来</text>
-
-  <text class="note" x="40" y="240">同一件事，前者交完还要吵，后者交完就能结账</text>
-</svg><figcaption>图3-1 从一句模糊要求到一句能判断的话</figcaption></figure>
-<p>数一数同一句话里有几样能判的东西。</p>
-<div class="bars"><div class="bar"><div class="bar-l">第一句</div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="bar-d">「做得专业一点」，四样一件没有</div></div><div class="bar"><div class="bar-l">第二句</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-d">「响应时间不超过 200 毫秒」，有对象有阈值，条件和证据没写</div></div><div class="bar"><div class="bar-l">第三句</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-d">「500 条数据下单次响应不超过 200 毫秒，改完贴出实测数」，四样齐了</div></div></div>
-<div class="quote"><b>反例</b>：把「优化一下」「快一点」「专业一点」「完整一点」当成完成标准。这四个词听上去像标准，其实一个可观测的量都没有。交付的人没法自己判断做完了没有，只能回头问一句「这样行吗」；给标准的人回一句「再优化一下」，于是再来一版。这个循环没有终点，因为「好」没有上界。</div>
-<p>为什么这四个词一定返工。</p>
-<details class="reveal"><summary>为什么这四个词一定返工</summary><div class="reveal-body"><p>第一条，判定权回到给标准的人手上。交付的人永远拿不到一句「我完成了」的确认，因为他手里没有能判的东西。</p>
-<p>第二条，达成之后还是达成。「快一点」比上一次快了，仍然是「快一点」，只有对方改口才算停。</p>
-<p>第三条，模型会取中间值。第 1 篇说过，没写进去的条件它会按训练里最常见的样子填。模糊动词是最空的写法，于是它给你一个中间偏上、不冒进的版本：体面、完整，看不出毛病，也没有一处能被验。</p></div></details>
-<p>还有一个误会要拆：有数字不等于有尺子。「响应时间不超过 200 毫秒」如果不说在多少数据下测、什么机器上测，它跟「快一点」是同一个东西，只是多了一个看起来很专业的数字。数字要带条件才算尺子。</p>
-<div class="pull">尺子必须在动手之前写，写晚了它就变成谈判材料。</div>
-<h2 id="p2">蓝本怎么解</h2>
-<p class="lead">主蓝本是 spec-kit。它把「完成」写在一串命令里，快速开始那页列了一条完整路径，从定原则一直到收尾。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
-<div class="timeline"><div class="step"><div class="n">constitution</div><div>一次定下项目原则，后面每一步都对着它检查<div class="pin">钉死了：项目听谁的</div></div></div><div class="step"><div class="n">specify</div><div>写成功标准，每条要可度量<div class="pin">钉死了：交付长什么样</div></div></div><div class="step"><div class="n">clarify</div><div>把没定的挑出来问，记回规格文件<div class="pin">钉死了：还有哪些没定</div></div></div><div class="step"><div class="n">plan</div><div>写性能目标与约束，填不出就标待澄清<div class="pin">钉死了：数是多少</div></div></div><div class="step"><div class="n">checklist</div><div>按清单逐条核规格有没有漏<div class="pin">钉死了：怎么算写完了</div></div></div><div class="step"><div class="n">tasks</div><div>按用户故事拆任务，每个故事能单独验<div class="pin">钉死了：这一块怎么验</div></div></div><div class="step"><div class="n">analyze</div><div>把规格、计划、任务对一遍，找矛盾<div class="pin">钉死了：三份文件有没有打架</div></div></div><div class="step"><div class="n">implement</div><div>读清单状态当验收门（gate），有未勾项就停下来问<div class="pin">钉死了：现在能不能开工</div></div></div><div class="step"><div class="n">converge</div><div>拿代码库对规格、计划、任务，补漏<div class="pin">钉死了：是不是真做完了</div></div></div></div>
-<h3>第一处：成功标准是必填段。</h3>
-<p>规格模板里有一节 Success Criteria，标题后面标着必填，每一条长这样。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup></p>
+  <text class="label" x="460" y="34">有一条分辨线</text>
+  <rect class="box" x="460" y="46" width="380" height="200" rx="8"/>
+  <text class="body" x="480" y="82">「500 条数据下，不超过 200 毫秒」</text>
+  <rect class="ok" x="480" y="118" width="200" height="42" rx="4"/>
+  <rect class="no" x="680" y="118" width="120" height="42" rx="4"/>
+  <line class="line" x1="680" y1="106" x2="680" y2="172"/>
+  <text class="said" x="560" y="145">成</text>
+  <text class="said" x="728" y="145">没成</text>
+  <text class="note" x="480" y="196">200 毫秒是线，201 毫秒就是没成</text>
+  <text class="note" x="480" y="220">不用问人，看数字就知道落在哪一边</text>
+</svg><figcaption>图3-1 没有线的区间和有一条线的判据</figcaption></figure>
+<p>还有两个常见的错位。</p>
+<ol class="steps"><li class="step"><span class="step-t">「跑通了」说的是过程</span><span class="step-d">跑通的是脚本，群里要的是产出：表交出来没有，判断交出来没有</span></li><li class="step"><span class="step-t">标准到验收那天才出现</span><span class="step-d">那天出现的不是标准，是谈判材料。标准要在动手之前立好</span></li></ol>
+<div class="pull">「跑通了」说的是过程，群里要的是产出；标准要事先立好，事后出现的那叫谈判材料。</div>
+<h2 id="p2">怎么解</h2>
+<h3>先攻击它，再写下来</h3>
+<p class="lead">验收标准一定要能验收、能判定真伪。</p>
+<p>写下一句标准之后，先别往下走，先攻击它：什么情况下，这句话算不成立。</p>
+<ol class="steps"><li class="step"><span class="step-t">什么情况下算没成</span><span class="step-d">答不上来，说明这句话里没有线</span></li><li class="step"><span class="step-t">谁来看，看什么</span><span class="step-d">没有人能看的东西，等于没有标准</span></li><li class="step"><span class="step-t">现在能不能当场验</span><span class="step-d">要等到下个月才知道的，换成今天就能验的</span></li></ol>
+<p>三问都答不上来，这句话就不是验收标准，是一句愿望。</p>
+<p>这条思路在两个蓝本里都有。superpowers 的验证技能（skill）把它写成一条铁律：没有当场跑出来的证据，不许声称完成<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。humanlayer 的 grill me 走的是另一头，它不替你写标准，而是把设计树上的决定一个一个问出来，能查的自己去查，问的全是答案会改变做法的那些<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
+<h3>假标准现场检测</h3>
+<p>下面六句里，有四个词看上去很像标准。点一个，看它能不能判真伪。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">优化一点</span><span class="why">判不了。「优化」没有终点，比上次快 1% 也算优化了。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">快一点</span><span class="why">判不了。从多少快到多少没写，800 毫秒和 200 毫秒都算快一点。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">专业一点</span><span class="why">判不了。「专业」没有可观测的量，判定权回到说话的人手里。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">完整一点</span><span class="why">判不了。「完整」没有清单，漏了哪一条算不完整说不出来。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">12 行里，哪些是口径不同，哪些是对方错误</span><span class="why">能判。12 行可数，每行要么标了口径不同，要么标了对方错误。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">500 条数据下，这个接口单次响应不超过 200 毫秒</span><span class="why">能判。条件是 500 条数据，线是 200 毫秒，201 毫秒就是没成。</span></button></div>
+<p>前四个判不了，后两个能判。</p>
+<p>（a）判不了。「优化」没有终点，比上次快 1% 也算优化了，交付的人永远拿不到一句「我完成了」。</p>
+<p>（b）判不了。从多少快到多少没写。800 毫秒是快一点，200 毫秒也是快一点。</p>
+<p>（c）判不了。「专业」没有可观测的量，判定权回到说话的人手里。</p>
+<p>（d）判不了。「完整」没有清单，漏了哪一条算不完整，说不出来。</p>
+<p>（e）能判。12 行可数，每一行要么标了口径不同，要么标了对方错误，漏一行当场看得出来。</p>
+<p>（f）能判。条件是 500 条数据，线是 200 毫秒，201 毫秒就是没成。</p>
+<div class="note"><p>这四个词有一个共同点：判定权回到了给标准的人手上。交付的人手里没有能判的东西，只能回头问一句「这样行吗」；给标准的人回一句「再优化一下」，于是再来一版。</p></div>
+<details class="reveal"><summary>为什么它总给你一个体面的中间版本</summary><div class="reveal-body"><p>第 1 篇说过，你没写进去的条件，它会按训练里最常见的样子填。模糊动词是最空的写法，于是它给你一个中间偏上、不冒进的版本：体面、完整，看不出毛病，也没有一处能被验。</p></div></details>
+<h3>写不出来的时候，先去问这三个人</h3>
+<ol class="steps"><li class="step"><span class="step-t">问「这东西交出去之后，谁会拿它做什么」</span><span class="step-d">答案往往就是验收标准的原型。第 1 篇里 lina 那张跟踪表，组长要的是能直接念的结论，那条结论就是标准</span></li><li class="step"><span class="step-t">问那个会因这份东西被耽误的人</span><span class="step-d">你自己没答案，不等于这件事没答案</span></li><li class="step"><span class="step-t">问自己「哪一条能当场验」</span><span class="step-d">能数的行数、能跑的命令、能对的数字，先写这一条，剩下的再补</span></li></ol>
+<p>连「谁会拿它做什么」都答不上来，那你接的不是活，是一句转述。先把活要回来，再写标准。</p>
+<h2 id="p3">为什么这么解</h2>
+<h3>先说清两个词</h3>
+<p class="lead">规格（spec）是把「要做什么、为什么」写成一份能被人读、也能被判的文档。规格驱动（spec-driven）是把这份文档当成源头，代码是它的产物。</p>
+<p>spec-kit 的方法论文档开头就把这件事说成一次权力反转：过去代码是真相，规格是脚手架，写完就丢；规格驱动把它倒过来，规格是主要产物，代码是它在某一种语言和框架里的表达<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
+<blockquote class="bigquote">Specifications don't serve code—code serves specifications.<span class="who">spec-kit 的方法论文档</span></blockquote>
+<h3>spec-kit 是什么</h3>
+<p>spec-kit 是 GitHub 出的一个开源工具包，给 AI 编程助手一套成型的流程、可复用的模板和有记录的产出<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
+<p>装法三行<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>：</p>
+<pre><code class="language-bash">uv tool install specify-cli
+specify init my-project --integration copilot
+cd my-project</code></pre>
+<p>装完之后，这些命令不是敲在终端里，而是在你的 AI 助手的对话里一次发一条，发完先看结果再发下一条<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup>：</p>
+<pre><code class="language-text">/speckit-constitution Create principles focused on code quality, testing, and maintainability.
+/speckit-specify Build a photo organizer with albums grouped by date and a tile preview of each album.
+/speckit-plan Use Vite with vanilla JavaScript. Keep images local and store metadata in SQLite.
+/speckit-tasks
+/speckit-implement
+/speckit-converge</code></pre>
+<p>第一条每个项目只跑一次，把项目原则定下来；后面五条，每个功能重复一遍。</p>
+<h3>完整路径多出来的三道关卡</h3>
+<p>小功能走上面五条就够了。生产级的功能，quickstart 给了完整路径，多出来的三条全是质量关卡<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
+<div class="timeline"><div class="step"><div class="n">constitution</div><div>一次把项目原则定下来，后面每一步都对着它检查<div class="pin">钉死了：项目听谁的</div></div></div><div class="step"><div class="n">specify</div><div>把要做什么、为什么写成功标准，每条要可度量<div class="pin">钉死了：交付长什么样</div></div></div><div class="step"><div class="n">clarify</div><div>把没定的挑出来问，答案写回规格<div class="pin">钉死了：还有哪些没定</div></div></div><div class="step"><div class="n">plan</div><div>写技术选型、性能目标与约束，填不出就标待澄清<div class="pin">钉死了：数是多少</div></div></div><div class="step"><div class="n">checklist</div><div>按清单逐条核规格写得够不够好<div class="pin">钉死了：怎么算写完了</div></div></div><div class="step"><div class="n">tasks</div><div>按用户故事拆任务，每个故事能单独验<div class="pin">钉死了：这一块怎么验</div></div></div><div class="step"><div class="n">analyze</div><div>把规格、计划、任务对一遍，找矛盾<div class="pin">钉死了：三份文件有没有打架</div></div></div><div class="step"><div class="n">implement</div><div>读清单状态当闸门，有未勾项就停下来问<div class="pin">钉死了：现在能不能开工</div></div></div><div class="step"><div class="n">converge</div><div>拿代码库对规格、计划、任务，补漏<div class="pin">钉死了：是不是真做完了</div></div></div></div>
+<h3>拆开看：验收标准在源码里长什么样</h3>
+<p>第一处，成功标准是必填段。规格模板里有一节 Success Criteria，标题后面标着必填，注释只有两句：必须可度量，必须与技术无关<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup>。</p>
 <pre><code class="language-md">- **SC-001**: [Measurable metric, e.g., &quot;Users can complete account creation in under 2 minutes&quot;]
 - **SC-002**: [Measurable metric, e.g., &quot;System handles 1000 concurrent users without degradation&quot;]</code></pre>
-<p>模板的注释写得很直白：这些标准必须与技术无关，而且必须可度量。</p>
-<h3>第二处：每条要求带编号，编号后面跟一个可测的动作。</h3>
-<p><sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup></p>
-<pre><code class="language-md">- **FR-001**: System MUST [specific capability, e.g., &quot;allow users to create accounts&quot;]
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]</code></pre>
-<p>FR-006 值得多看一眼。模板没把「用户认证」当成一件已经定下来的事，而是把缺口写进了句子。</p>
-<p>spec-driven 后来把这条写成硬规矩：规格里的歧义要标出来，标出来不许猜。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p>
-<h3>第三处：计划里的每个数，都挂着同一个出口。</h3>
-<p><sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>第二处，每条要求带编号，没定的直接写进句子里。模板给的示范是 FR-006：它没有替「用户认证」猜一个方案，而是把缺口写成标记<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup>。</p>
+<pre><code class="language-md">- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]</code></pre>
+<p>标记不许乱留。写规格的命令里写着上限：最多三个，而且只留给那些范围影响大、有多种合理解释、又没有合理默认值的决定<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup>。</p>
+<p>第三处，计划模板里每个数都挂着同一个出口<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
 <pre><code class="language-md">**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 **Constraints**: [domain-specific, e.g., &lt;200ms p95, &lt;100MB memory, offline-capable or NEEDS CLARIFICATION]</code></pre>
-<p>你不填数，规格就不算完整，你也拿「差不多」蒙混不过去。</p>
-<h3>第四处：清单。</h3>
-<p>spec-kit 把规格的自检清单称作「需求的单元测试」，里面三条最要紧：没有待澄清标记留着、要求可测且不含糊、成功标准可度量。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
-<p>清单模板对勾还有一条语义规定：打了勾表示这条要求的质量被复核通过了，不表示实现做完了。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
-<p>实现那一步把清单状态当验收门读：只要还有没勾的，它就停下来问一句「还有没勾完的项，要继续做吗」。<sup class="fnref"><a href="#fn-8" id="fnref-8">8</a></sup></p>
-<p>顺序比内容更值得抄：clarify 那一步的说明写着，它预期在出计划之前跑完。<sup class="fnref"><a href="#fn-9" id="fnref-9">9</a></sup></p>
-<p>对照一下 superpowers。它把一把尺子压成一条命令。</p>
-<blockquote class="bigquote">Evidence before claims, always.<span class="who">superpowers 的验证技能（skill）</span></blockquote>
-<p>规则很短：声称完成之前，先问哪条命令能证明这件事，然后跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口。<sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
-<p>它还有一张常见失败表，最后一行值得抄给每个刚上手的人：需求被满足，需要逐行对清单，光测试通过不够。<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup></p>
-<h3>测试全绿不等于要求被满足。</h3>
-<p>这是两件事，前一件是工程上的，后一件才是你要的。</p>
-<h3>spec-kit 自己有一处不一致。</h3>
-<p>写成功标准的指南里，「API 响应时间低于 200 毫秒」被列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」。<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup> 可计划模板的 Constraints 字段，模板给的范例恰恰是 200 毫秒 p95。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
-<p>同一个仓库，一个文件把它当反面教材，另一个文件把它当模板。</p>
-<p>这不一定是 bug，是分层：规格层写给业务看，说人话；计划层写给工程看，写数字。新人第一次走这套流程，最容易卡在这里，一句带数字的话到底该写在哪一层。</p>
-<p>实践上的答案是两层都写，而且各自能判真假。规格层写「用户在 3 分钟内完成注册」，计划层写「p95 响应低于 200 毫秒」。前者验收的人看得懂，后者跑得出来。缺了哪一层，另一层都补不回来。</p>
-<p>最后交代一句：spec-driven 里有一份对照，把传统做法的文档工作写成约 12 小时，把走命令的流程写成 15 分钟。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup> 这是仓库自己的说法，本书不拿它当事实。这一篇要回答的是能不能判断，不是快多少。</p>
-<p>spec-kit 自己也把数写死了：澄清一次最多问五个问题，而且只问那些答案会改变做法的<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>；待澄清的标记最多留三个<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
-<div class="numbers"><div class="number"><div class="number-v">4 条</div><div class="number-l">成功标准</div><div class="number-d">SC-001 到 SC-004，每条要可度量</div></div><div class="number"><div class="number-v">5 个</div><div class="number-l">澄清问题</div><div class="number-d">一次最多五个</div></div><div class="number"><div class="number-v">3 个</div><div class="number-l">待澄清标记</div><div class="number-d">只留给真正卡住的决定</div></div><div class="number"><div class="number-v">3 条</div><div class="number-l">清单最要紧</div><div class="number-d">没有待澄清、要求可测、标准可度量</div></div></div>
-<div class="note"><p>这几条数合起来是一句提醒：空白的数量是有限的。写尺子不是把所有不确定都列出来，是挑出那几个真正会改变做法的。</p></div>
-<h2 id="p3">落到你的仓库</h2>
-<p class="lead">一页纸照第 1 篇那个格式，尺子那一行多写点东西：</p>
-<pre><code class="language-md"># 两家数据源的财务核对
-对象：300 行的标的与期间，两个数据源，口径与单位已统一。
-上下文：口径差异来自合并范围和汇率两个地方；上一次是手工核对的，漏了两行。
-尺子：300 行全部列出，每行标出差异类型（合并范围 / 汇率 / 对方错报），每条差异给出依据（科目代码或汇率日期）；dk 随机抽 10 行，5 分钟内能复核完。
-不知道：差异超过 5% 的要不要当天升级。</code></pre>
-<p>最后一行最有用。写不出来的时候就写「不知道」，它顺着这四个字问你的，往往就是你要的那个答案。</p>
-<p>写不出尺子，按这个顺序补。</p>
-<ol class="steps"><li class="step"><span class="step-t">第一步，问「这东西交出去之后，谁会拿它做什么」</span><span class="step-d">答案就是尺子的原型。第 1 篇里 lina 那张跟踪表，组长要的是能直接念的结论，那条结论就是尺子</span></li><li class="step"><span class="step-t">第二步，还是写不出，就去问那个会因这份东西被耽误的人</span><span class="step-d">你自己没答案，不等于这件事没答案</span></li><li class="step"><span class="step-t">第三步，连「谁会拿它做什么」都答不上来</span><span class="step-d">那你接的不是活，是一句转述。先把活要回来，再写尺子</span></li></ol>
-<p>尺子也可以是一条命令。superpowers 那条规则翻译成非技术的版本：先问「哪条检查能证明这件事」。你的活不一定有命令，但一定有能被数出来的东西，多少行、多少条、几页、几分钟、几毛钱。</p>
-<p>数据核对那份活，尺子可以落成一条规则：两家源的营收差异超过 1% 的行，必须逐条给出依据。</p>
-<p>再往仓库里写一条。第 1 篇给过 AGENTS.md 的验收段，现在加一行：</p>
-<pre><code class="language-md">- 我说得出验收方法、却还没写清楚的地方，先回来问我，不要自己定一个。</code></pre>
-<p>这一行是这一篇的全部内容在仓库里的样子。</p>
+<p>填不出数就写待澄清。写不出标准，至少写得出来「这里还没定」。</p>
+<p>第四处，澄清这一步，命令里明写着要在出计划之前跑完<sup class="fnref"><a href="#fn-12" id="fnref-12">12</a></sup>。它扫描的类目里有一条就叫完成信号：验收标准可不可测、有没有可度量的完成定义；另一条是模糊形容词，括号里点名了 robust 和 intuitive，理由是没有量化<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
+<div class="grid two"><div class="card"><h3>它会问的</h3>
+<p>答案会改变架构、数据模型、任务拆法、测试设计、合规判断的那些问题。一次最多五个，每个都要求能用短选项或五个词以内答完<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p></div><div class="card"><h3>它不会问的</h3>
+<p>已经有合理默认值的、纯风格偏好的、能靠翻代码查出来的。</p></div></div>
+<p>第五处，清单。spec-kit 把这份清单叫做需求的单元测试，而且把边界写得很硬：它测的是要求写得好不好，不是实现对不对<sup class="fnref"><a href="#fn-15" id="fnref-15">15</a></sup>。</p>
+<div class="grid two"><div class="card"><h3>不算数的</h3>
+<p>验证按钮点击正确、测试错误处理有效、确认接口返回 200。</p></div><div class="card"><h3>算数的</h3>
+<p>每种卡片的视觉层级要求都定义了吗；「突出显示」有没有量化成具体的尺寸和位置；所有可交互元素的悬停状态要求一致吗。</p></div></div>
+<p>打勾的语义也写死了：打了勾只表示这条要求的质量被复核通过，不表示实现做完了<sup class="fnref"><a href="#fn-16" id="fnref-16">16</a></sup>。</p>
+<p>第六处，实现那一步把清单状态当闸门读。只要还有没勾的项，它就停下来问一句要不要继续<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup>。</p>
+<h3>同一个仓库里的一处矛盾</h3>
+<p>写成功标准的指南把「API 响应时间低于 200 毫秒」列为反面例子，理由是太技术化，应该改成「用户立刻看到结果」<sup class="fnref"><a href="#fn-18" id="fnref-18">18</a></sup>。可是计划模板的 Constraints 字段，模板给的范例恰恰是 200 毫秒 p95<sup class="fnref"><a href="#fn-11" id="fnref-11">11</a></sup>。</p>
+<p>同一个仓库，一个文件把它当反面教材，另一个文件把它当范例。</p>
+<p>我的读法是分层：规格层写给业务看，说人话；计划层写给工程看，写数字。两层各自能判真假，缺了哪一层，另一层都补不回来。</p>
+<h3>对照：superpowers 的那一条</h3>
+<p>spec-kit 用一整套流程把标准钉住，superpowers 用一条铁律。</p>
+<blockquote class="bigquote">NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE<span class="who">superpowers 的验证技能</span></blockquote>
+<p>它把声称完成之前的动作写成五步：先问哪条命令能证明这件事，跑完整条命令，读全量输出和退出码，确认输出支持这个结论，最后才开口<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
+<p>常见失败表的最后一行最该抄：要求被满足，要逐行对清单，光测试通过不够<sup class="fnref"><a href="#fn-19" id="fnref-19">19</a></sup>。</p>
+<div class="pull">测试全绿不等于要求被满足。</div>
+<h3>三个蓝本守的是同一条线的三段</h3>
+<ol class="steps"><li class="step"><span class="step-t">写的时候</span><span class="step-d">标准要能被攻击：什么情况算没成、谁来看、现在能不能验</span></li><li class="step"><span class="step-t">写在哪</span><span class="step-d">写进规格文件，带编号，可度量，缺口标出来而不是猜</span></li><li class="step"><span class="step-t">用的时候</span><span class="step-d">实现之前要有一道闸：清单没勾完就停下来问人<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></span></li></ol>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 3-1 ★★</div><h3 style="margin-top:10px">写一把尺子，再用它量一次</h3><p>40 分钟，产出是一页纸和一次改写。</p><ol class="steps"><li class="step"><span class="step-t">挑一件你这周真要交的东西</span><span class="step-d">挑日常的，别挑项目</span></li><li class="step"><span class="step-t">写一句话当尺子</span><span class="step-d">只写你手上有办法验的：能跑的命令、能数的条目、能看的数字</span></li><li class="step"><span class="step-t">把原来那句要求抄在旁边，标出多出来的四样</span><span class="step-d">对象、条件、阈值、证据，哪一样没有就补哪一样</span></li><li class="step"><span class="step-t">找一个不知道背景的人，或者你的 AI 助手，只给它尺子和你的产出，不给解释，问它成没成</span><span class="step-d">它要反问，说明尺子还缺东西</span></li><li class="step"><span class="step-t">记两个数</span><span class="step-d">对方说了几轮才给出成或不成；有没有一轮是在要你解释</span></li></ol>
-<p>第五步是关键。要你解释，就是尺子不合格。</p>
-<h3>只读部分（10 分钟）</h3>
-<p>下面六句里，哪几句是能判断的完成标准。</p>
-<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">把这 200 行公司名统一成规范写法，跟 <code>refs/company-names.csv</code> 对齐。</span><span class="why">能判：做什么、对齐到哪个文件，都写死了，做完当场能核。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">这个接口在 500 条数据下单次响应不超过 200 毫秒，改完把测出来的数贴出来。</span><span class="why">能判：对象、条件、阈值、证据四样都在。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">这版报告写得专业一点。</span><span class="why">判不了。「专业」没有可观测的量，判定权落回说话的人手里。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">优化一下这条查询的速度。</span><span class="why">判不了。哪条查询、从多少快到多少、谁来判，三样都没有。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">这份跟踪表覆盖五个赛道，每个赛道给出营收、增速、市占率三个字段，数据取自 Wind 导出文件；某个赛道这一期没有数据，那一格写「本期未披露」，不许留空。</span><span class="why">能判：范围、字段、数据源、缺数据时怎么写，四样都定死了。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">代码写得干净一点。</span><span class="why">判不了。「干净」不可观测，做成什么样算干净，看验收的人。</span></button></div>
-<p>答案是（a）、（b）、（e）。</p>
-<p>（a）能判：做什么、对齐到哪个文件，都写死了，做完当场能核。</p>
-<p>（b）能判：对象、条件、阈值、证据四样都在。</p>
-<p>（e）能判：范围、字段、数据源、缺数据时怎么写，四样都定死了。</p>
-<p>（c）、（d）、（f）判不了：不是标准低，是没有可观测的量，判定权落回说话的人手里。</p>
-<p>再补一条容易混的：有数字也不等于有尺子。「不超过 200 毫秒」还要说在多少数据下测、什么机器上测，缺了条件，它跟「快一点」只差一个看起来很专业的数字。</p></div>
+<div class="card white"><div class="kicker">实验 3-1 ★★</div><h3 style="margin-top:10px">装上工具，让它产出一份验收标准</h3><p>40 分钟，产出是一份能判真假的验收标准。</p><ol class="steps"><li class="step"><span class="step-t">挑一件这周真要交的东西</span><span class="step-d">日常的，别挑项目</span></li><li class="step"><span class="step-t">装一个</span><span class="step-d">superpowers 的 brainstorm，或者在终端里装 spec-kit</span></li><li class="step"><span class="step-t">让它先问你</span><span class="step-d">答不上来就写「不知道」</span></li><li class="step"><span class="step-t">把验收标准写成一句能判真假的话</span><span class="step-d">条件、线、证据，三样都在</span></li><li class="step"><span class="step-t">拿给不知道背景的人看</span><span class="step-d">只给它标准和你的产出，不给解释，问它成没成</span></li></ol>
+<p>第一条路，装 superpowers 的 brainstorm。它开头的自述就把话说死了：你建的东西是你以为对方想要的，而这个以为通常比感觉上要薄；动手之前要先摆方案、写设计、等批准<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。</p>
+<p>第二条路，在终端里装 spec-kit，然后只走前两步：</p>
+<pre><code class="language-bash">uv tool install specify-cli
+specify init my-project --integration copilot</code></pre>
+<p>装完在 AI 助手的对话里发 <code>/speckit-specify</code>，把你要做的事用大白话说一遍；接着发 <code>/speckit-clarify</code>，它会把没定的挑出来问你，答案写回规格文件。</p>
+<p>不装任何东西也能做。自己问那三句：什么情况下算没成、谁来看、看什么、现在能不能当场验。答得上来的部分，写成一句带条件和线的话。</p>
+<p>第五步是关键。它要你解释，就是标准还缺东西。</p></div>
 <h2 id="p5">自检清单</h2>
-<div class="check"><label><input type="checkbox"><span>我能说出「做好」和「能判断」差在哪</span></label><label><input type="checkbox"><span>我最近一次返工，欠的是尺子还是别的</span></label><label><input type="checkbox"><span>我手上有一个要求，能改写成带对象、条件、阈值、证据的一句话</span></label><label><input type="checkbox"><span>我的尺子里没有「专业」「干净」「优化」「快一点」这类词</span></label><label><input type="checkbox"><span>我知道写不出尺子的时候该去问谁</span></label><label><input type="checkbox"><span>我能说出一条别人跑得出来的检查</span></label><label><input type="checkbox"><span>我知道尺子写在动手之前和写在验收之后，代价不一样</span></label></div>
+<div class="check"><label><input type="checkbox"><span>我能说出「做好」和验收标准差在哪</span></label><label><input type="checkbox"><span>我手上这个要求里，我能指出哪一条是分辨线</span></label><label><input type="checkbox"><span>我写的标准里没有「优化一点」「快一点」「专业一点」「完整一点」这类词</span></label><label><input type="checkbox"><span>我知道标准要写在动手之前，事后出现的那叫谈判材料</span></label><label><input type="checkbox"><span>我能对一句标准做攻击：什么情况算没成、谁来看、现在能不能验</span></label><label><input type="checkbox"><span>我知道写不出标准的时候该去问谁</span></label></div>
 <h2 id="p6">思考题</h2>
-<div class="q-list"><div class="q-item"><span class="stars">★★</span>你上周交的那份东西，拿现在这把尺子去量，哪一句会最先卡住</div><div class="q-item"><span class="stars">★★</span>你手上有一个要求写不出尺子，写出三句你能直接拿去问人的问题</div><div class="q-item"><span class="stars">★★★</span>尺子写死了，会不会有人只挑省力的那部分做</div></div>
-<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/quickstart.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/quickstart.md:42-52</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:106-118</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:88-99</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:180-190</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/plan-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/plan-template.md:33-37</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:194-204</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/checklist-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/checklist-template.md:8-9</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/implement.md:79-84</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:56-60</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:38-48</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:322-343</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:109-146</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:129-135</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:303-306</a> <a class="fnback" href="#fnref-15">↩</a></li></ol></div>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你上周交的那份东西，拿「什么情况下算没成」去问，哪一句最先答不上来</div><div class="q-item"><span class="stars">★★</span>你手上有一句写不出验收标准的要求，写出三句你能直接拿去问人的问题</div><div class="q-item"><span class="stars">★★★</span>标准写死了，会不会有人只挑省力的那部分做</div></div>
+<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/spec-driven.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · spec-driven.md:3-11</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/README.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · README.md:21-23</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/README.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · README.md:76-83</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/README.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · README.md:105-119</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/docs/quickstart.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · docs/quickstart.md:42-52</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:106-118</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/spec-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/spec-template.md:88-99</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:303-306</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/plan-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/plan-template.md:33-37</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:56-60</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:117-127</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/clarify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/clarify.md:129-135</a> <a class="fnback" href="#fnref-14">↩</a></li><li id="fn-15"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/checklist.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/checklist.md:9-37</a> <a class="fnback" href="#fnref-15">↩</a></li><li id="fn-16"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/checklist-template.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/checklist-template.md:8-9</a> <a class="fnback" href="#fnref-16">↩</a></li><li id="fn-17"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/implement.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/implement.md:79-84</a> <a class="fnback" href="#fnref-17">↩</a></li><li id="fn-18"><a href="https://raw.githubusercontent.com/github/spec-kit/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f/templates/commands/specify.md" target="_blank" rel="noopener">github/spec-kit@be0c8d6 · templates/commands/specify.md:322-343</a> <a class="fnback" href="#fnref-18">↩</a></li><li id="fn-19"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:38-48</a> <a class="fnback" href="#fnref-19">↩</a></li><li id="fn-20"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-33</a> <a class="fnback" href="#fnref-20">↩</a></li></ol></div>
 </main>
 <footer class="wrap">
 <div>Happy Coding · 第 1 部 · 许愿 · 第 3 篇 · Boyee</div>
@@ -427,7 +425,7 @@ Happy Coding
 <span>正文 CC BY-SA 4.0 · 代码 MIT</span>
 </div>
 </footer>
-<script>window.__BOOK__ = {"id":"03-make-done-judgeable","quiz":{"a":{"ok":true,"why":"能判：做什么、对齐到哪个文件，都写死了，做完当场能核。"},"b":{"ok":true,"why":"能判：对象、条件、阈值、证据四样都在。"},"c":{"ok":false,"why":"判不了。「专业」没有可观测的量，判定权落回说话的人手里。"},"d":{"ok":false,"why":"判不了。哪条查询、从多少快到多少、谁来判，三样都没有。"},"e":{"ok":true,"why":"能判：范围、字段、数据源、缺数据时怎么写，四样都定死了。"},"f":{"ok":false,"why":"判不了。「干净」不可观测，做成什么样算干净，看验收的人。"}},"deck":null};</script>
+<script>window.__BOOK__ = {"id":"03-make-done-judgeable","quiz":{"a":{"ok":false,"why":"判不了。「优化」没有终点，比上次快 1% 也算优化了。"},"b":{"ok":false,"why":"判不了。从多少快到多少没写，800 毫秒和 200 毫秒都算快一点。"},"c":{"ok":false,"why":"判不了。「专业」没有可观测的量，判定权回到说话的人手里。"},"d":{"ok":false,"why":"判不了。「完整」没有清单，漏了哪一条算不完整说不出来。"},"e":{"ok":true,"why":"能判。12 行可数，每行要么标了口径不同，要么标了对方错误。"},"f":{"ok":true,"why":"能判。条件是 500 条数据，线是 200 毫秒，201 毫秒就是没成。"}},"deck":null};</script>
 <script>
 (function () {
   var B = window.__BOOK__ || {};

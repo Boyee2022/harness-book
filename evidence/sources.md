@@ -507,3 +507,9 @@
 | deepseek-ai/deepseek-harness | da0d984 | docs/subsystems/tools.zh.md | 9 | 11 | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | .claude/commands/commit-push-pr.md | 1 | 3 | 仓库自带的零散命令示例：提交、推送、开 PR | 2026-12-08 |
 | anthropic/engineering | 0f59cc0 | effective-context-engineering-for-ai-agents.txt | 57 | 57 | Claude Code 用混合策略：CLAUDE.md 载入上下文，glob 与 grep 按需导航取文件，绕开索引过期与复杂语法树 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | spec-driven.md | 3 | 11 | 权力反转：规格是主要产物，代码是它在某种语言和框架里的表达 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | README.md | 21 | 23 | 仓库自述：给 AI 编程助手成型的流程、可复用模板与有记录的产出 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | README.md | 76 | 83 | 安装命令行工具并初始化项目的三行终端命令 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | README.md | 105 | 119 | 最小流程六条命令，以及在助手对话里一次发一条、发完先看结果 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | templates/commands/clarify.md | 117 | 127 | 扫描类目里的完成信号与模糊形容词：假标准的检测口径 | 2026-12-10 |
+| github/spec-kit | be0c8d6 | templates/commands/checklist.md | 9 | 37 | 清单是需求的单元测试：测要求写得好不好，不是测实现对不对；打勾语义 | 2026-12-10 |
