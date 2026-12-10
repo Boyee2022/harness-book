@@ -263,7 +263,7 @@ Happy Coding
 <a class="pill" href="#p2">怎么解</a>
 <a class="pill" href="#p3">为什么这么解</a>
 </div>
-<div class="meta">读完你会带走：一条分辨线、四个假标准的现场检测，以及两个装上就能产出验收标准的工具。</div>
+<div class="meta">读完你会带走：一条分辨线、四个假标准的现场检测，以及两个能让它产出验收标准的技能。</div>
 </div>
 </header>
 <nav class="toc" id="toc">
@@ -402,12 +402,13 @@ cd my-project</code></pre>
 <h3>三个蓝本守的是同一条线的三段</h3>
 <ol class="steps"><li class="step"><span class="step-t">写的时候</span><span class="step-d">标准要能被攻击：什么情况算没成、谁来看、现在能不能验</span></li><li class="step"><span class="step-t">写在哪</span><span class="step-d">写进规格文件，带编号，可度量，缺口标出来而不是猜</span></li><li class="step"><span class="step-t">用的时候</span><span class="step-d">实现之前要有一道闸：清单没勾完就停下来问人<sup class="fnref"><a href="#fn-17" id="fnref-17">17</a></sup></span></li></ol>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 3-1 ★★</div><h3 style="margin-top:10px">装上工具，让它产出一份验收标准</h3><p>40 分钟，产出是一份能判真假的验收标准。</p><ol class="steps"><li class="step"><span class="step-t">挑一件这周真要交的东西</span><span class="step-d">日常的，别挑项目</span></li><li class="step"><span class="step-t">装一个</span><span class="step-d">superpowers 的 brainstorm，或者在终端里装 spec-kit</span></li><li class="step"><span class="step-t">让它先问你</span><span class="step-d">答不上来就写「不知道」</span></li><li class="step"><span class="step-t">把验收标准写成一句能判真假的话</span><span class="step-d">条件、线、证据，三样都在</span></li><li class="step"><span class="step-t">拿给不知道背景的人看</span><span class="step-d">只给它标准和你的产出，不给解释，问它成没成</span></li></ol>
-<p>第一条路，装 superpowers 的 brainstorm。它开头的自述就把话说死了：你建的东西是你以为对方想要的，而这个以为通常比感觉上要薄；动手之前要先摆方案、写设计、等批准<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。</p>
-<p>第二条路，在终端里装 spec-kit，然后只走前两步：</p>
-<pre><code class="language-bash">uv tool install specify-cli
-specify init my-project --integration copilot</code></pre>
-<p>装完在 AI 助手的对话里发 <code>/speckit-specify</code>，把你要做的事用大白话说一遍；接着发 <code>/speckit-clarify</code>，它会把没定的挑出来问你，答案写回规格文件。</p>
+<div class="card white"><div class="kicker">实验 3-1 ★★</div><h3 style="margin-top:10px">让它产出一份验收标准</h3><p>40 分钟，产出是一份能判真假的验收标准。</p><ol class="steps"><li class="step"><span class="step-t">挑一件这周真要交的东西</span><span class="step-d">日常的，别挑项目</span></li><li class="step"><span class="step-t">让它装一个</span><span class="step-d">在 harness 里直接说：装 superpowers 的 brainstorm，或者装 spec-kit</span></li><li class="step"><span class="step-t">让它先问你</span><span class="step-d">答不上来就写「不知道」</span></li><li class="step"><span class="step-t">把验收标准写成一句能判真假的话</span><span class="step-d">条件、线、证据，三样都在</span></li><li class="step"><span class="step-t">拿给不知道背景的人看</span><span class="step-d">只给它标准和你的产出，不给解释，问它成没成</span></li></ol>
+<p>装技能不用自己敲命令。在 harness 的对话里说一句就行：</p>
+<div class="quote">帮我装 superpowers 的 brainstorming 技能。</div>
+<p>它自己会找到那个公开仓库、装进你的技能目录、告诉你装好了没有。你要做的只是确认它装的是你要的那个。</p>
+<p>第一条路，superpowers 的 brainstorm。它开头的自述就把话说死了：你建的东西是你以为对方想要的，而这个以为通常比感觉上要薄；动手之前要先摆方案、写设计、等批准<sup class="fnref"><a href="#fn-20" id="fnref-20">20</a></sup>。</p>
+<p>第二条路，spec-kit。同样在对话里说一句「帮我装 spec-kit」，装完只走前两步：在对话里发 <code>/speckit-specify</code>，把你要做的事用大白话说一遍；接着发 <code>/speckit-clarify</code>，它会把没定的挑出来问你，答案写回规格文件。</p>
+<p>这两条路都不需要你知道它的包名、装在哪、怎么初始化。你只要能说清「我要装什么」。</p>
 <p>不装任何东西也能做。自己问那三句：什么情况下算没成、谁来看、看什么、现在能不能当场验。答得上来的部分，写成一句带条件和线的话。</p>
 <p>第五步是关键。它要你解释，就是标准还缺东西。</p></div>
 <h2 id="p5">自检清单</h2>
