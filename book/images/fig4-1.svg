@@ -1,36 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
-  <title id="fig4-1-title">装的那套东西是怎么叠起来的</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
+  <title id="fig4-1-title">三样东西拼成一个 Agent</title>
   <style>
     .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
     .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .box-strong { fill: #f4f4f4; stroke: #b3b3b3; stroke-width: 1.5; }
+    .op { font: 22px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #b3b3b3; }
   </style>
 
-  <text class="label" x="40" y="20">宿主层</text>
-  <rect class="box" x="40" y="28" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="60">harness：模型接入、会话日志、工具注册表、agent 循环</text>
+  <text class="label" x="30" y="26">别人的</text>
+  <rect class="box" x="30" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="46" y="64">大模型</text>
+  <text class="note" x="46" y="88">只生成文字</text>
+  <text class="note" x="46" y="110">不认识你的仓库</text>
 
-  <path class="arrow" d="M110 108 L110 92 M104 98 L110 90 L116 98"/>
-  <text class="note" x="126" y="102">挂上去</text>
+  <text class="op" x="223" y="92">+</text>
 
-  <text class="label" x="40" y="100">能力层</text>
-  <rect class="box" x="40" y="108" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="140">插件（plugin）：一个能力单元，改的是工具、命令或界面</text>
+  <text class="label" x="250" y="26">你的</text>
+  <rect class="box" x="250" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="266" y="64">harness</text>
+  <text class="note" x="266" y="88">在你的目录里动手</text>
+  <text class="note" x="266" y="110">读文件、跑命令、记会话</text>
 
-  <path class="arrow" d="M110 188 L110 172 M104 178 L110 170 L116 178"/>
-  <text class="note" x="126" y="182">拉起来</text>
+  <text class="op" x="443" y="92">+</text>
 
-  <text class="label" x="40" y="180">配置层</text>
-  <rect class="box" x="40" y="188" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="220">包（bundle）、预设（preset）：决定拉起哪些插件、怎么配</text>
+  <text class="label" x="470" y="26">可选的</text>
+  <rect class="box" x="470" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="486" y="64">插件、MCP、技能</text>
+  <text class="note" x="486" y="88">按需加装的能力</text>
+  <text class="note" x="486" y="110">不装也能用</text>
 
-  <text class="label" x="676" y="100">入口</text>
-  <rect class="box" x="676" y="108" width="164" height="52" rx="8"/>
-  <text class="body" x="692" y="134">MCP：接口</text>
-  <text class="note" x="692" y="153">外部工具来源</text>
-  <path class="arrow" d="M676 134 L652 134 M658 128 L650 134 L658 140"/>
+  <text class="op" x="663" y="92">=</text>
 
-  <text class="note" x="40" y="258">认路的回报：出问题的时候，你知道该动哪一层</text>
+  <rect class="box-strong" x="690" y="36" width="160" height="96" rx="8"/>
+  <text class="body" x="706" y="64">Agent</text>
+  <text class="note" x="706" y="88">你每天用的</text>
+  <text class="note" x="706" y="110">那个整体</text>
+
+  <text class="note" x="30" y="168">出问题时先分清：答案不对找模型，做不到找 harness，缺能力就加装一个。</text>
 </svg>

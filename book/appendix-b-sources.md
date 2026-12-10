@@ -40,20 +40,20 @@ generated: true
 | github/spec-kit | be0c8d6 | `templates/commands/specify.md` | 322-343 | 3 把「做好」说成一句能判断的话 | 成功标准指南把「API 响应时间低于 200 毫秒」列为反面例子 | 2026-12-07 |
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 109-146 | — | 仓库自述的 12 小时对 15 分钟对账，正文明确不拿它当事实 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 38-48 | 3 把「做好」说成一句能判断的话 | 常见失败表最后一行：需求被满足需要逐行对清单，光测试通过不够 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 一切皆插件：插件贡献服务与副作用，没有需要打补丁的特权内核，用于解释「插件」的字面含义 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | ToolDefinition 是一条注册进去的工具定义，注册表持有这些定义，用于说明工具从哪来 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 17-21 | 4 你每天在用的那个东西是什么 | profile 是具名组装，组合包是配置项与挂载代码的分发格式，两者用 package.json 的 dsh 字段声明 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 23-25 | 4 你每天在用的那个东西是什么 | dsh-base 是共享第一层，以及各层 patch 的叠放顺序与「按 id 定位、替换整条 config」的规则 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 86-86 | 4 你每天在用的那个东西是什么 | 组合包是一份应用到空 profile 根之上的 insert 列表，不挂服务、不发事件、不持有状态 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/cordis.patch.yml` | 15-25 | 4 你每天在用的那个东西是什么 | 组合包实体的真实配置样例：一行一个插件 id 与名字 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 88-90 | 4 你每天在用的那个东西是什么 | 组合机制：patch 替换目标行整个 config，后面的层按 id 覆盖行，最后一次写入生效 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么 | 最小自定义 profile：一个 package.json，在 dsh.profile.bundles 里列出组合包 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么、25 做你自己的第一个包（bundle） | 树外组合包通过 dsh plugin --profile &lt;name&gt; add &lt;package&gt; 装进 profile | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/preset/agent-preset/README.zh.md` | 29-37 | 4 你每天在用的那个东西是什么 | 预设的声明方式：在 Cordis YAML 里写死 Agent 的子插件列表，可同时声明多个由会话选 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 35-43 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | MCP 最小配置：每台服务器一条配置项，工具随即进入模型工具列表 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 86-86 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力 | 工具名带服务器前缀 mcp__&lt;serverName&gt;__&lt;tool&gt;，名称稳定所以会话历史与权限规则重启后仍有效 | 2026-12-07 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 31-37 | 4 你每天在用的那个东西是什么、24 什么是包（bundle）：装的那一层，拆开长什么样 | dsh --profile web --dump-config 打印本机真正启动的配置树，任何一条都可用自己的 patch 替换 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览声明：未来会出现破坏兼容性的变更，用于说明本篇结构描述绑 commit 而非「最新版」 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 9-11 | — | 一切皆插件：插件贡献服务与副作用，没有需要打补丁的特权内核，用于解释「插件」的字面含义 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | — | ToolDefinition 是一条注册进去的工具定义，注册表持有这些定义，用于说明工具从哪来 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 17-21 | — | profile 是具名组装，组合包是配置项与挂载代码的分发格式，两者用 package.json 的 dsh 字段声明 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 23-25 | — | dsh-base 是共享第一层，以及各层 patch 的叠放顺序与「按 id 定位、替换整条 config」的规则 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 86-86 | — | 组合包是一份应用到空 profile 根之上的 insert 列表，不挂服务、不发事件、不持有状态 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/cordis.patch.yml` | 15-25 | — | 组合包实体的真实配置样例：一行一个插件 id 与名字 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 88-90 | — | 组合机制：patch 替换目标行整个 config，后面的层按 id 覆盖行，最后一次写入生效 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/base/README.zh.md` | 35-43 | — | 最小自定义 profile：一个 package.json，在 dsh.profile.bundles 里列出组合包 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 25 做你自己的第一个包（bundle） | 树外组合包通过 dsh plugin --profile &lt;name&gt; add &lt;package&gt; 装进 profile | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/preset/agent-preset/README.zh.md` | 29-37 | — | 预设的声明方式：在 Cordis YAML 里写死 Agent 的子插件列表，可同时声明多个由会话选 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 35-43 | 13 接一个：MCP 不改代码就扩能力 | MCP 最小配置：每台服务器一条配置项，工具随即进入模型工具列表 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/mcp/mcp-client/README.zh.md` | 86-86 | 13 接一个：MCP 不改代码就扩能力 | 工具名带服务器前缀 mcp__&lt;serverName&gt;__&lt;tool&gt;，名称稳定所以会话历史与权限规则重启后仍有效 | 2026-12-07 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/architecture.zh.md` | 31-37 | 24 什么是包（bundle）：装的那一层，拆开长什么样 | dsh --profile web --dump-config 打印本机真正启动的配置树，任何一条都可用自己的 patch 替换 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 13-15 | 5 软围栏：AGENTS.md 到底该写什么 | AGENTS.md 没有必填字段，标题随你写，agent 只是解析文本：软围栏「不被强制」的第一手依据 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/WhySection.tsx` | 18-26 | 5 软围栏：AGENTS.md 到底该写什么 | README 给人看，AGENTS.md 装 agent 需要但会弄脏 README 的构建步骤、测试与约定：解释为什么放在仓库里 | 2026-12-07 |
 | agentsmd/agents.md | d001185 | `components/FAQSection.tsx` | 23-25 | 5 软围栏：AGENTS.md 到底该写什么 | FAQ 答「会尝试执行相关的程序化检查」：软围栏会被忽略的原文 | 2026-12-07 |
@@ -472,8 +472,8 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/dispatching-parallel-agents/SKILL.md` | 3-3 | 19 如果让你重写一遍、23 扇出、并行与合并顺序 | 触发条件：两件以上互相独立、不共享状态、无先后依赖的活才并行 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/subagent-driven-development/SKILL.md` | 235-235 | 20 子代理：隔离的上下文、23 扇出、并行与合并顺序 | 同一仓库明写永远不要并行派多个实现子代理，会冲突 | 2026-12-08 |
 | deepseek-ai/deepseek-harness | da0d984 | `packages/boot/app-boot/README.zh.md` | 52-52 | 24 什么是包（bundle）：装的那一层，拆开长什么样、25 做你自己的第一个包（bundle） | profile 是 $DSH_HOME/profiles/&lt;name&gt; 目录，由可安装的包加自己的 patch 组成 | 2026-12-08 |
-| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 4 你每天在用的那个东西是什么、25 做你自己的第一个包（bundle） | 树外包的安装命令：dsh plugin --profile &lt;name&gt; add &lt;package&gt; | 2026-12-08 |
-| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 4 你每天在用的那个东西是什么、13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览阶段的明文：未来会出现破坏兼容性的变更 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `packages/bundle/README.zh.md` | 32-32 | 25 做你自己的第一个包（bundle） | 树外包的安装命令：dsh plugin --profile &lt;name&gt; add &lt;package&gt; | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `README.zh.md` | 11-13 | 13 接一个：MCP 不改代码就扩能力、26 发布、版本、别人装坏了怎么办 | 开发者预览阶段的明文：未来会出现破坏兼容性的变更 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 1-32 | — | 开工前四步：摆方案、写设计文档、等批准、再调用写计划；先问维度的主证据 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `templates/commands/clarify.md` | 1-2 | — | clarify 命令的说明写明最多问五个澄清问题并写回规格 | 2026-12-08 |
 | bmad-code-org/BMAD-METHOD | 5b9138e | `skills/method/bmad-agent-analyst/SKILL.md` | 5-7 | — | 分析师角色负责项目承诺之前的研究与判断 | 2026-12-08 |
@@ -513,7 +513,7 @@ generated: true
 | obra/superpowers | 22f0b46 | `hooks/hooks.json` | 1-17 | — | 会话启动时注入提醒的 hook：技能没有它就不会被读 | 2026-12-08 |
 | github/spec-kit | be0c8d6 | `templates/commands/implement.md` | 2-2 | 14 改一个：覆盖工具的描述与默认行为 | 命令描述就一句话，说清这条命令会干什么：模型靠这一句挑命令 | 2026-12-08 |
 | obra/superpowers | 22f0b46 | `skills/writing-skills/SKILL.md` | 10-16 | 12 技能的质检：触发、误触发、失效、19 如果让你重写一遍 | 写技能就是给流程文档做 TDD：先看 agent 失败再写 | 2026-12-08 |
-| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | 4 你每天在用的那个东西是什么 | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
+| deepseek-ai/deepseek-harness | da0d984 | `docs/subsystems/tools.zh.md` | 9-11 | — | 工具定义、注册表与带守卫的执行流水线 | 2026-12-08 |
 | anthropics/claude-code | 2bc9f90 | `.claude/commands/commit-push-pr.md` | 1-3 | 7 只读与最小权限：让「不能」替代「别」 | 仓库自带的零散命令示例：提交、推送、开 PR | 2026-12-08 |
 | anthropic/engineering | 0f59cc0 | `effective-context-engineering-for-ai-agents.txt` | 57-57 | 2 上下文就是内存 | Claude Code 用混合策略：CLAUDE.md 载入上下文，glob 与 grep 按需导航取文件，绕开索引过期与复杂语法树 | 2026-12-10 |
 | github/spec-kit | be0c8d6 | `spec-driven.md` | 3-11 | 3 把「做好」说成一句能判断的话 | 权力反转：规格是主要产物，代码是它在某种语言和框架里的表达 | 2026-12-10 |

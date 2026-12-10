@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>你每天在用的那个东西是什么 · Happy Coding</title>
-<meta name="description" content="你每天用的那套东西不是玄学，是一层一层的包装。这一篇只做认路：出问题的时候，你知道该动哪一层。">
+<title>harness 是什么：一个公式看懂 Agent · Happy Coding</title>
+<meta name="description" content="你每天对话的那个东西不是一个模型，是三样东西拼起来的整体。这一篇只讲清这三样各管什么。">
 <style>
 :root{
   /* 纸与墨：实测 Anthropic 首页 */
@@ -246,9 +246,9 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 Happy Coding
 </span>
 <span class="links">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">怎么解</a>
+<a href="#p3">为什么这么解</a>
 <a href="#p4">你的最小版本</a>
 </span>
 <a class="cta" href="#p4">做实验</a>
@@ -256,175 +256,95 @@ Happy Coding
 <header class="hero">
 <div class="wrap">
 <div class="eyebrow">第 1 部 · 许愿 · 第 4 篇</div>
-<h1>你每天在用的那个东西是什么</h1>
-<p class="sub">你每天用的那套东西不是玄学，是一层一层的包装。这一篇只做认路：出问题的时候，你知道该动哪一层。</p>
+<h1>harness 是什么：一个公式看懂 Agent</h1>
+<p class="sub">你每天对话的那个东西不是一个模型，是三样东西拼起来的整体。这一篇只讲清这三样各管什么。</p>
 <div class="pills">
-<a class="pill" href="#p1">卡点</a>
-<a class="pill" href="#p2">蓝本怎么解</a>
-<a class="pill" href="#p3">落到你的仓库</a>
+<a class="pill" href="#p1">问题是什么</a>
+<a class="pill" href="#p2">怎么解</a>
+<a class="pill" href="#p3">为什么这么解</a>
 </div>
-<div class="meta">读完你会带走：六个词各管什么，以及一张「先查哪一层」的排查顺序。</div>
+<div class="meta">读完你会带走：一个公式、三样东西各自的归属，以及出问题时先怀疑哪一样。</div>
 </div>
 </header>
 <nav class="toc" id="toc">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">怎么解</a>
+<a href="#p3">为什么这么解</a>
 <a href="#p4">你的最小版本</a>
 <a href="#p5">自检清单</a>
 <a href="#p6">思考题</a>
 </nav>
 <main class="wrap">
-<p>lina接到一个任务，把投研部的 AI 工作台搭起来。同事在群里发来一条命令，让她照着跑。跑是跑起来了。她打开配置目录，看见一个 profile 目录、几份 .patch.yml，还有一份写着插件清单的文件。三样东西，没一样见过。她截了张图发到群里问「这也太复杂了」，等到下午也没人回。</p>
-<p>她卡住的地方不是不会用。是不知道自己每天用的那套东西，是怎么拼起来的。</p>
-<p>这一篇只做认路。第 4 部讲扩工具，第 7 部讲把一整套打成包，两篇都会在这几层上动手，这里不展开。</p>
-<h2 id="p1">卡点</h2>
-<p class="lead">先说清楚这件事为什么值得花一篇。</p>
-<p>你装的那套东西，拆开看只有两种东西：一个容器，和容器里的单元。剩下的名词都是这两种东西的包装，包装本身不带功能。</p>
-<p>卡住你的不是功能多，是词多。六个词混在一个屏幕里，你分不清哪个是「装的东西」，哪个是「装的方式」，哪个是「接进来的来源」。</p>
-<p>先把词认下来。每个词只回答一句：它替你省掉了哪一步。</p>
-<div class="grid two"><div class="card"><h3>harness</h3>
-<p>省掉「自己写一个能跑起来的 AI 助手」这一步。模型接入、会话日志、工具注册表、agent 循环，都已经在里面了。</p></div><div class="card"><h3>插件（plugin）</h3>
-<p>省掉「每次会话都重新说一遍我要什么工具」这一步。一个插件往宿主里挂一个能力单元，通常改的是工具、命令或者界面。</p></div><div class="card"><h3>包（bundle）</h3>
-<p>省掉「一个个装」这一步。装一次，带进来一整套配置，你不用自己挑该装哪几件。</p></div><div class="card"><h3>预设（preset）</h3>
-<p>省掉「每次开会话前先调一遍设置」这一步。选一个预设，等于选了默认的模型、工具和提示词（prompt）。</p></div><div class="card"><h3>profile</h3>
-<p>它不省步骤，也不加功能。前面几层叠完之后的那一份成品，你机器上那个具体的组装，就是它。别的工具未必用这个词。</p></div><div class="card"><p><strong>模型上下文协议（Model Context Protocol，MCP）</strong>：省掉「为了多一个工具去改代码」这一步。它是一个接口，接上一个外部服务，那边的手册就变成你能调用的工具。</p></div></div>
-<p>MCP 在这里只需要认路。它怎么配、服务器怎么挑、权限怎么管，第 13 篇讲。</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
-  <title id="fig4-1-title">装的那套东西是怎么叠起来的</title>
+<p>如果你正遇到「它说自己读不了文件，可它刚改完我的代码」，读这一篇。</p>
+<h2 id="p1">问题是什么</h2>
+<p class="lead">lina 问了一个看起来很笨的问题，问完才发现自己面对的不是一个模型。</p>
+<div class="term"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-note">示意演示</span></div><div class="term-step on" data-step="0"><div class="term-said"><span class="term-prompt">❯</span>你是什么</div><div class="term-out"><p>我是一个大语言模型。我不读你的文件，也不跑命令。读文件、跑命令、改文件，是外面那个程序替我做的，我只负责出主意。</p></div></div><div class="term-nav"><button class="term-btn" data-act="prev">上一步</button><span class="term-count"><span class="term-now">1</span> / 1</span><button class="term-btn" data-act="next">下一步</button></div></div>
+<div class="pull">模型只会生成文字。它能读你的文件、跑你的命令、记住上一轮说了什么，是因为外面还有东西在替它做。</div>
+<h2 id="p2">怎么解</h2>
+<div class="grid three"><div class="card"><h3>大模型（LLM）</h3>
+<p>通用的那一个。它不认识你的仓库，不知道你昨天改了什么，只根据眼前这段文字接出下一段。</p></div><div class="card"><h3>harness</h3>
+<p>组织在你本地工作目录下的那个 AI 助手。模型接入、会话记录、读写文件、跑命令、工具注册，都在这一层。</p></div><div class="card"><h3>插件（plugin）、MCP、技能</h3>
+<p>加装的能力。插件往助手里挂一个能力单元，MCP 接一台外部服务，技能（skill）是一段按需加载的指令。三样都可以不装。</p></div></div>
+<p class="lead">三样加起来，就是你每天在用的那个 Agent。MCP 是其中接外部服务的那一条入口，不是助手自带的一层。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig4-1-title">
+  <title id="fig4-1-title">三样东西拼成一个 Agent</title>
   <style>
     .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
     .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
-    .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .box-strong { fill: #f4f4f4; stroke: #b3b3b3; stroke-width: 1.5; }
+    .op { font: 22px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #b3b3b3; }
   </style>
 
-  <text class="label" x="40" y="20">宿主层</text>
-  <rect class="box" x="40" y="28" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="60">harness：模型接入、会话日志、工具注册表、agent 循环</text>
+  <text class="label" x="30" y="26">别人的</text>
+  <rect class="box" x="30" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="46" y="64">大模型</text>
+  <text class="note" x="46" y="88">只生成文字</text>
+  <text class="note" x="46" y="110">不认识你的仓库</text>
 
-  <path class="arrow" d="M110 108 L110 92 M104 98 L110 90 L116 98"/>
-  <text class="note" x="126" y="102">挂上去</text>
+  <text class="op" x="223" y="92">+</text>
 
-  <text class="label" x="40" y="100">能力层</text>
-  <rect class="box" x="40" y="108" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="140">插件（plugin）：一个能力单元，改的是工具、命令或界面</text>
+  <text class="label" x="250" y="26">你的</text>
+  <rect class="box" x="250" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="266" y="64">harness</text>
+  <text class="note" x="266" y="88">在你的目录里动手</text>
+  <text class="note" x="266" y="110">读文件、跑命令、记会话</text>
 
-  <path class="arrow" d="M110 188 L110 172 M104 178 L110 170 L116 178"/>
-  <text class="note" x="126" y="182">拉起来</text>
+  <text class="op" x="443" y="92">+</text>
 
-  <text class="label" x="40" y="180">配置层</text>
-  <rect class="box" x="40" y="188" width="596" height="52" rx="8"/>
-  <text class="body" x="60" y="220">包（bundle）、预设（preset）：决定拉起哪些插件、怎么配</text>
+  <text class="label" x="470" y="26">可选的</text>
+  <rect class="box" x="470" y="36" width="180" height="96" rx="8"/>
+  <text class="body" x="486" y="64">插件、MCP、技能</text>
+  <text class="note" x="486" y="88">按需加装的能力</text>
+  <text class="note" x="486" y="110">不装也能用</text>
 
-  <text class="label" x="676" y="100">入口</text>
-  <rect class="box" x="676" y="108" width="164" height="52" rx="8"/>
-  <text class="body" x="692" y="134">MCP：接口</text>
-  <text class="note" x="692" y="153">外部工具来源</text>
-  <path class="arrow" d="M676 134 L652 134 M658 128 L650 134 L658 140"/>
+  <text class="op" x="663" y="92">=</text>
 
-  <text class="note" x="40" y="258">认路的回报：出问题的时候，你知道该动哪一层</text>
-</svg><figcaption>图4-1 装的那套东西是怎么叠起来的</figcaption></figure>
-<p>认路的回报只有一个：出问题时，你知道该动哪一层。</p>
-<div class="pull">你装的不是一个东西，是一叠：harness 是底座，插件是底座上的能力单元，包是把它一次带进来的那一份配置，profile 是叠完的成品，预设是你从成品里挑的那一套。</div>
-<h2 id="p2">蓝本怎么解</h2>
-<p class="lead">DeepSeek Harness（DSH）是一个具体实现，它把这几层摆得很清楚，适合拿来当解剖标本。下面只讲机制和配置，不讲界面。</p>
-<p>它的底座叫 Cordis。插件向共享上下文贡献服务、类型化事件和可逆的副作用，产品的每一部分都是插件，包括模型适配器、工具注册表、会话日志，以及 agent 循环本身。没有一块需要打补丁的特权内核，扩展的方式就是把插件挂到别的插件旁边。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup>。</p>
-<p>这一句有两个用处。一是「插件」在这里不是营销词，是字面意思。二是工具从哪来也顺带说清了：工具注册表自己也是一个插件，工具是注册进去的一条一条定义，不是一张写死的清单。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup>。</p>
-<p>再往上一层，它把「装的方式」也做成了可命名的东西。profile 是存放在 Harness home 里的具名组装：它列出自己叠了哪些组合包，装了哪些树外插件，还存着你自己的 patch 文件。组合包则是配置项及其挂载代码的分发格式。两者都在各自的 package.json 里用一个 dsh 字段声明自己。<sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>。</p>
-<p>组合包是叠在最底下那层的。base 这个组合包给出模型适配器、工具、持久化、沙箱与审批策略、设置、凭据、遥测，web、headless、sdk、acp 都建在它上面。叠的顺序是：profile 里有序的组合包，然后是各自的 patch 文件，然后是 home patch，最后是命令行上的 overlay。一条 patch 按 id 定位某个条目，替换它整个配置，或者插入新条目。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup>。</p>
-<div class="chain"><span class="node">基础组合包</span><span class="arrow">→</span><span class="node">profile 里的组合包</span><span class="arrow">→</span><span class="node">各自的 patch</span><span class="arrow">→</span><span class="node">home patch</span><span class="arrow">→</span><span class="node">命令行 overlay</span></div>
-<p>组合包的实体就是一张 patch 文档，一份应用到空 profile 根之上的 insert 列表。它自己不挂服务、不发事件、也不持有状态，每条插入行的行为归那条行所属的包。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup>。</p>
-<p>里面长这样。</p>
-<pre><code class="language-yaml">- insert:
-    - id: tool-plugin-manager
-      name: '@deepseek-ai/dsh-plugin-manager/tools'
-      disabled: true
+  <rect class="box-strong" x="690" y="36" width="160" height="96" rx="8"/>
+  <text class="body" x="706" y="64">Agent</text>
+  <text class="note" x="706" y="88">你每天用的</text>
+  <text class="note" x="706" y="110">那个整体</text>
 
-    - id: plugin-manager
-      name: '@deepseek-ai/dsh-plugin-manager'
-      disabled: !!js &quot;!ctx.get('profileContext')&quot;
-
-    - id: timer
-      name: '@deepseek-ai/cordis-plugin-timer'</code></pre>
-<p><sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
-<p>往下还有模型适配器、会话存储、设置这些行，一行一个 id。文件里行的先后不携带加载语义，真正决定它跑不跑的是服务可不可用。</p>
-<h3>这里有个坑，也是这一篇最该记住的一条规则</h3>
-<p>patch 按 id 定位条目，替换它整个配置，不是合并进它。后面的层按 id 覆盖行，每行最后一次写入生效。所以你想改一个字段又保留其他字段，得把整条重写一遍，不能只写你改的那个。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup>。</p>
-<div class="compare"><div class="side"><h4>以为是合并</h4>以为只写自己改动的那个字段就够了，没写的字段按原样留着。</div><div class="divider"></div><div class="side"><h4>实际是整条替换</h4>实际是你写的那一条成了这个 id 的全部配置，没写的字段就是没有。想保住，得把原来的整条抄一遍再改。</div></div>
-<p>装法其实很短。最小的一个自定义 profile，是一个 package.json，在 dsh 字段里列出组合包。</p>
-<pre><code class="language-json">{
-  &quot;name&quot;: &quot;my-profile&quot;,
-  &quot;private&quot;: true,
-  &quot;dsh&quot;: {
-    &quot;profile&quot;: {
-      &quot;bundles&quot;: [&quot;@deepseek-ai/dsh-base&quot;]
-    }
-  }
-}</code></pre>
-<p><sup class="fnref"><a href="#fn-9" id="fnref-9">8</a></sup>
-要再加别的组合包，跑 <code>dsh plugin --profile &lt;name&gt; add &lt;package&gt;</code>，树外的组合包就是这么装进 profile 的。<sup class="fnref"><a href="#fn-8" id="fnref-8">9</a></sup>。</p>
-<p>预设住在配置里，写死这个 Agent 带哪些子插件。可以同时声明多个，由会话来选。</p>
-<pre><code class="language-yaml">- id: agent-preset-registry
-  name: '@deepseek-ai/dsh-agent-preset-registry'
-  config:
-    default: standard
-- id: preset-standard
-  name: '@deepseek-ai/dsh-agent-preset'
-  config:
-    id: standard
-    plugins: []</code></pre>
-<p><sup class="fnref"><a href="#fn-10" id="fnref-10">10</a></sup></p>
-<p>MCP 是入口，不是层。接一台外部服务器，只要加一条配置。</p>
-<pre><code class="language-yaml">- id: mcp-github
-  name: '@deepseek-ai/dsh-mcp-client'
-  config:
-    serverName: github
-    transport: stdio
-    command: npx
-    args: ['-y', '@modelcontextprotocol/server-github']
-    env:
-      GITHUB_TOKEN: !!js process.env.GITHUB_TOKEN</code></pre>
-<p><sup class="fnref"><a href="#fn-12" id="fnref-12">11</a></sup>
-接完以后，服务器的工具出现在模型的工具列表里，名字带服务器前缀，比如 <code>mcp__github__create_issue</code>。名字稳定，会话历史和权限规则在重启之后还认。<sup class="fnref"><a href="#fn-11" id="fnref-11">12</a></sup>。</p>
-<div class="banner"><div class="en">Developer preview. Breaking compatibility changes will land.</div><div class="zh">开发者预览阶段，未来会出现破坏兼容性的变更。</div></div>
-<p>DSH 把这句话写在 README 的最前面。<sup class="fnref"><a href="#fn-13" id="fnref-13">13</a></sup>。</p>
-<p>所以这一篇里所有关于 DSH 结构的描述，都绑在一个 commit 上，不写「最新版」。你照着搭的东西，半年后接口可能已经变了。</p>
-<p>DSH 是一个具体实现，你手上的东西未必用这些名字。要认的是三件事：哪些是开箱就有的，哪些是你加装的，加装的那一层又是被哪份配置拉起来的。</p>
-<h2 id="p3">落到你的仓库</h2>
-<p class="lead">认路只有一个用途：出问题时，你知道该动哪一层。</p>
-<p>给自己那套东西过三遍。</p>
-<div class="grid three"><div class="card"><h3>第一问，我装的是什么</h3>
-<p>叫什么、装在哪、有几个配置目录。这层的答案通常是「一个应用加一个配置目录」。</p></div><div class="card"><h3>第二问，它自带什么</h3>
-<p>什么都不用你做就有的能力，比如读写文件、跑命令、搜索、联网。这层是 harness 层，通常不是你该动的地方。</p></div><div class="card"><h3>第三问，你加了什么</h3>
-<p>插件、连接器、快捷指令、权限设置。每加一样记一行：叫什么，它替你省掉了哪一步。</p></div></div>
-<p>然后是一张排查顺序。从上往下查，先排掉上面的层。</p>
-<div class="timeline"><div class="step"><div class="n">工具不见了</div><div>先查它有没有被注册<div class="pin">插件层：工具是一条注册进去的定义</div></div></div><div class="step"><div class="n">工具在，行为不对</div><div>先查你装的那一套默认<div class="pin">包层与预设层</div></div></div><div class="step"><div class="n">工具多了</div><div>先查预设，再查外部来源<div class="pin">预设层与 MCP 入口</div></div></div><div class="step"><div class="n">模型或提示词不对</div><div>先查预设<div class="pin">预设层</div></div></div><div class="step"><div class="n">整个起不来</div><div>先查配置与宿主<div class="pin">最底下那层</div></div></div></div>
-<p>DSH 里有一个命令能把这棵树整个摊开。</p>
-<pre><code class="language-sh">dsh --profile web --dump-config</code></pre>
-<p>它打印你这台机器启动时真正用的那份配置树，打印出来的任何一条，都可以用你自己的 patch 换掉。<sup class="fnref"><a href="#fn-14" id="fnref-14">14</a></sup>。</p>
-<p>你手上没有 DSH 也行。同一件事在你的工具上等价于三步：打开设置页看插件列表，打开配置目录看有哪些文件，然后对着上面那张排查顺序，一个一个归位。</p>
-<div class="quote"><b>反例</b>：照着文档装了一堆插件，却说不清自己装的是哪一层。后来工具互相打架，你既不知道该关掉哪一个，也不知道该改哪份配置，只能全部删掉重装。装的东西不一定要多，但每一件都得能说出来：它在哪一层，它替你省掉了哪一步。</div>
+  <text class="note" x="30" y="168">出问题时先分清：答案不对找模型，做不到找 harness，缺能力就加装一个。</text>
+</svg><figcaption>图4-1 三样东西拼成一个 Agent</figcaption></figure>
+<h2 id="p3">为什么这么解</h2>
+<p class="lead">分三样是因为归属不一样。大模型是别人的，你换不了它的训练数据，最多在几个模型之间挑一个。</p>
+<p>harness 是你的。它知道你的目录在哪、会话记到哪一步、你允许它跑哪些命令。换一个 harness，等于换一套工作方式。</p>
+<p>插件、MCP、技能是可选的，装哪几样取决于手头这件事需要什么。归属分清了，出问题时就知道先怀疑哪一样。</p>
+<p>出问题时先怀疑哪一样，看症状。它答错了，比如编出一个不存在的函数名，那是模型那一层，换个模型或者把条件说清楚。它说做不到，或者根本没去读文件，那是 harness 那一层，它手里没有这个工具，或者你没给它权限。</p>
 <h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 4-1 ★</div><h3 style="margin-top:10px">给自己装的东西画一张分层图</h3><p>25 分钟，产出是一张图加三行字。</p><ol><li>列出你每天用的 AI 助手：叫什么、从哪装的、装在哪。</li><li>写出它开箱就有的能力：通常三到五项，比如读写文件、跑命令、搜索。</li><li>写出你加装的：插件、连接器、快捷指令，一条一行，后面跟半句话，它替你省掉了哪一步。</li><li>把三层从上到下摆好：底座、加装的能力、每次会话里选中的那一套默认。</li><li>写一行排查顺序：你出问题时先看哪一层。</li></ol>
-<p>用 DSH 的话，第 2 步可以跑 <code>dsh --profile web --dump-config</code> 看真实的配置树，第 3 步去看组合包目录。不用 DSH 的话，第 2 步对应设置页的插件列表，第 3 步对应你的配置目录。</p>
+<div class="card white"><div class="kicker">实验 4-1 ★</div><h3 style="margin-top:10px">认一遍自己那套东西</h3><p>20 分钟，产出是三行字。</p><ol class="steps"><li class="step"><span class="step-t">写下模型</span><span class="step-d">你用的是哪个模型，能不能换一个</span></li><li class="step"><span class="step-t">写下 harness</span><span class="step-d">你装的那个助手叫什么，它能替你做哪几件事</span></li><li class="step"><span class="step-t">写下加装的东西</span><span class="step-d">插件、MCP、技能各装了哪些，没有就写「没有」</span></li><li class="step"><span class="step-t">想加一个</span><span class="step-d">在 harness 的对话里说一句：帮我装 XXX，不用自己敲命令</span></li></ol>
 <h3>只读部分（10 分钟）</h3>
-<p>下面六句话，一半是真的，一半是假的。逐句判断，答案在后面。</p>
-<div class="quiz" id="quiz"><button class="opt" data-ok="1"><span class="k">a</span><span class="t">包（bundle）一次装进一整套配置，所以你装的时候不用一个个挑。</span><span class="why">包一次装进一整套配置，所以你装的时候不用一个个挑。这就是包替你省掉的那一步。</span></button><button class="opt" data-ok="0"><span class="k">b</span><span class="t">预设（preset）决定模型是谁，所以它属于模型层，不属于配置层。</span><span class="why">预设写在配置里，写死这个 Agent 带哪些子插件。模型选谁由模型适配器决定，不归预设管。</span></button><button class="opt" data-ok="1"><span class="k">c</span><span class="t">同一个插件，在不同会话里带的工具可以不一样，因为选的是不同的预设。</span><span class="why">会话选预设，预设选子插件，插件带工具。所以同一个插件在不同会话里带的工具可以不一样。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">改配置的时候，后写的条目会跟先写的合并，所以只改一行就行。</span><span class="why">patch 按 id 定位条目，替换它整个配置，不合并。想保留一个字段，得把整条重写一遍。</span></button><button class="opt" data-ok="0"><span class="k">e</span><span class="t">工具列表里出现 <code>mcp__github__create_issue</code>，说明这个仓库有人改过代码。</span><span class="why">带 mcp__ 前缀的工具来自仓库外的 MCP 服务器，你的仓库里可以一行代码都没有。</span></button><button class="opt" data-ok="1"><span class="k">f</span><span class="t">profile 是叠完之后的那份成品，预设是从成品里挑出来的一套。</span><span class="why">这两句是这一篇的骨架：profile 是叠完的成品，预设是从成品里挑出来的一套。</span></button></div>
-<p>答案是 (a)、(c)、(f) 对，(b)、(d)、(e) 错。</p>
-<p>（a）对。包替你省掉的就是「一个个装」这一步。</p>
-<p>（b）错。预设写在配置里，写死这个 Agent 带哪些子插件。模型选谁由模型适配器决定，不归预设管。</p>
-<p>（c）对。会话选预设，预设选子插件，插件带工具。</p>
-<p>（d）错。patch 按 id 定位条目，替换它整个配置，不合并。想保留一个字段，得把整条重写一遍。</p>
-<p>（e）错。带 <code>mcp__</code> 前缀的工具来自仓库外的 MCP 服务器，你的仓库里可以一行代码都没有。</p>
-<p>（f）对。这两句是这一篇的骨架，记不住就再读一遍开头那张图。</p>
-<p>认路到这里就完了。往后动手的时候，你至少知道自己在动哪一层。</p></div>
+<p>下面四句，哪一句说的是 harness 那一层。</p>
+<div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">它把仓库里一个不存在的函数名写得头头是道。</span><span class="why">编出不存在的函数名，是模型按训练里见过的样子往下接。这一层的问题换模型，或者把条件说清楚。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">它读不了我某个文件夹里的东西。</span><span class="why">读写文件、跑命令、审批命令都是 harness 替你做的。它没有这个工具或者没给权限，模型再聪明也读不到。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">我装了一个插件之后，它多了一个查数据库的工具。</span><span class="why">多出来的工具来自插件。往助手里挂一个能力单元，属于加装的那一层。</span></button><button class="opt" data-ok="0"><span class="k">d</span><span class="t">我换了一个模型，回答的风格变了。</span><span class="why">同一个 harness 换一个模型，风格和水平会变，别的不变。这是模型那一层。</span></button></div>
+<p>答案是 (b)。（b）harness：读写文件、跑命令、审批命令都是它替你做的，它没有这个工具或者没给权限，模型再聪明也读不到。</p>
+<p>（a）、（d）模型：编函数名是按训练里见过的样子往下接；同一个 harness 换一个模型，风格和水平会变，别的不变。（c）插件：往助手里挂一个能力单元，多出来的工具来自这里。</p></div>
 <h2 id="p5">自检清单</h2>
-<div class="check"><label><input type="checkbox"><span>我能说出 harness、插件、包、预设各自替我省掉了哪一步</span></label><label><input type="checkbox"><span>我知道自己装的东西，一件一件属于哪一层</span></label><label><input type="checkbox"><span>我知道 MCP 是接口不是层，它给我省掉了哪一步</span></label><label><input type="checkbox"><span>我能说出「工具不见了」和「工具行为不对」分别先查哪一层</span></label><label><input type="checkbox"><span>我能解释配置为什么是整条覆盖，不是合并</span></label><label><input type="checkbox"><span>我能说出 profile 和预设的区别：一个是叠完的成品，一个是从成品里挑的一套</span></label></div>
+<div class="check"><label><input type="checkbox"><span>我能说出大模型、harness、插件这三样各自管什么</span></label><label><input type="checkbox"><span>我知道 harness 是组织在我本地工作目录下的那个助手，它不是模型</span></label><label><input type="checkbox"><span>我能说出我用的那个助手能替我做哪几件事</span></label><label><input type="checkbox"><span>我知道自己装了哪些插件、MCP、技能，没有就写没有</span></label><label><input type="checkbox"><span>出问题时我能分清该换模型、该改配置，还是该装一个东西</span></label></div>
 <h2 id="p6">思考题</h2>
-<div class="q-list"><div class="q-item"><span class="stars">★★</span>你现在装的每一样东西，能说清它替你省掉了哪一步吗？哪一样你说不出？</div><div class="q-item"><span class="stars">★★★</span>换一个不带这些名词的工具，你还能认出它有哪几层吗？靠什么认？</div><div class="q-item"><span class="stars">★★</span>挑一个你最近遇到过的「它做不到」，用你今天认出来的层重新解释一遍。</div></div>
-<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:9-11</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/subsystems/tools.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/subsystems/tools.zh.md:9-11</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:17-21</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:23-25</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:86-86</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/cordis.patch.yml" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/cordis.patch.yml:15-25</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:88-90</a> <a class="fnback" href="#fnref-7">↩</a></li><li id="fn-9"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/base/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/base/README.zh.md:35-43</a> <a class="fnback" href="#fnref-9">↩</a></li><li id="fn-8"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/bundle/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/bundle/README.zh.md:32-32</a> <a class="fnback" href="#fnref-8">↩</a></li><li id="fn-10"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/preset/agent-preset/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/preset/agent-preset/README.zh.md:29-37</a> <a class="fnback" href="#fnref-10">↩</a></li><li id="fn-12"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:35-43</a> <a class="fnback" href="#fnref-12">↩</a></li><li id="fn-11"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/mcp/mcp-client/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · packages/mcp/mcp-client/README.zh.md:86-86</a> <a class="fnback" href="#fnref-11">↩</a></li><li id="fn-13"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/README.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · README.zh.md:11-13</a> <a class="fnback" href="#fnref-13">↩</a></li><li id="fn-14"><a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.zh.md" target="_blank" rel="noopener">deepseek-ai/deepseek-harness@da0d984 · docs/architecture.zh.md:31-37</a> <a class="fnback" href="#fnref-14">↩</a></li></ol></div>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你那个助手能替你做的事里，哪一件是模型自己做不到的</div><div class="q-item"><span class="stars">★★★</span>换一个模型和换一个 harness，对你来说哪一件代价更大</div></div>
+
 </main>
 <footer class="wrap">
 <div>Happy Coding · 第 1 部 · 许愿 · 第 4 篇 · Boyee</div>
@@ -435,7 +355,7 @@ Happy Coding
 <span>正文 CC BY-SA 4.0 · 代码 MIT</span>
 </div>
 </footer>
-<script>window.__BOOK__ = {"id":"04-what-you-installed","quiz":{"a":{"ok":true,"why":"包一次装进一整套配置，所以你装的时候不用一个个挑。这就是包替你省掉的那一步。"},"b":{"ok":false,"why":"预设写在配置里，写死这个 Agent 带哪些子插件。模型选谁由模型适配器决定，不归预设管。"},"c":{"ok":true,"why":"会话选预设，预设选子插件，插件带工具。所以同一个插件在不同会话里带的工具可以不一样。"},"d":{"ok":false,"why":"patch 按 id 定位条目，替换它整个配置，不合并。想保留一个字段，得把整条重写一遍。"},"e":{"ok":false,"why":"带 mcp__ 前缀的工具来自仓库外的 MCP 服务器，你的仓库里可以一行代码都没有。"},"f":{"ok":true,"why":"这两句是这一篇的骨架：profile 是叠完的成品，预设是从成品里挑出来的一套。"}},"deck":null};</script>
+<script>window.__BOOK__ = {"id":"04-what-you-installed","quiz":{"a":{"ok":false,"why":"编出不存在的函数名，是模型按训练里见过的样子往下接。这一层的问题换模型，或者把条件说清楚。"},"b":{"ok":true,"why":"读写文件、跑命令、审批命令都是 harness 替你做的。它没有这个工具或者没给权限，模型再聪明也读不到。"},"c":{"ok":false,"why":"多出来的工具来自插件。往助手里挂一个能力单元，属于加装的那一层。"},"d":{"ok":false,"why":"同一个 harness 换一个模型，风格和水平会变，别的不变。这是模型那一层。"}},"deck":null};</script>
 <script>
 (function () {
   var B = window.__BOOK__ || {};
