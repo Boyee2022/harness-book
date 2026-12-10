@@ -117,7 +117,7 @@ The bundle is a static patch document: one insert list applied over the empty pr
 dsh-base · README
 <!-- /bigquote -->
 
-第 4 篇引过这句的中译。放在这里，它是定义：包是被执行的那份纸，不是执行的那段代码。[^5]
+这句的中译放在这里，它是定义：包是被执行的那份纸，不是执行的那段代码。[^5]
 
 **主清单干三件事。** 打开 web-app 那份，开头几行是覆盖：给 `system-prompt` 加一句 persona 前缀，把会话索引换成内存。[^6]
 

@@ -396,7 +396,7 @@ Happy Coding
 <div class="numbers"><div class="number"><div class="number-v">web-app 带的文件</div><div class="number-l">5</div><div class="number-d">一份主清单，四份预设</div></div><div class="number"><div class="number-v">一份清单里的行的种类</div><div class="number-l">3</div><div class="number-d">插入、覆盖、禁用</div></div><div class="number"><div class="number-v">这一组里的包</div><div class="number-l">6</div><div class="number-d">base 加五个应用层</div></div><div class="number"><div class="number-v">清单自己挂的服务</div><div class="number-l">0</div><div class="number-d">它不挂服务、不发事件、不持有状态</div></div></div>
 <p>那个 0，是这一篇最该带走的一句。</p>
 <blockquote class="bigquote">The bundle is a static patch document: one insert list applied over the empty profile root. It mounts no service, emits no events, and holds no mutable state.<span class="who">dsh-base · README</span></blockquote>
-<p>第 4 篇引过这句的中译。放在这里，它是定义：包是被执行的那份纸，不是执行的那段代码。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
+<p>这句的中译放在这里，它是定义：包是被执行的那份纸，不是执行的那段代码。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
 <h3>主清单干三件事。</h3>
 <p>打开 web-app 那份，开头几行是覆盖：给 <code>system-prompt</code> 加一句 persona 前缀，把会话索引换成内存。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
 <p>再往下是一大段插入：一条 id，一个包名，一行指向一个插件。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
