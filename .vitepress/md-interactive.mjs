@@ -10,7 +10,8 @@ function renderQuiz(run, md, state, sidecar) {
   const out = ['<div class="quiz" id="quiz">']
   for (const it of run) {
     const meta = quiz[it.key] || {}
-    const why = meta.why ? '<span class="why">' + md.renderInline(it.text, md.options, state.env) + '</span>' : ''
+    // why 里放 sidecar 的理由，不是选项文字；放错了点击后会重复显示一遍选项。
+    const why = meta.why ? '<span class="why">' + md.renderInline(meta.why, md.options, state.env) + '</span>' : ''
     out.push(
       '<button class="opt" data-ok="' + (meta.ok ? '1' : '0') + '">' +
       '<span class="k">' + it.key + '</span>' +

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { checkPage, checkQuizKeys } from '../scripts/check-interactive.mjs'
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -89,4 +89,21 @@ test('判定键齐全时不报错', () => {
   const p = []
   checkQuizKeys(dir, p)
   assert.deepEqual(p, [])
+})
+
+// 站点侧曾把选项文字放进 why，点击后重复显示一遍选项。
+// 这里是纯文本检查：why 的内容必须来自 sidecar 的理由。
+test('why 的内容来自 sidecar，不是选项文字', () => {
+  const root = join(import.meta.dirname, '..')
+  const side = join(root, 'book/interactive/03-make-done-judgeable.json')
+  if (!existsSync(side)) return
+  const quiz = JSON.parse(readFileSync(side, 'utf8')).quiz || {}
+  const reasons = Object.values(quiz).map((v) => String(v.why || '')).filter(Boolean)
+  assert.ok(reasons.length > 0, 'sidecar 里应该有理由')
+  const html = readFileSync(join(root, '.vitepress/dist/03-make-done-judgeable.html'), 'utf8')
+  const whys = [...html.matchAll(/class="why"[^>]*>([\s\S]{0,80}?)<\/span>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').trim())
+  assert.ok(whys.length > 0, '产物里应该有 why')
+  for (const w of whys) {
+    assert.ok(reasons.some((r) => w && r.startsWith(w.slice(0, 12))), 'why 的开头必须能在 sidecar 的理由里找到：' + w.slice(0, 20))
+  }
 })
