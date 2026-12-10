@@ -34,9 +34,8 @@ export function checkStructure(text, file, bookDir) {
 
   if (fm.kind === 'chapter' && !EXPERIMENT.test(outside)) push('没有带星级的实验')
 
+  // 反例框可选：第 1 部讲怎么把方法用起来，不写反例；后面的篇目想写照写。
   const paragraphs = outside.split(/\r?\n\s*\r?\n/)
-  const hasCounter = paragraphs.some((p) => /^\s*>\s*\*\*反例\*\*/.test(p))
-  if (fm.kind === 'chapter' && !hasCounter) push('没有反例框（> **反例**：…）')
 
   const hasPull = paragraphs.some((p) => /^\s*\*\*[^*\n]+\*\*\s*$/.test(p))
   if (fm.kind === 'chapter' && !hasPull) push('没有记忆锚（整段粗体一句）')

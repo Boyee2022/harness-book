@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseFrontMatter } from './lib/md.mjs'
 import { THEME_CSS, THEME_JS } from './lib/html-theme.mjs'
-import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, splitSides, splitLines } from './lib/md-containers.mjs'
+import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, terminal, splitSides, splitLines } from './lib/md-containers.mjs'
 
 const CITE_RE = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([0-9a-f]{7}) · (.+):(\d+)-(\d+)$/
 const OPTION_RE = /^\(([a-f])\)\s+(.+)$/
@@ -104,10 +104,11 @@ const CONTAINERS = {
   note: /^<!--\s*note\s*-->$/,
   bigquote: /^<!--\s*bigquote\s*-->$/,
   bars: /^<!--\s*bars\s*-->$/,
-  ladder: /^<!--\s*ladder\s*-->$/
+  ladder: /^<!--\s*ladder\s*-->$/,
+  terminal: /^<!--\s*terminal:\s*(.+?)\s*-->$/
 }
 
-const MARKER_LINE_ONLY = /^[ \t]*<!--[ \t]*\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars|ladder|side)(?::[ \t]*[^\n]*?)?[ \t]*-->[ \t]*(?:\[\^[^\]]+\])*[ \t]*$/
+const MARKER_LINE_ONLY = /^[ \t]*<!--[ \t]*\/?(?:grid|chat|timeline|banner|steps|numbers|reveal|deck|compare|chain|note|bigquote|bars|ladder|terminal|side|next)(?::[ \t]*[^\n]*?)?[ \t]*-->[ \t]*(?:\[\^[^\]]+\])*[ \t]*$/
 
 export function normalizeMarkers(body) {
   // 逐行处理：容器标记单独占一行时，前后补空行。
@@ -342,6 +343,7 @@ function renderContainer(block, ctx) {
   if (block.name === 'chain') return chain(inline(raw, ctx))
   if (block.name === 'bars') return bars(inline(raw, ctx))
   if (block.name === 'ladder') return ladder(inline(raw, ctx))
+  if (block.name === 'terminal') return terminal(inline(raw, ctx))
   if (block.name === 'compare') {
     const [before, after] = splitSides(block.blocks.map((b) => (b.type === 'p' ? b.text : '')))
     return compare(inline(before.join('\n'), ctx), inline(after.join('\n'), ctx), block.arg)

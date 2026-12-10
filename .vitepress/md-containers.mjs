@@ -1,7 +1,7 @@
 // 容器：把 md 里的成对注释变成块面，和单文件版共用 scripts/lib/md-containers.mjs 的写法。
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, ladder, splitSides } from '../scripts/lib/md-containers.mjs'
+import { grid, steps, numbers, timeline, banner, reveal, note, bigquote, chain, bars, compare, ladder, terminal, splitSides } from '../scripts/lib/md-containers.mjs'
 
 const OPENERS = [
   { name: 'grid', re: /^<!--\s*grid:\s*(two|three)\s*-->$/, arg: (m) => m[1] },
@@ -17,7 +17,8 @@ const OPENERS = [
   { name: 'chain', re: /^<!--\s*chain\s*-->$/ },
   { name: 'bars', re: /^<!--\s*bars\s*-->$/ },
   { name: 'compare', re: /^<!--\s*compare:\s*(.+?)\s*-->$/, arg: (m) => m[1] },
-  { name: 'ladder', re: /^<!--\s*ladder\s*-->$/ }
+  { name: 'ladder', re: /^<!--\s*ladder\s*-->$/ },
+  { name: 'terminal', re: /^<!--\s*terminal:\s*(.+?)\s*-->$/, arg: (m) => m[1] }
 ]
 
 function esc(s) {
@@ -53,6 +54,17 @@ function splitBlocks(tokens) {
   }
   if (cur && cur.length) blocks.push(cur)
   return blocks
+}
+
+// terminal 容器要保留 <!-- next --> 分隔符：它是 html_block，rawText 取不到。
+function rawTextWithMarkers(tokens) {
+  const out = []
+  for (const t of tokens) {
+    if (t.type === 'html_block') out.push(t.content.trim())
+    else if (t.type === 'inline') out.push(t.content.trim())
+    else if (t.type === 'softbreak') out.push('')
+  }
+  return out.filter((x) => x !== undefined).join('\n')
 }
 
 function rawText(tokens) {
@@ -193,6 +205,7 @@ export function bookContainers(md) {
       else if (spec.name === 'chain') html = chain(miniMd(text))
       else if (spec.name === 'bars') html = bars(miniMd(text))
       else if (spec.name === 'ladder') html = ladder(miniMd(text))
+      else if (spec.name === 'terminal') html = terminal(miniMd(rawTextWithMarkers(inner)))
       else if (spec.name === 'compare') {
         let cut = -1
         for (let j = 0; j < inner.length; j += 1) {

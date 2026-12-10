@@ -187,3 +187,50 @@ export function ladder(body) {
   out.push('</div>')
   return out.join('')
 }
+
+// 微终端：把一次交互拆成几步预设画面，读者点「下一步」看它怎么走。
+// 行格式：以 ❯ 开头的是你输入的那句，其余是该步的输出。
+// 每步之间用一行 <!-- next --> 分开。
+const PROMPT = String.fromCharCode(0x276F)
+export function terminal(body) {
+  const steps = []
+  let cur = null
+  // 逐行处理：<!-- next --> 可能被上游当成普通文本并进内容行，所以按行切。
+  for (const line of String(body).split(/\r?\n/)) {
+    const t = line.trim()
+    if (!t) continue
+    // 上游会先把 HTML 转义，两种写法都要认。
+    if (t === '<!-- next -->' || t === '&lt;!-- next --&gt;') {
+      cur = null
+      continue
+    }
+    if (!cur) {
+      cur = { said: '', out: [] }
+      steps.push(cur)
+    }
+    if (t.startsWith(PROMPT + ' ')) {
+      cur.said = t.slice(2).trim()
+    } else {
+      cur.out.push(t)
+    }
+  }
+  const out = ['<div class="term">']
+  out.push('<div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-note">示意演示</span></div>')
+  steps.forEach((st, i) => {
+    out.push('<div class="term-step' + (i === 0 ? ' on' : '') + '" data-step="' + i + '">')
+    if (st.said) out.push('<div class="term-said"><span class="term-prompt">' + PROMPT + '</span>' + st.said + '</div>')
+    if (st.out.length) {
+      out.push('<div class="term-out">')
+      for (const l of st.out) out.push('<p>' + l + '</p>')
+      out.push('</div>')
+    }
+    out.push('</div>')
+  })
+  out.push('<div class="term-nav">')
+  out.push('<button class="term-btn" data-act="prev">上一步</button>')
+  out.push('<span class="term-count"><span class="term-now">1</span> / ' + steps.length + '</span>')
+  out.push('<button class="term-btn" data-act="next">下一步</button>')
+  out.push('</div>')
+  out.push('</div>')
+  return out.join('')
+}

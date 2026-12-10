@@ -17,9 +17,9 @@ generated: true
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 114-119 | 1 许愿的三分钟 | 要求开放式提问、不带示例答案：对方自己的话带着意图，选项给不了 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 269-283 | 1 许愿的三分钟、6 硬围栏：hooks 与拒绝、16 先问再写：五道闸 | 硬闸：设计文档没被批准之前，不许写产品代码、装依赖、建项目 | 2026-12-07 |
 | obra/superpowers | 22f0b46 | `skills/brainstorming/SKILL.md` | 285-294 | 1 许愿的三分钟、16 先问再写：五道闸 | 红旗表：给菜单会引导，没听过的默认值无法否决 | 2026-12-07 |
-| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 1 许愿的三分钟、3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
+| obra/superpowers | 22f0b46 | `skills/verification-before-completion/SKILL.md` | 10-38 | 3 把「做好」说成一句能判断的话 | 「没有新证据不许声称完成」的原文，以及五步闸的写法 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `.claude/skills/grill-me/SKILL.md` | 5-9 | 1 许愿的三分钟、2 上下文是一笔预算、16 先问再写：五道闸 | grill-me 的三条规则：走完设计树、一次只问一个、能查的不要问人 | 2026-12-07 |
-| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | 1 许愿的三分钟、2 上下文是一笔预算 | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
+| humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/components/ContextWarningBanner.tsx` | 9-14 | 2 上下文是一笔预算 | 产品界面上「上下文快满了，另开会话」这句提示，是上下文预算的现场证据 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `apps/riptide-ui/src/lib/context-warning.ts` | 3-18 | 2 上下文是一笔预算 | 上下文告警阈值按模型大小取不同刻度，说明产品把上下文当有刻度的预算而不是靠感觉 | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `CLAUDE.md` | 63-72 | 2 上下文是一笔预算 | 仓库自述：把几千条警告倒进上下文会淹掉窗口，解法是只查一个路径、输出落到文件再 grep | 2026-12-07 |
 | humanlayer/humanlayer | 08f6748 | `.claude/skills/grind-research/SKILL.md` | 12-15 | 2 上下文是一笔预算 | 事实要完整读进来再分头查，说明事实与决策可以分层 | 2026-12-07 |

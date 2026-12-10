@@ -63,8 +63,31 @@ function initCheck() {
   })
 }
 
+function initTerm() {
+  document.querySelectorAll('.term').forEach((term) => {
+    if (term.dataset.bound) return
+    term.dataset.bound = '1'
+    const steps = Array.prototype.slice.call(term.querySelectorAll('.term-step'))
+    if (steps.length < 2) return
+    const now = term.querySelector('.term-now')
+    const prev = term.querySelector('[data-act="prev"]')
+    const next = term.querySelector('[data-act="next"]')
+    let i = 0
+    const show = () => {
+      steps.forEach((s, k) => s.classList.toggle('on', k === i))
+      if (now) now.textContent = String(i + 1)
+      if (prev) prev.disabled = i === 0
+      if (next) next.disabled = i === steps.length - 1
+    }
+    if (prev) prev.addEventListener('click', () => { if (i > 0) { i -= 1; show() } })
+    if (next) next.addEventListener('click', () => { if (i < steps.length - 1) { i += 1; show() } })
+    show()
+  })
+}
+
 export function initInteractive() {
   initDeck()
   initQuiz()
   initCheck()
+  initTerm()
 }

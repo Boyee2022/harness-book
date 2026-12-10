@@ -67,9 +67,9 @@ test('缺记忆锚会被指出', () => {
   assert.ok(checkStructure(md, 'x.md', 'book').some((p) => p.includes('记忆锚')))
 })
 
-test('缺反例框会被指出', () => {
+test('反例框是可选的，缺了不报错', () => {
   const md = good.replace('> **反例**：反例。', '普通引用。')
-  assert.ok(checkStructure(md, 'x.md', 'book').some((p) => p.includes('反例')))
+  assert.ok(!checkStructure(md, 'x.md', 'book').some((p) => p.includes('反例')))
 })
 
 test('front matter 缺 lead 与 takeaway 会被指出', () => {

@@ -161,6 +161,24 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .rung-body p{margin:0 0 8px}
 .rung-body p:last-child{margin-bottom:0}
 @media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
+
+/* 微终端 */
+.term{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0;background:#262624}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#1f1f1d;border-bottom:1px solid #383835}
+.term-dot{width:11px;height:11px;border-radius:50%;background:#4a4a46}
+.term-note{margin-left:auto;font-size:12px;color:#87847F;letter-spacing:.06em}
+.term-step{display:none;padding:20px 22px;min-height:112px}
+.term-step.on{display:block}
+.term-said{font-family:var(--mono);font-size:14.5px;line-height:23px;color:#EDEBE4;margin-bottom:12px}
+.term-prompt{color:var(--clay);margin-right:9px}
+.term-out p{margin:0 0 7px;font-size:14.5px;line-height:23px;color:#B8B5AB}
+.term-out p:last-child{margin-bottom:0}
+.term-nav{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#1f1f1d;border-top:1px solid #383835}
+.term-btn{font-size:13.5px;padding:6px 15px;border-radius:999999px;border:1px solid #4a4a46;background:transparent;color:#EDEBE4;cursor:pointer;font-family:inherit}
+.term-btn:hover:not(:disabled){border-color:var(--clay);color:var(--clay)}
+.term-btn:disabled{opacity:.35;cursor:default}
+.term-count{margin-left:auto;font-size:13px;color:#87847F;font-family:var(--mono)}
+@media(max-width:640px){.term-step{padding:16px 16px}.term-nav{gap:10px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -277,7 +295,7 @@ Happy Coding
 <main class="wrap">
 <p>这张表由脚本从各章的自检清单小节汇总而成，不要手改。各章的清单才是源，这里是合订本。</p>
 <h2 id="p1">许愿的三分钟</h2>
-<div class="check"><label><input type="checkbox"><span>我能说出「许愿」和「提要求」的差别</span></label><label><input type="checkbox"><span>我知道自己上一次返工，欠的是对象、上下文还是尺子</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我的下一次请求里有一句能判真假的完成标准</span></label><label><input type="checkbox"><span>我试过让它先问五个问题再动手</span></label><label><input type="checkbox"><span>我知道第 1 部修不了「说清了它也不照做」这件事</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
+<div class="check"><label><input type="checkbox"><span>我能说出许愿和提要求的差别在哪儿</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我知道 grilling 和 brainstorm 各自解决什么，顺序为什么是先盘问再发散</span></label><label><input type="checkbox"><span>我装过其中一个，并且用它问出过我自己没想到的问题</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
 <h2 id="p2">上下文是一笔预算</h2>
 <div class="check"><label><input type="checkbox"><span>我能说出「上下文是预算不是硬盘」在我自己身上具体是什么后果</span></label><label><input type="checkbox"><span>我下一次请求只带三行必要上下文，不带整段历史</span></label><label><input type="checkbox"><span>我有一个地方专门存事实，上下文里只放地址</span></label><label><input type="checkbox"><span>我知道会话该在什么时候收线，信号是什么</span></label><label><input type="checkbox"><span>我在 AGENTS.md 里写了「不知道就问」</span></label><label><input type="checkbox"><span>我分得清哪一段是能被验证的事实，哪一段是过程与闲聊</span></label><label><input type="checkbox"><span>我知道我上一次贴进上下文的东西里，有多少是过程</span></label></div>
 <h2 id="p3">把「做好」说成一句能判断的话</h2>
@@ -388,7 +406,27 @@ Happy Coding
     });
   });
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function (term) {
+    if (term.dataset.bound) return;
+    term.dataset.bound = '1';
+    var steps = Array.prototype.slice.call(term.querySelectorAll('.term-step'));
+    if (steps.length < 2) return;
+    var now = term.querySelector('.term-now');
+    var prev = term.querySelector('[data-act=prev]');
+    var next = term.querySelector('[data-act=next]');
+    var i = 0;
+    function show() {
+      steps.forEach(function (st, k) { st.classList.toggle('on', k === i); });
+      if (now) now.textContent = String(i + 1);
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === steps.length - 1;
+    }
+    if (prev) prev.addEventListener('click', function () { if (i > 0) { i -= 1; show(); } });
+    if (next) next.addEventListener('click', function () { if (i < steps.length - 1) { i += 1; show(); } });
+    show();
+  });
+var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
     var y = window.scrollY + 140;

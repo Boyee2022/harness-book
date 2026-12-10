@@ -161,6 +161,24 @@ th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--in
 .rung-body p{margin:0 0 8px}
 .rung-body p:last-child{margin-bottom:0}
 @media(max-width:640px){.rung summary{grid-template-columns:36px 1fr;gap:8px 12px}.rung-d{grid-column:2}.rung-body{padding-left:48px}}
+
+/* 微终端 */
+.term{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0;background:#262624}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#1f1f1d;border-bottom:1px solid #383835}
+.term-dot{width:11px;height:11px;border-radius:50%;background:#4a4a46}
+.term-note{margin-left:auto;font-size:12px;color:#87847F;letter-spacing:.06em}
+.term-step{display:none;padding:20px 22px;min-height:112px}
+.term-step.on{display:block}
+.term-said{font-family:var(--mono);font-size:14.5px;line-height:23px;color:#EDEBE4;margin-bottom:12px}
+.term-prompt{color:var(--clay);margin-right:9px}
+.term-out p{margin:0 0 7px;font-size:14.5px;line-height:23px;color:#B8B5AB}
+.term-out p:last-child{margin-bottom:0}
+.term-nav{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#1f1f1d;border-top:1px solid #383835}
+.term-btn{font-size:13.5px;padding:6px 15px;border-radius:999999px;border:1px solid #4a4a46;background:transparent;color:#EDEBE4;cursor:pointer;font-family:inherit}
+.term-btn:hover:not(:disabled){border-color:var(--clay);color:var(--clay)}
+.term-btn:disabled{opacity:.35;cursor:default}
+.term-count{margin-left:auto;font-size:13px;color:#87847F;font-family:var(--mono)}
+@media(max-width:640px){.term-step{padding:16px 16px}.term-nav{gap:10px}}
 /* 抽卡 */
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
 @media(min-width:720px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -228,12 +246,12 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 56px;colo
 Happy Coding
 </span>
 <span class="links">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
-<a href="#p4">你的最小版本</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">许愿怕的是两件事</a>
+<a href="#p3">怎么解</a>
+<a href="#p4">为什么这么解</a>
 </span>
-<a class="cta" href="#p4">做实验</a>
+<a class="cta" href="#p5">做实验</a>
 </nav>
 <header class="hero">
 <div class="wrap">
@@ -241,147 +259,148 @@ Happy Coding
 <h1>许愿的三分钟</h1>
 <p class="sub">你回答不上来的那个问题，它会替你随机回答。这一篇讲怎么把「我想要」变成一句它能执行的话。</p>
 <div class="pills">
-<a class="pill" href="#p1">卡点</a>
-<a class="pill" href="#p2">蓝本怎么解</a>
-<a class="pill" href="#p3">落到你的仓库</a>
+<a class="pill" href="#p1">问题是什么</a>
+<a class="pill" href="#p2">许愿怕的是两件事</a>
+<a class="pill" href="#p3">怎么解</a>
 </div>
-<div class="meta">读完你会带走：对象、上下文、尺子这三样东西，以及一个能把需求问出来的办法。</div>
+<div class="meta">读完你会带走：许愿和提要求的分界线、两个能装上就用的方法，以及它们各自解决什么。</div>
 </div>
 </header>
 <nav class="toc" id="toc">
-<a href="#p1">卡点</a>
-<a href="#p2">蓝本怎么解</a>
-<a href="#p3">落到你的仓库</a>
-<a href="#p4">你的最小版本</a>
-<a href="#p5">自检清单</a>
-<a href="#p6">思考题</a>
+<a href="#p1">问题是什么</a>
+<a href="#p2">许愿怕的是两件事</a>
+<a href="#p3">怎么解</a>
+<a href="#p4">为什么这么解</a>
+<a href="#p5">你的最小版本</a>
+<a href="#p6">自检清单</a>
+<a href="#p7">思考题</a>
 </nav>
 <main class="wrap">
 <p>如果你正遇到「你说了一句，它给了三版，没一版是你想要的」，读这一篇。</p>
-<h2 id="p1">卡点</h2>
-<p class="lead">仓库里有一块表单，提交成功后要往内部群里推一条通知。</p>
-<p>我跟它说，帮我加个通知。</p>
-<div class="timeline"><div class="step"><div class="n">第一版</div><div>四十来行，跑得通。样式不太对，我说了一句。<div class="pin">钉死了：样式</div></div></div><div class="step"><div class="n">第二版</div><div>它顺手把提交函数也重构了，两个测试红了。我有点急，说别动别的。<div class="pin">钉死了：改动范围</div></div></div><div class="step"><div class="n">第三版</div><div>改动全退回去，连那条通知也没了。<div class="pin">钉死了：回退</div></div></div></div>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-1-title">
-  <title id="fig1-1-title">三分钟里的三次错位</title>
+<h2 id="p1">问题是什么</h2>
+<p class="lead">仓库里有一个脚本，把 Excel 里的金额从元换算成亿元。</p>
+<p>我跟它说，帮我加个校验。</p>
+<div class="term"><div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-note">示意演示</span></div><div class="term-step on" data-step="0"><div class="term-said"><span class="term-prompt">❯</span>帮我加个校验</div><div class="term-out"><p>它改了三个文件。测试两红一绿：换算逻辑没动，是它顺手把金额格式化的那几行也重写了。</p></div></div><div class="term-step" data-step="1"><div class="term-said"><span class="term-prompt">❯</span>不对，要严格点</div><div class="term-out"><p>它又改了五个文件。这一次把校验加到了每一个读数字的地方，测试全红。</p></div></div><div class="term-step" data-step="2"><div class="term-said"><span class="term-prompt">❯</span>别动别的</div><div class="term-out"><p>它把改动全退回去，连校验也没了。</p></div></div><div class="term-nav"><button class="term-btn" data-act="prev">上一步</button><span class="term-count"><span class="term-now">1</span> / 3</span><button class="term-btn" data-act="next">下一步</button></div></div>
+<p>三句话，换来三版全废。</p>
+<p>我这三句话没说错任何一句。问题在于我脑子里那个「校验」是有形状的，我没说出来：校验什么、什么算不合格、不合格的时候报什么。它每次都按自己理解的那个形状去填。</p>
+<div class="pull">模型写下来的每一行，都是从概率分布里采出来的。你的话是条件，没写进去的部分不构成条件。</div>
+<div class="chain"><span class="node">你写的条件</span><span class="arrow">→</span><span class="node">模型按它生成</span><span class="arrow">·</span><span class="node">没写的条件</span><span class="arrow">→</span><span class="node">模型按训练里最常见的样子填</span></div>
+<p>同一个模糊的要求问两遍，它给你两种都算常见的答案。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-1-title">
+  <title id="fig1-1-title">许愿和提要求的分叉点</title>
   <style>
     .label { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .body { font: 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #333333; }
-    .said { font: 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5f5f5f; }
+    .strong { font: 600 15px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #141413; }
     .note { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #8a8a8a; }
     .box { fill: #fbfbfb; stroke: #d9d9d9; stroke-width: 1; }
+    .box-hot { fill: #fbf3ef; stroke: #CC785C; stroke-width: 1; }
     .arrow { stroke: #b3b3b3; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-hot { stroke: #CC785C; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .rule { stroke: #e2e2e2; stroke-width: 1; stroke-dasharray: 3 4; }
   </style>
 
-  <line class="rule" x1="40" y1="212" x2="840" y2="212"/>
+  <text class="label" x="40" y="26">你说出口的那句话</text>
+  <rect class="box" x="40" y="36" width="200" height="52" rx="8"/>
+  <text class="body" x="60" y="68">帮我加个校验</text>
 
-  <text class="label" x="44" y="42">第一版</text>
-  <rect class="box" x="40" y="58" width="240" height="92" rx="8"/>
-  <text class="body" x="60" y="94">四十来行代码，跑得通</text>
-  <text class="body" x="60" y="120">样式不太对</text>
-  <text class="said" x="44" y="180">你说「帮我加个通知」</text>
+  <path class="arrow" d="M240 62 L292 62 M286 56 L293 62 L286 68"/>
+  <text class="note" x="252" y="52">进模型</text>
 
-  <path class="arrow" d="M286 104 L312 104 M306 98 L313 104 L306 110"/>
+  <text class="label" x="304" y="26">你写明的条件</text>
+  <rect class="box" x="304" y="36" width="236" height="52" rx="8"/>
+  <text class="body" x="324" y="68">校验金额，负数报错</text>
 
-  <text class="label" x="324" y="42">第二版</text>
-  <rect class="box" x="320" y="58" width="240" height="92" rx="8"/>
-  <text class="body" x="340" y="94">顺手重构了提交函数</text>
-  <text class="body" x="340" y="120">两个测试挂了</text>
-  <text class="said" x="324" y="180">你说「样式不对」</text>
+  <path class="arrow-hot" d="M540 62 L592 62 M586 56 L593 62 L586 68"/>
 
-  <path class="arrow" d="M566 104 L592 104 M586 98 L593 104 L586 110"/>
+  <text class="label" x="604" y="26">产出</text>
+  <rect class="box" x="604" y="36" width="236" height="52" rx="8"/>
+  <text class="strong" x="624" y="68">按你的条件生成</text>
 
-  <text class="label" x="604" y="42">第三版</text>
-  <rect class="box" x="600" y="58" width="240" height="92" rx="8"/>
-  <text class="body" x="620" y="94">改动全退回去</text>
-  <text class="body" x="620" y="120">那条通知也没了</text>
-  <text class="said" x="604" y="180">你说「别动别的」</text>
+  <path class="arrow" d="M140 88 L140 132 M134 126 L140 133 L146 126"/>
+  <text class="note" x="156" y="112">没写的那部分</text>
 
-  <text class="note" x="40" y="238">工具没换，模型没换，从第一句到最后一句不到三分钟</text>
-</svg><figcaption>图1-1 三分钟里的三次错位</figcaption></figure>
-<p>三分钟。工具没换，模型没换，我只换了三句话。</p>
-<p>多数人把这三版记成三次失败。我看着更像一件事，分三次付了账。</p>
-<p>模型写下来的每一行，都是从概率分布里采出来的。你的话是条件，没写进去的部分不构成条件。空着的地方，它只能按训练里最常见的样子填。同一个模糊的要求问两遍，它给你两种都算常见的答案。</p>
+  <text class="label" x="304" y="140">你没写的条件</text>
+  <rect class="box-hot" x="304" y="150" width="236" height="52" rx="8"/>
+  <text class="body" x="324" y="182">校验什么、报什么、动哪几行</text>
+
+  <path class="arrow-hot" d="M540 176 L592 176 M586 170 L593 176 L586 182"/>
+
+  <text class="label" x="604" y="140">产出</text>
+  <rect class="box-hot" x="604" y="150" width="236" height="52" rx="8"/>
+  <text class="strong" x="624" y="182">按训练里最常见的填</text>
+
+  <line class="rule" x1="40" y1="232" x2="840" y2="232"/>
+
+  <text class="note" x="40" y="258">写明的部分按条件来，没写的部分随机填。同一句话问两遍，答案可以不一样。</text>
+  <text class="note" x="40" y="280">抽卡抽得好不好，来自基础模型的能力，不来自你的想法。</text>
+</svg><figcaption>图1-1 许愿和提要求的分叉点</figcaption></figure>
 <div class="card"><div class="kicker">抽卡</div><p style="margin-top:8px">同一个模糊的请求，再抽一次给你另一个答案。两个都算常见。</p><div class="deck" id="deck"><div class="card-slot">12 列的宽表</div><div class="card-slot">带趋势图的看板</div><div class="card-slot">三张指标卡</div><div class="card-slot">一页周报模板</div><div class="card-slot">可筛选的明细表</div><div class="card-slot">带提醒的日历</div></div><div class="deckbar"><button class="btn" id="draw">再抽一次</button><span style="font-size:14px;color:var(--ink3)">它们都「合理」。没有一个是你要的。</span></div></div>
-<p>所以这三分钟里发生的是，我每说一句「不对」，就把一个维度钉死一次。第一句钉样式，第二句钉改动范围，第三句钉回退。钉到第三次，一条需求才算说完，中间搭进去三版代码。</p>
-<p>我管这个叫<strong>需求欠账</strong>。欠着不还，就在返工里分期还，利息是你和它往返的轮次。</p>
-<div class="pull">你回答不上来的那个问题，它会替你随机回答。</div>
-<p>这段是 lina 的经历。她是金融背景的实习生，第一周独立跟一个任务，每周给组长一份行业跟踪表。</p>
-<p>她对它说，帮我做个行业跟踪表。</p>
-<div class="grid two"><div class="card"><h3>第一版</h3>
-<p>12 列，营收、增速、市占率、估值都有。她看了三秒，说不是这个。</p></div><div class="card"><h3>第二版</h3>
-<p>加了趋势图和配色，还是不对。</p></div><div class="card"><h3>第三版</h3>
-<p>她把提示词（prompt）从一句话改到三百字，写了要专业、要全面、要有洞察。</p></div><div class="card"><h3>第四版</h3>
-<p>她把文件删了。</p></div></div>
-<p>三版里她一句都没说错。问题在「跟踪」这个词缺主语、缺宾语、缺频率。跟踪哪几个细分赛道，给谁看，多久看一次。这三问她自己也没答上来，她以为行业跟踪表是一个大家都懂的东西。</p>
-<p>这就是欠账和抽卡的差别。</p>
+<p>这本质上就是需求欠账。欠着不还，就在返工里分期还，利息是你和它往返的轮次。</p>
+<h2 id="p2">许愿怕的是两件事</h2>
+<p class="lead">第一种：你心里没有。</p>
+<p>你想要一个「更好用的看板」，问你「好用」指什么，你自己也答不上来。这时候你交给 AI 的不是需求，是一个愿望。</p>
+<p>第二种：你心里有，只是没写出来。</p>
+<p>你知道要发到财务群、知道失败要重试，写的时候省了。它猜不到，省下来的那两句话就成了返工的账单。</p>
+<p>两种表现一样：AI 在猜你的想法。猜出来的东西有时对，有时不对，你只能一遍一遍地试。这就是抽卡。</p>
+<p>抽卡抽得好不好，来自基础模型的能力，不来自你的想法。</p>
+<div class="pull">你答不上来的那个问题，它会替你随机回答。</div>
 <details class="reveal"><summary>为什么人会许愿</summary><div class="reveal-body"><p>许愿省事，成本是零。想明白的成本很高，想明白意味着你要承认「其实我不知道我要什么」，那不舒服。把它外包给 AI，是一件很自然的事。</p>
 <p>模型也不会说「我不懂」。它会给一个看起来合理的答案，你答不上来的那些问题，它用训练数据里最高频的答案补上。抽卡不是模型笨，是信息缺口。你自己也没有的信息，它只能猜。</p></div></details>
-<p>于是欠账分两种，解法不一样。</p>
-<div class="grid two"><div class="card"><h3>心里有，只是没写出来</h3>
-<p>你知道要发到财务群，知道失败要重试，写的时候省了。给一张模板，照着填。</p></div><div class="card"><h3>心里也没有</h3>
-<p>你想要一个更好用的看板，问你「好用」指什么，你自己也答不上来。模板救不了这种，它得先被问出来。</p></div></div>
-<h3>一次能执行的请求要三样东西，对象、上下文、尺子。</h3>
-<p>三样都能写进模板，前提是你答得出来。答不出来的时候，模板就是一张空着的表。</p>
-<div class="quote"><b>反例</b>：把「它不听话」当成原因。我这几年见到的返工，九成是我没说清；剩下那一成是我说清了，仓库里也没有一条东西保证它必须照做。后一个问题归第 2 部。</div>
-<p>这一部管前两件。上下文给多少，第 2 篇讲。完成标准怎么写，第 3 篇讲。说清了它也不照做，那是围栏的事。同一段话你不想说第三遍，第 3 部用技能解决。</p>
-<h2 id="p2">蓝本怎么解</h2>
-<p class="lead">superpowers 的 brainstorming 技能（skill），开头就把话说死了，你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。后面跟了四步，顺序不能换，摆方案让人挑、写设计文档、拿批准、进写计划。<sup class="fnref"><a href="#fn-1" id="fnref-1">1</a></sup></p>
-<p>薄这个字用得准。描述这件事本身有天花板，跟你会不会写字没关系。你想要什么，常常是在看见几个选项之后才成形的，看不见的时候只能给一个模糊的词。</p>
-<p>它对「心里也没有」这一种给了三条硬规矩。</p>
-<div class="grid three"><div class="card"><h3>一，不许给菜单。</h3>
-<p>同一份文件把「先给几个选项让他挑」列为红旗。选项会引导，对方会挑一个看起来对的，而不是说出自己真要的。它要求开放式提问，不带示例答案，因为他们自己的话带着意图，那是你的选项给不了的。<sup class="fnref"><a href="#fn-2" id="fnref-2">2</a></sup><sup class="fnref"><a href="#fn-3" id="fnref-3">3</a></sup>这一条直接对着抽卡，你给 AI 一个菜单，它就从菜单里抽。</p></div><div class="card"><h3>二，没批准什么都不许建。</h3>
-<p>设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目，读和查随便。<sup class="fnref"><a href="#fn-4" id="fnref-4">4</a></sup></p></div><div class="card"><h3>三，摆方案要单独一条消息。</h3>
-<p>先让人挑完再写文档。混在一条长消息里，人只会回一句「可以」，那不叫批准。</p></div></div>
-<p>我平时用一个叫 grilling 的技能处理这件事。方法很朴素，把这次要做的决定画成一棵树，每个决策下面挂着依赖它的子决策。每一轮只问前提已经齐了的那些问题，一轮问完，等你的回答再算下一轮。树上没有一处默认假设，才动手。</p>
-<p>它有两处关键。</p>
+<p>你在当它的产品经理。</p>
+<p>沟通这件事，本质是把想法从一个人脑子里灌进另一个人脑子里。产品经理干的活就是这个：把领导脑子里的需求讲明白给程序员。现在干活的是 AI 加 harness，你就得当它的产品经理。</p>
+<p>区别在于，对话的好处是对方可以说「没听懂」「你是这个意思吗」。它不会说。它只会照着猜出来的意思做完。</p>
+<h2 id="p3">怎么解</h2>
+<p class="lead">问题已经说透了，直接进解决方案。</p>
+<h3>先盘问，再发散</h3>
+<p>两个现成的方法，装上就能用。</p>
+<div class="grid two"><div class="card"><div class="pull">grilling｜拷问式盘问</div></div><div class="card"><p>不带你去发散，而是逼你把没想清的地方答出来。它把这次要做的决定画成一棵树，每一轮只问前提已经齐了的那些问题，一轮问完，等你回答再算下一轮。树上没有一处默认假设，才动手。</p></div><div class="card"><div class="pull">brainstorm｜带着你发散</div></div><div class="card"><p>superpowers 里的那个。它把问题说明白、想具体、更有计划。开头就把话说死了：你在建的东西是你以为对方想要的，而这个以为通常比感觉上要薄。</p></div></div>
+<p>顺序是先 grilling 盘问，再 brainstorm 发散。先想清，再展开。</p>
+<p>grilling 有两处关键。</p>
 <ol class="steps"><li class="step"><span class="step-t">分工</span><span class="step-d">事实它自己查，决定留给你。能翻代码、查文档、读仓库的，不许拿来问你</span></li><li class="step"><span class="step-t">带推荐答案</span><span class="step-d">人对着空白说不清想要什么，对着一个具体选项能说清。你否定它的推荐，比从零想一个答案容易</span></li></ol>
-<p>这套做法不是谁自己发明的。humanlayer 的仓库里就有一个公开的 grill-me，一共三条规则。<sup class="fnref"><a href="#fn-5" id="fnref-5">5</a></sup></p>
-<details class="reveal"><summary>第三条最容易被忽略</summary><div class="reveal-body"><p>它把事实和决策切开。事实它自己查，决策留给你。lina 把「我们组跟踪哪些赛道」当成事实去问 AI，其实那是她要去问组长的事实。</p></div></details>
-<p>一次盘问长这样。</p>
-<div class="chat"><div class="msg q"><span class="who">我</span>跟踪表给谁看？</div><div class="msg a"><span class="who">lina</span>给组长。</div><div class="msg q"><span class="who">我</span>组长拿到表之后做什么？</div><div class="msg a"><span class="who">lina</span>……好像是在周会上念一下。</div><div class="msg q"><span class="who">我</span>那她要的是能直接念的结论，还是能查的明细？</div><div class="msg a"><span class="who">lina</span>（停了三秒）她要能念的。</div></div>
-<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。最后一步是 lina 自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
-<p>代价也要说清楚。一轮要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
-<p>上下文这件事上也有一句现成的。</p>
-<div class="banner"><div class="en">Context window is filling up. Continue in a new session for best results.</div><div class="zh">上下文快满了，另开一个会话效果更好。</div></div>
-<p>做 agent 工具、天天跟上下文打交道的团队，给用户留的话是换个会话。<sup class="fnref"><a href="#fn-6" id="fnref-6">6</a></sup></p>
-<p>对需求的含义是，问出来的东西别一股脑塞进去。改哪个文件、谁在调用它、上一次为什么出事，三条就够。</p>
-<p>最后一个断点在验收。superpowers 的验收技能里有一句硬话，没有新的验证证据，不许声称完成。后面跟了五步，先问哪条命令能证明这件事，再跑完整条命令，读全量输出和退出码，看输出是否支持这个结论，最后才开口。<sup class="fnref"><a href="#fn-7" id="fnref-7">7</a></sup></p>
-<p>尺子是三样东西里最容易漏的一样。你说不清怎么算干完，它就只能按「看起来完成了」交差。</p>
-<div class="pull">欠下的需求，最后都用返工还。</div>
-<h2 id="p3">落到你的仓库</h2>
-<p class="lead">先把三样东西写成一页纸。放 notes/brief.md，一件事一份。</p>
-<pre><code class="language-md"># 加一个通知
-对象：src/submit.js 的提交成功回调，只改这一处。
-上下文：谁在调用它，上个月因为重试出过什么事。
-尺子：npm test 全绿；手工提交一次，内部群收到消息。
-不知道的：发失败是重试还是丢弃。</code></pre>
-<p>最后一行是这一页里最有用的。写不出来的时候就写「不知道」，它顺着这四个字问你的，往往就是你要的那个答案。</p>
-<p>第二件，在 AGENTS.md 里加一段，需求没写清的地方先问，别猜。</p>
-<pre><code class="language-md">## 动手之前
-- 我说明白之前先提问，不要替我假设。
-- 需求里没写的部分，列出来问，别自己补。</code></pre>
-<p>第三件，验收还是照旧写进 AGENTS.md，三行就够。</p>
-<pre><code class="language-md">## 验收
-- 改完必须能跑 npm test，全绿。
-- 只改你被指到的文件，改动超出就在回复里说明理由。
-- 交付时贴出测试输出，不贴不算完成。</code></pre>
-<p>这条我踩过。有一回我让它读整个 legacy 目录，它开始给一个早就没人调用的函数加类型注解。它没错，是我没说要读哪几个文件。</p>
-<div class="quote"><b>反例</b>：把盘问做成形式主义。问一堆它自己能查的东西，或者问完了不照做。盘问是为了少返工，不是为了显得严谨。判据很硬，问完之后你改口的次数有没有下降。</div>
-<h2 id="p4">你的最小版本</h2>
-<div class="card white"><div class="kicker">实验 1-1 ★★</div><h3 style="margin-top:10px">先盘问，再动手</h3><p>40 分钟，产出是两份记录。</p><ol class="steps"><li class="step"><span class="step-t">挑一件事</span><span class="step-d">你真想做、但还没想清的那件</span></li><li class="step"><span class="step-t">让它先问五个问题</span><span class="step-d">每题带一个推荐答案，你只答或者否，答不上来写「不知道」</span></li><li class="step"><span class="step-t">五问答完再动手</span><span class="step-d">顺序不能反</span></li><li class="step"><span class="step-t">记三个数</span><span class="step-d">它问出几个你没想到的问题、你中途改口几次、它碰了几个文件</span></li><li class="step"><span class="step-t">换个说法再做一遍</span><span class="step-d">两组数摆在一起看</span></li></ol>
+<p>这是开源社区里 star 很多的公开技巧，humanlayer 的仓库里就有一个，一共三条规则。</p>
+<h3>一个例子</h3>
+<p>同一个「行业跟踪表」，两种问法。</p>
+<p>lina 是金融背景的实习生，第一周独立跟一个任务，每周给组长一份行业跟踪表。</p>
+<div class="compare"><div class="side"><h4>许愿式</h4>她对它说：帮我做个行业跟踪表。
+它给了 12 列，营收、增速、市占率、估值都有。她看了三秒，说不是这个。
+她把提示词（prompt）从一句话改到三百字，写了要专业、要全面、要有洞察。
+还是不对。她把文件删了。</div><div class="divider"></div><div class="side"><h4>对话式</h4>我：跟踪表给谁看？
+lina：给组长。
+我：组长拿到表之后做什么？
+lina：……好像是在周会上念一下。
+我：那她要的是能直接念的结论，还是能查的明细？
+lina：（停了三秒）她要能念的。</div></div>
+<p>这一问把「行业跟踪表」变成了「每周五条可以直接念的行业结论」。</p>
+<p>这个过程里她一句话都没说错。最后一步是她自己想明白的，AI 没有替她决定，只是把那个她一直没回答的问题摆到了她面前。</p>
+<p>差别在条件有没有被问出来。</p>
+<h2 id="p4">为什么这么解</h2>
+<p class="lead">两个方法解决的不是同一件事。</p>
+<div class="compare"><div class="side"><h4>grilling 解决什么</h4>你隐约知道，但说不清。盘问把它逼出来。事实它自己查，决定留给你，问的都是那些答案会改变做法的。</div><div class="divider"></div><div class="side"><h4>brainstorm 解决什么</h4>你不知道有哪些可能。发散把选项摆出来让你挑。先摆方案、再写设计、拿批准、写计划，四步顺序不能换。</div></div>
+<p>所以顺序是先盘问再发散：先把已经有的想法逼出来，再去看还有没有别的可能。反过来会浪费，发散出来的选项有一半是你本来就知道的。</p>
+<p>brainstorm 配套三条纪律。</p>
+<div class="grid three"><div class="card"><div class="pull">不许给菜单</div></div><div class="card"><p>选项会引导，对方会挑一个看起来对的，而不是说出自己真要的。它要求开放式提问，不带示例答案。</p></div><div class="card"><div class="pull">没批准，什么都不许建设</div></div><div class="card"><p>设计文档没被人类批准之前，不许写产品代码、不许装依赖、不许建项目。读和查随便。</p></div><div class="card"><div class="pull">方案要单独一条信息</div></div><div class="card"><p>先让人挑完再写文档。混在一条长消息里，人只会回一句「可以」，那不叫批准。</p></div></div>
+<p>这三条都在对付同一件事：别让 AI 替你做决定。给菜单是替你选，没批准就建是替你定，混在长消息里是让你没看清就点头。</p>
+<p>代价也要说清楚。</p>
+<p>一轮盘问要等，等的时候屏幕上没有动的东西，你会觉得自己没在干活。问得太细人会烦。好的盘问只问那些会改变做法的，能自己查的一条都不问。</p>
+<h2 id="p5">你的最小版本</h2>
+<div class="card white"><div class="kicker">实验 1-1 ★★</div><h3 style="margin-top:10px">先盘问，再动手</h3><p>40 分钟，产出是一份问答记录。</p><ol class="steps"><li class="step"><span class="step-t">挑一件事</span><span class="step-d">你真想做、但还没想清的那件</span></li><li class="step"><span class="step-t">装上 grilling 或者 brainstorm</span><span class="step-d">两个都能从公开仓库里装</span></li><li class="step"><span class="step-t">让它先问，你来答</span><span class="step-d">答不上来就写「不知道」</span></li><li class="step"><span class="step-t">问清了再动手</span><span class="step-d">顺序不能反</span></li></ol>
+<p>问题个数不用记口诀，按它原文来。</p>
 <h3>只读部分（10 分钟）</h3>
-<p>下面六个请求里，哪几个会因为需求没说清必然返工。看完在心里对一遍答案，就算做完。</p>
+<p>下面六个请求里，哪几个会因为需求没说清必然返工。</p>
 <div class="quiz" id="quiz"><button class="opt" data-ok="0"><span class="k">a</span><span class="t">把登录页的按钮颜色改成品牌蓝。</span><span class="why">通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。</span></button><button class="opt" data-ok="1"><span class="k">b</span><span class="t">修一下那个 bug。</span><span class="why">必然返工。没说哪个 bug、什么条件下复现、修完怎么验。</span></button><button class="opt" data-ok="0"><span class="k">c</span><span class="t">按 docs/api.md 的约定，给下单接口加一个幂等键字段，只改 createOrder 这一个函数。</span><span class="why">六个里唯一合格的：依据文件、边界、完成判据三样都给了。但也不是万能的——文档过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲。</span></button><button class="opt" data-ok="1"><span class="k">d</span><span class="t">优化一下性能。</span><span class="why">必然返工。没说哪个接口、哪个指标、现在多少、目标多少。</span></button><button class="opt" data-ok="1"><span class="k">e</span><span class="t">帮我做个行业跟踪表。</span><span class="why">必然返工。「跟踪」背后是一串你没回答的判断：给谁看、多久一次、什么算跟踪到了。</span></button><button class="opt" data-ok="0"><span class="k">f</span><span class="t">把这 200 行数据里的公司名统一成规范写法。</span><span class="why">不返工。这类活的验收条件是客观的，做完能当场验。</span></button></div>
-<p>答案是 (b)、(d)、(e)。(b) 没说哪个 bug、什么条件下复现、修完怎么验；(d) 没说哪个接口、哪个指标、现在多少、目标多少；(e) 的「跟踪」背后是一串你没回答的判断，给谁看、多久一次、什么算跟踪到了。这三个请求返工是必然的。</p>
-<p>（a）通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。（c）是六个里唯一合格的，依据文件、边界、完成判据三样都给了。（f）也不返工，「统一写法」这类活的验收条件是客观的，做完能当场验。</p>
-<p>顺带说一句，（c）也不是万能的。docs/api.md 万一过期了，它会照着过期文档认真做完，然后你返工。这个问题第 5 部讲，怎么让规格本身可验。</p></div>
-<h2 id="p5">自检清单</h2>
-<div class="check"><label><input type="checkbox"><span>我能说出「许愿」和「提要求」的差别</span></label><label><input type="checkbox"><span>我知道自己上一次返工，欠的是对象、上下文还是尺子</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我的下一次请求里有一句能判真假的完成标准</span></label><label><input type="checkbox"><span>我试过让它先问五个问题再动手</span></label><label><input type="checkbox"><span>我知道第 1 部修不了「说清了它也不照做」这件事</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
-<h2 id="p6">思考题</h2>
-<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那件正在做的事，如果交给一个不了解背景的人，他会问你哪三个问题？</div><div class="q-item"><span class="stars">★★★</span>盘问能问出你隐约知道的东西，问不出你从没见过的选项。后一种情况该去哪里找选项？</div><div class="q-item"><span class="stars">★★</span>把你这周要交的一份业务产出拆成三问：对象、上下文、尺子。哪一问你答不上来？</div></div>
-<div class="fn-list" id="fn-list"><div class="fn-title">引证</div><ol><li id="fn-1"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:1-33</a> <a class="fnback" href="#fnref-1">↩</a></li><li id="fn-2"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:285-294</a> <a class="fnback" href="#fnref-2">↩</a></li><li id="fn-3"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:114-119</a> <a class="fnback" href="#fnref-3">↩</a></li><li id="fn-4"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/brainstorming/SKILL.md:269-283</a> <a class="fnback" href="#fnref-4">↩</a></li><li id="fn-5"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/.claude/skills/grill-me/SKILL.md" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · .claude/skills/grill-me/SKILL.md:5-9</a> <a class="fnback" href="#fnref-5">↩</a></li><li id="fn-6"><a href="https://raw.githubusercontent.com/humanlayer/humanlayer/08f6748f390ce95281da36eb2e568ae04f55b09f/apps/riptide-ui/src/components/ContextWarningBanner.tsx" target="_blank" rel="noopener">humanlayer/humanlayer@08f6748 · apps/riptide-ui/src/components/ContextWarningBanner.tsx:9-14</a> <a class="fnback" href="#fnref-6">↩</a></li><li id="fn-7"><a href="https://raw.githubusercontent.com/obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener">obra/superpowers@22f0b46 · skills/verification-before-completion/SKILL.md:10-38</a> <a class="fnback" href="#fnref-7">↩</a></li></ol></div>
+<p>答案是 (b)、(d)、(e) 对，(a)、(c)、(f) 错。</p>
+<p>（b）对。没说哪个 bug、什么条件下复现、修完怎么验。</p>
+<p>（d）对。没说哪个接口、哪个指标、现在多少、目标多少。</p>
+<p>（e）对。「跟踪」背后是一串你没回答的判断：给谁看、多久一次、什么算跟踪到了。</p>
+<p>（a）错。通常不返工，范围小，结果一眼看得见。除非你们有品牌色定义文件，而它调了一个自己的蓝。</p>
+<p>（c）错。六个里唯一合格的：依据文件、边界、完成判据三样都给了。但也不是万能的，docs/api.md 万一过期了，它会照着过期文档认真做完，然后你返工。</p>
+<p>（f）错。「统一写法」这类活的验收条件是客观的，做完能当场验。</p></div>
+<h2 id="p6">自检清单</h2>
+<div class="check"><label><input type="checkbox"><span>我能说出许愿和提要求的差别在哪儿</span></label><label><input type="checkbox"><span>我分得清「心里有没写出来」和「心里也没有」</span></label><label><input type="checkbox"><span>我知道 grilling 和 brainstorm 各自解决什么，顺序为什么是先盘问再发散</span></label><label><input type="checkbox"><span>我装过其中一个，并且用它问出过我自己没想到的问题</span></label><label><input type="checkbox"><span>我手头这个需求里至少有一问我答不上来，而且我知道该去问谁</span></label></div>
+<h2 id="p7">思考题</h2>
+<div class="q-list"><div class="q-item"><span class="stars">★★</span>你手上那件正在做的事，如果交给一个不了解背景的人，他会问你哪三个问题？</div><div class="q-item"><span class="stars">★★★</span>盘问能问出你隐约知道的东西，问不出你从没见过的选项。后一种情况该去哪里找选项？</div><div class="q-item"><span class="stars">★★</span>你上一次返工，欠的是「心里没有」还是「心里有没写出来」？两者的解法不一样。</div></div>
+
 </main>
 <footer class="wrap">
 <div>Happy Coding · 第 1 部 · 许愿 · 第 1 篇 · Boyee</div>
@@ -442,7 +461,27 @@ Happy Coding
     });
   });
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  
+  Array.prototype.forEach.call(document.querySelectorAll('.term'), function (term) {
+    if (term.dataset.bound) return;
+    term.dataset.bound = '1';
+    var steps = Array.prototype.slice.call(term.querySelectorAll('.term-step'));
+    if (steps.length < 2) return;
+    var now = term.querySelector('.term-now');
+    var prev = term.querySelector('[data-act=prev]');
+    var next = term.querySelector('[data-act=next]');
+    var i = 0;
+    function show() {
+      steps.forEach(function (st, k) { st.classList.toggle('on', k === i); });
+      if (now) now.textContent = String(i + 1);
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === steps.length - 1;
+    }
+    if (prev) prev.addEventListener('click', function () { if (i > 0) { i -= 1; show(); } });
+    if (next) next.addEventListener('click', function () { if (i < steps.length - 1) { i += 1; show(); } });
+    show();
+  });
+var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
     var y = window.scrollY + 140;
